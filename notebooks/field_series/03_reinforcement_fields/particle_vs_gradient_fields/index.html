@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1479,6 +1479,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -1578,10 +1606,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -1599,8 +1627,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2966,12 +2994,12 @@
 <ul>
 <li>Requires explicit knowledge of goal location</li>
 <li>Cannot encode constraints (obstacles) naturally</li>
-<li>No learning — purely geometric</li>
+<li>No learning, purely geometric</li>
 </ul>
 <hr />
 <h3 id="2-particle-based-q-field-grl">2. Particle-Based Q⁺ Field (GRL)<a class="headerlink" href="#2-particle-based-q-field-grl" title="Permanent link">&para;</a></h3>
 <p>GRL builds the reinforcement field from <strong>experience particles</strong>:</p>
-<div class="arithmatex">\[Q^+(z) = \sum_{i=1}^{N} w_i \, k(z, z_i)\]</div>
+<div class="arithmatex">\[Q^+(z) = \sum_{i=1}^{N} w_i  k(z, z_i)\]</div>
 <p>where <span class="arithmatex">\(z = (x, y, v_x, v_y)\)</span> is the augmented state-action and <span class="arithmatex">\(k\)</span> is the RBF kernel.</p>
 <p>The policy is inferred by finding the best action at each state:</p>
 <div class="arithmatex">\[\pi(s) = \arg\max_\theta Q^+(s, \theta)\]</div>
@@ -2987,7 +3015,7 @@
 <h3 id="mathematical-explanation">Mathematical Explanation<a class="headerlink" href="#mathematical-explanation" title="Permanent link">&para;</a></h3>
 <p>The gradient of <span class="arithmatex">\(Q^+\)</span> with respect to action direction:</p>
 <div class="arithmatex">\[\nabla_\theta Q^+(s, \theta) = \sum_{i=1}^{N} w_i \nabla_\theta k((s, \theta), z_i)\]</div>
-<p>If particles are clustered with similar action components, this gradient points in roughly the same direction everywhere — hence parallel arrows.</p>
+<p>If particles are clustered with similar action components, this gradient points in roughly the same direction everywhere, hence parallel arrows.</p>
 <h3 id="discrete-action-search-limitation">Discrete Action Search Limitation<a class="headerlink" href="#discrete-action-search-limitation" title="Permanent link">&para;</a></h3>
 <p>In the notebook, we search over 16 discrete angles:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">angles</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">n_angles</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -3021,7 +3049,7 @@
 <p><strong>No goal knowledge required</strong>: The agent learns from experience, not from knowing where the goal is.</p>
 </li>
 <li>
-<p><strong>Constraint encoding</strong>: Negative particles naturally encode obstacles — something a pure gradient field cannot do.</p>
+<p><strong>Constraint encoding</strong>: Negative particles naturally encode obstacles, which a pure gradient field cannot do.</p>
 </li>
 <li>
 <p><strong>Generalization</strong>: With enough diverse experience, the field generalizes to unseen states.</p>
@@ -3190,10 +3218,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/mathjax.js"></script>
       

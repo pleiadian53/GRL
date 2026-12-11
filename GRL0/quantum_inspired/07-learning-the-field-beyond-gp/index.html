@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2140,6 +2140,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -2239,10 +2267,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -2260,8 +2288,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3675,7 +3703,7 @@
 <li><strong>When to use which approach</strong> (trade-offs in scalability, sparsity, adaptivity)</li>
 <li><strong>Amplitude-based learning</strong> from quantum-inspired probability</li>
 </ol>
-<p><strong>Key insight:</strong> The state-as-field formalism is <strong>agnostic to the learning mechanism</strong>—you can swap the inference engine while preserving GRL's structure.</p>
+<p><strong>Key insight:</strong> The state-as-field formalism is <strong>agnostic to the learning mechanism</strong>: you can swap the inference engine while preserving GRL's structure.</p>
 <hr />
 <h2 id="1-the-learning-problem-what-are-we-optimizing">1. The Learning Problem: What Are We Optimizing?<a class="headerlink" href="#1-the-learning-problem-what-are-we-optimizing" title="Permanent link">&para;</a></h2>
 <h3 id="the-core-question">The Core Question<a class="headerlink" href="#the-core-question" title="Permanent link">&para;</a></h3>
@@ -3811,7 +3839,7 @@
 <li>Real-time systems</li>
 <li>When batch re-solving is too expensive</li>
 </ul>
-<p><strong>Example:</strong> RL with millions of experiences—batch GP infeasible, online SGD works.</p>
+<p><strong>Example:</strong> RL with millions of experiences: batch GP infeasible, online SGD works.</p>
 <hr />
 <h2 id="5-method-4-sparse-methods-compact-memory">5. Method 4: Sparse Methods (Compact Memory)<a class="headerlink" href="#5-method-4-sparse-methods-compact-memory" title="Permanent link">&para;</a></h2>
 <h3 id="the-sparsity-objective">The Sparsity Objective<a class="headerlink" href="#the-sparsity-objective" title="Permanent link">&para;</a></h3>
@@ -3916,7 +3944,7 @@
 <h3 id="how-to-partition">How to Partition<a class="headerlink" href="#how-to-partition" title="Permanent link">&para;</a></h3>
 <p><strong>Option A: Geometric partition (augmented space)</strong></p>
 <p>Gate based on kernel similarity to expert centers:</p>
-<div class="arithmatex">\[g_m(z) \propto \exp(\gamma \, k(z, c_m))\]</div>
+<div class="arithmatex">\[g_m(z) \propto \exp(\gamma  k(z, c_m))\]</div>
 <p>where <span class="arithmatex">\(c_m\)</span> is the center of expert <span class="arithmatex">\(m\)</span>.</p>
 <p><strong>Find centers via:</strong></p>
 <ul>
@@ -4030,7 +4058,7 @@
 <hr />
 <h3 id="research-opportunity">Research Opportunity<a class="headerlink" href="#research-opportunity" title="Permanent link">&para;</a></h3>
 <p><strong>What's underexplored:</strong></p>
-<p>Amplitude-based <strong>reinforcement learning</strong> — treating value/policy as amplitude fields with:</p>
+<p>Amplitude-based <strong>reinforcement learning</strong>, which treats value/policy as amplitude fields with:</p>
 <ul>
 <li>Interference effects</li>
 <li>Phase semantics</li>
@@ -4287,10 +4315,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

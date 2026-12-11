@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1918,6 +1918,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -2017,10 +2045,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -2038,8 +2066,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3220,7 +3248,7 @@
 
 
 <h1 id="chapter-03a-the-principle-of-least-action-supplement">Chapter 03a: The Principle of Least Action (Supplement)<a class="headerlink" href="#chapter-03a-the-principle-of-least-action-supplement" title="Permanent link">&para;</a></h1>
-<p><strong>Purpose</strong>: This supplement bridges classical physics and reinforcement learning, showing why GRL's energy-based formulation is not just convenient notation—it's a principled framework grounded in one of the most fundamental laws of physics: the <strong>principle of least action</strong>.</p>
+<p><strong>Purpose</strong>: This supplement bridges classical physics and reinforcement learning, showing why GRL's energy-based formulation is not just convenient notation but a principled framework grounded in one of the most fundamental laws of physics: the <strong>principle of least action</strong>.</p>
 <p><strong>Why this matters for GRL</strong>:</p>
 <ul>
 <li>Explains why the Boltzmann policy <span class="arithmatex">\(\pi(\theta|s) \propto \exp(Q^+/\lambda)\)</span> emerges naturally</li>
@@ -3232,7 +3260,7 @@
 <h3 id="11-the-action-functional">1.1 The Action Functional<a class="headerlink" href="#11-the-action-functional" title="Permanent link">&para;</a></h3>
 <p>In classical mechanics, a particle doesn't "choose" its trajectory arbitrarily. Among all possible paths from point A to point B, nature selects the one that minimizes a quantity called the <strong>action</strong>.</p>
 <p><strong>The action functional</strong> <span class="arithmatex">\(S[\gamma]\)</span> assigns a real number to each possible trajectory <span class="arithmatex">\(\gamma(t)\)</span>:</p>
-<div class="arithmatex">\[S[\gamma] = \int_{t_0}^{t_f} L(q(t), \dot{q}(t), t) \, dt\]</div>
+<div class="arithmatex">\[S[\gamma] = \int_{t_0}^{t_f} L(q(t), \dot{q}(t), t)  dt\]</div>
 <p>where:</p>
 <ul>
 <li><span class="arithmatex">\(L(q, \dot{q}, t)\)</span> = <strong>Lagrangian</strong> = Kinetic Energy - Potential Energy</li>
@@ -3244,8 +3272,8 @@
 <p>For a particle of mass <span class="arithmatex">\(m\)</span> moving freely:</p>
 <div class="arithmatex">\[L = \frac{1}{2}m\dot{q}^2\]</div>
 <p>The action is:</p>
-<div class="arithmatex">\[S[\gamma] = \int_{t_0}^{t_f} \frac{1}{2}m\dot{q}^2 \, dt\]</div>
-<p><strong>Result</strong>: The trajectory that minimizes action is a straight line at constant velocity—Newton's first law emerges from a variational principle!</p>
+<div class="arithmatex">\[S[\gamma] = \int_{t_0}^{t_f} \frac{1}{2}m\dot{q}^2  dt\]</div>
+<p><strong>Result</strong>: The trajectory that minimizes action is a straight line at constant velocity, so Newton's first law emerges from a variational principle!</p>
 <hr />
 <h3 id="12-the-euler-lagrange-equations">1.2 The Euler-Lagrange Equations<a class="headerlink" href="#12-the-euler-lagrange-equations" title="Permanent link">&para;</a></h3>
 <p>Minimizing the action leads to the <strong>Euler-Lagrange equations</strong>:</p>
@@ -3326,7 +3354,7 @@
 <p>For a single-step decision (no trajectory dynamics), this simplifies to:</p>
 <div class="arithmatex">\[\pi^*(\theta|s) \propto \exp\left(-\frac{1}{\lambda} E(s, \theta)\right) = \exp\left(\frac{Q^+(s, \theta)}{\lambda}\right)\]</div>
 <p><strong>This is exactly GRL's Boltzmann policy!</strong></p>
-<p>It's not an ad-hoc choice—it's the optimal policy under the action minimization principle.</p>
+<p>It's not an ad-hoc choice. It's the optimal policy under the action minimization principle.</p>
 <hr />
 <h3 id="33-smooth-actions-from-kinetic-regularization">3.3 Smooth Actions from Kinetic Regularization<a class="headerlink" href="#33-smooth-actions-from-kinetic-regularization" title="Permanent link">&para;</a></h3>
 <p>The kinetic term <span class="arithmatex">\(\frac{1}{2\lambda}\|\dot{\theta}\|^2\)</span> penalizes rapid changes in action parameters.</p>
@@ -3361,10 +3389,10 @@ With kinetic penalty: Agent learns smooth, human-like reaching motions</p>
 <hr />
 <h3 id="42-gradient-flow-on-the-energy-landscape">4.2 Gradient Flow on the Energy Landscape<a class="headerlink" href="#42-gradient-flow-on-the-energy-landscape" title="Permanent link">&para;</a></h3>
 <p>From the Euler-Lagrange equations, the optimal trajectory satisfies:</p>
-<div class="arithmatex">\[\lambda \ddot{\theta}_t = -\nabla_\theta E(s_t, \theta_t) + \sqrt{2\lambda} \, \xi_t\]</div>
+<div class="arithmatex">\[\lambda \ddot{\theta}_t = -\nabla_\theta E(s_t, \theta_t) + \sqrt{2\lambda}  \xi_t\]</div>
 <p>where <span class="arithmatex">\(\xi_t\)</span> is Brownian noise (from stochasticity).</p>
 <p><strong>In the overdamped limit</strong> (high friction), this becomes:</p>
-<div class="arithmatex">\[\dot{\theta}_t = -\nabla_\theta E(s_t, \theta_t) + \sqrt{2\lambda} \, \xi_t = \nabla_\theta Q^+(s_t, \theta_t) + \sqrt{2\lambda} \, \xi_t\]</div>
+<div class="arithmatex">\[\dot{\theta}_t = -\nabla_\theta E(s_t, \theta_t) + \sqrt{2\lambda}  \xi_t = \nabla_\theta Q^+(s_t, \theta_t) + \sqrt{2\lambda}  \xi_t\]</div>
 <p><strong>This is Langevin dynamics!</strong></p>
 <ul>
 <li><strong>Deterministic part</strong>: Follow the gradient of <span class="arithmatex">\(Q^+\)</span> uphill (toward high-value actions)</li>
@@ -3379,11 +3407,11 @@ With kinetic penalty: Agent learns smooth, human-like reaching motions</p>
 <p><strong>Sampling via gradient flow</strong>:</p>
 <ol>
 <li>Initialize <span class="arithmatex">\(\theta_0\)</span> randomly or from heuristic</li>
-<li>Update: <span class="arithmatex">\(\theta_{t+1} = \theta_t + \alpha \nabla_\theta Q_\phi(s_t, \theta_t) + \sqrt{2\alpha\lambda} \, \epsilon_t\)</span></li>
+<li>Update: <span class="arithmatex">\(\theta_{t+1} = \theta_t + \alpha \nabla_\theta Q_\phi(s_t, \theta_t) + \sqrt{2\alpha\lambda}  \epsilon_t\)</span></li>
 <li>Repeat until convergence</li>
 </ol>
 <p><strong>This is Langevin Monte Carlo sampling from the Boltzmann distribution!</strong></p>
-<p>The agent doesn't need a pre-defined action set—it <strong>samples actions from the energy landscape</strong> shaped by learning.</p>
+<p>The agent doesn't need a pre-defined action set. It <strong>samples actions from the energy landscape</strong> shaped by learning.</p>
 <hr />
 <h2 id="5-principled-policy-optimization">5. Principled Policy Optimization<a class="headerlink" href="#5-principled-policy-optimization" title="Permanent link">&para;</a></h2>
 <h3 id="51-the-energy-based-learning-objective">5.1 The Energy-Based Learning Objective<a class="headerlink" href="#51-the-energy-based-learning-objective" title="Permanent link">&para;</a></h3>
@@ -3489,7 +3517,7 @@ With kinetic penalty: Agent learns smooth, human-like reaching motions</p>
 <h3 id="72-implementing-gradient-flow">7.2 Implementing Gradient Flow<a class="headerlink" href="#72-implementing-gradient-flow" title="Permanent link">&para;</a></h3>
 <p><strong>For continuous action parameters</strong> <span class="arithmatex">\(\theta \in \mathbb{R}^d\)</span>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">sample_action_langevin</span><span class="p">(</span><span class="n">Q_field</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">theta_init</span><span class="p">,</span> <span class="n">lambda_temp</span><span class="p">,</span> <span class="n">n_steps</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">step_size</span><span class="o">=</span><span class="mf">0.01</span><span class="p">):</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Sample action via Langevin dynamics on Q+ landscape.&quot;&quot;&quot;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="sd">"""Sample action via Langevin dynamics on Q+ landscape."""</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">theta</span> <span class="o">=</span> <span class="n">theta_init</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_steps</span><span class="p">):</span>
@@ -3506,7 +3534,7 @@ With kinetic penalty: Agent learns smooth, human-like reaching motions</p>
 <h3 id="73-kinetic-regularization-in-loss">7.3 Kinetic Regularization in Loss<a class="headerlink" href="#73-kinetic-regularization-in-loss" title="Permanent link">&para;</a></h3>
 <p><strong>When training a neural network</strong> <span class="arithmatex">\(Q_\phi(s, \theta)\)</span>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">compute_loss</span><span class="p">(</span><span class="n">Q_phi</span><span class="p">,</span> <span class="n">trajectories</span><span class="p">,</span> <span class="n">lambda_temp</span><span class="p">,</span> <span class="n">lambda_kinetic</span><span class="p">):</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute action-based loss.&quot;&quot;&quot;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="sd">"""Compute action-based loss."""</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">loss</span> <span class="o">=</span> <span class="mf">0.0</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="k">for</span> <span class="n">tau</span> <span class="ow">in</span> <span class="n">trajectories</span><span class="p">:</span>
@@ -3532,7 +3560,7 @@ With kinetic penalty: Agent learns smooth, human-like reaching motions</p>
 <h2 id="8-summary-why-least-action-matters-for-grl">8. Summary: Why Least Action Matters for GRL<a class="headerlink" href="#8-summary-why-least-action-matters-for-grl" title="Permanent link">&para;</a></h2>
 <p><strong>Physics justification</strong>:</p>
 <ul>
-<li>Energy-based formulation is not arbitrary—it's grounded in fundamental physics</li>
+<li>Energy-based formulation is not arbitrary: it's grounded in fundamental physics</li>
 <li>Boltzmann policy emerges naturally from action minimization</li>
 <li>Smooth trajectories are optimal, not just convenient</li>
 </ul>
@@ -3649,10 +3677,10 @@ With kinetic penalty: Agent learns smooth, human-like reaching motions</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

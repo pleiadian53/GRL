@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1482,6 +1482,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -1584,10 +1612,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="">
             
   
   
@@ -1605,8 +1633,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2542,7 +2570,7 @@
 <p><strong>Series:</strong> Learning with Action Operators
 <strong>Part:</strong> 0 of 3 (overview)
 <strong>Audience:</strong> Readers comfortable with basic RL (states, actions, rewards) who want to understand <em>how an operator-valued policy is actually trained</em>.</p>
-<p>This series expands one idea that the action-operator formalization introduces only in passing: the <strong>differentiable end-to-end pipeline</strong> by which an agent learns to choose operators. It is a "how the learning actually works" companion to the <a href="../../action_operator/01-the-grl0-gap/">Action Operators</a> series — covering the actor–critic architecture, the deep-RL components it relies on, and exactly how a learning signal flows back into the policy.</p>
+<p>This series expands one idea that the action-operator formalization introduces only in passing: the <strong>differentiable end-to-end pipeline</strong> by which an agent learns to choose operators. It is a "how the learning actually works" companion to the <a href="../../action_operator/01-the-grl0-gap/">Action Operators</a> series. It covers the actor–critic architecture, the deep-RL components it relies on, and exactly how a learning signal flows back into the policy.</p>
 <p>We assume nothing about deep-RL conventions: every symbol is defined where it first appears, and each idea is illustrated on a small running example.</p>
 <hr />
 <h2 id="1-the-pipeline">1. The pipeline<a class="headerlink" href="#1-the-pipeline" title="Permanent link">&para;</a></h2>
@@ -2586,7 +2614,7 @@ s \xrightarrow{\pi_\psi} \theta \xrightarrow{\Phi} \hat{O}_\theta \xrightarrow{\
 <tr>
 <td><span class="arithmatex">\(\pi_\psi\)</span></td>
 <td>"pi-sub-psi"</td>
-<td>The <strong>policy</strong> — a neural network with weights <span class="arithmatex">\(\psi\)</span> that reads <span class="arithmatex">\(s\)</span> and outputs operator parameters.</td>
+<td>The <strong>policy</strong>: a neural network with weights <span class="arithmatex">\(\psi\)</span> that reads <span class="arithmatex">\(s\)</span> and outputs operator parameters.</td>
 </tr>
 <tr>
 <td><span class="arithmatex">\(\psi\)</span></td>
@@ -2601,7 +2629,7 @@ s \xrightarrow{\pi_\psi} \theta \xrightarrow{\Phi} \hat{O}_\theta \xrightarrow{\
 <tr>
 <td><span class="arithmatex">\(\Phi\)</span></td>
 <td>"Phi"</td>
-<td>The <strong>generator</strong> — a differentiable function that turns <span class="arithmatex">\((\theta, s)\)</span> into a next state.</td>
+<td>The <strong>generator</strong>: a differentiable function that turns <span class="arithmatex">\((\theta, s)\)</span> into a next state.</td>
 </tr>
 <tr>
 <td><span class="arithmatex">\(\hat{O}_\theta\)</span></td>
@@ -2618,7 +2646,7 @@ s \xrightarrow{\pi_\psi} \theta \xrightarrow{\Phi} \hat{O}_\theta \xrightarrow{\
 <p>The policy chooses <em>how to transform the state</em>; the generator makes that choice concrete; applying it (plus noise) gives the next state.</p>
 <hr />
 <h2 id="2-what-learning-means-here">2. What "learning" means here<a class="headerlink" href="#2-what-learning-means-here" title="Permanent link">&para;</a></h2>
-<p>Two things are learned, by two cooperating networks — the <strong>actor–critic</strong> pattern:</p>
+<p>Two things are learned, by two cooperating networks, following the <strong>actor–critic</strong> pattern:</p>
 <ul>
 <li>The <strong>critic</strong> learns to <em>judge</em>: given a state and the move the agent made, how much total future reward can it expect? This is a value estimate.</li>
 <li>The <strong>actor</strong> (the policy <span class="arithmatex">\(\pi_\psi\)</span>) learns to <em>act</em>: it is adjusted so the operators it picks lead to states the critic rates highly, while keeping the operators "gentle" (a least-action preference).</li>
@@ -2626,11 +2654,11 @@ s \xrightarrow{\pi_\psi} \theta \xrightarrow{\Phi} \hat{O}_\theta \xrightarrow{\
 <p>Learning alternates: the critic is fit to the rewards actually observed, and the actor is nudged to exploit what the critic has learned. Repeating this drives the policy toward good operators. Part 1 defines the critic, the actor, and every supporting component precisely.</p>
 <hr />
 <h2 id="3-how-a-learning-signal-flows-back-the-key-idea">3. How a learning signal flows back (the key idea)<a class="headerlink" href="#3-how-a-learning-signal-flows-back-the-key-idea" title="Permanent link">&para;</a></h2>
-<p>Here is the move that makes operator learning clean. In classical RL the transition <span class="arithmatex">\(s' = T(s, a)\)</span> is the environment's black box — you cannot differentiate a downstream reward with respect to the action <em>through</em> the environment. In the operator view, the next state is produced by the agent's <strong>own</strong> differentiable function <span class="arithmatex">\(\Phi\)</span>:</p>
+<p>Here is the move that makes operator learning clean. In classical RL the transition <span class="arithmatex">\(s' = T(s, a)\)</span> is the environment's black box: you cannot differentiate a downstream reward with respect to the action <em>through</em> the environment. In the operator view, the next state is produced by the agent's <strong>own</strong> differentiable function <span class="arithmatex">\(\Phi\)</span>:</p>
 <div class="arithmatex">\[
 s' = \hat{O}_\theta(s) + \xi = \Phi(\theta, s) + \xi.
 \]</div>
-<p>So the sensitivity of the next state to the parameters, <span class="arithmatex">\(\partial s' / \partial \theta\)</span>, is available — it is ordinary backpropagation through <span class="arithmatex">\(\Phi\)</span>. That turns the whole forward pipeline into a differentiable chain: a value signal at <span class="arithmatex">\(s'\)</span> can be pulled <strong>backward</strong> through the operator, through the generator, and into the policy weights <span class="arithmatex">\(\psi\)</span>. Forward computes a value; backward carries that value's gradient to the policy:</p>
+<p>So the sensitivity of the next state to the parameters, <span class="arithmatex">\(\partial s' / \partial \theta\)</span>, is available, because it is ordinary backpropagation through <span class="arithmatex">\(\Phi\)</span>. That turns the whole forward pipeline into a differentiable chain: a value signal at <span class="arithmatex">\(s'\)</span> can be pulled <strong>backward</strong> through the operator, through the generator, and into the policy weights <span class="arithmatex">\(\psi\)</span>. Forward computes a value; backward carries that value's gradient to the policy:</p>
 <div class="arithmatex">\[
 \text{forward: } s \to \theta \to s' \to \text{value} \qquad\qquad \text{backward: } \text{value} \to s' \to \theta \to \psi.
 \]</div>
@@ -2654,7 +2682,7 @@ s' = \hat{O}_\theta(s) + \xi = \Phi(\theta, s) + \xi.
 <tr>
 <td>1</td>
 <td><a href="../01-actor-critic-and-components/">Actor–critic and its components</a></td>
-<td>Critic, actor, value functions, the Bellman target, replay buffer, twin critics, and stable targets — every term defined, with a navigation example.</td>
+<td>Critic, actor, value functions, the Bellman target, replay buffer, twin critics, and stable targets, with every term defined and a navigation example.</td>
 </tr>
 <tr>
 <td>2</td>
@@ -2741,10 +2769,10 @@ s' = \hat{O}_\theta(s) + \xi = \Phi(\theta, s) + \xi.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

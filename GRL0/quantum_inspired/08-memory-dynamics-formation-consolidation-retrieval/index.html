@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2168,6 +2168,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -2267,10 +2295,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -2288,8 +2316,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3906,7 +3934,7 @@
 <hr />
 <h3 id="alternative-1-soft-association-no-threshold">Alternative 1: Soft Association (No Threshold)<a class="headerlink" href="#alternative-1-soft-association-no-threshold" title="Permanent link">&para;</a></h3>
 <p><strong>Replace hard threshold with soft weights:</strong></p>
-<div class="arithmatex">\[\alpha_{ij} = \frac{\exp(\gamma \, k(z_i, z_j))}{\sum_{j'} \exp(\gamma \, k(z_i, z_{j'}))}\]</div>
+<div class="arithmatex">\[\alpha_{ij} = \frac{\exp(\gamma  k(z_i, z_j))}{\sum_{j'} \exp(\gamma  k(z_i, z_{j'}))}\]</div>
 <p><strong>Properties:</strong></p>
 <ul>
 <li>No <span class="arithmatex">\(\tau\)</span>!</li>
@@ -4104,7 +4132,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Key insight:</strong> Different retrieval protocols serve different purposes — fine-grained control uses particles, abstract reasoning uses concepts.</p>
+<p><strong>Key insight:</strong> Different retrieval protocols serve different purposes: fine-grained control uses particles, abstract reasoning uses concepts.</p>
 <hr />
 <h2 id="7-the-complete-memory-dynamics-pipeline">7. The Complete Memory Dynamics Pipeline<a class="headerlink" href="#7-the-complete-memory-dynamics-pipeline" title="Permanent link">&para;</a></h2>
 <h3 id="unified-framework">Unified Framework<a class="headerlink" href="#unified-framework" title="Permanent link">&para;</a></h3>
@@ -4113,7 +4141,7 @@
 <hr />
 <h3 id="step-by-step-algorithm">Step-by-Step Algorithm<a class="headerlink" href="#step-by-step-algorithm" title="Permanent link">&para;</a></h3>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">memory_dynamics_update</span><span class="p">(</span><span class="n">Q_plus</span><span class="p">,</span> <span class="n">experience</span><span class="p">,</span> <span class="n">config</span><span class="p">):</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="sd">"""</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="sd">    Complete memory dynamics: formation, propagation, consolidation.</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="sd">    Args:</span>
@@ -4123,7 +4151,7 @@
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="sd">    Returns:</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="sd">        Q_plus_new: Updated field</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="sd">    """</span>
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">s_t</span><span class="p">,</span> <span class="n">a_t</span><span class="p">,</span> <span class="n">r_t</span><span class="p">,</span> <span class="n">s_next</span> <span class="o">=</span> <span class="n">experience</span>
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">z_t</span> <span class="o">=</span> <span class="n">augment</span><span class="p">(</span><span class="n">s_t</span><span class="p">,</span> <span class="n">a_t</span><span class="p">)</span>
 </span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
@@ -4135,7 +4163,7 @@
 </span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
 </span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="k">if</span> <span class="n">novelty</span> <span class="o">&gt;</span> <span class="n">config</span><span class="o">.</span><span class="n">tau_novel</span> <span class="ow">or</span> <span class="n">surprise</span> <span class="o">&gt;</span> <span class="n">config</span><span class="o">.</span><span class="n">tau_surprise</span><span class="p">:</span>
 </span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>        <span class="c1"># High novelty/surprise: create new particle</span>
-</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>        <span class="n">Q_plus</span><span class="o">.</span><span class="n">add_particle</span><span class="p">(</span><span class="n">z_t</span><span class="p">,</span> <span class="n">w_t</span><span class="o">=</span><span class="n">y_t</span><span class="p">,</span> <span class="n">memory_type</span><span class="o">=</span><span class="s1">&#39;experiential&#39;</span><span class="p">)</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>        <span class="n">Q_plus</span><span class="o">.</span><span class="n">add_particle</span><span class="p">(</span><span class="n">z_t</span><span class="p">,</span> <span class="n">w_t</span><span class="o">=</span><span class="n">y_t</span><span class="p">,</span> <span class="n">memory_type</span><span class="o">=</span><span class="s1">'experiential'</span><span class="p">)</span>
 </span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    <span class="k">else</span><span class="p">:</span>
 </span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>        <span class="c1"># Low novelty/surprise: update neighbors</span>
 </span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>        <span class="n">neighbors</span> <span class="o">=</span> <span class="n">Q_plus</span><span class="o">.</span><span class="n">neighbors</span><span class="p">(</span><span class="n">z_t</span><span class="p">,</span> <span class="n">epsilon</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">epsilon</span><span class="p">)</span>
@@ -4161,7 +4189,7 @@
 </span><span id="__span-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>
 </span><span id="__span-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>    <span class="c1"># Option C: Decay working memory</span>
 </span><span id="__span-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>    <span class="k">for</span> <span class="n">particle</span> <span class="ow">in</span> <span class="n">Q_plus</span><span class="o">.</span><span class="n">particles</span><span class="p">:</span>
-</span><span id="__span-0-50"><a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>        <span class="k">if</span> <span class="n">particle</span><span class="o">.</span><span class="n">memory_type</span> <span class="o">==</span> <span class="s1">&#39;working&#39;</span><span class="p">:</span>
+</span><span id="__span-0-50"><a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>        <span class="k">if</span> <span class="n">particle</span><span class="o">.</span><span class="n">memory_type</span> <span class="o">==</span> <span class="s1">'working'</span><span class="p">:</span>
 </span><span id="__span-0-51"><a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a>            <span class="n">particle</span><span class="o">.</span><span class="n">w</span> <span class="o">*=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">config</span><span class="o">.</span><span class="n">decay_work</span><span class="p">)</span>
 </span><span id="__span-0-52"><a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a>
 </span><span id="__span-0-53"><a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a>    <span class="k">return</span> <span class="n">Q_plus</span>
@@ -4364,7 +4392,7 @@
 <p><strong>Complete update:</strong></p>
 <div class="arithmatex">\[Q^+_{t+1} = \mathcal{C} \circ \mathcal{P} \circ \mathcal{E}(Q^+_t; \text{experience}_t)\]</div>
 <p><strong>Soft association:</strong></p>
-<div class="arithmatex">\[\alpha_{ij} = \frac{\exp(\gamma \, k(z_i, z_j))}{\sum_{j'} \exp(\gamma \, k(z_i, z_{j'}))}\]</div>
+<div class="arithmatex">\[\alpha_{ij} = \frac{\exp(\gamma  k(z_i, z_j))}{\sum_{j'} \exp(\gamma  k(z_i, z_{j'}))}\]</div>
 <p><strong>MDL consolidation:</strong></p>
 <div class="arithmatex">\[\min_{\Omega'} \text{TD-error}(Q^+(\Omega')) + \lambda |\Omega'|\]</div>
 <p><strong>Working + long-term:</strong></p>
@@ -4384,15 +4412,15 @@
 <p><strong>Retention Strategy:</strong></p>
 <p><strong>What to Retain:</strong></p>
 <ul>
-<li>High surprise (large TD-error) — valuable for learning</li>
-<li>High novelty (far from existing particles) — new information</li>
-<li>Factual constraints (tagged) — critical knowledge</li>
+<li>High surprise (large TD-error): valuable for learning</li>
+<li>High novelty (far from existing particles): new information</li>
+<li>Factual constraints (tagged): critical knowledge</li>
 </ul>
 <p><strong>What to Forget (merge/prune):</strong></p>
 <ul>
-<li>Low surprise (predictable) — redundant information</li>
-<li>Redundant (close to neighbors) — can be compressed</li>
-<li>Working memory (after episode) — task-specific, temporary</li>
+<li>Low surprise (predictable): redundant information</li>
+<li>Redundant (close to neighbors): can be compressed</li>
+<li>Working memory (after episode): task-specific, temporary</li>
 </ul>
 <p><strong>Implementation:</strong> MDL consolidation or surprise-gated formation provide principled, data-driven criteria rather than fixed hyperparameters.</p>
 <hr />
@@ -4506,10 +4534,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1895,6 +1895,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -1994,10 +2022,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -2015,8 +2043,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3252,11 +3280,11 @@ z = (s, \theta) \in \mathcal{Z} = \mathcal{S} \times \Theta
 <li><span class="arithmatex">\(\mathcal{Z}\)</span> is the augmented space</li>
 </ul>
 <h3 id="why-augment">Why Augment?<a class="headerlink" href="#why-augment" title="Permanent link">&para;</a></h3>
-<p>In standard RL, we might learn <span class="arithmatex">\(Q(s, a)\)</span> — the value of taking action <span class="arithmatex">\(a\)</span> in state <span class="arithmatex">\(s\)</span>. In GRL, we learn <span class="arithmatex">\(Q^+(z) = Q^+(s, \theta)\)</span> — a value function over the <em>entire</em> augmented space.</p>
+<p>In standard RL, we might learn <span class="arithmatex">\(Q(s, a)\)</span>, the value of taking action <span class="arithmatex">\(a\)</span> in state <span class="arithmatex">\(s\)</span>. In GRL, we learn <span class="arithmatex">\(Q^+(z) = Q^+(s, \theta)\)</span>, a value function over the <em>entire</em> augmented space.</p>
 <p>This has several advantages:</p>
 <p><strong>Smooth Value Landscape</strong>: The value function is smooth over the continuous augmented space, enabling generalization.</p>
 <p><strong>Unified Representation</strong>: State and action are treated symmetrically, enabling richer representations.</p>
-<p><strong>Gradient Information</strong>: We can compute <span class="arithmatex">\(\nabla_\theta Q^+(s, \theta)\)</span> — how value changes with action parameters.</p>
+<p><strong>Gradient Information</strong>: We can compute <span class="arithmatex">\(\nabla_\theta Q^+(s, \theta)\)</span>, which tells us how value changes with action parameters.</p>
 <h3 id="embedding-functions">Embedding Functions<a class="headerlink" href="#embedding-functions" title="Permanent link">&para;</a></h3>
 <p>In practice, we often use embedding functions to transform raw states and actions into suitable representations:</p>
 <p>$$</p>
@@ -3349,7 +3377,7 @@ $$</p>
 <p>where <span class="arithmatex">\(\ell\)</span> is the <strong>lengthscale</strong> controlling how quickly similarity decays with distance.</p>
 <p><strong>Automatic Relevance Determination (ARD)</strong>:</p>
 <p>$$</p>
-<p>k(z, z') = \exp\left(-\sum_{d=1}^{D} \frac{(z_d - z'_d)<sup>2}{2\ell_d</sup>2}\right)
+<p>k(z, z') = \exp\left(-\sum_{d=1}^{D} \frac{(z_d - z'_d)^2}{2\ell_d^2}\right)
 $$</p>
 <p>Each dimension has its own lengthscale <span class="arithmatex">\(\ell_d\)</span>, allowing the kernel to learn which features matter most.</p>
 <p><strong>Composite Kernels</strong>:</p>
@@ -3367,9 +3395,9 @@ $$</p>
 <h3 id="kernel-induced-function-representation">Kernel-Induced Function Representation<a class="headerlink" href="#kernel-induced-function-representation" title="Permanent link">&para;</a></h3>
 <p>Given particles <span class="arithmatex">\(\Omega = \{(z_i, w_i)\}\)</span> and kernel <span class="arithmatex">\(k\)</span>, we can define a function over the entire augmented space:</p>
 <p>$$</p>
-<p>f(z) = \sum_{i=1}^{N} w_i \, k(z, z_i)
+<p>f(z) = \sum_{i=1}^{N} w_i  k(z, z_i)
 $$</p>
-<p>This is the <strong>reinforcement field</strong> — a smooth function that assigns values to every point in augmented space based on the weighted contributions of all particles.</p>
+<p>This is the <strong>reinforcement field</strong>: a smooth function that assigns values to every point in augmented space based on the weighted contributions of all particles.</p>
 <p>This representation:</p>
 <ul>
 <li>Is <strong>nonparametric</strong>: No fixed neural network architecture</li>
@@ -3387,7 +3415,7 @@ $$</p>
 <h3 id="3-query-particle-memory">3. Query Particle Memory<a class="headerlink" href="#3-query-particle-memory" title="Permanent link">&para;</a></h3>
 <p>Using the kernel, the agent computes the reinforcement field value:</p>
 <p>$$</p>
-<p>Q^+(z) = \sum_{i} w_i \, k(z, z_i)
+<p>Q^+(z) = \sum_{i} w_i  k(z, z_i)
 $$</p>
 <h3 id="4-select-action">4. Select Action<a class="headerlink" href="#4-select-action" title="Permanent link">&para;</a></h3>
 <p>The agent selects action parameters that maximize <span class="arithmatex">\(Q^+\)</span> (or samples according to a policy).</p>
@@ -3405,8 +3433,8 @@ $$</p>
 <li>The y-axis represents action parameter (e.g., force magnitude)</li>
 </ul>
 <p>Each particle is a point in this 2D space with an associated weight (color/size indicating value).</p>
-<p>The kernel defines how much each particle influences nearby points — like a Gaussian "bump" centered at each particle.</p>
-<p>The reinforcement field is the sum of all these bumps — a smooth landscape over the entire space.</p>
+<p>The kernel defines how much each particle influences nearby points, like a Gaussian "bump" centered at each particle.</p>
+<p>The reinforcement field is the sum of all these bumps: a smooth landscape over the entire space.</p>
 <p><strong>High regions</strong>: Good state-action combinations (high expected return)</p>
 <p><strong>Low regions</strong>: Poor combinations (low expected return)</p>
 <p><strong>Sparse regions</strong>: Uncertainty (few particles nearby)</p>
@@ -3521,10 +3549,10 @@ $$</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

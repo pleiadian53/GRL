@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2162,6 +2162,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -2261,10 +2289,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -2282,8 +2310,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3715,7 +3743,7 @@
 <p>"The gradient <span class="arithmatex">\(\nabla Q^+\)</span> is the <strong>Riesz representer</strong> of a functional derivative."</p>
 </blockquote>
 <p>But what does that mean? And why is it important for GRL?</p>
-<p>This chapter unpacks the <strong>Riesz representation theorem</strong>—the mathematical machinery that lets us talk about "gradients" in infinite-dimensional function spaces.</p>
+<p>This chapter unpacks the <strong>Riesz representation theorem</strong>, the mathematical machinery that lets us talk about "gradients" in infinite-dimensional function spaces.</p>
 <p><strong>Prerequisites:</strong> Chapter 2 (RKHS Foundations)</p>
 <hr />
 <h2 id="the-problem-what-is-a-gradient-in-function-space">The Problem: What Is a "Gradient" in Function Space?<a class="headerlink" href="#the-problem-what-is-a-gradient-in-function-space" title="Permanent link">&para;</a></h2>
@@ -3730,10 +3758,10 @@
 <p>This gives the <strong>directional derivative</strong> of <span class="arithmatex">\(f\)</span> in direction <span class="arithmatex">\(v\)</span>.</p>
 <hr />
 <h3 id="in-infinite-dimensions-function-space">In Infinite Dimensions (Function Space)<a class="headerlink" href="#in-infinite-dimensions-function-space" title="Permanent link">&para;</a></h3>
-<p>Now suppose you have a <strong>functional</strong>—a function that takes functions as input and returns a scalar:</p>
-<div class="arithmatex">\[L[f] = \int_0^1 f(x)^2 \, dx\]</div>
+<p>Now suppose you have a <strong>functional</strong>: a function that takes functions as input and returns a scalar:</p>
+<div class="arithmatex">\[L[f] = \int_0^1 f(x)^2  dx\]</div>
 <p><strong>Example:</strong> If <span class="arithmatex">\(f(x) = x\)</span>, then:</p>
-<div class="arithmatex">\[L[f] = \int_0^1 x^2 \, dx = \frac{1}{3}\]</div>
+<div class="arithmatex">\[L[f] = \int_0^1 x^2  dx = \frac{1}{3}\]</div>
 <p><strong>Question:</strong> What is the "gradient" of <span class="arithmatex">\(L\)</span> at <span class="arithmatex">\(f\)</span>?</p>
 <p><strong>Problem:</strong> There's no finite-dimensional vector space here. Functions live in an infinite-dimensional space. What does <span class="arithmatex">\(\nabla L\)</span> even mean?</p>
 <hr />
@@ -3782,17 +3810,17 @@
 <p>Let's compute an actual derivative.</p>
 <h3 id="the-functional_1">The Functional<a class="headerlink" href="#the-functional_1" title="Permanent link">&para;</a></h3>
 <p>Consider:</p>
-<div class="arithmatex">\[L[f] = \int_0^1 f(x)^2 \, dx\]</div>
+<div class="arithmatex">\[L[f] = \int_0^1 f(x)^2  dx\]</div>
 <p>We want the derivative at <span class="arithmatex">\(f_0(x) = x\)</span>.</p>
 <h3 id="computing-the-directional-derivative">Computing the Directional Derivative<a class="headerlink" href="#computing-the-directional-derivative" title="Permanent link">&para;</a></h3>
 <p>For any test function <span class="arithmatex">\(h\)</span>:</p>
-<div class="arithmatex">\[\frac{d}{d\epsilon} L[f_0 + \epsilon h] \bigg|_{\epsilon=0} = \frac{d}{d\epsilon} \int_0^1 (f_0 + \epsilon h)^2 \, dx \bigg|_{\epsilon=0}\]</div>
-<div class="arithmatex">\[= \int_0^1 2 f_0(x) h(x) \, dx = 2 \int_0^1 x \cdot h(x) \, dx\]</div>
+<div class="arithmatex">\[\frac{d}{d\epsilon} L[f_0 + \epsilon h] \bigg|_{\epsilon=0} = \frac{d}{d\epsilon} \int_0^1 (f_0 + \epsilon h)^2  dx \bigg|_{\epsilon=0}\]</div>
+<div class="arithmatex">\[= \int_0^1 2 f_0(x) h(x)  dx = 2 \int_0^1 x \cdot h(x)  dx\]</div>
 <h3 id="the-riesz-representer_1">The Riesz Representer<a class="headerlink" href="#the-riesz-representer_1" title="Permanent link">&para;</a></h3>
 <p>We need <span class="arithmatex">\(g\)</span> such that:</p>
-<div class="arithmatex">\[\int_0^1 x \cdot h(x) \, dx = \langle g, h \rangle_{L^2}\]</div>
+<div class="arithmatex">\[\int_0^1 x \cdot h(x)  dx = \langle g, h \rangle_{L^2}\]</div>
 <p>In <span class="arithmatex">\(L^2[0,1]\)</span> with the standard inner product:</p>
-<div class="arithmatex">\[\langle g, h \rangle = \int_0^1 g(x) h(x) \, dx\]</div>
+<div class="arithmatex">\[\langle g, h \rangle = \int_0^1 g(x) h(x)  dx\]</div>
 <p><strong>Answer:</strong> <span class="arithmatex">\(g(x) = 2x\)</span></p>
 <p><strong>Interpretation:</strong> The "gradient" of <span class="arithmatex">\(L\)</span> at <span class="arithmatex">\(f_0\)</span> is the function <span class="arithmatex">\(g(x) = 2f_0(x) = 2x\)</span>.</p>
 <hr />
@@ -3821,13 +3849,13 @@
 <blockquote>
 <p>The unique function in <span class="arithmatex">\(\mathcal{H}_k\)</span> that represents how <span class="arithmatex">\(Q^+\)</span> changes in response to perturbations.</p>
 </blockquote>
-<p>This gradient is <strong>not</strong> a finite-dimensional vector—it's an element of the infinite-dimensional RKHS.</p>
+<p>This gradient is <strong>not</strong> a finite-dimensional vector. It's an element of the infinite-dimensional RKHS.</p>
 <h3 id="2-the-reinforcement-field-is-a-gradient-field">2. The Reinforcement Field Is a Gradient Field<a class="headerlink" href="#2-the-reinforcement-field-is-a-gradient-field" title="Permanent link">&para;</a></h3>
 <p>The reinforcement field is defined as:</p>
 <div class="arithmatex">\[\mathbf{F}(z) = \nabla_z Q^+(z)\]</div>
 <p>Using the Riesz representation, this gradient is:</p>
 <div class="arithmatex">\[\nabla_z Q^+(z) = \sum_i w_i \nabla_z k(z_i, z)\]</div>
-<p>Each <span class="arithmatex">\(\nabla_z k(z_i, z)\)</span> is itself a Riesz representer—the function that represents how <span class="arithmatex">\(k(z_i, \cdot)\)</span> changes at <span class="arithmatex">\(z\)</span>.</p>
+<p>Each <span class="arithmatex">\(\nabla_z k(z_i, z)\)</span> is itself a Riesz representer: the function that represents how <span class="arithmatex">\(k(z_i, \cdot)\)</span> changes at <span class="arithmatex">\(z\)</span>.</p>
 <h3 id="3-inner-products-compute-directional-derivatives">3. Inner Products Compute Directional Derivatives<a class="headerlink" href="#3-inner-products-compute-directional-derivatives" title="Permanent link">&para;</a></h3>
 <p>When we compute:</p>
 <div class="arithmatex">\[\langle \nabla Q^+, h \rangle\]</div>
@@ -3932,22 +3960,22 @@
 <h3 id="1-gradients-are-computable">1. Gradients Are Computable<a class="headerlink" href="#1-gradients-are-computable" title="Permanent link">&para;</a></h3>
 <p>Because RKHS gradients have Riesz representers, we can compute them explicitly:</p>
 <div class="arithmatex">\[\nabla Q^+(z) = \sum_i w_i \nabla_z k(z_i, z)\]</div>
-<p>No need for finite differences or backpropagation—the gradient is analytical.</p>
+<p>No need for finite differences or backpropagation, because the gradient is analytical.</p>
 <h3 id="2-gradients-guide-policy">2. Gradients Guide Policy<a class="headerlink" href="#2-gradients-guide-policy" title="Permanent link">&para;</a></h3>
 <p>The policy at state <span class="arithmatex">\(s\)</span> can be computed by finding:</p>
 <div class="arithmatex">\[\theta^* = \arg\max_\theta Q^+(s, \theta)\]</div>
 <p>This is equivalent to following the gradient in parameter space:</p>
 <div class="arithmatex">\[\theta^* = \theta_0 + \alpha \nabla_\theta Q^+(s, \theta_0)\]</div>
 <h3 id="3-gradients-enable-continuous-optimization">3. Gradients Enable Continuous Optimization<a class="headerlink" href="#3-gradients-enable-continuous-optimization" title="Permanent link">&para;</a></h3>
-<p>Because gradients exist and are smooth (for smooth kernels), we can use gradient-based optimization for action selection—even though the "action space" is infinite-dimensional!</p>
+<p>Because gradients exist and are smooth (for smooth kernels), we can use gradient-based optimization for action selection, even though the "action space" is infinite-dimensional!</p>
 <h3 id="4-functional-derivatives-are-well-defined">4. Functional Derivatives Are Well-Defined<a class="headerlink" href="#4-functional-derivatives-are-well-defined" title="Permanent link">&para;</a></h3>
 <p>The Riesz representation theorem guarantees that all the functional derivatives we use in GRL (value derivatives, policy gradients, energy gradients) are well-defined elements of the RKHS.</p>
 <hr />
 <h2 id="common-misconceptions">Common Misconceptions<a class="headerlink" href="#common-misconceptions" title="Permanent link">&para;</a></h2>
 <h3 id="misconception-1-the-gradient-is-a-vector">Misconception 1: "The Gradient Is a Vector"<a class="headerlink" href="#misconception-1-the-gradient-is-a-vector" title="Permanent link">&para;</a></h3>
-<p><strong>Reality:</strong> In RKHS, the gradient is a <strong>function</strong>—an element of the same Hilbert space.</p>
+<p><strong>Reality:</strong> In RKHS, the gradient is a <strong>function</strong>, an element of the same Hilbert space.</p>
 <h3 id="misconception-2-rkhs-gradients-are-approximations">Misconception 2: "RKHS Gradients Are Approximations"<a class="headerlink" href="#misconception-2-rkhs-gradients-are-approximations" title="Permanent link">&para;</a></h3>
-<p><strong>Reality:</strong> RKHS gradients are <strong>exact</strong>—they are the Riesz representers defined by the inner product structure.</p>
+<p><strong>Reality:</strong> RKHS gradients are <strong>exact</strong>: they are the Riesz representers defined by the inner product structure.</p>
 <h3 id="misconception-3-we-need-to-discretize-to-compute-gradients">Misconception 3: "We Need to Discretize to Compute Gradients"<a class="headerlink" href="#misconception-3-we-need-to-discretize-to-compute-gradients" title="Permanent link">&para;</a></h3>
 <p><strong>Reality:</strong> For analytic kernels (RBF, Matérn, polynomial), gradients have closed-form expressions.</p>
 <h3 id="misconception-4-functional-derivatives-are-esoteric">Misconception 4: "Functional Derivatives Are Esoteric"<a class="headerlink" href="#misconception-4-functional-derivatives-are-esoteric" title="Permanent link">&para;</a></h3>
@@ -4140,10 +4168,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2146,6 +2146,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -2245,10 +2273,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -2266,8 +2294,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3689,7 +3717,7 @@
 <li>The reinforcement field</li>
 </ul>
 <p>Now we address a fundamental question: <strong>How does GRL store and use experience?</strong></p>
-<p>Traditional RL uses replay buffers — collections of transitions <span class="arithmatex">\((s, a, r, s')\)</span> that are sampled for training. GRL takes a radically different approach: <strong>particle memory</strong>.</p>
+<p>Traditional RL uses replay buffers: collections of transitions <span class="arithmatex">\((s, a, r, s')\)</span> that are sampled for training. GRL takes a radically different approach: <strong>particle memory</strong>.</p>
 <p>This chapter explains:</p>
 <ul>
 <li>What particles represent mathematically</li>
@@ -3760,7 +3788,7 @@ $$</p>
 <h3 id="the-mathematical-role">The Mathematical Role<a class="headerlink" href="#the-mathematical-role" title="Permanent link">&para;</a></h3>
 <p>Recall the reinforcement field from Chapter 4:</p>
 <div class="arithmatex">\[
-Q^+(z) = \sum_{i=1}^N w_i \, k(z, z_i)
+Q^+(z) = \sum_{i=1}^N w_i  k(z, z_i)
 \]</div>
 <p>Each particle <span class="arithmatex">\((z_i, w_i)\)</span> contributes a "bump" to this landscape:</p>
 <ul>
@@ -3769,7 +3797,7 @@ Q^+(z) = \sum_{i=1}^N w_i \, k(z, z_i)
 <li><strong>Kernel</strong> <span class="arithmatex">\(k(\cdot, z_i)\)</span>: Shape of the bump</li>
 </ul>
 <h3 id="particles-are-the-function">Particles ARE the Function<a class="headerlink" href="#particles-are-the-function" title="Permanent link">&para;</a></h3>
-<p>The particles don't just <em>influence</em> the value function — they <strong>define</strong> it completely. The function exists only through the particles.</p>
+<p>The particles don't just <em>influence</em> the value function. They <strong>define</strong> it completely. The function exists only through the particles.</p>
 <blockquote>
 <p><strong>The particle memory is the value function in its nonparametric representation.</strong></p>
 </blockquote>
@@ -3779,7 +3807,7 @@ Q^+(z) = \sum_{i=1}^N w_i \, k(z, z_i)
 <li>A Fourier series is defined by its frequency components</li>
 <li>A neural network is defined by its weights</li>
 </ul>
-<p>Particles are the "parameters" of the reinforcement field — but they're not learned in the usual sense. They're <strong>accumulated</strong> from experience.</p>
+<p>Particles are the "parameters" of the reinforcement field, but they're not learned in the usual sense. They're <strong>accumulated</strong> from experience.</p>
 <hr />
 <h2 id="4-memory-as-belief-state">4. Memory as Belief State<a class="headerlink" href="#4-memory-as-belief-state" title="Permanent link">&para;</a></h2>
 <h3 id="beyond-data-storage">Beyond Data Storage<a class="headerlink" href="#beyond-data-storage" title="Permanent link">&para;</a></h3>
@@ -3798,7 +3826,7 @@ Q^+(z) = \sum_{i=1}^N w_i \, k(z, z_i)
 <p>This belief is encoded in the kernel function <span class="arithmatex">\(k(\cdot, \cdot)\)</span>.</p>
 <p><strong>3. Uncertainty Belief</strong></p>
 <p>"I am uncertain about regions far from any particle."</p>
-<p>Where particles are sparse, the field is weak — signaling uncertainty.</p>
+<p>Where particles are sparse, the field is weak, which signals uncertainty.</p>
 <hr />
 <h2 id="5-how-particles-create-the-landscape">5. How Particles Create the Landscape<a class="headerlink" href="#5-how-particles-create-the-landscape" title="Permanent link">&para;</a></h2>
 <h3 id="local-influence">Local Influence<a class="headerlink" href="#local-influence" title="Permanent link">&para;</a></h3>
@@ -3825,7 +3853,7 @@ k(z, z_i) = \exp\left(-\frac{\|z - z_i\|^2}{2\ell^2}\right)
 <h3 id="superposition">Superposition<a class="headerlink" href="#superposition" title="Permanent link">&para;</a></h3>
 <p>The full landscape is the <strong>superposition</strong> of all particle contributions:</p>
 <p>$$</p>
-<p>Q^+(z) = \underbrace{w_1 k(z, z_1)}<em 2="2" _text_particle="\text{particle">{\text{particle 1}} + \underbrace{w_2 k(z, z_2)}</em>
+<p>Q^+(z) = \underbrace{w_1 k(z, z_1)}<em 2 _text_particle>{\text{particle 1}} + \underbrace{w_2 k(z, z_2)}</em>
 $$}} + \cdots + \underbrace{w_N k(z, z_N)}_{\text{particle N}</p>
 <p>Multiple particles can reinforce each other (constructive interference) or cancel (destructive interference).</p>
 <hr />
@@ -3841,7 +3869,7 @@ $$}} + \cdots + \underbrace{w_N k(z, z_N)}_{\text{particle N}</p>
 <p>Q^+(z) = \sum_i w_i k(z, z_i)
 $$</p>
 <p><strong>When</strong>: During action selection or policy evaluation</p>
-<p><strong>Complexity</strong>: <span class="arithmatex">\(O(N)\)</span> — must sum over all particles</p>
+<p><strong>Complexity</strong>: <span class="arithmatex">\(O(N)\)</span>, since we must sum over all particles</p>
 <h3 id="63-merge">6.3 Merge<a class="headerlink" href="#63-merge" title="Permanent link">&para;</a></h3>
 <p>Combine similar particles to prevent unbounded growth.</p>
 <p><strong>When</strong>: Periodically or when memory exceeds capacity</p>
@@ -3879,7 +3907,7 @@ $$</p>
 <hr />
 <h2 id="8-connection-to-pomdp-belief-states">8. Connection to POMDP Belief States<a class="headerlink" href="#8-connection-to-pomdp-belief-states" title="Permanent link">&para;</a></h2>
 <h3 id="the-pomdp-perspective">The POMDP Perspective<a class="headerlink" href="#the-pomdp-perspective" title="Permanent link">&para;</a></h3>
-<p>In a Partially Observable Markov Decision Process (POMDP), the agent maintains a <strong>belief state</strong> <span class="arithmatex">\(b(s)\)</span> — a probability distribution over possible states.</p>
+<p>In a Partially Observable Markov Decision Process (POMDP), the agent maintains a <strong>belief state</strong> <span class="arithmatex">\(b(s)\)</span>, a probability distribution over possible states.</p>
 <p>GRL's particle memory plays an analogous role, but in function space rather than probability space.</p>
 <h3 id="the-mapping">The Mapping<a class="headerlink" href="#the-mapping" title="Permanent link">&para;</a></h3>
 <table>
@@ -4053,11 +4081,11 @@ Q^+(z) = 10 \cdot k(z, z_1) - 5 \cdot k(z, z_2) + 2 \cdot k(z, z_3)
 </table>
 <h3 id="key-insights">Key Insights<a class="headerlink" href="#key-insights" title="Permanent link">&para;</a></h3>
 <ol>
-<li><strong>Particles ARE the value function</strong> — they define <span class="arithmatex">\(Q^+\)</span> completely</li>
-<li><strong>Memory IS a belief state</strong> — not just data storage</li>
-<li><strong>Kernel similarity defines generalization</strong> — how experience spreads</li>
-<li><strong>Particles interact</strong> — creating emergent landscape structure</li>
-<li><strong>Dynamic memory</strong> — grows, shrinks, and reshapes over time</li>
+<li><strong>Particles ARE the value function</strong>: they define <span class="arithmatex">\(Q^+\)</span> completely</li>
+<li><strong>Memory IS a belief state</strong>, not just data storage</li>
+<li><strong>Kernel similarity defines generalization</strong>: how experience spreads</li>
+<li><strong>Particles interact</strong>, creating emergent landscape structure</li>
+<li><strong>Dynamic memory</strong>: grows, shrinks, and reshapes over time</li>
 </ol>
 <h3 id="why-this-matters_1">Why This Matters<a class="headerlink" href="#why-this-matters_1" title="Permanent link">&para;</a></h3>
 <ul>
@@ -4165,10 +4193,10 @@ Q^+(z) = 10 \cdot k(z, z_1) - 5 \cdot k(z, z_2) + 2 \cdot k(z, z_3)
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1473,6 +1473,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -1572,10 +1600,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -1593,8 +1621,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2847,16 +2875,16 @@
 </blockquote>
 <hr />
 <h2 id="1-why-ppo-needed-successors">1. Why PPO Needed Successors<a class="headerlink" href="#1-why-ppo-needed-successors" title="Permanent link">&para;</a></h2>
-<p>PPO (<a href="../03_PPO/">Chapter 03</a>) is remarkably robust for a first-order method. But as it was applied to increasingly demanding problems — large language models, high-dimensional robotics, multi-agent systems — several failure modes became clear.</p>
+<p>PPO (<a href="../03_PPO/">Chapter 03</a>) is remarkably robust for a first-order method. But as it was applied to increasingly demanding problems, such as large language models, high-dimensional robotics and multi-agent systems, several failure modes became clear.</p>
 <h3 id="11-the-four-model-burden-rlhf">1.1 The Four-Model Burden (RLHF)<a class="headerlink" href="#11-the-four-model-burden-rlhf" title="Permanent link">&para;</a></h3>
 <p>In the RLHF pipeline for LLM alignment, PPO requires <strong>four models in memory simultaneously</strong>:</p>
 <ol>
-<li><strong>Policy</strong> <span class="arithmatex">\(\pi_\theta\)</span> — the language model being fine-tuned</li>
-<li><strong>Reference policy</strong> <span class="arithmatex">\(\pi_{\text{ref}}\)</span> — the pre-trained model (frozen, for KL penalty)</li>
-<li><strong>Reward model</strong> <span class="arithmatex">\(r_\phi\)</span> — trained from human preferences</li>
-<li><strong>Value function</strong> <span class="arithmatex">\(V_\psi\)</span> — the critic, needed for advantage estimation</li>
+<li><strong>Policy</strong> <span class="arithmatex">\(\pi_\theta\)</span>: the language model being fine-tuned</li>
+<li><strong>Reference policy</strong> <span class="arithmatex">\(\pi_{\text{ref}}\)</span>: the pre-trained model (frozen, for KL penalty)</li>
+<li><strong>Reward model</strong> <span class="arithmatex">\(r_\phi\)</span>: trained from human preferences</li>
+<li><strong>Value function</strong> <span class="arithmatex">\(V_\psi\)</span>: the critic, needed for advantage estimation</li>
 </ol>
-<p>For a 70B-parameter LLM, this means ~280B parameters in GPU memory. The computational cost is enormous, and the value function <span class="arithmatex">\(V_\psi\)</span> is notoriously hard to train well in the LLM setting (the "state" is a variable-length token sequence, and the reward is sparse — given only at the end of a full response).</p>
+<p>For a 70B-parameter LLM, this means ~280B parameters in GPU memory. The computational cost is enormous, and the value function <span class="arithmatex">\(V_\psi\)</span> is notoriously hard to train well in the LLM setting (the "state" is a variable-length token sequence, and the reward is sparse, given only at the end of a full response).</p>
 <h3 id="12-ratio-variance-in-high-dimensions">1.2 Ratio Variance in High Dimensions<a class="headerlink" href="#12-ratio-variance-in-high-dimensions" title="Permanent link">&para;</a></h3>
 <p>Recall the PPO ratio:</p>
 <div class="arithmatex">\[r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)}\]</div>
@@ -2885,7 +2913,7 @@
 <p>This is a simple z-score within the group. No value function needed.</p>
 <h3 id="22-the-grpo-objective">2.2 The GRPO Objective<a class="headerlink" href="#22-the-grpo-objective" title="Permanent link">&para;</a></h3>
 <p>GRPO uses a PPO-style clipped objective, but with the group-normalized advantage:</p>
-<div class="arithmatex">\[L^{\text{GRPO}}(\theta) = \mathbb{E}_{q \sim \mathcal{D}} \; \frac{1}{G} \sum_{i=1}^G \frac{1}{|o_i|} \sum_{t=1}^{|o_i|} \left[ \min\Big( r_{i,t}(\theta) \, \hat{A}_i, \;\; \text{clip}\big(r_{i,t}(\theta), 1-\epsilon, 1+\epsilon\big) \, \hat{A}_i \Big) \right] - \beta \, D_{\mathrm{KL}}(\pi_\theta \| \pi_{\text{ref}})\]</div>
+<div class="arithmatex">\[L^{\text{GRPO}}(\theta) = \mathbb{E}_{q \sim \mathcal{D}}   \frac{1}{G} \sum_{i=1}^G \frac{1}{|o_i|} \sum_{t=1}^{|o_i|} \left[ \min\Big( r_{i,t}(\theta)  \hat{A}_i,    \text{clip}\big(r_{i,t}(\theta), 1-\epsilon, 1+\epsilon\big)  \hat{A}_i \Big) \right] - \beta  D_{\mathrm{KL}}(\pi_\theta \| \pi_{\text{ref}})\]</div>
 <p>where:</p>
 <ul>
 <li><span class="arithmatex">\(r_{i,t}(\theta) = \frac{\pi_\theta(o_{i,t} \mid q, o_{i,&lt;t})}{\pi_{\theta_k}(o_{i,t} \mid q, o_{i,&lt;t})}\)</span> is the per-token ratio for the <span class="arithmatex">\(i\)</span>-th response</li>
@@ -2932,7 +2960,7 @@
 </table>
 <p>Removing the value function saves ~25% of GPU memory and eliminates the hardest training signal in the pipeline.</p>
 <h3 id="24-why-group-normalization-works">2.4 Why Group Normalization Works<a class="headerlink" href="#24-why-group-normalization-works" title="Permanent link">&para;</a></h3>
-<p>The group-normalized advantage <span class="arithmatex">\(\hat{A}_i\)</span> is a <strong>relative</strong> ranking within the group. It doesn't estimate absolute value — it only says "response <span class="arithmatex">\(i\)</span> is better/worse than the group average for this prompt."</p>
+<p>The group-normalized advantage <span class="arithmatex">\(\hat{A}_i\)</span> is a <strong>relative</strong> ranking within the group. It doesn't estimate absolute value. It only says "response <span class="arithmatex">\(i\)</span> is better/worse than the group average for this prompt."</p>
 <p>This works because:</p>
 <ul>
 <li><strong>Prompt-specific</strong>: each group is conditioned on the same prompt, so the baseline is relevant</li>
@@ -2959,17 +2987,17 @@
 <p>The key mathematical insight: the optimal policy under a KL-constrained reward maximization objective has a closed-form relationship with the reward function.</p>
 <h3 id="32-the-derivation">3.2 The Derivation<a class="headerlink" href="#32-the-derivation" title="Permanent link">&para;</a></h3>
 <p>The RLHF objective is:</p>
-<div class="arithmatex">\[\max_{\pi_\theta} \; \mathbb{E}_{q \sim \mathcal{D}, \, o \sim \pi_\theta(\cdot|q)} \big[ r(q, o) \big] - \beta \, D_{\mathrm{KL}}\big(\pi_\theta(\cdot|q) \| \pi_{\text{ref}}(\cdot|q)\big)\]</div>
+<div class="arithmatex">\[\max_{\pi_\theta}   \mathbb{E}_{q \sim \mathcal{D},  o \sim \pi_\theta(\cdot|q)} \big[ r(q, o) \big] - \beta  D_{\mathrm{KL}}\big(\pi_\theta(\cdot|q) \| \pi_{\text{ref}}(\cdot|q)\big)\]</div>
 <p>The optimal policy for this objective is (derivable via calculus of variations):</p>
-<div class="arithmatex">\[\pi^*(o \mid q) = \frac{1}{Z(q)} \pi_{\text{ref}}(o \mid q) \exp\!\left(\frac{r(q, o)}{\beta}\right)\]</div>
+<div class="arithmatex">\[\pi^*(o \mid q) = \frac{1}{Z(q)} \pi_{\text{ref}}(o \mid q) \exp\left(\frac{r(q, o)}{\beta}\right)\]</div>
 <p>where <span class="arithmatex">\(Z(q)\)</span> is a normalizing constant. Rearranging for the reward:</p>
 <div class="arithmatex">\[r(q, o) = \beta \log \frac{\pi^*(o \mid q)}{\pi_{\text{ref}}(o \mid q)} + \beta \log Z(q)\]</div>
 <p>Now substitute this into the <strong>Bradley-Terry preference model</strong> <span class="arithmatex">\(p(o_w \succ o_l \mid q) = \sigma(r(q, o_w) - r(q, o_l))\)</span>, where <span class="arithmatex">\(\sigma\)</span> is the sigmoid. The <span class="arithmatex">\(Z(q)\)</span> terms cancel:</p>
-<div class="arithmatex">\[p(o_w \succ o_l \mid q) = \sigma\!\left( \beta \log \frac{\pi^*(o_w \mid q)}{\pi_{\text{ref}}(o_w \mid q)} - \beta \log \frac{\pi^*(o_l \mid q)}{\pi_{\text{ref}}(o_l \mid q)} \right)\]</div>
+<div class="arithmatex">\[p(o_w \succ o_l \mid q) = \sigma\left( \beta \log \frac{\pi^*(o_w \mid q)}{\pi_{\text{ref}}(o_w \mid q)} - \beta \log \frac{\pi^*(o_l \mid q)}{\pi_{\text{ref}}(o_l \mid q)} \right)\]</div>
 <h3 id="33-the-dpo-loss">3.3 The DPO Loss<a class="headerlink" href="#33-the-dpo-loss" title="Permanent link">&para;</a></h3>
 <p>Replace <span class="arithmatex">\(\pi^*\)</span> with the learnable policy <span class="arithmatex">\(\pi_\theta\)</span> and maximize the log-likelihood of observed preferences:</p>
-<div class="arithmatex">\[L^{\text{DPO}}(\theta) = -\mathbb{E}_{(q, o_w, o_l) \sim \mathcal{D}} \left[ \log \sigma\!\left( \beta \log \frac{\pi_\theta(o_w \mid q)}{\pi_{\text{ref}}(o_w \mid q)} - \beta \log \frac{\pi_\theta(o_l \mid q)}{\pi_{\text{ref}}(o_l \mid q)} \right) \right]\]</div>
-<p>This is a <strong>supervised learning loss</strong> — no RL loop, no sampling, no reward model, no value function.</p>
+<div class="arithmatex">\[L^{\text{DPO}}(\theta) = -\mathbb{E}_{(q, o_w, o_l) \sim \mathcal{D}} \left[ \log \sigma\left( \beta \log \frac{\pi_\theta(o_w \mid q)}{\pi_{\text{ref}}(o_w \mid q)} - \beta \log \frac{\pi_\theta(o_l \mid q)}{\pi_{\text{ref}}(o_l \mid q)} \right) \right]\]</div>
+<p>This is a <strong>supervised learning loss</strong>: no RL loop, no sampling, no reward model, no value function.</p>
 <h3 id="34-what-dpo-eliminates">3.4 What DPO Eliminates<a class="headerlink" href="#34-what-dpo-eliminates" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -3021,16 +3049,16 @@
 </table>
 <h3 id="35-dpos-relationship-to-policy-gradient">3.5 DPO's Relationship to Policy Gradient<a class="headerlink" href="#35-dpos-relationship-to-policy-gradient" title="Permanent link">&para;</a></h3>
 <p>Despite looking like supervised learning, DPO is implicitly performing policy optimization. The gradient of the DPO loss is:</p>
-<div class="arithmatex">\[\nabla_\theta L^{\text{DPO}} = -\beta \, \mathbb{E} \Big[ \underbrace{\sigma(\hat{r}_l - \hat{r}_w)}_{\text{weight}} \Big( \nabla_\theta \log \pi_\theta(o_w \mid q) - \nabla_\theta \log \pi_\theta(o_l \mid q) \Big) \Big]\]</div>
+<div class="arithmatex">\[\nabla_\theta L^{\text{DPO}} = -\beta  \mathbb{E} \Big[ \underbrace{\sigma(\hat{r}_l - \hat{r}_w)}_{\text{weight}} \Big( \nabla_\theta \log \pi_\theta(o_w \mid q) - \nabla_\theta \log \pi_\theta(o_l \mid q) \Big) \Big]\]</div>
 <p>where <span class="arithmatex">\(\hat{r}_i = \beta \log \frac{\pi_\theta(o_i \mid q)}{\pi_{\text{ref}}(o_i \mid q)}\)</span> is the implicit reward.</p>
 <p>The structure is recognizable: <strong>score functions</strong> <span class="arithmatex">\(\nabla_\theta \log \pi_\theta\)</span> weighted by an advantage-like term. DPO increases the probability of the preferred response and decreases the probability of the dispreferred one, with a weight that is larger when the model currently disagrees with the preference label.</p>
 <h3 id="36-limitations-of-dpo">3.6 Limitations of DPO<a class="headerlink" href="#36-limitations-of-dpo" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Offline only</strong>: DPO trains on a fixed dataset of preferences. It cannot explore — if the preference data doesn't cover a behavior, DPO cannot learn it.</li>
+<li><strong>Offline only</strong>: DPO trains on a fixed dataset of preferences. It cannot explore: if the preference data doesn't cover a behavior, DPO cannot learn it.</li>
 <li><strong>Distribution shift</strong>: as <span class="arithmatex">\(\pi_\theta\)</span> moves away from the policy that generated the preference data, the implicit reward becomes unreliable.</li>
 <li><strong>No iterative improvement</strong>: PPO and GRPO can generate new data and improve iteratively. DPO is a single-pass optimization.</li>
 </ul>
-<p>These limitations have led to <strong>online DPO variants</strong> (OAIF, online DPO) that alternate between generating new responses and optimizing preferences — effectively re-introducing the RL loop that DPO was designed to eliminate.</p>
+<p>These limitations have led to <strong>online DPO variants</strong> (OAIF, online DPO) that alternate between generating new responses and optimizing preferences, effectively re-introducing the RL loop that DPO was designed to eliminate.</p>
 <hr />
 <h2 id="4-other-notable-variants">4. Other Notable Variants<a class="headerlink" href="#4-other-notable-variants" title="Permanent link">&para;</a></h2>
 <h3 id="41-remax-reinforce-style-baseline-for-llms">4.1 ReMax: Reinforce-Style Baseline for LLMs<a class="headerlink" href="#41-remax-reinforce-style-baseline-for-llms" title="Permanent link">&para;</a></h3>
@@ -3059,7 +3087,7 @@
 <hr />
 <h2 id="5-the-landscape-a-comparative-view">5. The Landscape: A Comparative View<a class="headerlink" href="#5-the-landscape-a-comparative-view" title="Permanent link">&para;</a></h2>
 <h3 id="51-what-each-method-optimizes">5.1 What Each Method Optimizes<a class="headerlink" href="#51-what-each-method-optimizes" title="Permanent link">&para;</a></h3>
-<p>All these methods ultimately optimize the same underlying objective — maximize reward while staying close to a reference policy — but they differ in <em>how</em> they decompose the problem:</p>
+<p>All these methods ultimately optimize the same underlying objective, which is to maximize reward while staying close to a reference policy, but they differ in <em>how</em> they decompose the problem:</p>
 <table>
 <thead>
 <tr>
@@ -3125,19 +3153,19 @@
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a> │                    Less compute, simpler pipeline   │
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a> │                    But offline, no exploration      │
 </span></code></pre></div>
-<p>Methods on the left (PPO, GRPO) can <strong>explore</strong> — they generate new responses, evaluate them, and improve. Methods on the right (DPO, KTO) are <strong>offline</strong> — they optimize a fixed dataset.</p>
-<p>For frontier LLM training (GPT-4, Claude, Gemini, DeepSeek), the trend is toward <strong>online methods with cheap baselines</strong> (GRPO, RLOO) — they retain the exploration benefits of RL while eliminating the value function bottleneck.</p>
+<p>Methods on the left (PPO, GRPO) can <strong>explore</strong>: they generate new responses, evaluate them, and improve. Methods on the right (DPO, KTO) are <strong>offline</strong>: they optimize a fixed dataset.</p>
+<p>For frontier LLM training (GPT-4, Claude, Gemini, DeepSeek), the trend is toward <strong>online methods with cheap baselines</strong> (GRPO, RLOO), which retain the exploration benefits of RL while eliminating the value function bottleneck.</p>
 <hr />
 <h2 id="6-where-ppos-ratio-still-hides-the-gradient">6. Where PPO's Ratio Still Hides the Gradient<a class="headerlink" href="#6-where-ppos-ratio-still-hides-the-gradient" title="Permanent link">&para;</a></h2>
 <p>A unifying observation across all these variants (except pure DPO/KTO): the <strong>probability ratio</strong> <span class="arithmatex">\(r_t(\theta) = \pi_\theta / \pi_{\theta_k}\)</span> remains the core mechanism. As shown in <a href="../03a_PG_in_PPO/">Chapter 03a</a>, differentiating this ratio recovers the score function:</p>
-<div class="arithmatex">\[\nabla_\theta \, r_t(\theta) = r_t(\theta) \; \nabla_\theta \log \pi_\theta(a_t \mid s_t)\]</div>
-<p>GRPO, ReMax, and RLOO all use this same ratio — they differ only in how they estimate the advantage <span class="arithmatex">\(\hat{A}_t\)</span>. The gradient machinery is identical to PPO's.</p>
-<p>DPO is the exception: it replaces the ratio with a <strong>log-ratio difference</strong> between preferred and dispreferred responses. But even there, the gradient contains <span class="arithmatex">\(\nabla_\theta \log \pi_\theta\)</span> — the same score function that drives all policy gradient methods.</p>
+<div class="arithmatex">\[\nabla_\theta  r_t(\theta) = r_t(\theta)   \nabla_\theta \log \pi_\theta(a_t \mid s_t)\]</div>
+<p>GRPO, ReMax, and RLOO all use this same ratio and differ only in how they estimate the advantage <span class="arithmatex">\(\hat{A}_t\)</span>. The gradient machinery is identical to PPO's.</p>
+<p>DPO is the exception: it replaces the ratio with a <strong>log-ratio difference</strong> between preferred and dispreferred responses. But even there, the gradient contains <span class="arithmatex">\(\nabla_\theta \log \pi_\theta\)</span>, the same score function that drives all policy gradient methods.</p>
 <p><strong>The score function <span class="arithmatex">\(\nabla_\theta \log \pi_\theta\)</span> is the universal engine.</strong> What varies across methods is the signal (advantage, preference, binary feedback) that multiplies it.</p>
 <hr />
 <h2 id="7-open-questions-and-future-directions">7. Open Questions and Future Directions<a class="headerlink" href="#7-open-questions-and-future-directions" title="Permanent link">&para;</a></h2>
 <h3 id="71-beyond-scalar-rewards">7.1 Beyond Scalar Rewards<a class="headerlink" href="#71-beyond-scalar-rewards" title="Permanent link">&para;</a></h3>
-<p>All current methods assume a scalar reward. But human preferences are multidimensional (helpfulness, harmlessness, honesty, style, ...). <strong>Multi-objective RLHF</strong> is an active research area — how to balance competing objectives without collapsing them into a single number.</p>
+<p>All current methods assume a scalar reward. But human preferences are multidimensional (helpfulness, harmlessness, honesty, style, ...). <strong>Multi-objective RLHF</strong> is an active research area that asks how to balance competing objectives without collapsing them into a single number.</p>
 <h3 id="72-process-supervision-vs-outcome-supervision">7.2 Process Supervision vs. Outcome Supervision<a class="headerlink" href="#72-process-supervision-vs-outcome-supervision" title="Permanent link">&para;</a></h3>
 <p>PPO with GAE provides <strong>token-level</strong> (process) supervision. GRPO provides <strong>response-level</strong> (outcome) supervision. Which is better? Process supervision gives denser signal but requires a harder-to-train value function. Outcome supervision is simpler but coarser. The optimal granularity likely depends on the task.</p>
 <h3 id="73-scaling-laws-for-rl-fine-tuning">7.3 Scaling Laws for RL Fine-Tuning<a class="headerlink" href="#73-scaling-laws-for-rl-fine-tuning" title="Permanent link">&para;</a></h3>
@@ -3196,13 +3224,13 @@
 <hr />
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>[Schulman et al., 2017]</strong> — <em>Proximal Policy Optimization Algorithms.</em> <a href="https://arxiv.org/abs/1707.06347">arXiv:1707.06347</a> (PPO)</li>
-<li><strong>[Rafailov et al., 2023]</strong> — <em>Direct Preference Optimization: Your Language Model Is Secretly a Reward Model.</em> NeurIPS 2023. <a href="https://arxiv.org/abs/2305.18290">arXiv:2305.18290</a> (DPO)</li>
-<li><strong>[Shao et al., 2024]</strong> — <em>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.</em> <a href="https://arxiv.org/abs/2402.03300">arXiv:2402.03300</a> (GRPO)</li>
-<li><strong>[Ahmadian et al., 2024]</strong> — <em>Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs.</em> <a href="https://arxiv.org/abs/2402.14740">arXiv:2402.14740</a> (RLOO)</li>
-<li><strong>[Li et al., 2023]</strong> — <em>ReMax: A Simple, Effective, and Efficient Reinforcement Learning Method for Aligning Large Language Models.</em> <a href="https://arxiv.org/abs/2310.10505">arXiv:2310.10505</a> (ReMax)</li>
-<li><strong>[Ethayarajh et al., 2024]</strong> — <em>KTO: Model Alignment as Prospect Theoretic Optimization.</em> <a href="https://arxiv.org/abs/2402.01306">arXiv:2402.01306</a> (KTO)</li>
-<li><strong>[Zheng et al., 2023]</strong> — <em>Secrets of RLHF in Large Language Models Part I: PPO.</em> <a href="https://arxiv.org/abs/2307.04964">arXiv:2307.04964</a></li>
+<li><strong>[Schulman et al., 2017]</strong>: <em>Proximal Policy Optimization Algorithms.</em> <a href="https://arxiv.org/abs/1707.06347">arXiv:1707.06347</a> (PPO)</li>
+<li><strong>[Rafailov et al., 2023]</strong>: <em>Direct Preference Optimization: Your Language Model Is Secretly a Reward Model.</em> NeurIPS 2023. <a href="https://arxiv.org/abs/2305.18290">arXiv:2305.18290</a> (DPO)</li>
+<li><strong>[Shao et al., 2024]</strong>: <em>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.</em> <a href="https://arxiv.org/abs/2402.03300">arXiv:2402.03300</a> (GRPO)</li>
+<li><strong>[Ahmadian et al., 2024]</strong>: <em>Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs.</em> <a href="https://arxiv.org/abs/2402.14740">arXiv:2402.14740</a> (RLOO)</li>
+<li><strong>[Li et al., 2023]</strong>: <em>ReMax: A Simple, Effective, and Efficient Reinforcement Learning Method for Aligning Large Language Models.</em> <a href="https://arxiv.org/abs/2310.10505">arXiv:2310.10505</a> (ReMax)</li>
+<li><strong>[Ethayarajh et al., 2024]</strong>: <em>KTO: Model Alignment as Prospect Theoretic Optimization.</em> <a href="https://arxiv.org/abs/2402.01306">arXiv:2402.01306</a> (KTO)</li>
+<li><strong>[Zheng et al., 2023]</strong>: <em>Secrets of RLHF in Large Language Models Part I: PPO.</em> <a href="https://arxiv.org/abs/2307.04964">arXiv:2307.04964</a></li>
 </ul>
 <hr />
 <p><em>Previous: <a href="../03_PPO/">Proximal Policy Optimization (PPO)</a></em> | <em>Next: <a href="../05_actions_as_operators/">Actions as Operators</a></em></p>
@@ -3282,10 +3310,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

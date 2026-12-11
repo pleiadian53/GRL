@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1482,6 +1482,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -1584,10 +1612,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="">
             
   
   
@@ -1605,8 +1633,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2674,19 +2702,19 @@
 <p><strong>Series:</strong> Learning with Action Operators
 <strong>Part:</strong> 1 of 3
 <strong>Prerequisites:</strong> <a href="../00-overview/">Part 0: Overview</a>. Basic RL (states, actions, rewards).</p>
-<p>This part defines the machinery that trains an operator policy — the <strong>actor–critic</strong> loop and every component it uses. Modern RL borrows a specific vocabulary (replay buffer, twin critics, target network, the <code>done</code> flag) that is rarely spelled out; we define each term from scratch and illustrate it on one running example.</p>
-<p><strong>Running example — 1-D navigation.</strong> A point agent lives on the line. Its state <span class="arithmatex">\(s\)</span> is its position; an operator moves it; it gets reward for approaching a goal at position <span class="arithmatex">\(10\)</span> and the episode ends when it arrives. We will reuse this throughout.</p>
+<p>This part defines the machinery that trains an operator policy: the <strong>actor–critic</strong> loop and every component it uses. Modern RL borrows a specific vocabulary (replay buffer, twin critics, target network, the <code>done</code> flag) that is rarely spelled out; we define each term from scratch and illustrate it on one running example.</p>
+<p><strong>Running example: 1-D navigation.</strong> A point agent lives on the line. Its state <span class="arithmatex">\(s\)</span> is its position; an operator moves it; it gets reward for approaching a goal at position <span class="arithmatex">\(10\)</span> and the episode ends when it arrives. We will reuse this throughout.</p>
 <hr />
 <h2 id="1-the-big-picture-two-cooperating-networks">1. The big picture: two cooperating networks<a class="headerlink" href="#1-the-big-picture-two-cooperating-networks" title="Permanent link">&para;</a></h2>
 <p>Actor–critic training uses two neural networks:</p>
 <ul>
-<li>the <strong>critic</strong> <span class="arithmatex">\(Q_\phi\)</span> — learns <em>how good</em> a move is (a value estimate), with trainable weights <span class="arithmatex">\(\phi\)</span>;</li>
-<li>the <strong>actor</strong> <span class="arithmatex">\(\pi_\psi\)</span> — the policy; learns to <em>pick</em> operators the critic rates highly, with trainable weights <span class="arithmatex">\(\psi\)</span>.</li>
+<li>the <strong>critic</strong> <span class="arithmatex">\(Q_\phi\)</span>, which learns <em>how good</em> a move is (a value estimate), with trainable weights <span class="arithmatex">\(\phi\)</span>;</li>
+<li>the <strong>actor</strong> <span class="arithmatex">\(\pi_\psi\)</span>, the policy, which learns to <em>pick</em> operators the critic rates highly, with trainable weights <span class="arithmatex">\(\psi\)</span>.</li>
 </ul>
 <p>They improve in tandem: the critic is fit to observed rewards; the actor is then adjusted to exploit the critic. The rest of this part is the bookkeeping that makes that stable.</p>
 <hr />
 <h2 id="2-the-transition-tuple-s-theta-r-s-textttdone">2. The transition tuple <span class="arithmatex">\((s, \theta, r, s', \texttt{done})\)</span><a class="headerlink" href="#2-the-transition-tuple-s-theta-r-s-textttdone" title="Permanent link">&para;</a></h2>
-<p>Every environment step produces one <strong>transition</strong> — a single record of experience:</p>
+<p>Every environment step produces one <strong>transition</strong>, a single record of experience:</p>
 <table>
 <thead>
 <tr>
@@ -2723,16 +2751,16 @@
 </tr>
 </tbody>
 </table>
-<p><strong>The <code>done</code> flag.</strong> Many tasks are <em>episodic</em> — they end (reach a goal, fail, or time out). <code>done = 1</code> marks the final transition of an episode (its <span class="arithmatex">\(s'\)</span> is a <em>terminal</em> state); otherwise <code>done = 0</code>. Its sole purpose is to switch off the "future" term of the value target at episode ends (Section 5). In a <em>continuing</em> task with no episodes, <code>done</code> is always 0.</p>
+<p><strong>The <code>done</code> flag.</strong> Many tasks are <em>episodic</em>: they end (reach a goal, fail, or time out). <code>done = 1</code> marks the final transition of an episode (its <span class="arithmatex">\(s'\)</span> is a <em>terminal</em> state); otherwise <code>done = 0</code>. Its sole purpose is to switch off the "future" term of the value target at episode ends (Section 5). In a <em>continuing</em> task with no episodes, <code>done</code> is always 0.</p>
 <p><em>Navigation:</em> one step records <span class="arithmatex">\(s\)</span> = current position, <span class="arithmatex">\(\theta\)</span> = the chosen move, <span class="arithmatex">\(r = -1\)</span> (a small per-step cost) or <span class="arithmatex">\(+1\)</span> on reaching the goal, <span class="arithmatex">\(s'\)</span> = new position, and <code>done</code> <span class="arithmatex">\(= 1\)</span> only on the step that reaches position <span class="arithmatex">\(10\)</span>.</p>
 <blockquote>
-<p>Implementation aside: some operator critics are written <span class="arithmatex">\(Q(s, s')\)</span> — conditioned on the <em>outcome</em> <span class="arithmatex">\(s'\)</span> rather than the parameters <span class="arithmatex">\(\theta\)</span> — because <span class="arithmatex">\(s' = \hat{O}_\theta(s)\)</span> already encodes the operator's effect. Then the stored tuple is just <span class="arithmatex">\((s, r, s', \texttt{done})\)</span>, with no separate <span class="arithmatex">\(\theta\)</span>. Both conventions appear; we keep <span class="arithmatex">\(\theta\)</span> explicit here for clarity.</p>
+<p>Implementation aside: some operator critics are written <span class="arithmatex">\(Q(s, s')\)</span>, conditioned on the <em>outcome</em> <span class="arithmatex">\(s'\)</span> rather than the parameters <span class="arithmatex">\(\theta\)</span>, because <span class="arithmatex">\(s' = \hat{O}_\theta(s)\)</span> already encodes the operator's effect. Then the stored tuple is just <span class="arithmatex">\((s, r, s', \texttt{done})\)</span>, with no separate <span class="arithmatex">\(\theta\)</span>. Both conventions appear; we keep <span class="arithmatex">\(\theta\)</span> explicit here for clarity.</p>
 </blockquote>
 <hr />
 <h2 id="3-reward-return-and-the-discount-gamma">3. Reward, return, and the discount <span class="arithmatex">\(\gamma\)</span><a class="headerlink" href="#3-reward-return-and-the-discount-gamma" title="Permanent link">&para;</a></h2>
-<p>A single step gives a scalar <strong>reward</strong> <span class="arithmatex">\(r\)</span>. What the agent optimizes, though, is the <strong>return</strong> — the whole discounted stream of future rewards from a given time <span class="arithmatex">\(t\)</span> onward:</p>
+<p>A single step gives a scalar <strong>reward</strong> <span class="arithmatex">\(r\)</span>. What the agent optimizes, though, is the <strong>return</strong>, the whole discounted stream of future rewards from a given time <span class="arithmatex">\(t\)</span> onward:</p>
 <div class="arithmatex">\[
-G_t = r_t + \gamma\, r_{t+1} + \gamma^2 r_{t+2} + \cdots = \sum_{k \ge 0} \gamma^k\, r_{t+k}.
+G_t = r_t + \gamma r_{t+1} + \gamma^2 r_{t+2} + \cdots = \sum_{k \ge 0} \gamma^k r_{t+k}.
 \]</div>
 <table>
 <thead>
@@ -2758,11 +2786,11 @@ G_t = r_t + \gamma\, r_{t+1} + \gamma^2 r_{t+2} + \cdots = \sum_{k \ge 0} \gamma
 <p>The discount <span class="arithmatex">\(\gamma\)</span> does two jobs: it says "sooner is better," and (because <span class="arithmatex">\(\gamma &lt; 1\)</span>) it keeps the infinite sum finite.</p>
 <hr />
 <h2 id="4-value-functions-v-and-q">4. Value functions: <span class="arithmatex">\(V\)</span> and <span class="arithmatex">\(Q\)</span><a class="headerlink" href="#4-value-functions-v-and-q" title="Permanent link">&para;</a></h2>
-<p>A <strong>value</strong> estimates expected return — but it always assumes <em>whose behavior you follow after the current step</em>. That assumption is written as a superscript and matters:</p>
+<p>A <strong>value</strong> estimates expected return, but it always assumes <em>whose behavior you follow after the current step</em>. That assumption is written as a superscript and matters:</p>
 <ul>
-<li><strong>Value under a policy</strong> <span class="arithmatex">\(V^\pi(s)\)</span> — expected return starting from <span class="arithmatex">\(s\)</span> and <strong>following the current policy <span class="arithmatex">\(\pi\)</span> thereafter</strong>. This is what an actor–critic's critic estimates (it evaluates the <em>current</em> policy).</li>
-<li><strong>Optimal value</strong> <span class="arithmatex">\(V^{*}(s)\)</span> — expected return starting from <span class="arithmatex">\(s\)</span> and <strong>acting optimally thereafter</strong> (following the best possible policy <span class="arithmatex">\(\pi^{*}\)</span>). It is the greedy maximum <span class="arithmatex">\(V^{*}(s) = \max_\theta Q^{*}(s, \hat{O}_\theta(s))\)</span>.</li>
-<li><strong>Action value (critic)</strong> <span class="arithmatex">\(Q_\phi(s, \theta)\)</span> — expected return that takes the move <span class="arithmatex">\(\theta\)</span> <em>now</em> and then follows <span class="arithmatex">\(\pi\)</span> (so it is a <span class="arithmatex">\(Q^\pi\)</span>). "How good is this particular move?"</li>
+<li><strong>Value under a policy</strong> <span class="arithmatex">\(V^\pi(s)\)</span>: expected return starting from <span class="arithmatex">\(s\)</span> and <strong>following the current policy <span class="arithmatex">\(\pi\)</span> thereafter</strong>. This is what an actor–critic's critic estimates (it evaluates the <em>current</em> policy).</li>
+<li><strong>Optimal value</strong> <span class="arithmatex">\(V^{*}(s)\)</span>: expected return starting from <span class="arithmatex">\(s\)</span> and <strong>acting optimally thereafter</strong> (following the best possible policy <span class="arithmatex">\(\pi^{*}\)</span>). It is the greedy maximum <span class="arithmatex">\(V^{*}(s) = \max_\theta Q^{*}(s, \hat{O}_\theta(s))\)</span>.</li>
+<li><strong>Action value (critic)</strong> <span class="arithmatex">\(Q_\phi(s, \theta)\)</span>: expected return that takes the move <span class="arithmatex">\(\theta\)</span> <em>now</em> and then follows <span class="arithmatex">\(\pi\)</span> (so it is a <span class="arithmatex">\(Q^\pi\)</span>). "How good is this particular move?"</li>
 </ul>
 <table>
 <thead>
@@ -2795,19 +2823,19 @@ G_t = r_t + \gamma\, r_{t+1} + \gamma^2 r_{t+2} + \cdots = \sum_{k \ge 0} \gamma
 </tr>
 </tbody>
 </table>
-<p><span class="arithmatex">\(V^\pi\)</span> and <span class="arithmatex">\(V^{*}\)</span> coincide only at the end of learning, when the policy has become optimal (<span class="arithmatex">\(\pi = \pi^{*}\)</span>). During training the critic tracks <span class="arithmatex">\(V^\pi\)</span> for the policy as it currently is, and the actor keeps improving <span class="arithmatex">\(\pi\)</span> — so <span class="arithmatex">\(V^\pi\)</span> climbs toward <span class="arithmatex">\(V^{*}\)</span>. (This alternation — evaluate the current policy, then improve it — is called <em>generalized policy iteration</em>.)</p>
+<p><span class="arithmatex">\(V^\pi\)</span> and <span class="arithmatex">\(V^{*}\)</span> coincide only at the end of learning, when the policy has become optimal (<span class="arithmatex">\(\pi = \pi^{*}\)</span>). During training the critic tracks <span class="arithmatex">\(V^\pi\)</span> for the policy as it currently is, and the actor keeps improving <span class="arithmatex">\(\pi\)</span>, so <span class="arithmatex">\(V^\pi\)</span> climbs toward <span class="arithmatex">\(V^{*}\)</span>. (This alternation, which evaluates the current policy and then improves it, is called <em>generalized policy iteration</em>.)</p>
 <hr />
 <h2 id="5-the-bellman-target-and-bootstrapping">5. The Bellman target and bootstrapping<a class="headerlink" href="#5-the-bellman-target-and-bootstrapping" title="Permanent link">&para;</a></h2>
 <p>The critic is trained by <strong>regression</strong>: for each stored transition we build a target value and push the critic's estimate toward it. The target is the <strong>Bellman target</strong>:</p>
 <div class="arithmatex">\[
-y = r + \gamma\,(1 - \texttt{done})\,V(s').
+y = r + \gamma(1 - \texttt{done})V(s').
 \]</div>
 <p>Read it as: <em>"the value of this move = the reward just received, plus the discounted value of where I ended up."</em></p>
 <ul>
-<li>If <code>done = 0</code> (episode continues): <span class="arithmatex">\(y = r + \gamma\,V(s')\)</span> — the normal case.</li>
+<li>If <code>done = 0</code> (episode continues): <span class="arithmatex">\(y = r + \gammaV(s')\)</span>, the normal case.</li>
 <li>If <code>done = 1</code> (episode ended): the <span class="arithmatex">\((1 - \texttt{done})\)</span> factor zeroes the future term, so <span class="arithmatex">\(y = r\)</span>. You do <strong>not</strong> look past the end of an episode, because a terminal state has no future.</li>
 </ul>
-<p>Using your own current estimate <span class="arithmatex">\(V(s')\)</span> inside the target is called <strong>bootstrapping</strong> — it lets value learning proceed step-by-step instead of waiting for whole episodes to finish. The mismatch <span class="arithmatex">\(\delta = y - Q_\phi(s, \theta)\)</span> is the <strong>temporal-difference (TD) error</strong> — "how wrong the estimate was"; training shrinks it.</p>
+<p>Using your own current estimate <span class="arithmatex">\(V(s')\)</span> inside the target is called <strong>bootstrapping</strong>. It lets value learning proceed step-by-step instead of waiting for whole episodes to finish. The mismatch <span class="arithmatex">\(\delta = y - Q_\phi(s, \theta)\)</span> is the <strong>temporal-difference (TD) error</strong>, which measures "how wrong the estimate was"; training shrinks it.</p>
 <table>
 <thead>
 <tr>
@@ -2829,7 +2857,7 @@ y = r + \gamma\,(1 - \texttt{done})\,V(s').
 </tr>
 </tbody>
 </table>
-<p><em>Navigation, concretely.</em> Suppose <span class="arithmatex">\(\gamma = 0.9\)</span>, the agent takes a step with reward <span class="arithmatex">\(r = -1\)</span>, lands one step from the goal where it currently estimates <span class="arithmatex">\(V(s') = 8\)</span>. Not terminal, so <span class="arithmatex">\(y = -1 + 0.9 \times 8 = 6.2\)</span>. The critic's estimate for that move is pushed toward <span class="arithmatex">\(6.2\)</span>. On the <em>final</em> step into the goal, with <span class="arithmatex">\(r = +1\)</span> and <code>done = 1</code>, the target is simply <span class="arithmatex">\(y = +1\)</span> — no future added.</p>
+<p><em>Navigation, concretely.</em> Suppose <span class="arithmatex">\(\gamma = 0.9\)</span>, the agent takes a step with reward <span class="arithmatex">\(r = -1\)</span>, lands one step from the goal where it currently estimates <span class="arithmatex">\(V(s') = 8\)</span>. Not terminal, so <span class="arithmatex">\(y = -1 + 0.9 \times 8 = 6.2\)</span>. The critic's estimate for that move is pushed toward <span class="arithmatex">\(6.2\)</span>. On the <em>final</em> step into the goal, with <span class="arithmatex">\(r = +1\)</span> and <code>done = 1</code>, the target is simply <span class="arithmatex">\(y = +1\)</span>, with no future added.</p>
 <hr />
 <h2 id="6-the-replay-buffer-mathcald">6. The replay buffer <span class="arithmatex">\(\mathcal{D}\)</span><a class="headerlink" href="#6-the-replay-buffer-mathcald" title="Permanent link">&para;</a></h2>
 <p>Rather than learn only from the latest step, the agent stores transitions in a <strong>replay buffer</strong> <span class="arithmatex">\(\mathcal{D}\)</span> (a large list) and trains on random <strong>minibatches</strong> <span class="arithmatex">\(B\)</span> drawn from it (<span class="arithmatex">\(|B|\)</span> = how many transitions in the batch). Two benefits: each experience is reused many times (sample-efficient), and random sampling breaks the strong correlation between consecutive steps (more stable regression). Because the stored data was generated by an older version of the policy, this is called <strong>off-policy</strong> learning.</p>
@@ -2863,10 +2891,10 @@ V(s) \approx \min\big(Q_1(s, \pi(s)),\ Q_2(s, \pi(s))\big).
 <p>Taking the minimum of two independently-trained estimates cancels much of the optimistic bias. It is a stability device, nothing more.</p>
 <hr />
 <h2 id="8-stable-targets-the-target-network-and-ema">8. Stable targets: the target network and EMA<a class="headerlink" href="#8-stable-targets-the-target-network-and-ema" title="Permanent link">&para;</a></h2>
-<p>There is a subtlety in Section 5: the target <span class="arithmatex">\(y\)</span> contains a value <span class="arithmatex">\(V(s')\)</span> computed by the <em>same</em> critic we are training. If we used the live, changing weights, we would be chasing a moving goal — prediction and target shift together, which destabilizes learning.</p>
-<p>The fix is a <strong>target network</strong>: a slowly-updated copy of the critic, with weights <span class="arithmatex">\(\bar\phi\)</span>, used only to compute targets and never differentiated through (held as a fixed constant during the update — "stop-gradient"). It is kept close to the live critic by an <strong>exponential moving average (EMA)</strong>, also called a <strong>Polyak average</strong>:</p>
+<p>There is a subtlety in Section 5: the target <span class="arithmatex">\(y\)</span> contains a value <span class="arithmatex">\(V(s')\)</span> computed by the <em>same</em> critic we are training. If we used the live, changing weights, we would be chasing a moving goal: prediction and target shift together, which destabilizes learning.</p>
+<p>The fix is a <strong>target network</strong>: a slowly-updated copy of the critic, with weights <span class="arithmatex">\(\bar\phi\)</span>, used only to compute targets and never differentiated through (held as a fixed constant during the update, which is called "stop-gradient"). It is kept close to the live critic by an <strong>exponential moving average (EMA)</strong>, also called a <strong>Polyak average</strong>:</p>
 <div class="arithmatex">\[
-\bar\phi \leftarrow (1 - \tau)\,\bar\phi + \tau\,\phi, \qquad \tau \text{ small (e.g. } 0.005).
+\bar\phi \leftarrow (1 - \tau)\bar\phi + \tau\phi, \qquad \tau \text{ small (e.g. } 0.005).
 \]</div>
 <table>
 <thead>
@@ -2880,7 +2908,7 @@ V(s) \approx \min\big(Q_1(s, \pi(s)),\ Q_2(s, \pi(s))\big).
 <tr>
 <td><span class="arithmatex">\(\bar\phi\)</span></td>
 <td>"phi-bar"</td>
-<td>Target-network weights — a slow copy of <span class="arithmatex">\(\phi\)</span>.</td>
+<td>Target-network weights, a slow copy of <span class="arithmatex">\(\phi\)</span>.</td>
 </tr>
 <tr>
 <td><span class="arithmatex">\(\tau\)</span></td>
@@ -2889,13 +2917,13 @@ V(s) \approx \min\big(Q_1(s, \pi(s)),\ Q_2(s, \pi(s))\big).
 </tr>
 </tbody>
 </table>
-<p>Each step, the target weights move a tiny fraction <span class="arithmatex">\(\tau\)</span> toward the live weights, so the target drifts slowly and learning has a stable goal to aim at. This same EMA-target idea recurs widely in machine learning — for example the target/teacher encoder in self-supervised methods (BYOL, DINO, JEPA) is an EMA of the online encoder — so it is worth recognizing as a general stabilization pattern.</p>
+<p>Each step, the target weights move a tiny fraction <span class="arithmatex">\(\tau\)</span> toward the live weights, so the target drifts slowly and learning has a stable goal to aim at. This same EMA-target idea recurs widely in machine learning. For example, the target/teacher encoder in self-supervised methods (BYOL, DINO, JEPA) is an EMA of the online encoder, so it is worth recognizing as a general stabilization pattern.</p>
 <hr />
 <h2 id="9-putting-it-together-one-training-iteration">9. Putting it together: one training iteration<a class="headerlink" href="#9-putting-it-together-one-training-iteration" title="Permanent link">&para;</a></h2>
 <p>With every term defined, the actor–critic loop reads cleanly:</p>
 <ol>
 <li><strong>Collect.</strong> Run the policy in the environment; at each step apply the chosen operator (with exploration noise <span class="arithmatex">\(\xi\)</span>) and store <span class="arithmatex">\((s, \theta, r, s', \texttt{done})\)</span> in <span class="arithmatex">\(\mathcal{D}\)</span>.</li>
-<li><strong>Evaluate (critic step).</strong> Sample a minibatch from <span class="arithmatex">\(\mathcal{D}\)</span>. Build targets <span class="arithmatex">\(y = r + \gamma(1 - \texttt{done})\,V_{\bar\phi}(s')\)</span> using the <em>target</em> network, then push the critic(s) toward <span class="arithmatex">\(y\)</span> by regression (twin-critic minimum). No gradient reaches the policy here.</li>
+<li><strong>Evaluate (critic step).</strong> Sample a minibatch from <span class="arithmatex">\(\mathcal{D}\)</span>. Build targets <span class="arithmatex">\(y = r + \gamma(1 - \texttt{done})V_{\bar\phi}(s')\)</span> using the <em>target</em> network, then push the critic(s) toward <span class="arithmatex">\(y\)</span> by regression (twin-critic minimum). No gradient reaches the policy here.</li>
 <li><strong>Improve (actor step).</strong> Adjust the policy weights <span class="arithmatex">\(\psi\)</span> so the operators it picks lead to states the critic rates highly (the next part shows exactly how the gradient flows). Often plus a small "least-action" penalty preferring gentle operators.</li>
 <li><strong>Stabilize.</strong> Nudge the target network: <span class="arithmatex">\(\bar\phi \leftarrow (1 - \tau)\bar\phi + \tau\phi\)</span>.</li>
 </ol>
@@ -3041,10 +3069,10 @@ V(s) \approx \min\big(Q_1(s, \pi(s)),\ Q_2(s, \pi(s))\big).
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

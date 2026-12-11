@@ -18,14 +18,14 @@
         <link rel="prev" href="../01-the-grl0-gap/">
       
       
-        <link rel="next" href="../02-action-operator-formalization/">
+        <link rel="next" href="../01b-what-the-soft-state-became/">
       
       
         
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1606,6 +1606,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -1708,10 +1736,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="">
             
   
   
@@ -1729,8 +1757,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2608,12 +2636,12 @@
 <p><strong>Series:</strong> Action Operators in Generalized Reinforcement Learning
 <strong>Part:</strong> 1a of 4 (supplement to <a href="../01-the-grl0-gap/">Part 1: The GRL0 Gap</a>)
 <strong>Audience:</strong> Readers who want to see how far GRL0 already took the action-operator idea.</p>
-<p>GRL0 introduced the action operator as a first-class concept and demonstrated it concretely. This note collects what the original paper contains — the worked example, the named definition, the matrix form, and an early version of the generator — so the relationship to the fully developed formalism in <a href="../02-action-operator-formalization/">Part 2</a> is clear.</p>
+<p>GRL0 introduced the action operator as a first-class concept and demonstrated it concretely. This note collects what the original paper contains: the worked example, the named definition, the matrix form, and an early version of the generator. With these in view, the relationship to the fully developed formalism in <a href="../02-action-operator-formalization/">Part 2</a> is clear.</p>
 <hr />
 <h2 id="1-the-2d-navigation-operator-figs-1-3-4">1. The 2D navigation operator (Figs 1, 3, 4)<a class="headerlink" href="#1-the-2d-navigation-operator-figs-1-3-4" title="Permanent link">&para;</a></h2>
-<p>The paper's running example is a 2D navigation domain (Fig 1). Each action is a parameter vector <span class="arithmatex">\(\mathbf{x}_a = (\Delta r, \Delta\theta)\)</span> — a radius and an angle increment — indexed by the 12 clock directions (<span class="arithmatex">\(a^{(i)}\)</span>, <span class="arithmatex">\(i = 1 \ldots 12\)</span>).</p>
+<p>The paper's running example is a 2D navigation domain (Fig 1). Each action is a parameter vector <span class="arithmatex">\(\mathbf{x}_a = (\Delta r, \Delta\theta)\)</span>, a radius and an angle increment, indexed by the 12 clock directions (<span class="arithmatex">\(a^{(i)}\)</span>, <span class="arithmatex">\(i = 1 \ldots 12\)</span>).</p>
 <p>The state-update mapping is written out explicitly: from position <span class="arithmatex">\((u, v)\)</span>, an action moves the agent to</p>
-<div class="arithmatex">\[(u + \Delta r \cos\Delta\theta,\; v + \Delta r \sin\Delta\theta).\]</div>
+<div class="arithmatex">\[(u + \Delta r \cos\Delta\theta,  v + \Delta r \sin\Delta\theta).\]</div>
 <p>This is a concrete action operator. The same domain carries the rest of the paper's intuition: Fig 3 illustrates policy inference where the local control policies are known a priori (query points A/B/C favor the 2-, 10-, and 6-o'clock moves), and Fig 4 is the navigation path-finding task (start → flag) used in the empirical study.</p>
 <hr />
 <h2 id="2-a-named-first-class-concept">2. A named, first-class concept<a class="headerlink" href="#2-a-named-first-class-concept" title="Permanent link">&para;</a></h2>
@@ -2624,25 +2652,25 @@
 <p>and the navigation case is called "an application of such action operator."</p>
 <hr />
 <h2 id="3-the-matrix-linear-operator-form-eq-11">3. The matrix / linear-operator form (Eq. 11)<a class="headerlink" href="#3-the-matrix-linear-operator-form-eq-11" title="Permanent link">&para;</a></h2>
-<p>The navigation update is also expressed as a matrix acting on the state — a linear operator:</p>
+<p>The navigation update is also expressed as a matrix acting on the state, that is, as a linear operator:</p>
 <div class="arithmatex">\[s' = A_\theta \cdot s, \qquad \Delta x = \Delta r \cos\Delta\theta,\ \ \Delta y = \Delta r \sin\Delta\theta,\]</div>
-<p>"a linear operator that takes an input state <span class="arithmatex">\((x, y)\)</span> and produces the next state <span class="arithmatex">\((x + \Delta x, y + \Delta y)\)</span>." This is the <em>affine</em> operator family (the <span class="arithmatex">\(b = 0\)</span> case) — one of the structured families introduced in <a href="../02-action-operator-formalization/">Part 2</a> §3.1.</p>
+<p>"a linear operator that takes an input state <span class="arithmatex">\((x, y)\)</span> and produces the next state <span class="arithmatex">\((x + \Delta x, y + \Delta y)\)</span>." This is the <em>affine</em> operator family (the <span class="arithmatex">\(b = 0\)</span> case), one of the structured families introduced in <a href="../02-action-operator-formalization/">Part 2</a> §3.1.</p>
 <hr />
 <h2 id="4-the-generator-in-nascent-form">4. The generator, in nascent form<a class="headerlink" href="#4-the-generator-in-nascent-form" title="Permanent link">&para;</a></h2>
-<p>GRL0 also describes the <em>map from parameters to operators</em> — a higher-order function whose outputs are themselves functions:</p>
+<p>GRL0 also describes the <em>map from parameters to operators</em>, a higher-order function whose outputs are themselves functions:</p>
 <blockquote>
 <p>"an action operator [is] a <strong>higher-order generative function</strong> <span class="arithmatex">\(f_\theta : \mathbf{x}_a \mapsto a(\mathbf{x}_a)\)</span> that maps the action parameter <span class="arithmatex">\(\mathbf{x}_a \in A_\theta\)</span> to another function <span class="arithmatex">\(a(\mathbf{x}_a): s \mapsto s'\)</span> that acts on an input state <span class="arithmatex">\(s\)</span> and produces an output state <span class="arithmatex">\(s'\)</span> … <span class="arithmatex">\(f\)</span> is a higher-order function because its codomain again consists of functions; it is also <strong>generative</strong> in the sense that, depending on the action parameters, <span class="arithmatex">\(f\)</span> produces different actions, as functions."</p>
 </blockquote>
-<p>This is the same idea later formalized as the <strong>operator generator</strong> <span class="arithmatex">\(\Phi: \Theta \times \mathcal{S} \to \mathcal{S}\)</span>, with <span class="arithmatex">\(\hat{O}_\theta(s) = \Phi(\theta, s)\)</span>. The paper also anticipates the general case — operators that "allow any arbitrary mappings including non-linear operations" — and refers to "a family of action operators."</p>
+<p>This is the same idea later formalized as the <strong>operator generator</strong> <span class="arithmatex">\(\Phi: \Theta \times \mathcal{S} \to \mathcal{S}\)</span>, with <span class="arithmatex">\(\hat{O}_\theta(s) = \Phi(\theta, s)\)</span>. The paper also anticipates the general case of operators that "allow any arbitrary mappings including non-linear operations" and refers to "a family of action operators."</p>
 <hr />
 <h2 id="5-operators-given-a-priori-as-in-standard-rl">5. Operators given a priori — as in standard RL<a class="headerlink" href="#5-operators-given-a-priori-as-in-standard-rl" title="Permanent link">&para;</a></h2>
-<p>In GRL0's examples the operator is specified a priori, as part of the model. This is the same status that action semantics have in standard RL: in a classical MDP, the transition <span class="arithmatex">\(T(s, a)\)</span> and the meaning of each action are part of the problem specification — a modeling choice made by the designer, not something the framework derives or the agent learns. Giving the navigation operator a priori is the normal way action effects enter an RL problem.</p>
+<p>In GRL0's examples the operator is specified a priori, as part of the model. This is the same status that action semantics have in standard RL: in a classical MDP, the transition <span class="arithmatex">\(T(s, a)\)</span> and the meaning of each action are part of the problem specification, a modeling choice made by the designer, not something the framework derives or the agent learns. Giving the navigation operator a priori is the normal way action effects enter an RL problem.</p>
 <hr />
 <h2 id="6-from-grl0s-sketch-to-the-full-formalism">6. From GRL0's sketch to the full formalism<a class="headerlink" href="#6-from-grl0s-sketch-to-the-full-formalism" title="Permanent link">&para;</a></h2>
 <p>GRL0 named and demonstrated the action operator and an early generator. <a href="../02-action-operator-formalization/">Part 2</a> develops these into a general, executable structure:</p>
 <ul>
 <li>a general operator space <span class="arithmatex">\(\mathcal{O}\)</span> with concrete <strong>families</strong> derived from choices of <span class="arithmatex">\(\Phi\)</span> (affine, field, potential, kernel, …);</li>
-<li><strong>algebraic structure</strong> — composition, identity, monoid/group/Lie — so that skills and hierarchies are operator products;</li>
+<li><strong>algebraic structure</strong> covering composition, identity, and monoid/group/Lie, so that skills and hierarchies are operator products;</li>
 <li>an <strong>energy functional</strong> <span class="arithmatex">\(E(\hat{O})\)</span> enabling least-action regularization;</li>
 <li>a <strong>differentiable end-to-end pipeline</strong> <span class="arithmatex">\(\pi_\psi \to \theta \to \Phi \to \hat{O}_\theta \to s'\)</span> trained by gradients.</li>
 </ul>
@@ -2659,17 +2687,17 @@
 <tbody>
 <tr>
 <td>Action as a function <span class="arithmatex">\(s \mapsto s'\)</span></td>
-<td>Yes — Section III.A, <span class="arithmatex">\(a(\mathbf{x}_a)\)</span></td>
+<td>Yes, in Section III.A, <span class="arithmatex">\(a(\mathbf{x}_a)\)</span></td>
 <td>The foundation</td>
 </tr>
 <tr>
 <td>Concrete mapping <span class="arithmatex">\(\theta \mapsto s'\)</span></td>
-<td>Yes — navigation <span class="arithmatex">\((u + \Delta r\cos\Delta\theta, \ldots)\)</span>; matrix Eq. 11</td>
+<td>Yes, via navigation <span class="arithmatex">\((u + \Delta r\cos\Delta\theta, \ldots)\)</span>; matrix Eq. 11</td>
 <td>Multiple structured families</td>
 </tr>
 <tr>
 <td>Parameter → operator map (generator)</td>
-<td>Yes, in nascent form — <span class="arithmatex">\(f_\theta\)</span></td>
+<td>Yes, in nascent form, as <span class="arithmatex">\(f_\theta\)</span></td>
 <td>Formal, reusable, differentiable <span class="arithmatex">\(\Phi\)</span></td>
 </tr>
 <tr>
@@ -2690,7 +2718,7 @@
 </tbody>
 </table>
 <hr />
-<p><strong>Back to:</strong> <a href="../01-the-grl0-gap/">Part 1: The GRL0 Gap</a> · <strong>Next:</strong> <a href="../02-action-operator-formalization/">Part 2: Action Operator Formalization</a></p>
+<p><strong>Back to:</strong> <a href="../01-the-grl0-gap/">Part 1: The GRL0 Gap</a> · <strong>See also:</strong> <a href="../01b-what-the-soft-state-became/">Part 1b: What the Soft State Became</a> · <strong>Next:</strong> <a href="../02-action-operator-formalization/">Part 2: Action Operator Formalization</a></p>
 
 
 
@@ -2766,10 +2794,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

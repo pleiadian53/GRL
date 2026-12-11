@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1473,6 +1473,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -1572,10 +1600,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -1593,8 +1621,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2555,7 +2583,7 @@
 <li>Compute TD errors: <span class="arithmatex">\(\delta_t = r_t + \gamma V_\psi(s_{t+1}) - V_\psi(s_t)\)</span></li>
 <li>Compute GAE: <span class="arithmatex">\(\hat{A}_t = \sum_{l=0}^{T-t} (\gamma\lambda)^l \delta_{t+l}\)</span></li>
 </ol>
-<p>This requires a trained <span class="arithmatex">\(V_\psi\)</span> — a neural network as large as the policy itself in the LLM setting.</p>
+<p>This requires a trained <span class="arithmatex">\(V_\psi\)</span>, a neural network as large as the policy itself in the LLM setting.</p>
 <hr />
 <h2 id="3-grpos-advantage-pipeline">3. GRPO's Advantage Pipeline<a class="headerlink" href="#3-grpos-advantage-pipeline" title="Permanent link">&para;</a></h2>
 <p>GRPO computes advantages through a fundamentally simpler pipeline:</p>
@@ -2564,11 +2592,11 @@
 <ol>
 <li>For prompt <span class="arithmatex">\(q\)</span>, sample <span class="arithmatex">\(G\)</span> complete responses: <span class="arithmatex">\(o_1, \ldots, o_G \sim \pi_{\theta_k}(\cdot \mid q)\)</span></li>
 <li>Score each response with the reward model: <span class="arithmatex">\(r_1, \ldots, r_G\)</span></li>
-<li>Compute group statistics: <span class="arithmatex">\(\mu = \frac{1}{G}\sum_i r_i\)</span>, <span class="arithmatex">\(\;\sigma = \sqrt{\frac{1}{G}\sum_i (r_i - \mu)^2}\)</span></li>
+<li>Compute group statistics: <span class="arithmatex">\(\mu = \frac{1}{G}\sum_i r_i\)</span>, $ \sigma = \sqrt{\frac{1}{G}\sum_i (r_i - \mu)^2}$</li>
 <li>Normalize: <span class="arithmatex">\(\hat{A}_i = \frac{r_i - \mu}{\sigma}\)</span></li>
 <li>Apply <span class="arithmatex">\(\hat{A}_i\)</span> uniformly to all tokens in response <span class="arithmatex">\(i\)</span></li>
 </ol>
-<p>No neural network is trained. No backpropagation through a critic. The baseline <span class="arithmatex">\(\mu\)</span> is the group mean — a simple statistic.</p>
+<p>No neural network is trained. No backpropagation through a critic. The baseline <span class="arithmatex">\(\mu\)</span> is the group mean, a simple statistic.</p>
 <h3 id="31-why-z-scoring">3.1 Why Z-Scoring?<a class="headerlink" href="#31-why-z-scoring" title="Permanent link">&para;</a></h3>
 <p>The z-score normalization serves three purposes:</p>
 <ul>
@@ -2672,7 +2700,7 @@
 </tr>
 </tbody>
 </table>
-<p>GRPO trades <strong>more inference</strong> (sampling <span class="arithmatex">\(G\)</span> responses) for <strong>no critic training</strong>. Since inference is parallelizable and critic training is sequential, this is often a favorable trade — especially at scale where the critic's memory footprint is the binding constraint.</p>
+<p>GRPO trades <strong>more inference</strong> (sampling <span class="arithmatex">\(G\)</span> responses) for <strong>no critic training</strong>. Since inference is parallelizable and critic training is sequential, this is often a favorable trade, especially at scale where the critic's memory footprint is the binding constraint.</p>
 <hr />
 <h2 id="6-when-the-critic-free-approach-breaks-down">6. When the Critic-Free Approach Breaks Down<a class="headerlink" href="#6-when-the-critic-free-approach-breaks-down" title="Permanent link">&para;</a></h2>
 <p>GRPO's response-level advantages have known limitations:</p>
@@ -2703,10 +2731,10 @@
 <hr />
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>[Shao et al., 2024]</strong> — <em>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.</em> <a href="https://arxiv.org/abs/2402.03300">arXiv:2402.03300</a> (GRPO)</li>
-<li><strong>[Ahmadian et al., 2024]</strong> — <em>Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs.</em> <a href="https://arxiv.org/abs/2402.14740">arXiv:2402.14740</a> (RLOO)</li>
-<li><strong>[Li et al., 2023]</strong> — <em>ReMax: A Simple, Effective, and Efficient Reinforcement Learning Method for Aligning Large Language Models.</em> <a href="https://arxiv.org/abs/2310.10505">arXiv:2310.10505</a> (ReMax)</li>
-<li><strong>[Lightman et al., 2023]</strong> — <em>Let's Verify Step by Step.</em> <a href="https://arxiv.org/abs/2305.20050">arXiv:2305.20050</a> (Process reward models)</li>
+<li><strong>[Shao et al., 2024]</strong>: <em>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.</em> <a href="https://arxiv.org/abs/2402.03300">arXiv:2402.03300</a> (GRPO)</li>
+<li><strong>[Ahmadian et al., 2024]</strong>: <em>Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs.</em> <a href="https://arxiv.org/abs/2402.14740">arXiv:2402.14740</a> (RLOO)</li>
+<li><strong>[Li et al., 2023]</strong>: <em>ReMax: A Simple, Effective, and Efficient Reinforcement Learning Method for Aligning Large Language Models.</em> <a href="https://arxiv.org/abs/2310.10505">arXiv:2310.10505</a> (ReMax)</li>
+<li><strong>[Lightman et al., 2023]</strong>: <em>Let's Verify Step by Step.</em> <a href="https://arxiv.org/abs/2305.20050">arXiv:2305.20050</a> (Process reward models)</li>
 </ul>
 <hr />
 <p><em>Previous: <a href="../04a_PPO_vs_GRPO_in_LLM/">PPO vs GRPO: Credit Assignment</a></em> | <em>Back to: <a href="../04_PPO_variants/">PPO Variants</a></em></p>
@@ -2785,10 +2813,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

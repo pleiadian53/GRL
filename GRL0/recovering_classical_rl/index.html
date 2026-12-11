@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1984,6 +1984,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -2083,10 +2111,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -2104,8 +2132,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3357,7 +3385,7 @@
 <strong>Goal</strong>: Bridge the gap between familiar methods and the GRL framework</p>
 <hr />
 <h2 id="executive-summary">Executive Summary<a class="headerlink" href="#executive-summary" title="Permanent link">&para;</a></h2>
-<p><strong>Key Claim</strong>: Generalized Reinforcement Learning (GRL) is not a replacement for classical RL—it's a <strong>unifying framework</strong> that recovers existing methods as special cases while enabling new capabilities.</p>
+<p><strong>Key Claim</strong>: Generalized Reinforcement Learning (GRL) is not a replacement for classical RL. It's a <strong>unifying framework</strong> that recovers existing methods as special cases while enabling new capabilities.</p>
 <p><strong>Why This Matters</strong>:</p>
 <ul>
 <li><strong>Adoption</strong>: Researchers trust frameworks that subsume what they already know</li>
@@ -3565,7 +3593,7 @@ $<span class="arithmatex">\(\nabla_\phi J(\phi) = \mathbb{E}_{\tau \sim \pi_\phi
 <ul>
 <li><strong>Reinforcement field</strong>: <span class="arithmatex">\(Q^+(s, \theta)\)</span></li>
 <li><strong>Policy</strong>: Boltzmann over field
-  $<span class="arithmatex">\(\pi(a | s) = \frac{\exp(\beta \, Q^+(s, \theta_a))}{\int \exp(\beta \, Q^+(s, \theta')) d\theta'}\)</span>$</li>
+  $<span class="arithmatex">\(\pi(a | s) = \frac{\exp(\beta  Q^+(s, \theta_a))}{\int \exp(\beta  Q^+(s, \theta')) d\theta'}\)</span>$</li>
 </ul>
 <p><strong>Gradient of Expected Return</strong>:</p>
 <p>The policy gradient in GRL is:
@@ -3621,7 +3649,7 @@ $<span class="arithmatex">\(\nabla_\phi J(\phi) = \mathbb{E} [\nabla_\phi Q_\phi
 <ul>
 <li><strong>Critic</strong>: Reinforcement field <span class="arithmatex">\(Q^+(s, \theta)\)</span> (this is the "critic")</li>
 <li><strong>Actor</strong>: Policy inferred from field via Boltzmann
-  $<span class="arithmatex">\(\pi(\theta | s) \propto \exp(\beta \, Q^+(s, \theta))\)</span>$</li>
+  $<span class="arithmatex">\(\pi(\theta | s) \propto \exp(\beta  Q^+(s, \theta))\)</span>$</li>
 </ul>
 <p><strong>Update</strong>:</p>
 <ul>
@@ -3697,7 +3725,7 @@ $<span class="arithmatex">\(\mathcal{L}(\phi) = \mathbb{E}_{(s,a) \sim \pi_\phi}
 - <span class="arithmatex">\(\theta_t \in \{1, \ldots, V\}\)</span> (vocabulary size <span class="arithmatex">\(V\)</span>)
 - Field: <span class="arithmatex">\(Q^+(s_t, \theta_t)\)</span> for each token
 - Policy: Softmax over field
-  $<span class="arithmatex">\(\pi(\theta_t | s_t) = \frac{\exp(\beta \, Q^+(s_t, \theta_t))}{\sum_{\theta'} \exp(\beta \, Q^+(s_t, \theta'))}\)</span>$</p>
+  $<span class="arithmatex">\(\pi(\theta_t | s_t) = \frac{\exp(\beta  Q^+(s_t, \theta_t))}{\sum_{\theta'} \exp(\beta  Q^+(s_t, \theta'))}\)</span>$</p>
 <p><strong>Option 2: Continuous Parameterization</strong> (GRL extension)
 - <span class="arithmatex">\(\theta_t \in \mathbb{R}^d\)</span> = token embedding or logit vector
 - Field: <span class="arithmatex">\(Q^+(s_t, \theta_t)\)</span> smooth over embedding space
@@ -3826,13 +3854,13 @@ $<span class="arithmatex">\(\mathcal{L}(\phi) = \mathbb{E}_{(s,a) \sim \pi_\phi}
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">grl.algorithms</span><span class="w"> </span><span class="kn">import</span> <span class="n">MemoryUpdate</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Classical Q-learning setup</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">state_space</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;s1&quot;</span><span class="p">,</span> <span class="s2">&quot;s2&quot;</span><span class="p">,</span> <span class="s2">&quot;s3&quot;</span><span class="p">]</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">action_space</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;a1&quot;</span><span class="p">,</span> <span class="s2">&quot;a2&quot;</span><span class="p">]</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">state_space</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"s1"</span><span class="p">,</span> <span class="s2">"s2"</span><span class="p">,</span> <span class="s2">"s3"</span><span class="p">]</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">action_space</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"a1"</span><span class="p">,</span> <span class="s2">"a2"</span><span class="p">]</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1"># GRL setup: Map discrete actions to fixed parameters</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">action_params</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="s2">&quot;a1&quot;</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.0</span><span class="p">]),</span>  <span class="c1"># θ_1</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="s2">&quot;a2&quot;</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">1.0</span><span class="p">]),</span>  <span class="c1"># θ_2</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="s2">"a1"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.0</span><span class="p">]),</span>  <span class="c1"># θ_1</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="s2">"a2"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">1.0</span><span class="p">]),</span>  <span class="c1"># θ_2</span>
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="p">}</span>
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="c1"># Particle memory (GRL)</span>
@@ -3841,8 +3869,8 @@ $<span class="arithmatex">\(\mathcal{L}(\phi) = \mathbb{E}_{(s,a) \sim \pi_\phi}
 </span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="c1"># Delta kernel (no generalization)</span>
 </span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="n">kernel</span> <span class="o">=</span> <span class="n">DeltaKernel</span><span class="p">()</span>
 </span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="c1"># Experience: (s, a, r, s&#39;)</span>
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="n">s</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">s_next</span> <span class="o">=</span> <span class="s2">&quot;s1&quot;</span><span class="p">,</span> <span class="s2">&quot;a1&quot;</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">&quot;s2&quot;</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="c1"># Experience: (s, a, r, s')</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="n">s</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">s_next</span> <span class="o">=</span> <span class="s2">"s1"</span><span class="p">,</span> <span class="s2">"a1"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"s2"</span>
 </span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
 </span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="c1"># Convert to GRL format</span>
 </span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">action_params</span><span class="p">[</span><span class="n">a</span><span class="p">])</span>
@@ -4000,10 +4028,10 @@ $<span class="arithmatex">\(\mathcal{L}(\phi) = \mathbb{E}_{(s,a) \sim \pi_\phi}
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

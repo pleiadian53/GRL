@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2084,6 +2084,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -2183,10 +2211,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -2204,8 +2232,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3582,7 +3610,7 @@
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Select a via Boltzmann policy
 </span></code></pre></div></p>
 <p><strong>Step 10: Primitive SARSA Update</strong>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>δ = r + γ Q(s&#39;, a&#39;) - Q(s, a)
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>δ = r + γ Q(s', a') - Q(s, a)
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Q(s, a) ← Q(s, a) + α δ
 </span></code></pre></div></p>
 <p>Both steps assume <span class="arithmatex">\(a \in \mathcal{A}\)</span> is <strong>discrete</strong>.</p>
@@ -3595,7 +3623,7 @@
 <li>Robotic reaching: discrete waypoints → joint angles</li>
 <li>Continuous control: requires discretizing continuous action space</li>
 </ul>
-<p><strong>This defeats the purpose</strong> of parametric actions—you still need domain expertise!</p>
+<p><strong>This defeats the purpose</strong> of parametric actions, because you still need domain expertise!</p>
 <p><strong>Problem 2: Curse of Dimensionality</strong></p>
 <p>For high-dimensional actions <span class="arithmatex">\(\theta \in \mathbb{R}^{d_a}\)</span>:</p>
 <ul>
@@ -3617,10 +3645,10 @@ $<span class="arithmatex">\(Q(s, a) \leftarrow Q(s, a) + \alpha [r + \gamma Q(s'
 <p><strong>For continuous actions</strong> <span class="arithmatex">\(\theta \in \mathbb{R}^{d_a}\)</span>, you can't index <span class="arithmatex">\(Q(s, \theta)\)</span> this way!</p>
 <hr />
 <h2 id="2-solution-1-continuous-sarsa-via-langevin-sampling">2. Solution 1: Continuous SARSA via Langevin Sampling<a class="headerlink" href="#2-solution-1-continuous-sarsa-via-langevin-sampling" title="Permanent link">&para;</a></h2>
-<p><strong>Key insight</strong>: We don't need primitive actions—we can sample directly from the continuous field <span class="arithmatex">\(Q^+(s, \theta)\)</span> using <strong>gradient-based sampling</strong>.</p>
+<p><strong>Key insight</strong>: We don't need primitive actions. We can sample directly from the continuous field <span class="arithmatex">\(Q^+(s, \theta)\)</span> using <strong>gradient-based sampling</strong>.</p>
 <h3 id="21-langevin-dynamics-refresher-from-chapter-03a">2.1 Langevin Dynamics Refresher (from Chapter 03a)<a class="headerlink" href="#21-langevin-dynamics-refresher-from-chapter-03a" title="Permanent link">&para;</a></h3>
 <p>Recall from the least action principle that optimal actions follow gradient flow:</p>
-<div class="arithmatex">\[\theta_{t+1} = \theta_t + \epsilon \nabla_\theta Q^+(s, \theta_t) + \sqrt{2\epsilon\lambda} \, \xi_t\]</div>
+<div class="arithmatex">\[\theta_{t+1} = \theta_t + \epsilon \nabla_\theta Q^+(s, \theta_t) + \sqrt{2\epsilon\lambda}  \xi_t\]</div>
 <p>where:</p>
 <ul>
 <li><span class="arithmatex">\(\nabla_\theta Q^+(s, \theta)\)</span> = gradient of field w.r.t. action parameters (via Riesz representer, Chapter 04a)</li>
@@ -3653,7 +3681,7 @@ $<span class="arithmatex">\(Q(s, a) \leftarrow Q(s, a) + \alpha [r + \gamma Q(s'
 $<span class="arithmatex">\(Q_w(s, \theta)\)</span>$</p>
 <p>Update via gradient descent:
 $<span class="arithmatex">\(w \leftarrow w - \alpha \nabla_w [Q_w(s, \theta) - (r + \gamma Q_w(s', \theta'))]^2\)</span>$</p>
-<p><strong>But wait—this is just deep RL!</strong> We've abandoned the particle-based field representation.</p>
+<p><strong>But wait, this is just deep RL!</strong> We've abandoned the particle-based field representation.</p>
 <p><strong>Solution 2: Particle-Based Continuous SARSA</strong> (GRL Way)</p>
 <p>Keep the particle representation <span class="arithmatex">\(Q^+(z) = \sum_i w_i k(z, z_i)\)</span> but eliminate primitive <span class="arithmatex">\(Q(s, a)\)</span> table.</p>
 <p><strong>Modified update</strong>:</p>
@@ -3696,7 +3724,7 @@ $<span class="arithmatex">\(w \leftarrow w - \alpha \nabla_w [Q_w(s, \theta) - (
 </li>
 <li>For <span class="arithmatex">\(k = 1, \ldots, K_{\text{sample}}\)</span>:
      $<span class="arithmatex">\(\nabla_\theta Q^+(s_t, \theta_{k-1}) = \sum_{i=1}^N w_i \nabla_\theta k((s_t, \theta_{k-1}), z_i)\)</span>$
-     $<span class="arithmatex">\(\theta_k \leftarrow \theta_{k-1} + \epsilon \nabla_\theta Q^+(s_t, \theta_{k-1}) + \sqrt{2\epsilon\lambda} \, \xi_k\)</span>$</li>
+     $<span class="arithmatex">\(\theta_k \leftarrow \theta_{k-1} + \epsilon \nabla_\theta Q^+(s_t, \theta_{k-1}) + \sqrt{2\epsilon\lambda}  \xi_k\)</span>$</li>
 <li>
 <p>Set <span class="arithmatex">\(\theta_t \leftarrow \theta_{K_{\text{sample}}}\)</span></p>
 </li>
@@ -3800,20 +3828,20 @@ $<span class="arithmatex">\(w \leftarrow w - \alpha \nabla_w [Q_w(s, \theta) - (
 </span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">tau</span> <span class="o">=</span> <span class="n">tau</span>
 </span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
 </span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">sample_action</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Sample action from actor policy.&quot;&quot;&quot;</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">        </span><span class="sd">"""Sample action from actor policy."""</span>
 </span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>        <span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">actor</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
 </span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>        <span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span>
 </span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>        <span class="k">return</span> <span class="n">theta</span><span class="p">,</span> <span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span>
 </span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
 </span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">critic_predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">theta</span><span class="p">):</span>
-</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Predict Q+(s, θ) via GPR on particles.&quot;&quot;&quot;</span>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="w">        </span><span class="sd">"""Predict Q+(s, θ) via GPR on particles."""</span>
 </span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>        <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">s</span><span class="p">,</span> <span class="n">theta</span><span class="p">])</span>
 </span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">particles</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
 </span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>            <span class="k">return</span> <span class="mf">0.0</span>
 </span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>        <span class="k">return</span> <span class="n">gpr_predict</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">particles</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel</span><span class="p">)</span>
 </span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>
 </span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">theta</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">s_next</span><span class="p">,</span> <span class="n">theta_next</span><span class="p">):</span>
-</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Actor-critic update.&quot;&quot;&quot;</span>
+</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="w">        </span><span class="sd">"""Actor-critic update."""</span>
 </span><span id="__span-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>        <span class="c1"># Critic TD update</span>
 </span><span id="__span-4-27"><a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>        <span class="n">Q_current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">critic_predict</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">theta</span><span class="p">)</span>
 </span><span id="__span-4-28"><a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>        <span class="n">Q_next</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">critic_predict</span><span class="p">(</span><span class="n">s_next</span><span class="p">,</span> <span class="n">theta_next</span><span class="p">)</span>
@@ -3889,7 +3917,7 @@ $<span class="arithmatex">\(\mathcal{L}_{\text{embed}} = -\log \frac{\exp(\langl
 <li><strong>Embedding update</strong>: Contrastive loss based on <span class="arithmatex">\((a, a')\)</span> pairs with similar outcomes</li>
 <li><strong>Repeat</strong></li>
 </ol>
-<p><strong>Key insight</strong>: Embedding evolves to make TD learning easier—actions with similar values cluster in embedding space!</p>
+<p><strong>Key insight</strong>: Embedding evolves to make TD learning easier, so actions with similar values cluster in embedding space!</p>
 <hr />
 <h3 id="44-advantages-and-limitations">4.4 Advantages and Limitations<a class="headerlink" href="#44-advantages-and-limitations" title="Permanent link">&para;</a></h3>
 <p><strong>✅ Advantages</strong>:</p>
@@ -3920,7 +3948,7 @@ $<span class="arithmatex">\(\mathcal{L}_{\text{embed}} = -\log \frac{\exp(\langl
 <hr />
 <h3 id="52-algorithm-sketch">5.2 Algorithm Sketch<a class="headerlink" href="#52-algorithm-sketch" title="Permanent link">&para;</a></h3>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">discover_actions</span><span class="p">(</span><span class="n">particles</span><span class="p">,</span> <span class="n">n_clusters</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Discover discrete actions via clustering.&quot;&quot;&quot;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="sd">"""Discover discrete actions via clustering."""</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="c1"># Extract action parameters from particle memory</span>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">theta_set</span> <span class="o">=</span> <span class="p">[</span><span class="n">z</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">state</span><span class="p">):]</span> <span class="k">for</span> <span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span> <span class="ow">in</span> <span class="n">particles</span><span class="p">]</span>  <span class="c1"># z = (s, θ)</span>
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
@@ -3979,7 +4007,7 @@ $<span class="arithmatex">\(\nabla_\Omega J = \mathbb{E}_{\tau}[\sum_{t=0}^T \na
 </ul>
 <hr />
 <h3 id="62-challenges">6.2 Challenges<a class="headerlink" href="#62-challenges" title="Permanent link">&para;</a></h3>
-<p><strong>Problem 1</strong>: Computing <span class="arithmatex">\(\nabla_\Omega \log \pi_\Omega(\theta | s)\)</span> is non-trivial—policy is implicit (via GPR + Langevin).</p>
+<p><strong>Problem 1</strong>: Computing <span class="arithmatex">\(\nabla_\Omega \log \pi_\Omega(\theta | s)\)</span> is non-trivial because the policy is implicit (via GPR + Langevin).</p>
 <p><strong>Problem 2</strong>: High variance (standard policy gradient issue).</p>
 <p><strong>Solution</strong>: Use <strong>score matching</strong> or <strong>diffusion models</strong> to learn <span class="arithmatex">\(\nabla_\theta \log \pi(\theta | s)\)</span> directly.</p>
 <p><strong>This is an active research direction!</strong> (Connect to modern diffusion-based RL: Diffusion-QL, Diffuser, Decision Diffusion, etc.)</p>
@@ -4053,7 +4081,7 @@ $<span class="arithmatex">\(Q^+(s, \theta) = \psi(s, \theta)^\top w\)</span>$</p
 <div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">class</span><span class="w"> </span><span class="nc">ContinuousRFSARSA</span><span class="p">:</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;RF-SARSA without discrete actions: pure Langevin sampling.&quot;&quot;&quot;</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="sd">"""RF-SARSA without discrete actions: pure Langevin sampling."""</span>
 </span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
 </span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kernel</span><span class="p">,</span> <span class="n">epsilon</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">lambda_temp</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">K_sample</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> 
 </span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>                 <span class="n">gamma</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">tau</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">T_ard</span><span class="o">=</span><span class="mi">100</span><span class="p">):</span>
@@ -4069,7 +4097,7 @@ $<span class="arithmatex">\(Q^+(s, \theta) = \psi(s, \theta)^\top w\)</span>$</p
 </span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">t_ard</span> <span class="o">=</span> <span class="mi">0</span>
 </span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>
 </span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">q_plus</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">theta</span><span class="p">):</span>
-</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Query Q+(s, θ) via GPR.&quot;&quot;&quot;</span>
+</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="w">        </span><span class="sd">"""Query Q+(s, θ) via GPR."""</span>
 </span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">particles</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
 </span><span id="__span-7-22"><a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a>            <span class="k">return</span> <span class="mf">0.0</span>
 </span><span id="__span-7-23"><a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>
@@ -4080,7 +4108,7 @@ $<span class="arithmatex">\(Q^+(s, \theta) = \psi(s, \theta)^\top w\)</span>$</p
 </span><span id="__span-7-28"><a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a>        <span class="k">return</span> <span class="n">k_vec</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha_gpr</span>
 </span><span id="__span-7-29"><a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a>
 </span><span id="__span-7-30"><a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">grad_q_plus</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">theta</span><span class="p">):</span>
-</span><span id="__span-7-31"><a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute ∇_θ Q+(s, θ) via Riesz representer.&quot;&quot;&quot;</span>
+</span><span id="__span-7-31"><a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a><span class="w">        </span><span class="sd">"""Compute ∇_θ Q+(s, θ) via Riesz representer."""</span>
 </span><span id="__span-7-32"><a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">particles</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
 </span><span id="__span-7-33"><a id="__codelineno-7-33" name="__codelineno-7-33" href="#__codelineno-7-33"></a>            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
 </span><span id="__span-7-34"><a id="__codelineno-7-34" name="__codelineno-7-34" href="#__codelineno-7-34"></a>
@@ -4099,7 +4127,7 @@ $<span class="arithmatex">\(Q^+(s, \theta) = \psi(s, \theta)^\top w\)</span>$</p
 </span><span id="__span-7-47"><a id="__codelineno-7-47" name="__codelineno-7-47" href="#__codelineno-7-47"></a>        <span class="k">return</span> <span class="n">grad</span>
 </span><span id="__span-7-48"><a id="__codelineno-7-48" name="__codelineno-7-48" href="#__codelineno-7-48"></a>
 </span><span id="__span-7-49"><a id="__codelineno-7-49" name="__codelineno-7-49" href="#__codelineno-7-49"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">sample_action_langevin</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
-</span><span id="__span-7-50"><a id="__codelineno-7-50" name="__codelineno-7-50" href="#__codelineno-7-50"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Sample action via Langevin dynamics on Q+ field.&quot;&quot;&quot;</span>
+</span><span id="__span-7-50"><a id="__codelineno-7-50" name="__codelineno-7-50" href="#__codelineno-7-50"></a><span class="w">        </span><span class="sd">"""Sample action via Langevin dynamics on Q+ field."""</span>
 </span><span id="__span-7-51"><a id="__codelineno-7-51" name="__codelineno-7-51" href="#__codelineno-7-51"></a>        <span class="c1"># Initialize randomly</span>
 </span><span id="__span-7-52"><a id="__codelineno-7-52" name="__codelineno-7-52" href="#__codelineno-7-52"></a>        <span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">action_dim</span><span class="p">)</span>
 </span><span id="__span-7-53"><a id="__codelineno-7-53" name="__codelineno-7-53" href="#__codelineno-7-53"></a>
@@ -4112,7 +4140,7 @@ $<span class="arithmatex">\(Q^+(s, \theta) = \psi(s, \theta)^\top w\)</span>$</p
 </span><span id="__span-7-60"><a id="__codelineno-7-60" name="__codelineno-7-60" href="#__codelineno-7-60"></a>        <span class="k">return</span> <span class="n">theta</span>
 </span><span id="__span-7-61"><a id="__codelineno-7-61" name="__codelineno-7-61" href="#__codelineno-7-61"></a>
 </span><span id="__span-7-62"><a id="__codelineno-7-62" name="__codelineno-7-62" href="#__codelineno-7-62"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">theta</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">s_next</span><span class="p">,</span> <span class="n">theta_next</span><span class="p">):</span>
-</span><span id="__span-7-63"><a id="__codelineno-7-63" name="__codelineno-7-63" href="#__codelineno-7-63"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Continuous RF-SARSA update.&quot;&quot;&quot;</span>
+</span><span id="__span-7-63"><a id="__codelineno-7-63" name="__codelineno-7-63" href="#__codelineno-7-63"></a><span class="w">        </span><span class="sd">"""Continuous RF-SARSA update."""</span>
 </span><span id="__span-7-64"><a id="__codelineno-7-64" name="__codelineno-7-64" href="#__codelineno-7-64"></a>        <span class="c1"># Query field for TD</span>
 </span><span id="__span-7-65"><a id="__codelineno-7-65" name="__codelineno-7-65" href="#__codelineno-7-65"></a>        <span class="n">Q_current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">q_plus</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">theta</span><span class="p">)</span>
 </span><span id="__span-7-66"><a id="__codelineno-7-66" name="__codelineno-7-66" href="#__codelineno-7-66"></a>        <span class="n">Q_next</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">q_plus</span><span class="p">(</span><span class="n">s_next</span><span class="p">,</span> <span class="n">theta_next</span><span class="p">)</span>
@@ -4136,7 +4164,7 @@ $<span class="arithmatex">\(Q^+(s, \theta) = \psi(s, \theta)^\top w\)</span>$</p
 </span><span id="__span-7-84"><a id="__codelineno-7-84" name="__codelineno-7-84" href="#__codelineno-7-84"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">update_kernel_hyperparameters</span><span class="p">()</span>
 </span><span id="__span-7-85"><a id="__codelineno-7-85" name="__codelineno-7-85" href="#__codelineno-7-85"></a>
 </span><span id="__span-7-86"><a id="__codelineno-7-86" name="__codelineno-7-86" href="#__codelineno-7-86"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">update_kernel_hyperparameters</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span id="__span-7-87"><a id="__codelineno-7-87" name="__codelineno-7-87" href="#__codelineno-7-87"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Run ARD to update kernel lengthscales.&quot;&quot;&quot;</span>
+</span><span id="__span-7-87"><a id="__codelineno-7-87" name="__codelineno-7-87" href="#__codelineno-7-87"></a><span class="w">        </span><span class="sd">"""Run ARD to update kernel lengthscales."""</span>
 </span><span id="__span-7-88"><a id="__codelineno-7-88" name="__codelineno-7-88" href="#__codelineno-7-88"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">particles</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
 </span><span id="__span-7-89"><a id="__codelineno-7-89" name="__codelineno-7-89" href="#__codelineno-7-89"></a>            <span class="k">return</span>  <span class="c1"># Need sufficient data</span>
 </span><span id="__span-7-90"><a id="__codelineno-7-90" name="__codelineno-7-90" href="#__codelineno-7-90"></a>
@@ -4159,7 +4187,7 @@ $<span class="arithmatex">\(Q^+(s, \theta) = \psi(s, \theta)^\top w\)</span>$</p
 </span><span id="__span-7-107"><a id="__codelineno-7-107" name="__codelineno-7-107" href="#__codelineno-7-107"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">alpha_gpr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">K</span> <span class="o">+</span> <span class="mf">1e-6</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">Z</span><span class="p">)),</span> <span class="n">q</span><span class="p">)</span>
 </span><span id="__span-7-108"><a id="__codelineno-7-108" name="__codelineno-7-108" href="#__codelineno-7-108"></a>
 </span><span id="__span-7-109"><a id="__codelineno-7-109" name="__codelineno-7-109" href="#__codelineno-7-109"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">env</span><span class="p">,</span> <span class="n">n_episodes</span><span class="o">=</span><span class="mi">100</span><span class="p">):</span>
-</span><span id="__span-7-110"><a id="__codelineno-7-110" name="__codelineno-7-110" href="#__codelineno-7-110"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Training loop.&quot;&quot;&quot;</span>
+</span><span id="__span-7-110"><a id="__codelineno-7-110" name="__codelineno-7-110" href="#__codelineno-7-110"></a><span class="w">        </span><span class="sd">"""Training loop."""</span>
 </span><span id="__span-7-111"><a id="__codelineno-7-111" name="__codelineno-7-111" href="#__codelineno-7-111"></a>        <span class="k">for</span> <span class="n">episode</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_episodes</span><span class="p">):</span>
 </span><span id="__span-7-112"><a id="__codelineno-7-112" name="__codelineno-7-112" href="#__codelineno-7-112"></a>            <span class="n">s</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
 </span><span id="__span-7-113"><a id="__codelineno-7-113" name="__codelineno-7-113" href="#__codelineno-7-113"></a>            <span class="n">theta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sample_action_langevin</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
@@ -4178,7 +4206,7 @@ $<span class="arithmatex">\(Q^+(s, \theta) = \psi(s, \theta)^\top w\)</span>$</p
 </span><span id="__span-7-126"><a id="__codelineno-7-126" name="__codelineno-7-126" href="#__codelineno-7-126"></a>                <span class="c1"># Advance</span>
 </span><span id="__span-7-127"><a id="__codelineno-7-127" name="__codelineno-7-127" href="#__codelineno-7-127"></a>                <span class="n">s</span><span class="p">,</span> <span class="n">theta</span> <span class="o">=</span> <span class="n">s_next</span><span class="p">,</span> <span class="n">theta_next</span>
 </span><span id="__span-7-128"><a id="__codelineno-7-128" name="__codelineno-7-128" href="#__codelineno-7-128"></a>
-</span><span id="__span-7-129"><a id="__codelineno-7-129" name="__codelineno-7-129" href="#__codelineno-7-129"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Episode </span><span class="si">{</span><span class="n">episode</span><span class="si">}</span><span class="s2">: Total reward = </span><span class="si">{</span><span class="n">env</span><span class="o">.</span><span class="n">episode_return</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-7-129"><a id="__codelineno-7-129" name="__codelineno-7-129" href="#__codelineno-7-129"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Episode </span><span class="si">{</span><span class="n">episode</span><span class="si">}</span><span class="s2">: Total reward = </span><span class="si">{</span><span class="n">env</span><span class="o">.</span><span class="n">episode_return</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span></code></pre></div>
 <hr />
 <h2 id="10-summary">10. Summary<a class="headerlink" href="#10-summary" title="Permanent link">&para;</a></h2>
@@ -4249,19 +4277,19 @@ $<span class="arithmatex">\(Q^+(s, \theta) = \psi(s, \theta)^\top w\)</span>$</p
 <p><strong>Original RF-SARSA has a discrete action bottleneck</strong> requiring manual mapping <span class="arithmatex">\(f_{A^+}\)</span></p>
 </li>
 <li>
-<p><strong>Continuous SARSA via Langevin</strong> eliminates discrete actions entirely—sample directly from field</p>
+<p><strong>Continuous SARSA via Langevin</strong> eliminates discrete actions entirely: sample directly from field</p>
 </li>
 <li>
 <p><strong>Actor-Critic in RKHS</strong> combines efficiency (neural network policy) with non-parametric critic (particles)</p>
 </li>
 <li>
-<p><strong>Learned embeddings</strong> remove manual design—discover action structure from data</p>
+<p><strong>Learned embeddings</strong> remove manual design and discover action structure from data</p>
 </li>
 <li>
 <p><strong>Hierarchical discovery</strong> via clustering enables data-driven action spaces</p>
 </li>
 <li>
-<p><strong>SARSA is not the only way</strong>—Q-learning, model-based, policy gradients all viable</p>
+<p><strong>SARSA is not the only way</strong>: Q-learning, model-based, policy gradients all viable</p>
 </li>
 <li>
 <p><strong>The least action principle</strong> (Chapter 03a) provides theoretical foundation for Langevin-based continuous RL</p>
@@ -4387,10 +4415,10 @@ $<span class="arithmatex">\(Q^+(s, \theta) = \psi(s, \theta)^\top w\)</span>$</p
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

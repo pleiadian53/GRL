@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2007,6 +2007,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -2106,10 +2134,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -2127,8 +2155,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3416,7 +3444,7 @@
 <p>Each <span class="arithmatex">\(|x\rangle\)</span> is a basis vector representing "particle definitely at position <span class="arithmatex">\(x\)</span>."</p>
 <p><strong>To get coordinates:</strong> Project the state <span class="arithmatex">\(|\psi\rangle\)</span> onto a basis vector:</p>
 <div class="arithmatex">\[\psi(x) = \langle x | \psi \rangle\]</div>
-<p><strong>Key insight:</strong> Choosing a specific <span class="arithmatex">\(x\)</span> doesn't define the whole basis—it <strong>selects one basis vector</strong> from the continuum.</p>
+<p><strong>Key insight:</strong> Choosing a specific <span class="arithmatex">\(x\)</span> doesn't define the whole basis; it <strong>selects one basis vector</strong> from the continuum.</p>
 <hr />
 <h3 id="rkhs-analogue">RKHS Analogue<a class="headerlink" href="#rkhs-analogue" title="Permanent link">&para;</a></h3>
 <p>In GRL, the RKHS <span class="arithmatex">\(\mathcal{H}_k\)</span> has an implicit basis (technically, a <strong>frame</strong>) given by <strong>kernel sections</strong>:</p>
@@ -3464,7 +3492,7 @@
 <p><strong>This is structurally identical to</strong> <span class="arithmatex">\(\psi(x) = \langle x | \psi \rangle\)</span>!</p>
 <hr />
 <h3 id="so-is-the-basis-determined-by-choosing-z">So Is the Basis Determined by Choosing <span class="arithmatex">\(z\)</span>?<a class="headerlink" href="#so-is-the-basis-determined-by-choosing-z" title="Permanent link">&para;</a></h3>
-<p><strong>Short answer:</strong> Yes—but <strong>locally</strong>, not globally.</p>
+<p><strong>Short answer:</strong> Yes, but <strong>locally</strong>, not globally.</p>
 <p><strong>Long answer:</strong></p>
 <p>The kernel-induced basis <span class="arithmatex">\(\{k(z, \cdot)\}\)</span> exists for <strong>all</strong> <span class="arithmatex">\(z \in \mathcal{Z}\)</span>, just like the position basis exists for all <span class="arithmatex">\(x \in \mathbb{R}\)</span>.</p>
 <p>When you choose a specific <span class="arithmatex">\(z\)</span>:</p>
@@ -3472,7 +3500,7 @@
 <li>You're not "defining the basis"</li>
 <li>You're <strong>selecting which basis element</strong> to project onto</li>
 </ul>
-<p><strong>Analogy:</strong> Asking "What is <span class="arithmatex">\(\psi(3.2)\)</span>?" doesn't define the position basis—it just asks for the amplitude along the <span class="arithmatex">\(|3.2\rangle\)</span> direction.</p>
+<p><strong>Analogy:</strong> Asking "What is <span class="arithmatex">\(\psi(3.2)\)</span>?" doesn't define the position basis. It just asks for the amplitude along the <span class="arithmatex">\(|3.2\rangle\)</span> direction.</p>
 <p>Same here: <span class="arithmatex">\(Q^+(z_0)\)</span> asks for the amplitude along the <span class="arithmatex">\(k(z_0, \cdot)\)</span> direction.</p>
 <hr />
 <h2 id="2-kernel-amplitudes-overlap-without-probabilities">2. Kernel Amplitudes: Overlap Without Probabilities<a class="headerlink" href="#2-kernel-amplitudes-overlap-without-probabilities" title="Permanent link">&para;</a></h2>
@@ -3518,13 +3546,13 @@
 </table>
 <p><strong>Could you normalize?</strong> Yes! You could define:</p>
 <div class="arithmatex">\[p(z) = \frac{|Q^+(z)|^2}{\int_{\mathcal{Z}} |Q^+(z')|^2 dz'}\]</div>
-<p>This is mathematically valid—<strong>and in fact, Born machines and quantum-inspired generative models do exactly this</strong>.</p>
+<p>This is mathematically valid, <strong>and in fact, Born machines and quantum-inspired generative models do exactly this</strong>.</p>
 <hr />
 <h3 id="but-grl-doesnt-need-this-step">But GRL Doesn't Need This Step<a class="headerlink" href="#but-grl-doesnt-need-this-step" title="Permanent link">&para;</a></h3>
 <p><strong>Why not?</strong></p>
 <p>Because GRL uses <span class="arithmatex">\(Q^+(z)\)</span> for <strong>decision-making and control</strong>, not for sampling or probability estimation.</p>
 <p><strong>Policy inference:</strong></p>
-<div class="arithmatex">\[\pi(\theta | s) \propto \exp(\beta \, Q^+(s, \theta))\]</div>
+<div class="arithmatex">\[\pi(\theta | s) \propto \exp(\beta  Q^+(s, \theta))\]</div>
 <p><strong>Action selection:</strong></p>
 <div class="arithmatex">\[\theta^* = \arg\max_\theta Q^+(s, \theta)\]</div>
 <p><strong>Both use relative values, not normalized probabilities.</strong></p>
@@ -3545,7 +3573,7 @@
 <p>The partition function <span class="arithmatex">\(Z\)</span> cancels out!</p>
 <p><strong>Optimization:</strong></p>
 <div class="arithmatex">\[x^* = \arg\min_x E(x)\]</div>
-<p>No normalization needed—just find the minimum.</p>
+<p>No normalization needed: just find the minimum.</p>
 <p><strong>Control:</strong></p>
 <div class="arithmatex">\[u^* = \arg\min_u E(x, u)\]</div>
 <p>Again, relative values are sufficient.</p>
@@ -3555,8 +3583,8 @@
 <p><strong>The field <span class="arithmatex">\(Q^+(z)\)</span></strong> acts as an <strong>unnormalized score</strong> / <strong>negative energy</strong>:</p>
 <div class="arithmatex">\[E(z) = -Q^+(z)\]</div>
 <p><strong>Policy (Boltzmann distribution):</strong></p>
-<div class="arithmatex">\[\pi(\theta | s) \propto \exp(\beta \, Q^+(s, \theta))\]</div>
-<p>No explicit normalization is computed—the policy is normalized implicitly when actions are sampled or probabilities are queried.</p>
+<div class="arithmatex">\[\pi(\theta | s) \propto \exp(\beta  Q^+(s, \theta))\]</div>
+<p>No explicit normalization is computed; the policy is normalized implicitly when actions are sampled or probabilities are queried.</p>
 <p><strong>Optimization (greedy action):</strong></p>
 <div class="arithmatex">\[\theta^* = \arg\max_\theta Q^+(s, \theta)\]</div>
 <p>Only relative values matter.</p>
@@ -3610,20 +3638,20 @@ and the unnormalized inference logic from energy-based models.</strong></p>
 <h3 id="perspective-1-hilbert-space-state">Perspective 1: Hilbert Space State<a class="headerlink" href="#perspective-1-hilbert-space-state" title="Permanent link">&para;</a></h3>
 <div class="arithmatex">\[Q^+ \in \mathcal{H}_k\]</div>
 <p>A vector in the RKHS, determined by particle memory:</p>
-<div class="arithmatex">\[Q^+ = \sum_{i=1}^N w_i \, k(z_i, \cdot)\]</div>
-<p><strong>This is the abstract object</strong>—basis-independent.</p>
+<div class="arithmatex">\[Q^+ = \sum_{i=1}^N w_i  k(z_i, \cdot)\]</div>
+<p><strong>This is the abstract object</strong>, and it is basis-independent.</p>
 <hr />
 <h3 id="perspective-2-amplitude-field-qm-like">Perspective 2: Amplitude Field (QM-like)<a class="headerlink" href="#perspective-2-amplitude-field-qm-like" title="Permanent link">&para;</a></h3>
 <div class="arithmatex">\[Q^+(z) = \langle Q^+, k(z, \cdot) \rangle_{\mathcal{H}_k}\]</div>
 <p>The coordinate representation in the kernel-induced basis.</p>
-<p><strong>This gives the field value at each point</strong>—the "wavefunction" of the field.</p>
+<p><strong>This gives the field value at each point</strong>: the "wavefunction" of the field.</p>
 <hr />
 <h3 id="perspective-3-energy-score-function-ebm-like">Perspective 3: Energy / Score Function (EBM-like)<a class="headerlink" href="#perspective-3-energy-score-function-ebm-like" title="Permanent link">&para;</a></h3>
 <div class="arithmatex">\[E(z) = -Q^+(z)\]</div>
 <p>An unnormalized score used for inference and control.</p>
 <p><strong>This enables decision-making without normalization.</strong></p>
 <hr />
-<p><strong>Nothing is inconsistent here</strong>—they're just different <strong>readouts</strong> of the same state, like:</p>
+<p><strong>Nothing is inconsistent here</strong>: they're just different <strong>readouts</strong> of the same state, like:</p>
 <ul>
 <li>Abstract vector <span class="arithmatex">\(\mathbf{v}\)</span></li>
 <li>Cartesian coordinates <span class="arithmatex">\([v_x, v_y, v_z]\)</span></li>
@@ -3806,13 +3834,13 @@ and the unnormalized inference logic from energy-based models.</strong></p>
 <p><strong>RKHS basis (frame):</strong></p>
 <div class="arithmatex">\[\{k(z, \cdot) : z \in \mathcal{Z}\} \subset \mathcal{H}_k\]</div>
 <p><strong>State in RKHS:</strong></p>
-<div class="arithmatex">\[Q^+ = \sum_{i=1}^N w_i \, k(z_i, \cdot) \in \mathcal{H}_k\]</div>
+<div class="arithmatex">\[Q^+ = \sum_{i=1}^N w_i  k(z_i, \cdot) \in \mathcal{H}_k\]</div>
 <p><strong>Coordinate representation (amplitude):</strong></p>
 <div class="arithmatex">\[Q^+(z) = \langle Q^+, k(z, \cdot) \rangle_{\mathcal{H}_k}\]</div>
 <p><strong>Energy interpretation:</strong></p>
 <div class="arithmatex">\[E(z) = -Q^+(z)\]</div>
 <p><strong>Policy (Boltzmann):</strong></p>
-<div class="arithmatex">\[\pi(\theta | s) \propto \exp(\beta \, Q^+(s, \theta))\]</div>
+<div class="arithmatex">\[\pi(\theta | s) \propto \exp(\beta  Q^+(s, \theta))\]</div>
 <p><strong>Analogy to QM:</strong></p>
 <table>
 <thead>
@@ -3932,10 +3960,10 @@ and the unnormalized inference logic from energy-based models.</strong></p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

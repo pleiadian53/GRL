@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1482,6 +1482,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -1584,10 +1612,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="">
             
   
   
@@ -1605,8 +1633,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2608,21 +2636,21 @@
 <p><strong>Series:</strong> Learning with Action Operators
 <strong>Part:</strong> 2 of 3
 <strong>Prerequisites:</strong> <a href="../00-overview/">Part 0: Overview</a>, <a href="../01-actor-critic-and-components/">Part 1: Actor–critic and its components</a>.</p>
-<p>Part 1 ended with the actor step: <em>adjust the policy so it picks operators whose outcomes the critic rates highly.</em> This part shows exactly how that adjustment is computed — by differentiating through the operator pipeline. This is the heart of "learning with action operators," and it is what makes the operator view distinctive.</p>
+<p>Part 1 ended with the actor step: <em>adjust the policy so it picks operators whose outcomes the critic rates highly.</em> This part shows exactly how that adjustment is computed by differentiating through the operator pipeline. This is the heart of "learning with action operators," and it is what makes the operator view distinctive.</p>
 <p>We keep the 1-D navigation example from Part 1 (a point agent moving toward a goal).</p>
 <hr />
 <h2 id="1-why-the-pipeline-is-differentiable-at-all">1. Why the pipeline is differentiable at all<a class="headerlink" href="#1-why-the-pipeline-is-differentiable-at-all" title="Permanent link">&para;</a></h2>
 <p>In classical RL the next state comes from the environment's transition <span class="arithmatex">\(s' = T(s, a)\)</span>, a black box. You cannot ask "how would the reward change if I nudged the action?" <em>through</em> the environment, because you do not have <span class="arithmatex">\(\partial s' / \partial a\)</span>. (That is why classical policy-gradient methods use the sampling-based estimator in Section 4 instead.)</p>
-<p>In the operator view the agent produces the next state with its <strong>own</strong> differentiable function — the generator <span class="arithmatex">\(\Phi\)</span>:</p>
+<p>In the operator view the agent produces the next state with its <strong>own</strong> differentiable function, the generator <span class="arithmatex">\(\Phi\)</span>:</p>
 <div class="arithmatex">\[
 s' = \hat{O}_\theta(s) + \xi = \Phi(\theta, s) + \xi.
 \]</div>
-<p>Because <span class="arithmatex">\(\Phi\)</span> is a neural network the agent controls, the sensitivity <span class="arithmatex">\(\partial s' / \partial \theta\)</span> is available — it is ordinary backpropagation through <span class="arithmatex">\(\Phi\)</span>. The transition has become a differentiable layer <em>inside</em> the agent. That single fact is what lets a learning signal flow all the way from the next state back into the policy.</p>
+<p>Because <span class="arithmatex">\(\Phi\)</span> is a neural network the agent controls, the sensitivity <span class="arithmatex">\(\partial s' / \partial \theta\)</span> is available, because it is ordinary backpropagation through <span class="arithmatex">\(\Phi\)</span>. The transition has become a differentiable layer <em>inside</em> the agent. That single fact is what lets a learning signal flow all the way from the next state back into the policy.</p>
 <hr />
 <h2 id="2-the-pathwise-gradient-the-main-method">2. The pathwise gradient (the main method)<a class="headerlink" href="#2-the-pathwise-gradient-the-main-method" title="Permanent link">&para;</a></h2>
 <p>Train the policy by <strong>maximizing the critic's value of the state the policy moves to</strong>, minus a small penalty preferring gentle operators. Writing the produced next state as <span class="arithmatex">\(s'_\psi = \Phi(\pi_\psi(s), s)\)</span>, the actor's objective averaged over states is:</p>
 <div class="arithmatex">\[
-J(\psi) = \operatorname{mean}_{s}\Big[\, Q_\phi\big(s,\ s'_\psi\big) \;-\; \lambda\, E(\hat{O}_\theta) \,\Big].
+J(\psi) = \mathrm{mean}_{s}\Big[ Q_\phi\big(s,\ s'_\psi\big)  -  \lambda E(\hat{O}_\theta) \Big].
 \]</div>
 <table>
 <thead>
@@ -2636,7 +2664,7 @@ J(\psi) = \operatorname{mean}_{s}\Big[\, Q_\phi\big(s,\ s'_\psi\big) \;-\; \lamb
 <tr>
 <td><span class="arithmatex">\(J(\psi)\)</span></td>
 <td>"J of psi"</td>
-<td>The actor's objective — what we increase by adjusting <span class="arithmatex">\(\psi\)</span>.</td>
+<td>The actor's objective, which we increase by adjusting <span class="arithmatex">\(\psi\)</span>.</td>
 </tr>
 <tr>
 <td><span class="arithmatex">\(Q_\phi(s, s')\)</span></td>
@@ -2658,12 +2686,12 @@ J(\psi) = \operatorname{mean}_{s}\Big[\, Q_\phi\big(s,\ s'_\psi\big) \;-\; \lamb
 <p>To improve the policy we ascend this objective: compute <span class="arithmatex">\(\partial J / \partial \psi\)</span> and step <span class="arithmatex">\(\psi\)</span> in that direction. The gradient is just the <strong>chain rule</strong> along the pipeline, <span class="arithmatex">\(s' \leftarrow \theta \leftarrow \psi\)</span>:</p>
 <div class="arithmatex">\[
 \frac{\partial J}{\partial \psi}
-= \operatorname{mean}_{s}\Big[\,
-\underbrace{J_\pi^{\top}}_{\partial \theta / \partial \psi}\;
-\underbrace{J_\Phi^{\top}}_{\partial s' / \partial \theta}\;
+= \mathrm{mean}_{s}\Big[
+\underbrace{J_\pi^{\top}}_{\partial \theta / \partial \psi} 
+\underbrace{J_\Phi^{\top}}_{\partial s' / \partial \theta} 
 \underbrace{\nabla_{s'} Q_\phi}_{\text{value gradient}}
-\;-\; \lambda\, J_\pi^{\top}\, \nabla_\theta E
-\,\Big].
+ -  \lambda J_\pi^{\top} \nabla_\theta E
+\Big].
 \]</div>
 <p>The three factors, each tied to one arrow of the pipeline:</p>
 <table>
@@ -2679,7 +2707,7 @@ J(\psi) = \operatorname{mean}_{s}\Big[\, Q_\phi\big(s,\ s'_\psi\big) \;-\; \lamb
 <tr>
 <td><span class="arithmatex">\(\nabla_{s'} Q_\phi\)</span></td>
 <td>"grad of Q w.r.t. s-prime"</td>
-<td>How the value rises as the next state moves — the direction in state space that is "better."</td>
+<td>How the value rises as the next state moves, giving the direction in state space that is "better."</td>
 <td>the critic scoring <span class="arithmatex">\(s'\)</span></td>
 </tr>
 <tr>
@@ -2696,24 +2724,24 @@ J(\psi) = \operatorname{mean}_{s}\Big[\, Q_\phi\big(s,\ s'_\psi\big) \;-\; \lamb
 </tr>
 </tbody>
 </table>
-<p>(The superscript <span class="arithmatex">\(\top\)</span> is "transpose"; it just arranges the chain rule for a backward pass.) In words: the critic says which direction in next-state space is better (<span class="arithmatex">\(\nabla_{s'}Q\)</span>); the generator's Jacobian translates that into "which way to move the operator parameters" (<span class="arithmatex">\(J_\Phi\)</span>); the policy's Jacobian carries it the rest of the way into the weights (<span class="arithmatex">\(J_\pi\)</span>). One backward pass through the same pipeline used in the forward direction — automatic-differentiation libraries compute it for you.</p>
+<p>(The superscript <span class="arithmatex">\(\top\)</span> is "transpose"; it just arranges the chain rule for a backward pass.) In words: the critic says which direction in next-state space is better (<span class="arithmatex">\(\nabla_{s'}Q\)</span>); the generator's Jacobian translates that into "which way to move the operator parameters" (<span class="arithmatex">\(J_\Phi\)</span>); the policy's Jacobian carries it the rest of the way into the weights (<span class="arithmatex">\(J_\pi\)</span>). It takes one backward pass through the same pipeline used in the forward direction, and automatic-differentiation libraries compute it for you.</p>
 <p>This is the operator-valued cousin of deterministic-policy-gradient methods (DDPG and its relatives): the actor outputs operator parameters instead of a raw action vector, and the differentiable transition is the agent's own generator.</p>
 <hr />
 <h2 id="3-a-worked-example">3. A worked example<a class="headerlink" href="#3-a-worked-example" title="Permanent link">&para;</a></h2>
-<p>Take the simplest operator on the line — a <strong>displacement</strong> <span class="arithmatex">\(\hat{O}_\theta(s) = s + \theta\)</span> (move by <span class="arithmatex">\(\theta\)</span>), so <span class="arithmatex">\(\Phi(\theta, s) = s + \theta\)</span>. Then <span class="arithmatex">\(\partial s' / \partial \theta = 1\)</span>, i.e. <span class="arithmatex">\(J_\Phi = 1\)</span>. The actor gradient (ignoring the penalty for a moment) reduces to</p>
+<p>Take the simplest operator on the line, a <strong>displacement</strong> <span class="arithmatex">\(\hat{O}_\theta(s) = s + \theta\)</span> (move by <span class="arithmatex">\(\theta\)</span>), so <span class="arithmatex">\(\Phi(\theta, s) = s + \theta\)</span>. Then <span class="arithmatex">\(\partial s' / \partial \theta = 1\)</span>, i.e. <span class="arithmatex">\(J_\Phi = 1\)</span>. The actor gradient (ignoring the penalty for a moment) reduces to</p>
 <div class="arithmatex">\[
 \frac{\partial J}{\partial \theta} = J_\Phi \cdot \nabla_{s'} Q_\phi = 1 \cdot \nabla_{s'} Q_\phi = \nabla_{s'} Q_\phi.
 \]</div>
-<p>So the move <span class="arithmatex">\(\theta\)</span> is pushed <em>in the direction that increases the critic's value</em>. Concretely: the agent is at position <span class="arithmatex">\(s = 7\)</span>, goal at <span class="arithmatex">\(10\)</span>; the critic has learned that higher positions (closer to the goal) are better, so <span class="arithmatex">\(\nabla_{s'} Q &gt; 0\)</span> there. The gradient therefore increases <span class="arithmatex">\(\theta\)</span> — the policy learns to step rightward, toward the goal. The penalty term <span class="arithmatex">\(-\lambda \nabla_\theta E\)</span> pulls <span class="arithmatex">\(\theta\)</span> gently back toward <span class="arithmatex">\(0\)</span> (no movement), so the agent settles on the <em>smallest</em> step that still gains enough value.</p>
-<p>For a richer operator the Jacobian is no longer <span class="arithmatex">\(1\)</span>. Take an affine operator <span class="arithmatex">\(\hat{O}_\theta(s) = \theta_1 s + \theta_2\)</span> with <span class="arithmatex">\(\theta = (\theta_1, \theta_2)\)</span>. Now <span class="arithmatex">\(\partial s'/\partial \theta = (s,\ 1)\)</span>, so the gradient becomes <span class="arithmatex">\((\,s \cdot \nabla_{s'}Q,\ \nabla_{s'}Q\,)\)</span> — the update to the <em>scaling</em> part <span class="arithmatex">\(\theta_1\)</span> is weighted by the current position <span class="arithmatex">\(s\)</span>, while the <em>shift</em> part <span class="arithmatex">\(\theta_2\)</span> updates directly. That position-weighting is exactly <span class="arithmatex">\(J_\Phi\)</span> doing its job: routing the value gradient correctly to each parameter.</p>
+<p>So the move <span class="arithmatex">\(\theta\)</span> is pushed <em>in the direction that increases the critic's value</em>. Concretely: the agent is at position <span class="arithmatex">\(s = 7\)</span>, goal at <span class="arithmatex">\(10\)</span>; the critic has learned that higher positions (closer to the goal) are better, so <span class="arithmatex">\(\nabla_{s'} Q &gt; 0\)</span> there. The gradient therefore increases <span class="arithmatex">\(\theta\)</span>, so the policy learns to step rightward, toward the goal. The penalty term <span class="arithmatex">\(-\lambda \nabla_\theta E\)</span> pulls <span class="arithmatex">\(\theta\)</span> gently back toward <span class="arithmatex">\(0\)</span> (no movement), so the agent settles on the <em>smallest</em> step that still gains enough value.</p>
+<p>For a richer operator the Jacobian is no longer <span class="arithmatex">\(1\)</span>. Take an affine operator <span class="arithmatex">\(\hat{O}_\theta(s) = \theta_1 s + \theta_2\)</span> with <span class="arithmatex">\(\theta = (\theta_1, \theta_2)\)</span>. Now <span class="arithmatex">\(\partial s'/\partial \theta = (s,\ 1)\)</span>, so the gradient becomes <span class="arithmatex">\((s \cdot \nabla_{s'}Q,\ \nabla_{s'}Q)\)</span>. The update to the <em>scaling</em> part <span class="arithmatex">\(\theta_1\)</span> is weighted by the current position <span class="arithmatex">\(s\)</span>, while the <em>shift</em> part <span class="arithmatex">\(\theta_2\)</span> updates directly. That position-weighting is exactly <span class="arithmatex">\(J_\Phi\)</span> doing its job: routing the value gradient correctly to each parameter.</p>
 <hr />
 <h2 id="4-the-alternative-the-score-function-gradient">4. The alternative: the score-function gradient<a class="headerlink" href="#4-the-alternative-the-score-function-gradient" title="Permanent link">&para;</a></h2>
-<p>The pathwise method needs a differentiable critic (it differentiates <em>through</em> <span class="arithmatex">\(Q_\phi\)</span>). When you only have <em>samples</em> of return and cannot differentiate the reward — a more general but higher-variance situation — use the classic <strong>score-function</strong> estimator. For a stochastic policy <span class="arithmatex">\(\pi_\psi(\theta \mid s)\)</span> (one that outputs a distribution over <span class="arithmatex">\(\theta\)</span>):</p>
+<p>The pathwise method needs a differentiable critic (it differentiates <em>through</em> <span class="arithmatex">\(Q_\phi\)</span>). When you only have <em>samples</em> of return and cannot differentiate the reward, which is a more general but higher-variance situation, use the classic <strong>score-function</strong> estimator. For a stochastic policy <span class="arithmatex">\(\pi_\psi(\theta \mid s)\)</span> (one that outputs a distribution over <span class="arithmatex">\(\theta\)</span>):</p>
 <div class="arithmatex">\[
-\frac{\partial J}{\partial \psi} = \operatorname{mean}\Big[\, \nabla_\psi \log \pi_\psi(\theta \mid s)\,\big(G - b(s)\big) \,\Big],
+\frac{\partial J}{\partial \psi} = \mathrm{mean}\Big[ \nabla_\psi \log \pi_\psi(\theta \mid s)\big(G - b(s)\big) \Big],
 \]</div>
-<p>where <span class="arithmatex">\(G\)</span> is the observed return and <span class="arithmatex">\(b(s)\)</span> is a <strong>baseline</strong> (any state-dependent reference value subtracted to reduce variance without biasing the result). This needs only samples — no <span class="arithmatex">\(\partial s'/\partial \theta\)</span>, no differentiable reward. It is more broadly applicable but noisier; prefer the pathwise method when a differentiable critic is available (which, in actor–critic, it is).</p>
-<p><strong>A useful middle ground (for a stochastic policy with low variance).</strong> Make the policy output a mean <span class="arithmatex">\(\mu_\psi(s)\)</span> and a spread <span class="arithmatex">\(\sigma_\psi(s)\)</span>, and sample <span class="arithmatex">\(\theta = \mu_\psi(s) + \sigma_\psi(s)\,\varepsilon\)</span> with <span class="arithmatex">\(\varepsilon\)</span> a standard-normal random draw (zero mean, unit variance). Because <span class="arithmatex">\(\theta\)</span> is now a <em>differentiable function</em> of <span class="arithmatex">\(\psi\)</span> and a separate noise source <span class="arithmatex">\(\varepsilon\)</span>, you can use the pathwise gradient of Section 2 <em>through</em> the sampled <span class="arithmatex">\(\theta\)</span> — keeping exploration while enjoying low variance. (This "reparameterization" also handles the transition noise <span class="arithmatex">\(\xi\)</span>: since <span class="arithmatex">\(\xi\)</span> is added on, <span class="arithmatex">\(\partial s'/\partial \theta\)</span> does not depend on it, so gradients pass straight through.)</p>
+<p>where <span class="arithmatex">\(G\)</span> is the observed return and <span class="arithmatex">\(b(s)\)</span> is a <strong>baseline</strong> (any state-dependent reference value subtracted to reduce variance without biasing the result). This needs only samples: no <span class="arithmatex">\(\partial s'/\partial \theta\)</span> and no differentiable reward. It is more broadly applicable but noisier; prefer the pathwise method when a differentiable critic is available (which, in actor–critic, it is).</p>
+<p><strong>A useful middle ground (for a stochastic policy with low variance).</strong> Make the policy output a mean <span class="arithmatex">\(\mu_\psi(s)\)</span> and a spread <span class="arithmatex">\(\sigma_\psi(s)\)</span>, and sample <span class="arithmatex">\(\theta = \mu_\psi(s) + \sigma_\psi(s)\varepsilon\)</span> with <span class="arithmatex">\(\varepsilon\)</span> a standard-normal random draw (zero mean, unit variance). Because <span class="arithmatex">\(\theta\)</span> is now a <em>differentiable function</em> of <span class="arithmatex">\(\psi\)</span> and a separate noise source <span class="arithmatex">\(\varepsilon\)</span>, you can use the pathwise gradient of Section 2 <em>through</em> the sampled <span class="arithmatex">\(\theta\)</span>, keeping exploration while enjoying low variance. (This "reparameterization" also handles the transition noise <span class="arithmatex">\(\xi\)</span>: since <span class="arithmatex">\(\xi\)</span> is added on, <span class="arithmatex">\(\partial s'/\partial \theta\)</span> does not depend on it, so gradients pass straight through.)</p>
 <table>
 <thead>
 <tr>
@@ -2748,11 +2776,11 @@ J(\psi) = \operatorname{mean}_{s}\Big[\, Q_\phi\big(s,\ s'_\psi\big) \;-\; \lamb
 <hr />
 <h2 id="5-what-the-pathwise-gradient-assumes">5. What the pathwise gradient assumes<a class="headerlink" href="#5-what-the-pathwise-gradient-assumes" title="Permanent link">&para;</a></h2>
 <p>Two things are worth being explicit about, since they shape when the method applies.</p>
-<p><strong>It is a faithful learning signal to the extent the generator models the real transition.</strong> The gradient pulls <span class="arithmatex">\(\partial s'/\partial \theta\)</span> from the generator <span class="arithmatex">\(\Phi\)</span>. That equals the true sensitivity of the next state to <span class="arithmatex">\(\theta\)</span> only when <span class="arithmatex">\(s' = \Phi(\theta, s)\)</span> is genuinely how the world evolves. When the operator family <em>is</em> the environment's dynamics, this holds by construction. When <span class="arithmatex">\(\Phi\)</span> is instead a <em>learned model</em> of the dynamics, the gradient is taken through the model, so it is only as good as the model — the same trade-off as any model-based method. It is a modeling assumption to state, not to hide.</p>
-<p><strong>The generator's Jacobian appears because the critic is scored on the outcome <span class="arithmatex">\(s'\)</span>.</strong> If the critic is written <span class="arithmatex">\(Q_\phi(s, \theta)\)</span> — conditioned on the parameters directly — the actor gradient is simply <span class="arithmatex">\(\nabla_\theta Q_\phi \cdot J_\pi\)</span>, with no transition Jacobian at all. Conditioning on <span class="arithmatex">\(s'\)</span> instead (as in Section 2) is what brings in <span class="arithmatex">\(J_\Phi\)</span>, and it buys a pleasant reading: the value gradient <span class="arithmatex">\(\nabla_{s'}Q\)</span> is a <em>field over state space</em> that gets pulled back through the operator. Both choices give the same update; differentiating <em>through the transition</em> becomes essential only when you look more than one step ahead (planning through several operator applications) or backpropagate through a true differentiable reward rather than a learned critic.</p>
+<p><strong>It is a faithful learning signal to the extent the generator models the real transition.</strong> The gradient pulls <span class="arithmatex">\(\partial s'/\partial \theta\)</span> from the generator <span class="arithmatex">\(\Phi\)</span>. That equals the true sensitivity of the next state to <span class="arithmatex">\(\theta\)</span> only when <span class="arithmatex">\(s' = \Phi(\theta, s)\)</span> is genuinely how the world evolves. When the operator family <em>is</em> the environment's dynamics, this holds by construction. When <span class="arithmatex">\(\Phi\)</span> is instead a <em>learned model</em> of the dynamics, the gradient is taken through the model, so it is only as good as the model, which is the same trade-off as any model-based method. It is a modeling assumption to state, not to hide.</p>
+<p><strong>The generator's Jacobian appears because the critic is scored on the outcome <span class="arithmatex">\(s'\)</span>.</strong> If the critic is written <span class="arithmatex">\(Q_\phi(s, \theta)\)</span>, conditioned on the parameters directly, the actor gradient is simply <span class="arithmatex">\(\nabla_\theta Q_\phi \cdot J_\pi\)</span>, with no transition Jacobian at all. Conditioning on <span class="arithmatex">\(s'\)</span> instead (as in Section 2) is what brings in <span class="arithmatex">\(J_\Phi\)</span>, and it buys a pleasant reading: the value gradient <span class="arithmatex">\(\nabla_{s'}Q\)</span> is a <em>field over state space</em> that gets pulled back through the operator. Both choices give the same update; differentiating <em>through the transition</em> becomes essential only when you look more than one step ahead (planning through several operator applications) or backpropagate through a true differentiable reward rather than a learned critic.</p>
 <hr />
 <h2 id="6-looking-ahead-the-same-idea-in-representation-space">6. Looking ahead: the same idea in representation space<a class="headerlink" href="#6-looking-ahead-the-same-idea-in-representation-space" title="Permanent link">&para;</a></h2>
-<p>The pathwise gradient is even more natural when the "transition" lives in a learned representation rather than raw state. In a joint-embedding predictive setup, an encoder maps observations to a latent code, and a <strong>predictor</strong> maps the current code to the next one — and that predictor is already a differentiable transition. Making the predictor <em>operator-conditioned</em> — the policy emits <span class="arithmatex">\(\theta\)</span>, and the latent transition becomes <span class="arithmatex">\(\hat{U}_\theta\)</span> acting on codes — drops this entire mechanism into representation space, with the encoder learned by a predictive objective rather than assumed to be the true dynamics. That is the bridge from operator-RL to predictive representation learning, and a later part of this series develops it.</p>
+<p>The pathwise gradient is even more natural when the "transition" lives in a learned representation rather than raw state. In a joint-embedding predictive setup, an encoder maps observations to a latent code, and a <strong>predictor</strong> maps the current code to the next one, and that predictor is already a differentiable transition. Making the predictor <em>operator-conditioned</em>, so that the policy emits <span class="arithmatex">\(\theta\)</span> and the latent transition becomes <span class="arithmatex">\(\hat{U}_\theta\)</span> acting on codes, drops this entire mechanism into representation space, with the encoder learned by a predictive objective rather than assumed to be the true dynamics. That is the bridge from operator-RL to predictive representation learning, and a later part of this series develops it.</p>
 <hr />
 <h2 id="7-symbol-summary">7. Symbol summary<a class="headerlink" href="#7-symbol-summary" title="Permanent link">&para;</a></h2>
 <table>
@@ -2794,7 +2822,7 @@ J(\psi) = \operatorname{mean}_{s}\Big[\, Q_\phi\big(s,\ s'_\psi\big) \;-\; \lamb
 </tbody>
 </table>
 <hr />
-<p><strong>One-line summary:</strong> because the agent builds the transition with its own differentiable generator, improving the policy is a single backward pass — the critic's value gradient is routed through the generator's Jacobian and the policy's Jacobian into the policy weights — which is why operator policies can be trained by smooth gradient ascent rather than discrete search.</p>
+<p><strong>One-line summary:</strong> because the agent builds the transition with its own differentiable generator, improving the policy is a single backward pass, in which the critic's value gradient is routed through the generator's Jacobian and the policy's Jacobian into the policy weights. That is why operator policies can be trained by smooth gradient ascent rather than discrete search.</p>
 <p><strong>Previous:</strong> <a href="../01-actor-critic-and-components/">Part 1: Actor–critic and its components</a> · <strong>Series:</strong> <a href="../00-overview/">Overview</a></p>
 
 
@@ -2871,10 +2899,10 @@ J(\psi) = \operatorname{mean}_{s}\Big[\, Q_\phi\big(s,\ s'_\psi\big) \;-\; \lamb
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

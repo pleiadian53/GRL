@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2018,6 +2018,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -2117,10 +2145,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -2138,8 +2166,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3425,7 +3453,7 @@
 <p>But <span class="arithmatex">\(z\)</span> has <strong>two components</strong>: state <span class="arithmatex">\(s\)</span> and action <span class="arithmatex">\(a\)</span>.</p>
 <p>This raises a natural question:</p>
 <blockquote>
-<p><strong>Can we slice <span class="arithmatex">\(Q^+\)</span> along just one dimension—fixing either state or action—to get different "views" of the same field?</strong></p>
+<p><strong>Can we slice <span class="arithmatex">\(Q^+\)</span> along just one dimension, fixing either state or action, to get different "views" of the same field?</strong></p>
 </blockquote>
 <p><strong>Answer:</strong> Yes! And this reveals a powerful structure that enables:</p>
 <ul>
@@ -3454,7 +3482,7 @@
 <div class="arithmatex">\[\phi_a(s) = Q^+(s, a) \quad \text{for fixed } a\]</div>
 <p><strong>Concept projection (subspace):</strong></p>
 <div class="arithmatex">\[Q^+_{\text{concept}} = P_k Q^+\]</div>
-<p><strong>Key insight:</strong> These are <strong>not different states</strong>—they're different <strong>projections</strong> of the same state <span class="arithmatex">\(Q^+\)</span>.</p>
+<p><strong>Key insight:</strong> These are <strong>not different states</strong> but different <strong>projections</strong> of the same state <span class="arithmatex">\(Q^+\)</span>.</p>
 <hr />
 <h3 id="the-critical-distinction">The Critical Distinction<a class="headerlink" href="#the-critical-distinction" title="Permanent link">&para;</a></h3>
 <p>Before we proceed, let's be absolutely clear about what's what:</p>
@@ -3488,7 +3516,7 @@
 <blockquote>
 <p><strong>Basis vectors are fixed questions; the state is the system's answer.</strong></p>
 </blockquote>
-<p>When you compute <span class="arithmatex">\(Q^+(s, a)\)</span>, you're not creating a new state—you're asking: <strong>"What does the current state look like from this point of view?"</strong></p>
+<p>When you compute <span class="arithmatex">\(Q^+(s, a)\)</span>, you're not creating a new state. You're asking: <strong>"What does the current state look like from this point of view?"</strong></p>
 <hr />
 <h2 id="2-action-wavefunction-psi_sa-qs-a">2. Action Wavefunction: <span class="arithmatex">\(\psi_s(a) = Q^+(s, a)\)</span><a class="headerlink" href="#2-action-wavefunction-psi_sa-qs-a" title="Permanent link">&para;</a></h2>
 <h3 id="definition">Definition<a class="headerlink" href="#definition" title="Permanent link">&para;</a></h3>
@@ -3519,7 +3547,7 @@ $$\psi_s(a) := Q^+(s, a)\]</div>
 <hr />
 <h3 id="from-amplitude-to-policy">From Amplitude to Policy<a class="headerlink" href="#from-amplitude-to-policy" title="Permanent link">&para;</a></h3>
 <p>To get a policy, apply the Boltzmann transformation:</p>
-<div class="arithmatex">\[\pi(a | s) = \frac{\exp(\beta \, \psi_s(a))}{\int_{\Theta} \exp(\beta \, \psi_s(a')) da'}\]</div>
+<div class="arithmatex">\[\pi(a | s) = \frac{\exp(\beta  \psi_s(a))}{\int_{\Theta} \exp(\beta  \psi_s(a')) da'}\]</div>
 <p><strong>Analogy to QM:</strong></p>
 <ul>
 <li>Wavefunction <span class="arithmatex">\(\psi_s(a)\)</span> → amplitude landscape</li>
@@ -3544,7 +3572,7 @@ $$\psi_s(a) := Q^+(s, a)\]</div>
 <p><strong>This gives graded replaceability:</strong></p>
 <ul>
 <li>Action <span class="arithmatex">\(a_1\)</span> unavailable? Use nearby <span class="arithmatex">\(a_2\)</span> with similar amplitude</li>
-<li>No need for discrete "backup plans"—structure is inherent</li>
+<li>No need for discrete "backup plans", because structure is inherent</li>
 </ul>
 <p><strong>Example:</strong> Tool use
 - "Hammer" unavailable → "mallet" is nearby in action space
@@ -3570,7 +3598,7 @@ $$\psi_s(a) := Q^+(s, a)\]</div>
 <li>Cluster peaks across states</li>
 <li>Each cluster = a discovered option</li>
 </ol>
-<p><strong>Why this works:</strong> Options are actions that "make sense together" across states—exactly what amplitude clustering captures.</p>
+<p><strong>Why this works:</strong> Options are actions that "make sense together" across states, which is exactly what amplitude clustering captures.</p>
 <hr />
 <h2 id="3-state-wavefunction-phi_as-qs-a">3. State Wavefunction: <span class="arithmatex">\(\phi_a(s) = Q^+(s, a)\)</span><a class="headerlink" href="#3-state-wavefunction-phi_as-qs-a" title="Permanent link">&para;</a></h2>
 <h3 id="definition_1">Definition<a class="headerlink" href="#definition_1" title="Permanent link">&para;</a></h3>
@@ -3580,7 +3608,7 @@ $$\phi_a(s) := Q^+(s, a)\]</div>
 <p>This gives you a <strong>function over the state space</strong> for a specific action.</p>
 <hr />
 <h3 id="what-it-represents_1">What It Represents<a class="headerlink" href="#what-it-represents_1" title="Permanent link">&para;</a></h3>
-<p><span class="arithmatex">\(\phi_a(s)\)</span> is an <strong>applicability amplitude</strong>—it answers:</p>
+<p><span class="arithmatex">\(\phi_a(s)\)</span> is an <strong>applicability amplitude</strong>. It answers:</p>
 <blockquote>
 <p>"Where in state space does this action <strong>make sense</strong>?"</p>
 </blockquote>
@@ -3606,8 +3634,8 @@ $$\phi_a(s) := Q^+(s, a)\]</div>
 </span></code></pre></div>
 <hr />
 <h3 id="why-this-is-novel">Why This Is Novel<a class="headerlink" href="#why-this-is-novel" title="Permanent link">&para;</a></h3>
-<p><strong>Standard RL:</strong> Actions are arbitrary choices—any action can be taken anywhere (modulo physical constraints).</p>
-<p><strong>GRL with state wavefunction:</strong> Actions have <strong>applicability regions</strong>—some actions "belong" in certain states.</p>
+<p><strong>Standard RL:</strong> Actions are arbitrary choices: any action can be taken anywhere (modulo physical constraints).</p>
+<p><strong>GRL with state wavefunction:</strong> Actions have <strong>applicability regions</strong>: some actions "belong" in certain states.</p>
 <p><strong>This is closer to human reasoning:</strong></p>
 <blockquote>
 <p>"This tool works <strong>here</strong>, not <strong>there</strong>."</p>
@@ -3619,7 +3647,7 @@ $$\phi_a(s) := Q^+(s, a)\]</div>
 <p><strong>Example:</strong> Robotics
 - "Open door" action: <span class="arithmatex">\(\phi_{\text{open}}(s)\)</span> high when door is closed and reachable
 - "Pour liquid" action: <span class="arithmatex">\(\phi_{\text{pour}}(s)\)</span> high when container is held upright</p>
-<p><strong>No hand-coded logic—just learned structure!</strong></p>
+<p><strong>No hand-coded logic, just learned structure!</strong></p>
 <hr />
 <h4 id="2-affordance-maps"><strong>2. Affordance Maps</strong><a class="headerlink" href="#2-affordance-maps" title="Permanent link">&para;</a></h4>
 <p>In robotics, <span class="arithmatex">\(\phi_a(s)\)</span> <strong>is literally an affordance map</strong>.</p>
@@ -3656,7 +3684,7 @@ $$\phi_a(s) := Q^+(s, a)\]</div>
 <li>Find actions with localized high-amplitude regions</li>
 <li>Each compact region defines a skill</li>
 </ol>
-<p><strong>Why:</strong> Skills are actions that work in specific contexts—exactly what state wavefunctions capture.</p>
+<p><strong>Why:</strong> Skills are actions that work in specific contexts, and that is exactly what state wavefunctions capture.</p>
 <hr />
 <h2 id="4-concept-subspace-projections-p_k-q">4. Concept Subspace Projections: <span class="arithmatex">\(P_k Q^+\)</span><a class="headerlink" href="#4-concept-subspace-projections-p_k-q" title="Permanent link">&para;</a></h2>
 <h3 id="beyond-pointwise-projections">Beyond Pointwise Projections<a class="headerlink" href="#beyond-pointwise-projections" title="Permanent link">&para;</a></h3>
@@ -3718,7 +3746,7 @@ $$\phi_a(s) := Q^+(s, a)\]</div>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>  +-------------------------&gt; time
 </span></code></pre></div>
 <p>"Agent transitioned from concept C₁ to C₂ to C₃"</p>
-<p><strong>No symbolic labels needed—just geometric structure!</strong></p>
+<p><strong>No symbolic labels needed, just geometric structure!</strong></p>
 <hr />
 <h4 id="3-transfer-learning"><strong>3. Transfer Learning</strong><a class="headerlink" href="#3-transfer-learning" title="Permanent link">&para;</a></h4>
 <p><strong>Observation:</strong> Concept subspaces are <strong>more stable</strong> than raw particles.</p>
@@ -3806,7 +3834,7 @@ $$\phi_a(s) := Q^+(s, a)\]</div>
 </table>
 <hr />
 <h3 id="why-this-matters">Why This Matters<a class="headerlink" href="#why-this-matters" title="Permanent link">&para;</a></h3>
-<p><strong>Once you see this structure, the QM analogy stops being decorative and starts being **constraining</strong>—in a good way.**</p>
+<p><strong>Once you see this structure, the QM analogy stops being decorative and starts being <strong>constraining</strong>, in a good way.</strong></p>
 <p><strong>It tells you:</strong></p>
 <ul>
 <li>How to define new projections (other subspaces?)</li>
@@ -3846,7 +3874,7 @@ $$\phi_a(s) := Q^+(s, a)\]</div>
 <hr />
 <h2 id="7-from-projections-to-operators-preview">7. From Projections to Operators (Preview)<a class="headerlink" href="#7-from-projections-to-operators-preview" title="Permanent link">&para;</a></h2>
 <h3 id="the-next-level">The Next Level<a class="headerlink" href="#the-next-level" title="Permanent link">&para;</a></h3>
-<p>So far, we've discussed <strong>projections</strong>—static views of <span class="arithmatex">\(Q^+\)</span>.</p>
+<p>So far, we've discussed <strong>projections</strong>: static views of <span class="arithmatex">\(Q^+\)</span>.</p>
 <p><strong>Natural question:</strong> What <strong>transforms</strong> <span class="arithmatex">\(Q^+\)</span>?</p>
 <p><strong>Answer:</strong> <strong>Operators!</strong></p>
 <p><strong>Examples:</strong></p>
@@ -3855,7 +3883,7 @@ $$\phi_a(s) := Q^+(s, a)\]</div>
 <li><strong>Action conditioning:</strong> Operator that shifts field based on action</li>
 <li><strong>Abstraction:</strong> Operator that projects onto concept subspaces</li>
 </ul>
-<p><strong>This is where dynamics live—not in the state, but in the operators that transform it.</strong></p>
+<p><strong>This is where dynamics live: not in the state, but in the operators that transform it.</strong></p>
 <hr />
 <h3 id="operator-formalism-preview">Operator Formalism (Preview)<a class="headerlink" href="#operator-formalism-preview" title="Permanent link">&para;</a></h3>
 <p>In QM, observables are Hermitian operators <span class="arithmatex">\(\hat{O}\)</span>.</p>
@@ -3918,7 +3946,7 @@ $$Q^+ \mapsto \psi_s(a) = Q^+(s, a)\]</div>
 <p><strong>Concept projection:</strong></p>
 <div class="arithmatex">\[P_k Q^+ = \sum_{j=1}^m \langle Q^+, \phi_j \rangle_{\mathcal{H}_k} \phi_j\]</div>
 <p><strong>Policy from action wavefunction:</strong></p>
-<div class="arithmatex">\[\pi(a|s) = \frac{\exp(\beta \, \psi_s(a))}{\int_{\Theta} \exp(\beta \, \psi_s(a')) da'}\]</div>
+<div class="arithmatex">\[\pi(a|s) = \frac{\exp(\beta  \psi_s(a))}{\int_{\Theta} \exp(\beta  \psi_s(a')) da'}\]</div>
 <hr />
 <h3 id="what-this-enables">What This Enables<a class="headerlink" href="#what-this-enables" title="Permanent link">&para;</a></h3>
 <p><strong>Theoretical:</strong></p>
@@ -4043,10 +4071,10 @@ $$Q^+ \mapsto \psi_s(a) = Q^+(s, a)\]</div>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

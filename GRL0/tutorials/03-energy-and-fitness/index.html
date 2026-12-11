@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2024,6 +2024,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -2123,10 +2151,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -2144,8 +2172,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3438,7 +3466,7 @@
 <hr />
 <h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
 <p>In the previous chapters, we've described the reinforcement field as a function <span class="arithmatex">\(Q^+(z)\)</span> over augmented space. But what does this function represent? How should we interpret its values?</p>
-<p>The original GRL paper called this a <strong>fitness function</strong> — higher values mean better configurations. Modern machine learning often uses <strong>energy functions</strong> — lower values mean better configurations.</p>
+<p>The original GRL paper called this a <strong>fitness function</strong>, where higher values mean better configurations. Modern machine learning often uses <strong>energy functions</strong>, where lower values mean better configurations.</p>
 <p>These are two views of the same landscape, like looking at a mountain from above (where peaks are high) versus mapping depth (where valleys are low). Understanding this relationship is essential for:</p>
 <ul>
 <li>Connecting GRL to energy-based models</li>
@@ -3451,7 +3479,7 @@
 <p>In evolutionary biology and optimization, <strong>fitness</strong> measures how "good" a configuration is. Higher fitness = better adapted = more likely to survive.</p>
 <p>GRL uses the same intuition:</p>
 <div class="arithmatex">\[
-F(s, \theta) \quad \text{high} \;\Rightarrow\; \text{good / compatible / desirable}
+F(s, \theta) \quad \text{high}  \Rightarrow  \text{good / compatible / desirable}
 \]</div>
 <p>The fitness function answers: <em>"How desirable is it to use action parameters <span class="arithmatex">\(\theta\)</span> in state <span class="arithmatex">\(s\)</span>?"</em></p>
 <h3 id="properties-of-the-fitness-view">Properties of the Fitness View<a class="headerlink" href="#properties-of-the-fitness-view" title="Permanent link">&para;</a></h3>
@@ -3466,7 +3494,7 @@ F(s, \theta) \quad \text{high} \;\Rightarrow\; \text{good / compatible / desirab
 <h3 id="the-intuition_1">The Intuition<a class="headerlink" href="#the-intuition_1" title="Permanent link">&para;</a></h3>
 <p>In physics and modern ML, <strong>energy</strong> measures how much a system "resists" a configuration. Low energy = preferred = more likely.</p>
 <p>$$</p>
-<p>E(s, \theta) \quad \text{low} \;\Rightarrow\; \text{good / compatible / likely}
+<p>E(s, \theta) \quad \text{low}  \Rightarrow  \text{good / compatible / likely}
 $$</p>
 <p>The energy function answers: <em>"How much does the system resist this configuration?"</em></p>
 <h3 id="properties-of-the-energy-view">Properties of the Energy View<a class="headerlink" href="#properties-of-the-energy-view" title="Permanent link">&para;</a></h3>
@@ -3553,7 +3581,7 @@ $$</p>
 $$</p>
 <p><strong>Langevin dynamics (with exploration):</strong></p>
 <p>$$</p>
-<p>d\theta_t = -\nabla E(s, \theta_t) \, dt + \sqrt{2\beta^{-1}} \, dW_t
+<p>d\theta_t = -\nabla E(s, \theta_t)  dt + \sqrt{2\beta^{-1}}  dW_t
 $$</p>
 <p>Writing these in fitness language works but feels unnatural to practitioners familiar with physics or diffusion models.</p>
 <h3 id="43-probabilistic-interpretation">4.3 Probabilistic Interpretation<a class="headerlink" href="#43-probabilistic-interpretation" title="Permanent link">&para;</a></h3>
@@ -3573,7 +3601,7 @@ $$</p>
 <h3 id="the-connection">The Connection<a class="headerlink" href="#the-connection" title="Permanent link">&para;</a></h3>
 <p>GRL's reinforcement field is essentially an energy-based model (EBM) over augmented state-action space:</p>
 <p>$$</p>
-<p>E(z) = -Q^+(z) = -\sum_i w_i \, k(z, z_i)
+<p>E(z) = -Q^+(z) = -\sum_i w_i  k(z, z_i)
 $$</p>
 <p>Each particle contributes to the energy landscape:</p>
 <ul>
@@ -3717,7 +3745,7 @@ $$</p>
 <li>Exploration can discover multiple solutions</li>
 </ul>
 <h3 id="energy-wells-and-basins">Energy Wells and Basins<a class="headerlink" href="#energy-wells-and-basins" title="Permanent link">&para;</a></h3>
-<p>An <strong>energy well</strong> is a local minimum of <span class="arithmatex">\(E(z)\)</span> — a region where actions are good. The <strong>basin of attraction</strong> is the set of points that flow toward that well under gradient descent.</p>
+<p>An <strong>energy well</strong> is a local minimum of <span class="arithmatex">\(E(z)\)</span>, a region where actions are good. The <strong>basin of attraction</strong> is the set of points that flow toward that well under gradient descent.</p>
 <p>GRL's particle memory implicitly defines these basins through kernel overlap. Similar particles reinforce each other, creating deeper wells.</p>
 <h3 id="no-explicit-parameterization">No Explicit Parameterization<a class="headerlink" href="#no-explicit-parameterization" title="Permanent link">&para;</a></h3>
 <p>A key feature of GRL: the energy landscape is <strong>not explicitly parameterized</strong>. It emerges from:</p>
@@ -3906,10 +3934,10 @@ $$</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

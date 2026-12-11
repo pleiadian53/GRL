@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1924,6 +1924,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -2023,10 +2051,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -2044,8 +2072,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3240,7 +3268,7 @@
 <p>In standard quantum mechanics, the state evolves via the <strong>Schrödinger equation</strong>:</p>
 <div class="arithmatex">\[i\hbar \frac{\partial}{\partial t}|\psi(t)\rangle = \hat{H}|\psi(t)\rangle\]</div>
 <p>Feynman showed this is equivalent to <strong>summing over all possible paths</strong>:</p>
-<div class="arithmatex">\[\langle x_f | e^{-i\hat{H}T/\hbar} | x_i \rangle = \int \mathcal{D}[x(t)] \, e^{iS[x(t)]/\hbar}\]</div>
+<div class="arithmatex">\[\langle x_f | e^{-i\hat{H}T/\hbar} | x_i \rangle = \int \mathcal{D}[x(t)]  e^{iS[x(t)]/\hbar}\]</div>
 <p>where:</p>
 <ul>
 <li>
@@ -3273,7 +3301,7 @@ The probability amplitude to go from <span class="arithmatex">\(x_i\)</span> to 
 <p><strong>Key trick</strong>: Replace <span class="arithmatex">\(t \to -i\tau\)</span> (imaginary time):</p>
 <div class="arithmatex">\[e^{-i\hat{H}t/\hbar} \to e^{-\hat{H}\tau/\hbar}\]</div>
 <p><strong>Path integral becomes</strong>:</p>
-<div class="arithmatex">\[\langle x_f | e^{-\hat{H}\tau/\hbar} | x_i \rangle = \int \mathcal{D}[x(\tau)] \, e^{-S_E[x(\tau)]/\hbar}\]</div>
+<div class="arithmatex">\[\langle x_f | e^{-\hat{H}\tau/\hbar} | x_i \rangle = \int \mathcal{D}[x(\tau)]  e^{-S_E[x(\tau)]/\hbar}\]</div>
 <p>where <span class="arithmatex">\(S_E\)</span> is the <strong>Euclidean action</strong> (with sign flip).</p>
 <p><strong>Why this matters for RL</strong>:</p>
 <ul>
@@ -3295,7 +3323,7 @@ The probability amplitude to go from <span class="arithmatex">\(x_i\)</span> to 
 <div class="arithmatex">\[V(s) = -\nu \log \mathbb{E}_{\text{paths}}\left[e^{-\frac{1}{\nu}\int_0^\infty C(s_t, u_t) dt}\right]\]</div>
 <p>This is a path integral over trajectories with cost functional <span class="arithmatex">\(C\)</span>!</p>
 <p><strong>Explicitly</strong>:</p>
-<div class="arithmatex">\[e^{-V(s)/\nu} = \int \mathcal{D}[\tau] \, e^{-\frac{1}{\nu}\int_0^\infty C(s_t, u_t) dt}\]</div>
+<div class="arithmatex">\[e^{-V(s)/\nu} = \int \mathcal{D}[\tau]  e^{-\frac{1}{\nu}\int_0^\infty C(s_t, u_t) dt}\]</div>
 <p><strong>Comparison to QM</strong>:</p>
 <table>
 <thead>
@@ -3356,7 +3384,7 @@ The probability amplitude to go from <span class="arithmatex">\(x_i\)</span> to 
 </tr>
 </tbody>
 </table>
-<p><strong>This is not just an analogy—it's a mathematical equivalence!</strong></p>
+<p><strong>This is not just an analogy; it's a mathematical equivalence!</strong></p>
 <hr />
 <h2 id="3-grls-path-integral-formulation">3. GRL's Path Integral Formulation<a class="headerlink" href="#3-grls-path-integral-formulation" title="Permanent link">&para;</a></h2>
 <h3 id="31-the-grl-action-functional-revisited">3.1 The GRL Action Functional (Revisited)<a class="headerlink" href="#31-the-grl-action-functional-revisited" title="Permanent link">&para;</a></h3>
@@ -3368,7 +3396,7 @@ The probability amplitude to go from <span class="arithmatex">\(x_i\)</span> to 
 <li><span class="arithmatex">\(\lambda\)</span> = temperature (exploration parameter)</li>
 </ul>
 <p><strong>Path integral formulation</strong>:</p>
-<div class="arithmatex">\[\mathcal{Z}(z_i, z_f; T) = \int \mathcal{D}[\tau] \, e^{-S_{\text{GRL}}[\tau]/\lambda}\]</div>
+<div class="arithmatex">\[\mathcal{Z}(z_i, z_f; T) = \int \mathcal{D}[\tau]  e^{-S_{\text{GRL}}[\tau]/\lambda}\]</div>
 <p>This is the <strong>partition function</strong> summing over all trajectories from <span class="arithmatex">\(z_i\)</span> to <span class="arithmatex">\(z_f\)</span> in time <span class="arithmatex">\(T\)</span>.</p>
 <hr />
 <h3 id="32-the-boltzmann-policy-as-path-integral">3.2 The Boltzmann Policy as Path Integral<a class="headerlink" href="#32-the-boltzmann-policy-as-path-integral" title="Permanent link">&para;</a></h3>
@@ -3388,7 +3416,7 @@ The probability amplitude to go from <span class="arithmatex">\(x_i\)</span> to 
 <li>Overlap creates <strong>interference-like effects</strong> (constructive/destructive reinforcement)</li>
 </ul>
 <p><strong>Formally</strong>, the transition kernel is:</p>
-<div class="arithmatex">\[P(s_{t+1}, \theta_{t+1} | s_t, \theta_t) = \frac{1}{\mathcal{Z}}\int \mathcal{D}[\text{paths}] \, e^{-S[\text{path}]/\lambda}\]</div>
+<div class="arithmatex">\[P(s_{t+1}, \theta_{t+1} | s_t, \theta_t) = \frac{1}{\mathcal{Z}}\int \mathcal{D}[\text{paths}]  e^{-S[\text{path}]/\lambda}\]</div>
 <p>where paths connect <span class="arithmatex">\((s_t, \theta_t)\)</span> to <span class="arithmatex">\((s_{t+1}, \theta_{t+1})\)</span>.</p>
 <p><strong>This is a path integral!</strong> The "softness" comes from summing over all possible intermediate trajectories.</p>
 <hr />
@@ -3418,7 +3446,7 @@ The probability amplitude to go from <span class="arithmatex">\(x_i\)</span> to 
 <div class="arithmatex">\[Q^+: \mathcal{Z} \to \mathbb{C}\]</div>
 <p>with complex kernel <span class="arithmatex">\(k: \mathcal{Z} \times \mathcal{Z} \to \mathbb{C}\)</span> (sesquilinear).</p>
 <p><strong>Path integral with complex action</strong>:</p>
-<div class="arithmatex">\[\mathcal{Z}(z_i, z_f) = \int \mathcal{D}[\tau] \, e^{iS_{\text{complex}}[\tau]/\hbar_{\text{eff}}}\]</div>
+<div class="arithmatex">\[\mathcal{Z}(z_i, z_f) = \int \mathcal{D}[\tau]  e^{iS_{\text{complex}}[\tau]/\hbar_{\text{eff}}}\]</div>
 <p>where <span class="arithmatex">\(S_{\text{complex}}[\tau] = \int [Q^+(z_t) + \frac{i}{2\hbar_{\text{eff}}}\|\dot{z}_t\|^2] dt\)</span>.</p>
 <p><strong>Probability</strong> (Born rule):</p>
 <div class="arithmatex">\[P(\tau) = \frac{|\mathcal{Z}_\tau|^2}{\sum_{\tau'} |\mathcal{Z}_{\tau'}|^2}\]</div>
@@ -3457,7 +3485,7 @@ The probability amplitude to go from <span class="arithmatex">\(x_i\)</span> to 
 <p><strong>Weight trajectories</strong>: <span class="arithmatex">\(w_k = \frac{e^{-S_k/\lambda}}{\sum_{j=1}^K e^{-S_j/\lambda}}\)</span></p>
 </li>
 <li>
-<p><strong>Update policy</strong>: <span class="arithmatex">\(\pi_{\text{new}}(u|s) = \sum_{k=1}^K w_k \, \delta(u - u_k)\)</span></p>
+<p><strong>Update policy</strong>: <span class="arithmatex">\(\pi_{\text{new}}(u|s) = \sum_{k=1}^K w_k  \delta(u - u_k)\)</span></p>
 </li>
 </ol>
 <p><strong>This is empirical path integration!</strong></p>
@@ -3491,7 +3519,7 @@ The probability amplitude to go from <span class="arithmatex">\(x_i\)</span> to 
 <hr />
 <h3 id="53-langevin-sampling-on-the-field">5.3 Langevin Sampling on the Field<a class="headerlink" href="#53-langevin-sampling-on-the-field" title="Permanent link">&para;</a></h3>
 <p><strong>For continuous action spaces</strong>, sample actions via Langevin dynamics:</p>
-<div class="arithmatex">\[\theta_{k+1} = \theta_k + \epsilon \nabla_\theta Q^+(s, \theta_k) + \sqrt{2\epsilon\lambda} \, \xi_k\]</div>
+<div class="arithmatex">\[\theta_{k+1} = \theta_k + \epsilon \nabla_\theta Q^+(s, \theta_k) + \sqrt{2\epsilon\lambda}  \xi_k\]</div>
 <p>where <span class="arithmatex">\(\xi_k \sim \mathcal{N}(0, I)\)</span>.</p>
 <p><strong>This is gradient flow on the reinforcement field!</strong></p>
 <p><strong>Path integral view</strong>: </p>
@@ -3511,7 +3539,7 @@ The probability amplitude to go from <span class="arithmatex">\(x_i\)</span> to 
 <li>Measurement collapses the path integral to concept-compatible paths</li>
 </ul>
 <p><strong>Formally</strong>, after measuring <span class="arithmatex">\(c\)</span>:</p>
-<div class="arithmatex">\[\mathcal{Z}_c(z_i, z_f) = \int_{\tau \in \mathcal{H}_c} \mathcal{D}[\tau] \, e^{-S[\tau]/\lambda}\]</div>
+<div class="arithmatex">\[\mathcal{Z}_c(z_i, z_f) = \int_{\tau \in \mathcal{H}_c} \mathcal{D}[\tau]  e^{-S[\tau]/\lambda}\]</div>
 <p>This is a <strong>conditional path integral</strong> over concept-consistent trajectories.</p>
 <hr />
 <h3 id="62-hierarchical-composition-via-path-integrals">6.2 Hierarchical Composition via Path Integrals<a class="headerlink" href="#62-hierarchical-composition-via-path-integrals" title="Permanent link">&para;</a></h3>
@@ -3582,7 +3610,7 @@ The probability amplitude to go from <span class="arithmatex">\(x_i\)</span> to 
 </span></code></pre></div>
 <p><strong>Complex kernel</strong>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">complex_kernel</span><span class="p">(</span><span class="n">z1</span><span class="p">,</span> <span class="n">z2</span><span class="p">,</span> <span class="n">length_scale</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">phase_scale</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Complex-valued RBF kernel with phase.&quot;&quot;&quot;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="sd">"""Complex-valued RBF kernel with phase."""</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">dist</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">z1</span> <span class="o">-</span> <span class="n">z2</span><span class="p">)</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">magnitude</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">dist</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">length_scale</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">phase</span> <span class="o">=</span> <span class="n">phase_scale</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">z1</span> <span class="o">-</span> <span class="n">z2</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">z1</span><span class="p">))</span>  <span class="c1"># Example phase</span>
@@ -3592,7 +3620,7 @@ The probability amplitude to go from <span class="arithmatex">\(x_i\)</span> to 
 <h3 id="82-path-integral-sampling">8.2 Path Integral Sampling<a class="headerlink" href="#82-path-integral-sampling" title="Permanent link">&para;</a></h3>
 <p><strong>Sample action via path integral</strong>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">sample_action_path_integral</span><span class="p">(</span><span class="n">particles</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">lambda_temp</span><span class="p">,</span> <span class="n">n_samples</span><span class="o">=</span><span class="mi">100</span><span class="p">):</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Sample action using path integral over trajectories.&quot;&quot;&quot;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="sd">"""Sample action using path integral over trajectories."""</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">theta_samples</span> <span class="o">=</span> <span class="p">[]</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">weights</span> <span class="o">=</span> <span class="p">[]</span>
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
@@ -3618,7 +3646,7 @@ The probability amplitude to go from <span class="arithmatex">\(x_i\)</span> to 
 </span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>    <span class="k">return</span> <span class="n">theta_samples</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
 </span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>
 </span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="k">def</span><span class="w"> </span><span class="nf">compute_action</span><span class="p">(</span><span class="n">particles</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">theta</span><span class="p">,</span> <span class="n">lambda_temp</span><span class="p">):</span>
-</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute action for single-step decision.&quot;&quot;&quot;</span>
+</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="w">    </span><span class="sd">"""Compute action for single-step decision."""</span>
 </span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>    <span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">theta</span><span class="p">)</span>
 </span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>
 </span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>    <span class="c1"># Energy term (from particles)</span>
@@ -3636,7 +3664,7 @@ The probability amplitude to go from <span class="arithmatex">\(x_i\)</span> to 
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">plot_interference</span><span class="p">(</span><span class="n">particles</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">theta_min</span><span class="p">,</span> <span class="n">theta_max</span><span class="p">,</span> <span class="n">n_points</span><span class="o">=</span><span class="mi">200</span><span class="p">):</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Plot real and imaginary parts of complex Q+.&quot;&quot;&quot;</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="sd">"""Plot real and imaginary parts of complex Q+."""</span>
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">theta_range</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">theta_min</span><span class="p">,</span> <span class="n">theta_max</span><span class="p">,</span> <span class="n">n_points</span><span class="p">)</span>
 </span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">Q_real</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_points</span><span class="p">)</span>
 </span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">Q_imag</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_points</span><span class="p">)</span>
@@ -3650,22 +3678,22 @@ The probability amplitude to go from <span class="arithmatex">\(x_i\)</span> to 
 </span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
 </span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>
 </span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">theta_range</span><span class="p">,</span> <span class="n">Q_real</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Re(Q+)&#39;</span><span class="p">)</span>
-</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;θ&#39;</span><span class="p">)</span>
-</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Real part&#39;</span><span class="p">)</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">theta_range</span><span class="p">,</span> <span class="n">Q_real</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Re(Q+)'</span><span class="p">)</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'θ'</span><span class="p">)</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Real part'</span><span class="p">)</span>
 </span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
 </span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>
 </span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">theta_range</span><span class="p">,</span> <span class="n">Q_imag</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Im(Q+)&#39;</span><span class="p">)</span>
-</span><span id="__span-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;θ&#39;</span><span class="p">)</span>
-</span><span id="__span-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Imaginary part&#39;</span><span class="p">)</span>
+</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">theta_range</span><span class="p">,</span> <span class="n">Q_imag</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Im(Q+)'</span><span class="p">)</span>
+</span><span id="__span-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'θ'</span><span class="p">)</span>
+</span><span id="__span-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Imaginary part'</span><span class="p">)</span>
 </span><span id="__span-3-27"><a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
 </span><span id="__span-3-28"><a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>
 </span><span id="__span-3-29"><a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
 </span><span id="__span-3-30"><a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>    <span class="n">prob</span> <span class="o">=</span> <span class="n">Q_real</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">Q_imag</span><span class="o">**</span><span class="mi">2</span>  <span class="c1"># |ψ|^2</span>
-</span><span id="__span-3-31"><a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">theta_range</span><span class="p">,</span> <span class="n">prob</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;|Q+|^2 (probability)&#39;</span><span class="p">)</span>
-</span><span id="__span-3-32"><a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;θ&#39;</span><span class="p">)</span>
-</span><span id="__span-3-33"><a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Probability density&#39;</span><span class="p">)</span>
+</span><span id="__span-3-31"><a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">theta_range</span><span class="p">,</span> <span class="n">prob</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'|Q+|^2 (probability)'</span><span class="p">)</span>
+</span><span id="__span-3-32"><a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'θ'</span><span class="p">)</span>
+</span><span id="__span-3-33"><a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Probability density'</span><span class="p">)</span>
 </span><span id="__span-3-34"><a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
 </span><span id="__span-3-35"><a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a>
 </span><span id="__span-3-36"><a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
@@ -3676,7 +3704,7 @@ The probability amplitude to go from <span class="arithmatex">\(x_i\)</span> to 
 <p><strong>Quantum mechanical foundation</strong>:</p>
 <ul>
 <li>GRL's Boltzmann policy is the imaginary-time path integral solution</li>
-<li>Not an analogy—a mathematical equivalence</li>
+<li>Not an analogy but a mathematical equivalence</li>
 <li>Connects RL to 70+ years of QM path integral techniques</li>
 </ul>
 <p><strong>Complex-valued extension</strong>:</p>
@@ -3805,10 +3833,10 @@ The probability amplitude to go from <span class="arithmatex">\(x_i\)</span> to 
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

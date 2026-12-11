@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1473,6 +1473,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -1572,10 +1600,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -1593,8 +1621,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2604,76 +2632,76 @@
 <hr />
 <h2 id="1-the-puzzle">1. The Puzzle<a class="headerlink" href="#1-the-puzzle" title="Permanent link">&para;</a></h2>
 <p>In <a href="../01_PG/">Chapter 01</a>, the policy gradient is written with an explicit gradient operator inside the expectation:</p>
-<div class="arithmatex">\[\nabla_\theta J(\theta) = \mathbb{E}_{s_t, a_t \sim \pi_\theta} \left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t) \; \hat{A}_t \right]\]</div>
-<p>The gradient <span class="arithmatex">\(\nabla_\theta\)</span> is right there — loud and visible.</p>
+<div class="arithmatex">\[\nabla_\theta J(\theta) = \mathbb{E}_{s_t, a_t \sim \pi_\theta} \left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t)   \hat{A}_t \right]\]</div>
+<p>The gradient <span class="arithmatex">\(\nabla_\theta\)</span> is right there, loud and visible.</p>
 <p>But in <a href="../03_PPO/">Chapter 03</a>, PPO writes down an <strong>objective function</strong> with no gradient in sight:</p>
-<div class="arithmatex">\[L(\theta) = \mathbb{E}_t \left[ r_t(\theta) \, \hat{A}_t \right], \quad r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)}\]</div>
+<div class="arithmatex">\[L(\theta) = \mathbb{E}_t \left[ r_t(\theta)  \hat{A}_t \right], \quad r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)}\]</div>
 <p>Where did the gradient go? If we're doing gradient ascent, there must be a <span class="arithmatex">\(\nabla_\theta\)</span> somewhere. Is the ratio form hiding something?</p>
-<p><strong>Yes — and this chapter shows exactly what it's hiding and why.</strong></p>
+<p><strong>Yes, and this chapter shows exactly what it's hiding and why.</strong></p>
 <hr />
 <h2 id="2-two-equivalent-views-of-policy-gradient">2. Two Equivalent Views of Policy Gradient<a class="headerlink" href="#2-two-equivalent-views-of-policy-gradient" title="Permanent link">&para;</a></h2>
 <p>The key insight is that there are two mathematically equivalent ways to describe the same algorithm.</p>
 <h3 id="view-a-gradient-first-textbook-reinforce">View A: Gradient-first (textbook REINFORCE)<a class="headerlink" href="#view-a-gradient-first-textbook-reinforce" title="Permanent link">&para;</a></h3>
 <p>Write the gradient formula directly:</p>
-<div class="arithmatex">\[\nabla_\theta J(\theta) = \mathbb{E}\left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t) \; \hat{A}_t \right]\]</div>
+<div class="arithmatex">\[\nabla_\theta J(\theta) = \mathbb{E}\left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t)   \hat{A}_t \right]\]</div>
 <p>You never define a scalar loss function. You just have a gradient expression, and you follow it.</p>
 <p>This is common in theory papers and early RL (Williams, 1992; Sutton et al., 2000).</p>
 <h3 id="view-b-loss-first-modern-deep-learning-style">View B: Loss-first (modern deep learning style)<a class="headerlink" href="#view-b-loss-first-modern-deep-learning-style" title="Permanent link">&para;</a></h3>
 <p>Define a scalar objective first:</p>
-<div class="arithmatex">\[L(\theta) = \mathbb{E}\left[ \log \pi_\theta(a_t \mid s_t) \; \hat{A}_t \right]\]</div>
+<div class="arithmatex">\[L(\theta) = \mathbb{E}\left[ \log \pi_\theta(a_t \mid s_t)   \hat{A}_t \right]\]</div>
 <p>Then take its gradient:</p>
-<div class="arithmatex">\[\nabla_\theta L(\theta) = \mathbb{E}\left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t) \; \hat{A}_t \right]\]</div>
+<div class="arithmatex">\[\nabla_\theta L(\theta) = \mathbb{E}\left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t)   \hat{A}_t \right]\]</div>
 <p><strong>Same gradient. Different presentation.</strong> In View B, you hand the scalar loss <span class="arithmatex">\(L(\theta)\)</span> to an optimizer (Adam, SGD), and autograd computes <span class="arithmatex">\(\nabla_\theta L\)</span> for you. You never write the gradient formula explicitly.</p>
-<p>PPO and TRPO live entirely in <strong>View B</strong>. That's why the gradient seems to disappear — it's handled by the autodiff framework, not written in the math.</p>
+<p>PPO and TRPO live entirely in <strong>View B</strong>. That's why the gradient seems to disappear: it's handled by the autodiff framework, not written in the math.</p>
 <hr />
 <h2 id="3-why-the-ratio-appears-importance-sampling">3. Why the Ratio Appears: Importance Sampling<a class="headerlink" href="#3-why-the-ratio-appears-importance-sampling" title="Permanent link">&para;</a></h2>
 <p>Now comes the subtle step that introduces the ratio.</p>
 <p>In View B, the on-policy loss is:</p>
-<div class="arithmatex">\[L^{\text{on-policy}}(\theta) = \mathbb{E}_{a_t \sim \pi_\theta}\left[ \log \pi_\theta(a_t \mid s_t) \; \hat{A}_t \right]\]</div>
+<div class="arithmatex">\[L^{\text{on-policy}}(\theta) = \mathbb{E}_{a_t \sim \pi_\theta}\left[ \log \pi_\theta(a_t \mid s_t)   \hat{A}_t \right]\]</div>
 <p>But there's a problem: <strong>we collected data using the old policy</strong> <span class="arithmatex">\(\pi_{\theta_k}\)</span>, not the current policy <span class="arithmatex">\(\pi_\theta\)</span>. The expectation is over the wrong distribution.</p>
 <p><strong>Importance sampling</strong> fixes this mismatch. For any function <span class="arithmatex">\(f\)</span>:</p>
-<div class="arithmatex">\[\mathbb{E}_{a \sim \pi_\theta}[f(a)] = \mathbb{E}_{a \sim \pi_{\theta_k}}\left[ \frac{\pi_\theta(a \mid s)}{\pi_{\theta_k}(a \mid s)} \, f(a) \right]\]</div>
+<div class="arithmatex">\[\mathbb{E}_{a \sim \pi_\theta}[f(a)] = \mathbb{E}_{a \sim \pi_{\theta_k}}\left[ \frac{\pi_\theta(a \mid s)}{\pi_{\theta_k}(a \mid s)}  f(a) \right]\]</div>
 <p>The fraction <span class="arithmatex">\(\frac{\pi_\theta}{\pi_{\theta_k}}\)</span> reweights samples from the old distribution to be valid under the new distribution. This fraction is exactly the <strong>probability ratio</strong> <span class="arithmatex">\(r_t(\theta)\)</span>.</p>
 <p>Applying this to the policy objective gives the <strong>surrogate objective</strong>:</p>
-<div class="arithmatex">\[L(\theta) = \mathbb{E}_{a_t \sim \pi_{\theta_k}}\left[ \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)} \; \hat{A}_t \right] = \mathbb{E}_t\left[ r_t(\theta) \; \hat{A}_t \right]\]</div>
-<p>This is the objective that TRPO and PPO optimize. It looks gradient-free, but it isn't — the gradient is hiding inside <span class="arithmatex">\(r_t(\theta)\)</span>.</p>
+<div class="arithmatex">\[L(\theta) = \mathbb{E}_{a_t \sim \pi_{\theta_k}}\left[ \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)}   \hat{A}_t \right] = \mathbb{E}_t\left[ r_t(\theta)   \hat{A}_t \right]\]</div>
+<p>This is the objective that TRPO and PPO optimize. It looks gradient-free, but it isn't: the gradient is hiding inside <span class="arithmatex">\(r_t(\theta)\)</span>.</p>
 <hr />
 <h2 id="4-where-the-gradient-is-hiding-the-derivation">4. Where the Gradient Is Hiding: The Derivation<a class="headerlink" href="#4-where-the-gradient-is-hiding-the-derivation" title="Permanent link">&para;</a></h2>
 <p>Let's take <span class="arithmatex">\(\nabla_\theta\)</span> of the surrogate objective step by step.</p>
 <h3 id="step-1-move-the-gradient-inside-the-expectation">Step 1: Move the gradient inside the expectation<a class="headerlink" href="#step-1-move-the-gradient-inside-the-expectation" title="Permanent link">&para;</a></h3>
-<p>Since the expectation is over data from <span class="arithmatex">\(\pi_{\theta_k}\)</span> (which is <strong>fixed</strong> — it doesn't depend on <span class="arithmatex">\(\theta\)</span>), we can move the gradient inside:</p>
-<div class="arithmatex">\[\nabla_\theta L(\theta) = \nabla_\theta \, \mathbb{E}_t\left[ r_t(\theta) \, \hat{A}_t \right] = \mathbb{E}_t\left[ \nabla_\theta \, r_t(\theta) \; \hat{A}_t \right]\]</div>
+<p>Since the expectation is over data from <span class="arithmatex">\(\pi_{\theta_k}\)</span> (which is <strong>fixed</strong> and doesn't depend on <span class="arithmatex">\(\theta\)</span>), we can move the gradient inside:</p>
+<div class="arithmatex">\[\nabla_\theta L(\theta) = \nabla_\theta  \mathbb{E}_t\left[ r_t(\theta)  \hat{A}_t \right] = \mathbb{E}_t\left[ \nabla_\theta  r_t(\theta)   \hat{A}_t \right]\]</div>
 <p>Note: this step would <strong>not</strong> be valid if the expectation were over <span class="arithmatex">\(\pi_\theta\)</span> (because then the distribution itself depends on <span class="arithmatex">\(\theta\)</span>). The importance sampling rewrite is what makes this legal.</p>
 <h3 id="step-2-differentiate-the-ratio">Step 2: Differentiate the ratio<a class="headerlink" href="#step-2-differentiate-the-ratio" title="Permanent link">&para;</a></h3>
-<p>Now we need <span class="arithmatex">\(\nabla_\theta \, r_t(\theta)\)</span>. Recall:</p>
+<p>Now we need <span class="arithmatex">\(\nabla_\theta  r_t(\theta)\)</span>. Recall:</p>
 <div class="arithmatex">\[r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)}\]</div>
 <p>The denominator <span class="arithmatex">\(\pi_{\theta_k}(a_t \mid s_t)\)</span> is a <strong>constant</strong> (it was computed using the old parameters <span class="arithmatex">\(\theta_k\)</span>, which are frozen). So:</p>
-<div class="arithmatex">\[\nabla_\theta \, r_t(\theta) = \frac{\nabla_\theta \, \pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)}\]</div>
+<div class="arithmatex">\[\nabla_\theta  r_t(\theta) = \frac{\nabla_\theta  \pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)}\]</div>
 <h3 id="step-3-apply-the-log-derivative-trick">Step 3: Apply the log-derivative trick<a class="headerlink" href="#step-3-apply-the-log-derivative-trick" title="Permanent link">&para;</a></h3>
-<p>The standard identity <span class="arithmatex">\(\nabla_\theta \, \pi_\theta = \pi_\theta \, \nabla_\theta \log \pi_\theta\)</span> (the same "log trick" used to derive the original policy gradient) gives:</p>
-<div class="arithmatex">\[\nabla_\theta \, \pi_\theta(a_t \mid s_t) = \pi_\theta(a_t \mid s_t) \; \nabla_\theta \log \pi_\theta(a_t \mid s_t)\]</div>
+<p>The standard identity <span class="arithmatex">\(\nabla_\theta  \pi_\theta = \pi_\theta  \nabla_\theta \log \pi_\theta\)</span> (the same "log trick" used to derive the original policy gradient) gives:</p>
+<div class="arithmatex">\[\nabla_\theta  \pi_\theta(a_t \mid s_t) = \pi_\theta(a_t \mid s_t)   \nabla_\theta \log \pi_\theta(a_t \mid s_t)\]</div>
 <p>Substituting:</p>
-<div class="arithmatex">\[\nabla_\theta \, r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)} \; \nabla_\theta \log \pi_\theta(a_t \mid s_t) = r_t(\theta) \; \nabla_\theta \log \pi_\theta(a_t \mid s_t)\]</div>
+<div class="arithmatex">\[\nabla_\theta  r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)}   \nabla_\theta \log \pi_\theta(a_t \mid s_t) = r_t(\theta)   \nabla_\theta \log \pi_\theta(a_t \mid s_t)\]</div>
 <h3 id="step-4-assemble-the-full-gradient">Step 4: Assemble the full gradient<a class="headerlink" href="#step-4-assemble-the-full-gradient" title="Permanent link">&para;</a></h3>
 <p>Plugging back into the expectation:</p>
-<div class="arithmatex">\[\boxed{\nabla_\theta L(\theta) = \mathbb{E}_t\left[ r_t(\theta) \; \nabla_\theta \log \pi_\theta(a_t \mid s_t) \; \hat{A}_t \right]}\]</div>
+<div class="arithmatex">\[\boxed{\nabla_\theta L(\theta) = \mathbb{E}_t\left[ r_t(\theta)   \nabla_\theta \log \pi_\theta(a_t \mid s_t)   \hat{A}_t \right]}\]</div>
 <p><strong>There it is.</strong> The score function <span class="arithmatex">\(\nabla_\theta \log \pi_\theta\)</span> was hiding inside the ratio all along.</p>
 <h3 id="step-5-verify-consistency-with-vanilla-policy-gradient">Step 5: Verify consistency with vanilla policy gradient<a class="headerlink" href="#step-5-verify-consistency-with-vanilla-policy-gradient" title="Permanent link">&para;</a></h3>
 <p>At <span class="arithmatex">\(\theta = \theta_k\)</span> (the beginning of each PPO iteration), the ratio equals 1:</p>
 <div class="arithmatex">\[r_t(\theta_k) = \frac{\pi_{\theta_k}(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)} = 1\]</div>
 <p>So the gradient reduces to:</p>
-<div class="arithmatex">\[\nabla_\theta L(\theta)\Big|_{\theta = \theta_k} = \mathbb{E}_t\left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t) \; \hat{A}_t \right]\]</div>
-<p>This is <strong>exactly the vanilla policy gradient</strong>. The surrogate objective and the true objective have the same gradient at the current policy — they are first-order equivalent.</p>
+<div class="arithmatex">\[\nabla_\theta L(\theta)\Big|_{\theta = \theta_k} = \mathbb{E}_t\left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t)   \hat{A}_t \right]\]</div>
+<p>This is <strong>exactly the vanilla policy gradient</strong>. The surrogate objective and the true objective have the same gradient at the current policy, which makes them first-order equivalent.</p>
 <p>As <span class="arithmatex">\(\theta\)</span> moves away from <span class="arithmatex">\(\theta_k\)</span>, the ratio <span class="arithmatex">\(r_t(\theta)\)</span> deviates from 1 and <strong>reweights</strong> the gradient: actions that became more likely under the new policy get amplified, and actions that became less likely get dampened. This is the importance sampling correction at work.</p>
 <hr />
 <h2 id="5-what-clipping-does-to-the-gradient">5. What Clipping Does to the Gradient<a class="headerlink" href="#5-what-clipping-does-to-the-gradient" title="Permanent link">&para;</a></h2>
 <p>In PPO-Clip, the objective is:</p>
-<div class="arithmatex">\[L^{\text{CLIP}}(\theta) = \mathbb{E}_t\left[ \min\Big( r_t(\theta) \, \hat{A}_t, \;\; \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon) \, \hat{A}_t \Big) \right]\]</div>
+<div class="arithmatex">\[L^{\text{CLIP}}(\theta) = \mathbb{E}_t\left[ \min\Big( r_t(\theta)  \hat{A}_t,    \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)  \hat{A}_t \Big) \right]\]</div>
 <p>What happens to the gradient?</p>
 <p><strong>Inside the trust region</strong> (<span class="arithmatex">\(1-\epsilon \leq r_t \leq 1+\epsilon\)</span>): the clip is inactive, so the gradient is exactly as derived above:</p>
-<div class="arithmatex">\[\nabla_\theta L^{\text{CLIP}} = \mathbb{E}_t\left[ r_t(\theta) \; \nabla_\theta \log \pi_\theta(a_t \mid s_t) \; \hat{A}_t \right]\]</div>
+<div class="arithmatex">\[\nabla_\theta L^{\text{CLIP}} = \mathbb{E}_t\left[ r_t(\theta)   \nabla_\theta \log \pi_\theta(a_t \mid s_t)   \hat{A}_t \right]\]</div>
 <p><strong>Outside the trust region</strong> (<span class="arithmatex">\(r_t &gt; 1+\epsilon\)</span> or <span class="arithmatex">\(r_t &lt; 1-\epsilon\)</span>): the clipped term becomes a constant times <span class="arithmatex">\(\hat{A}_t\)</span>, so its gradient with respect to <span class="arithmatex">\(\theta\)</span> is <strong>zero</strong>. The <span class="arithmatex">\(\min\)</span> selects this zero-gradient term, effectively <strong>killing the gradient</strong> for that sample.</p>
-<p>This is how clipping enforces the trust region: it doesn't add a penalty — it simply <strong>turns off the learning signal</strong> for actions where the policy has already changed too much. The optimizer receives zero gradient and stops moving in that direction.</p>
+<p>This is how clipping enforces the trust region: it doesn't add a penalty but simply <strong>turns off the learning signal</strong> for actions where the policy has already changed too much. The optimizer receives zero gradient and stops moving in that direction.</p>
 <hr />
 <h2 id="6-the-gradient-flow-in-practice">6. The Gradient Flow in Practice<a class="headerlink" href="#6-the-gradient-flow-in-practice" title="Permanent link">&para;</a></h2>
 <p>In a modern deep learning framework (PyTorch, JAX), the entire process is:</p>
@@ -2682,16 +2710,16 @@
 <li><strong>Backward pass</strong>: autograd computes <span class="arithmatex">\(\nabla_\theta L^{\text{CLIP}}\)</span> automatically via the chain rule through <span class="arithmatex">\(r_t(\theta)\)</span>, through <span class="arithmatex">\(\pi_\theta(a_t \mid s_t)\)</span>, through the neural network</li>
 <li><strong>Optimizer step</strong>: Adam updates <span class="arithmatex">\(\theta\)</span></li>
 </ol>
-<p>The programmer never writes <span class="arithmatex">\(\nabla_\theta \log \pi_\theta\)</span> explicitly. It emerges from autodiff applied to the ratio. This is why PPO code looks like a standard supervised learning loop — define a loss, call <code>loss.backward()</code>, call <code>optimizer.step()</code>.</p>
+<p>The programmer never writes <span class="arithmatex">\(\nabla_\theta \log \pi_\theta\)</span> explicitly. It emerges from autodiff applied to the ratio. This is why PPO code looks like a standard supervised learning loop: define a loss, call <code>loss.backward()</code>, call <code>optimizer.step()</code>.</p>
 <hr />
 <h2 id="7-summary">7. Summary<a class="headerlink" href="#7-summary" title="Permanent link">&para;</a></h2>
 <h3 id="the-answer-to-the-puzzle">The answer to the puzzle<a class="headerlink" href="#the-answer-to-the-puzzle" title="Permanent link">&para;</a></h3>
-<p>The policy gradient <span class="arithmatex">\(\nabla_\theta \log \pi_\theta(a_t \mid s_t)\)</span> is not missing from PPO — it is <strong>inside the ratio</strong> <span class="arithmatex">\(r_t(\theta)\)</span>, extracted automatically by the chain rule when you differentiate:</p>
-<div class="arithmatex">\[\nabla_\theta \, r_t(\theta) = r_t(\theta) \; \nabla_\theta \log \pi_\theta(a_t \mid s_t)\]</div>
+<p>The policy gradient <span class="arithmatex">\(\nabla_\theta \log \pi_\theta(a_t \mid s_t)\)</span> is not missing from PPO. It is <strong>inside the ratio</strong> <span class="arithmatex">\(r_t(\theta)\)</span>, extracted automatically by the chain rule when you differentiate:</p>
+<div class="arithmatex">\[\nabla_\theta  r_t(\theta) = r_t(\theta)   \nabla_\theta \log \pi_\theta(a_t \mid s_t)\]</div>
 <h3 id="why-ppo-is-written-as-a-loss-not-a-gradient">Why PPO is written as a loss, not a gradient<a class="headerlink" href="#why-ppo-is-written-as-a-loss-not-a-gradient" title="Permanent link">&para;</a></h3>
 <p>Modern deep learning works by defining scalar objectives and letting autograd handle differentiation. PPO embraces this paradigm: define <span class="arithmatex">\(L^{\text{CLIP}}(\theta)\)</span>, let the framework compute <span class="arithmatex">\(\nabla_\theta L^{\text{CLIP}}\)</span>, and update with Adam.</p>
 <blockquote>
-<p><strong>Policy gradient algorithms are not defined by their gradient formulas — they are defined by the objective whose gradient they follow.</strong></p>
+<p><strong>Policy gradient algorithms are not defined by their gradient formulas but by the objective whose gradient they follow.</strong></p>
 </blockquote>
 <h3 id="the-progression">The progression<a class="headerlink" href="#the-progression" title="Permanent link">&para;</a></h3>
 <table>
@@ -2706,13 +2734,13 @@
 <tbody>
 <tr>
 <td><strong>Vanilla PG</strong></td>
-<td><span class="arithmatex">\(\mathbb{E}[\log \pi_\theta \, \hat{A}_t]\)</span></td>
+<td><span class="arithmatex">\(\mathbb{E}[\log \pi_\theta  \hat{A}_t]\)</span></td>
 <td>Explicit <span class="arithmatex">\(\nabla_\theta \log \pi_\theta\)</span></td>
 <td>None</td>
 </tr>
 <tr>
 <td><strong>TRPO</strong></td>
-<td><span class="arithmatex">\(\mathbb{E}[r_t(\theta) \, \hat{A}_t]\)</span></td>
+<td><span class="arithmatex">\(\mathbb{E}[r_t(\theta)  \hat{A}_t]\)</span></td>
 <td>Hidden in <span class="arithmatex">\(r_t(\theta)\)</span></td>
 <td>KL constraint</td>
 </tr>
@@ -2802,10 +2830,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

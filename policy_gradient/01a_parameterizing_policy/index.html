@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1473,6 +1473,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -1572,10 +1600,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -1593,8 +1621,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2513,13 +2541,13 @@
 
 
 <h1 id="parameterizing-the-policy-from-gaussians-to-real-world-control">Parameterizing the Policy: From Gaussians to Real-World Control<a class="headerlink" href="#parameterizing-the-policy-from-gaussians-to-real-world-control" title="Permanent link">&para;</a></h1>
-<p><strong>How <span class="arithmatex">\(\pi_\theta(a \mid s)\)</span> is actually implemented — and why it matters</strong></p>
+<p><strong>How <span class="arithmatex">\(\pi_\theta(a \mid s)\)</span> is actually implemented, and why it matters</strong></p>
 <blockquote>
 <p><em>Prerequisites: <a href="../01_PG/">Policy Gradient Fundamentals</a></em></p>
 </blockquote>
 <hr />
 <h2 id="1-what-does-parameterizing-a-policy-mean">1. What Does "Parameterizing a Policy" Mean?<a class="headerlink" href="#1-what-does-parameterizing-a-policy-mean" title="Permanent link">&para;</a></h2>
-<p>Every policy gradient method — REINFORCE, TRPO, PPO — optimizes a parameterized policy <span class="arithmatex">\(\pi_\theta(a \mid s)\)</span>. But the theory is silent on <em>what form</em> this distribution takes. That choice is left to the practitioner, and it determines whether the algorithm stays on a whiteboard or controls a real robot.</p>
+<p>Every policy gradient method, whether REINFORCE, TRPO or PPO, optimizes a parameterized policy <span class="arithmatex">\(\pi_\theta(a \mid s)\)</span>. But the theory is silent on <em>what form</em> this distribution takes. That choice is left to the practitioner, and it determines whether the algorithm stays on a whiteboard or controls a real robot.</p>
 <p>Parameterizing a policy means answering three questions:</p>
 <ol>
 <li><strong>Action space</strong>: Is <span class="arithmatex">\(a\)</span> discrete, continuous, or hybrid?</li>
@@ -2534,7 +2562,7 @@
 <div class="arithmatex">\[\pi_\theta(a = i \mid s) = \frac{\exp(f_\theta(s)_i)}{\sum_{j=1}^K \exp(f_\theta(s)_j)}\]</div>
 <p><strong>Log-probability</strong> (needed for policy gradient):</p>
 <div class="arithmatex">\[\log \pi_\theta(a = i \mid s) = f_\theta(s)_i - \log \sum_{j=1}^K \exp(f_\theta(s)_j)\]</div>
-<p><strong>Concrete example — lane selection in highway driving:</strong></p>
+<p><strong>Concrete example: lane selection in highway driving</strong></p>
 <table>
 <thead>
 <tr>
@@ -2564,11 +2592,11 @@
 <li>High-level decision layers in autonomous driving (lane change, intersection behavior)</li>
 <li>Discrete planning and scheduling</li>
 </ul>
-<p>Discrete policies remain important even in "continuous" domains — many real systems have a discrete strategic layer on top of continuous low-level control.</p>
+<p>Discrete policies remain important even in "continuous" domains, because many real systems have a discrete strategic layer on top of continuous low-level control.</p>
 <hr />
 <h2 id="3-diagonal-gaussian-policy-continuous-control-basics">3. Diagonal Gaussian Policy: Continuous Control Basics<a class="headerlink" href="#3-diagonal-gaussian-policy-continuous-control-basics" title="Permanent link">&para;</a></h2>
 <p>For continuous actions <span class="arithmatex">\(a \in \mathbb{R}^d\)</span>, the most common choice is a <strong>diagonal Gaussian</strong>:</p>
-<div class="arithmatex">\[\pi_\theta(a \mid s) = \mathcal{N}\big(a \;\big|\; \mu_\theta(s), \; \text{diag}(\sigma_\theta^2(s))\big)\]</div>
+<div class="arithmatex">\[\pi_\theta(a \mid s) = \mathcal{N}\big(a  \big|  \mu_\theta(s),   \text{diag}(\sigma_\theta^2(s))\big)\]</div>
 <p>where:</p>
 <ul>
 <li><span class="arithmatex">\(\mu_\theta(s) \in \mathbb{R}^d\)</span>: mean, output of a neural network</li>
@@ -2578,13 +2606,13 @@
 <div class="arithmatex">\[a = \mu_\theta(s) + \sigma_\theta(s) \odot \epsilon, \quad \epsilon \sim \mathcal{N}(0, I)\]</div>
 <p><strong>Log-probability</strong> (closed-form):</p>
 <div class="arithmatex">\[\log \pi_\theta(a \mid s) = -\frac{1}{2} \sum_{i=1}^d \left[ \frac{(a_i - \mu_i)^2}{\sigma_i^2} + 2 \log \sigma_i + \log 2\pi \right]\]</div>
-<p><strong>KL divergence</strong> between two diagonal Gaussians (closed-form — important for TRPO):</p>
+<p><strong>KL divergence</strong> between two diagonal Gaussians (closed-form, which matters for TRPO):</p>
 <div class="arithmatex">\[D_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_\theta) = \frac{1}{2} \sum_{i=1}^d \left[ \frac{\sigma_{k,i}^2}{\sigma_i^2} + \frac{(\mu_i - \mu_{k,i})^2}{\sigma_i^2} - 1 + 2\log\frac{\sigma_i}{\sigma_{k,i}} \right]\]</div>
-<p><strong>Concrete example — 7-DOF robotic arm (Franka Panda):</strong></p>
+<p><strong>Concrete example: 7-DOF robotic arm (Franka Panda)</strong></p>
 <p>The action is a vector of 7 joint torques: <span class="arithmatex">\(a = (\tau_1, \tau_2, \ldots, \tau_7) \in \mathbb{R}^7\)</span>. The state includes joint angles, joint velocities, and end-effector pose. The network outputs 7 means and 7 log-standard-deviations.</p>
 <p><strong>Strengths:</strong></p>
 <ul>
-<li>Closed-form log-prob, KL, and entropy — fast and numerically stable</li>
+<li>Closed-form log-prob, KL, and entropy: fast and numerically stable</li>
 <li>Well-understood gradient behavior</li>
 <li>Default choice in MuJoCo benchmarks, locomotion (quadrupeds, bipeds), and manipulation</li>
 </ul>
@@ -2603,7 +2631,7 @@
 <p><strong>Log-probability</strong> requires a change-of-variables correction:</p>
 <div class="arithmatex">\[\log \pi_\theta(a \mid s) = \log \mathcal{N}(u \mid \mu, \sigma^2) - \sum_{i=1}^d \log(1 - a_i^2)\]</div>
 <p>The second term accounts for the Jacobian of the <span class="arithmatex">\(\tanh\)</span> transformation. Omitting it is a common implementation bug that causes silent training instability.</p>
-<p><strong>Concrete example — differential-drive mobile robot:</strong></p>
+<p><strong>Concrete example: differential-drive mobile robot</strong></p>
 <ul>
 <li>Action: <span class="arithmatex">\((v, \omega) \in [-1, 1]^2\)</span> (linear velocity, angular velocity)</li>
 <li>Rescaled to physical limits: <span class="arithmatex">\(v \in [-0.5, 0.5]\)</span> m/s, <span class="arithmatex">\(\omega \in [-1.0, 1.0]\)</span> rad/s</li>
@@ -2612,8 +2640,8 @@
 <p>This is the standard parameterization for <strong>production robotics</strong> and <strong>sim-to-real transfer</strong>.</p>
 <hr />
 <h2 id="5-factorized-policies-hybrid-and-structured-action-spaces">5. Factorized Policies: Hybrid and Structured Action Spaces<a class="headerlink" href="#5-factorized-policies-hybrid-and-structured-action-spaces" title="Permanent link">&para;</a></h2>
-<p>Real-world systems often have <strong>mixed</strong> action spaces — some dimensions continuous, some discrete.</p>
-<p><strong>Concrete example — autonomous vehicle:</strong></p>
+<p>Real-world systems often have <strong>mixed</strong> action spaces, with some dimensions continuous and others discrete.</p>
+<p><strong>Concrete example: autonomous vehicle</strong></p>
 <table>
 <thead>
 <tr>
@@ -2648,26 +2676,26 @@
 <li>Gradients flow independently through each head</li>
 <li>The probability ratio <span class="arithmatex">\(r_t(\theta)\)</span> decomposes cleanly in log-space</li>
 </ul>
-<p><strong>Implementation</strong>: a single neural network backbone with multiple output heads — one per action component. Each head has its own distribution type.</p>
+<p><strong>Implementation</strong>: a single neural network backbone with multiple output heads, one per action component. Each head has its own distribution type.</p>
 <p>This factorized design is standard in <strong>production autonomy stacks</strong> and <strong>multi-actuator robotics</strong>.</p>
 <hr />
 <h2 id="6-mixture-of-gaussians-multimodal-decisions">6. Mixture of Gaussians: Multimodal Decisions<a class="headerlink" href="#6-mixture-of-gaussians-multimodal-decisions" title="Permanent link">&para;</a></h2>
-<p>Many control problems are inherently <strong>multimodal</strong> — there are multiple qualitatively different good actions:</p>
+<p>Many control problems are inherently <strong>multimodal</strong>, meaning there are multiple qualitatively different good actions:</p>
 <ul>
 <li>Overtake the car ahead <strong>or</strong> slow down and follow</li>
 <li>Grasp the mug from the left <strong>or</strong> from the right</li>
 <li>Step over the obstacle <strong>or</strong> walk around it</li>
 </ul>
 <p>A single Gaussian cannot represent this. A <strong>mixture of Gaussians</strong> (MoG) can:</p>
-<div class="arithmatex">\[\pi_\theta(a \mid s) = \sum_{k=1}^K w_k(s) \; \mathcal{N}\big(a \;\big|\; \mu_k(s), \Sigma_k(s)\big)\]</div>
+<div class="arithmatex">\[\pi_\theta(a \mid s) = \sum_{k=1}^K w_k(s)   \mathcal{N}\big(a  \big|  \mu_k(s), \Sigma_k(s)\big)\]</div>
 <p>where:</p>
 <ul>
 <li><span class="arithmatex">\(w_k(s) = \text{softmax}(h_\theta(s))_k\)</span>: state-dependent mixture weights</li>
 <li><span class="arithmatex">\(\mu_k(s), \Sigma_k(s)\)</span>: mean and covariance of the <span class="arithmatex">\(k\)</span>-th component</li>
 </ul>
 <p><strong>Log-probability</strong> (log-sum-exp):</p>
-<div class="arithmatex">\[\log \pi_\theta(a \mid s) = \log \sum_{k=1}^K w_k(s) \; \mathcal{N}(a \mid \mu_k(s), \Sigma_k(s))\]</div>
-<p><strong>Concrete example — manipulation with contact:</strong></p>
+<div class="arithmatex">\[\log \pi_\theta(a \mid s) = \log \sum_{k=1}^K w_k(s)   \mathcal{N}(a \mid \mu_k(s), \Sigma_k(s))\]</div>
+<p><strong>Concrete example: manipulation with contact</strong></p>
 <p>A robot hand reaching for an object on a cluttered table. With <span class="arithmatex">\(K = 3\)</span> mixture components:</p>
 <ul>
 <li>Component 1: approach from above (top grasp)</li>
@@ -2677,13 +2705,13 @@
 <p>Each component represents a distinct strategy. The mixture weights <span class="arithmatex">\(w_k(s)\)</span> learn which strategy is best given the current scene.</p>
 <p><strong>Challenges for PPO:</strong></p>
 <ul>
-<li>KL divergence between mixtures has <strong>no closed form</strong> — must be estimated</li>
+<li>KL divergence between mixtures has <strong>no closed form</strong> and must be estimated</li>
 <li>Gradient variance is higher (the mixture assignment adds stochasticity)</li>
 <li>PPO still works, but requires more careful tuning of the clip range and learning rate</li>
 </ul>
 <hr />
 <h2 id="7-normalizing-flow-policies-expressive-modern-control">7. Normalizing Flow Policies: Expressive Modern Control<a class="headerlink" href="#7-normalizing-flow-policies-expressive-modern-control" title="Permanent link">&para;</a></h2>
-<p>For the most demanding control tasks — dexterous manipulation, contact-rich locomotion, agile flight — even mixtures may not be expressive enough. <strong>Normalizing flows</strong> define arbitrarily complex distributions through a sequence of invertible transformations:</p>
+<p>For the most demanding control tasks, such as dexterous manipulation, contact-rich locomotion and agile flight, even mixtures may not be expressive enough. <strong>Normalizing flows</strong> define arbitrarily complex distributions through a sequence of invertible transformations:</p>
 <div class="arithmatex">\[z \sim \mathcal{N}(0, I), \quad a = f_\theta(z; s)\]</div>
 <p>where <span class="arithmatex">\(f_\theta\)</span> is an invertible, differentiable function (e.g., a sequence of affine coupling layers).</p>
 <p><strong>Log-probability</strong> via the change-of-variables formula:</p>
@@ -2700,10 +2728,10 @@
 <li>Contact-rich locomotion on uneven terrain</li>
 <li>Agile quadrotor flight</li>
 </ul>
-<p>PPO still applies — you compute <span class="arithmatex">\(\log \pi_\theta(a \mid s)\)</span>, form the ratio, clip, and optimize. The flow is just a more powerful function inside the same algorithmic shell.</p>
+<p>PPO still applies: you compute <span class="arithmatex">\(\log \pi_\theta(a \mid s)\)</span>, form the ratio, clip, and optimize. The flow is just a more powerful function inside the same algorithmic shell.</p>
 <hr />
 <h2 id="8-trajectory-level-policies-actions-as-plans">8. Trajectory-Level Policies: Actions as Plans<a class="headerlink" href="#8-trajectory-level-policies-actions-as-plans" title="Permanent link">&para;</a></h2>
-<p>In autonomous driving and long-horizon robotics, the "action" is not an instantaneous torque — it is an <strong>entire trajectory</strong> or motion plan.</p>
+<p>In autonomous driving and long-horizon robotics, the "action" is not an instantaneous torque but an <strong>entire trajectory</strong> or motion plan.</p>
 <div class="arithmatex">\[\pi_\theta(\tau \mid s)\]</div>
 <p>where <span class="arithmatex">\(\tau\)</span> might be:</p>
 <ul>
@@ -2711,23 +2739,23 @@
 <li>Coefficients of a spline or polynomial path</li>
 <li>Latent codes decoded into a motion plan</li>
 </ul>
-<p><strong>Concrete example — trajectory prediction in autonomous driving:</strong></p>
+<p><strong>Concrete example: trajectory prediction in autonomous driving</strong></p>
 <p>The policy outputs a distribution over 5-second future trajectories (50 waypoints at 10 Hz). Each waypoint is <span class="arithmatex">\((x, y)\)</span> in the vehicle frame. The distribution might be:</p>
 <ul>
 <li>A Gaussian over spline coefficients (compact, smooth)</li>
 <li>A mixture of trajectories (multimodal: turn left vs. go straight)</li>
-<li>A diffusion model (emerging approach — iteratively denoises a trajectory)</li>
+<li>A diffusion model (an emerging approach that iteratively denoises a trajectory)</li>
 </ul>
 <p>PPO operates at the <strong>trajectory level</strong>: the reward evaluates the full plan (safety, comfort, progress), and policy gradients push the distribution toward better plans.</p>
 <hr />
 <h2 id="9-the-unifying-requirement">9. The Unifying Requirement<a class="headerlink" href="#9-the-unifying-requirement" title="Permanent link">&para;</a></h2>
-<p>Across all these parameterizations — categorical, Gaussian, squashed, factorized, mixture, flow, trajectory — policy gradient methods need exactly <strong>three things</strong>:</p>
+<p>Across all these parameterizations (categorical, Gaussian, squashed, factorized, mixture, flow, trajectory), policy gradient methods need exactly <strong>three things</strong>:</p>
 <ol>
 <li><strong>Evaluable log-probability</strong>: <span class="arithmatex">\(\log \pi_\theta(a \mid s)\)</span> must be computable</li>
 <li><strong>Differentiable parameters</strong>: <span class="arithmatex">\(\nabla_\theta \log \pi_\theta(a \mid s)\)</span> must exist (for autograd)</li>
 <li><strong>Smooth KL behavior</strong>: small changes in <span class="arithmatex">\(\theta\)</span> should produce small changes in the policy distribution</li>
 </ol>
-<p>If these three conditions hold, PPO (and TRPO, REINFORCE, etc.) work unchanged. The algorithm doesn't care what's inside the policy — it only interacts with it through log-probabilities and their gradients.</p>
+<p>If these three conditions hold, PPO (and TRPO, REINFORCE, etc.) work unchanged. The algorithm doesn't care what's inside the policy. It only interacts with it through log-probabilities and their gradients.</p>
 <table>
 <thead>
 <tr>
@@ -2790,12 +2818,12 @@
 <li><strong>Multimodal policies</strong>: the KL divergence between mixtures is hard to estimate, making trust regions unreliable.</li>
 <li><strong>Sharp, brittle distributions</strong>: a near-deterministic policy (small <span class="arithmatex">\(\sigma\)</span>) makes the ratio <span class="arithmatex">\(r_t(\theta)\)</span> extremely sensitive to small parameter changes.</li>
 </ul>
-<p>These are not hypothetical — they are the practical reasons why PPO struggles on the hardest control tasks and why newer methods like GRPO exist. We return to this in <a href="../04_PPO_variants/">Chapter 04</a>.</p>
+<p>These are not hypothetical. They are the practical reasons why PPO struggles on the hardest control tasks and why newer methods like GRPO exist. We return to this in <a href="../04_PPO_variants/">Chapter 04</a>.</p>
 <hr />
 <h2 id="11-connection-to-parametric-actions-in-grl">11. Connection to Parametric Actions in GRL<a class="headerlink" href="#11-connection-to-parametric-actions-in-grl" title="Permanent link">&para;</a></h2>
 <p>The policy parameterization problem has a deep connection to GRL's concept of <strong>parametric actions</strong> (see <a href="../../GRL0/tutorials/01-core-concepts/">GRL Chapter 01: Core Concepts</a>).</p>
 <p>In standard policy gradient, we parameterize the <em>distribution over actions</em>: <span class="arithmatex">\(\pi_\theta(a \mid s)\)</span>.</p>
-<p>In GRL, we go further — we parameterize the <em>actions themselves</em> as operators:</p>
+<p>In GRL, we go further and parameterize the <em>actions themselves</em> as operators:</p>
 <div class="arithmatex">\[\theta_a \to \hat{O}(\theta_a)\]</div>
 <p>where <span class="arithmatex">\(\theta_a\)</span> is an action parameter vector and <span class="arithmatex">\(\hat{O}\)</span> is the operator it specifies (a force, a torque, a trajectory). The value function <span class="arithmatex">\(Q^+(s, \theta_a)\)</span> is defined over the joint augmented space, and the policy emerges from navigating this value landscape (see <a href="../../GRL0/tutorials/04-reinforcement-field/">GRL Chapter 04: Reinforcement Field</a>).</p>
 <p>This raises a natural question: <strong>can we combine the expressiveness of GRL's parametric action framework with the optimization machinery of policy gradient methods?</strong> We explore this connection in <a href="../05_actions_as_operators/">Chapter 05: Actions as Operators</a>.</p>
@@ -2877,10 +2905,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

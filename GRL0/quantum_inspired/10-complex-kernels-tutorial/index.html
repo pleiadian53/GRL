@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1473,6 +1473,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -1572,10 +1600,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -1593,8 +1621,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2779,7 +2807,7 @@
 <a href="../01a-wavefunction-interpretation/">Chapter 01a — Wavefunction Interpretation</a>,
 <a href="../07-learning-the-field-beyond-gp/">Chapter 07 — Learning the Field Beyond GP</a>.</p>
 <p><strong>Companion notebook:</strong> <em>planned</em> <code>notebooks/field_series/03_complex_fields.ipynb</code>.</p>
-<p><strong>Status:</strong> 🔬 Tutorial draft — theory is established in Chapter 03; this document
+<p><strong>Status:</strong> 🔬 Tutorial draft. Theory is established in Chapter 03; this document
 focuses on how to actually use complex kernels in practice.</p>
 <hr />
 <h2 id="0-what-this-tutorial-does">0. What This Tutorial Does<a class="headerlink" href="#0-what-this-tutorial-does" title="Permanent link">&para;</a></h2>
@@ -2796,13 +2824,13 @@ pitfalls, and when <em>not</em> to reach for a complex kernel.</p>
 <h2 id="1-the-minimum-viable-change">1. The Minimum Viable Change<a class="headerlink" href="#1-the-minimum-viable-change" title="Permanent link">&para;</a></h2>
 <p>The entire GRL machinery goes through with one substitution. The real-valued
 reinforcement field</p>
-<div class="arithmatex">\[Q^+(z) = \sum_i w_i\, k(z, z_i), \qquad w_i \in \mathbb{R},\ k(z, z_i) \in \mathbb{R}\]</div>
+<div class="arithmatex">\[Q^+(z) = \sum_i w_i k(z, z_i), \qquad w_i \in \mathbb{R},\ k(z, z_i) \in \mathbb{R}\]</div>
 <p>becomes the complex wavefunction</p>
-<div class="arithmatex">\[\Psi(z) = \sum_i c_i\, k_{\mathbb{C}}(z, z_i), \qquad c_i \in \mathbb{C},\ k_{\mathbb{C}}(z, z_i) \in \mathbb{C}\]</div>
+<div class="arithmatex">\[\Psi(z) = \sum_i c_i k_{\mathbb{C}}(z, z_i), \qquad c_i \in \mathbb{C},\ k_{\mathbb{C}}(z, z_i) \in \mathbb{C}\]</div>
 <p>with <span class="arithmatex">\(c_i = w_i e^{i \phi_i}\)</span> packing magnitude and phase. The field value at
 <span class="arithmatex">\(z\)</span> (analogue of <span class="arithmatex">\(Q^+\)</span>) is the <strong>Born rule</strong>:</p>
-<div class="arithmatex">\[V(z) \;=\; |\Psi(z)|^2 \;=\; \Psi^*(z)\,\Psi(z) \;\in\; \mathbb{R}_{\ge 0}\]</div>
-<p>Everything downstream — gradients, policy inference, memory update — generalizes
+<div class="arithmatex">\[V(z)  =  |\Psi(z)|^2  =  \Psi^*(z)\Psi(z)  \in  \mathbb{R}_{\ge 0}\]</div>
+<p>Everything downstream, including gradients, policy inference and memory update, generalizes
 straightforwardly, but with a few subtleties that are worth making explicit.</p>
 <h3 id="what-you-store-what-you-compute">What you store, what you compute<a class="headerlink" href="#what-you-store-what-you-compute" title="Permanent link">&para;</a></h3>
 <table>
@@ -2851,18 +2879,18 @@ magnitude. This is what enables interference.</p>
 <div class="arithmatex">\[k_{\mathbb{C}}(z, z_i) = e^{-(z - z_i)^2 / 2\ell^2} \cdot e^{i\phi_i}\]</div>
 <p>(Here we absorb each particle's phase into its own kernel evaluation for
 simplicity; equivalently one can set <span class="arithmatex">\(\phi_i\)</span> on the complex weight <span class="arithmatex">\(c_i\)</span>.)</p>
-<p><strong>Case A — Aligned phases (<span class="arithmatex">\(\phi_1 = \phi_2 = 0\)</span>).</strong> Reduces to real GRL.
+<p><strong>Case A: Aligned phases (<span class="arithmatex">\(\phi_1 = \phi_2 = 0\)</span>).</strong> Reduces to real GRL.
 <span class="arithmatex">\(\Psi(z) = e^{-(z+1)^2/2} + e^{-(z-1)^2/2}\)</span>, giving a smooth landscape with a
 single bump-like region between the particles. Constructive interference
 throughout.</p>
-<p><strong>Case B — Opposite phases (<span class="arithmatex">\(\phi_1 = 0\)</span>, <span class="arithmatex">\(\phi_2 = \pi\)</span>).</strong> Here
+<p><strong>Case B: Opposite phases (<span class="arithmatex">\(\phi_1 = 0\)</span>, <span class="arithmatex">\(\phi_2 = \pi\)</span>).</strong> Here
 <span class="arithmatex">\(c_2 = -1\)</span>. At the midpoint <span class="arithmatex">\(z = 0\)</span>, the two kernel contributions have equal
 magnitude and opposite sign, so <span class="arithmatex">\(\Psi(0) = 0\)</span> and hence <span class="arithmatex">\(V(0) = 0\)</span>. A <strong>node</strong>
-forms between them — the value landscape has a valley at the midpoint even
+forms between them: the value landscape has a valley at the midpoint even
 though both particles have positive magnitude.</p>
-<p><strong>Case C — Quadrature (<span class="arithmatex">\(\phi_1 = 0\)</span>, <span class="arithmatex">\(\phi_2 = \pi/2\)</span>).</strong> At the midpoint,
-<span class="arithmatex">\(\Psi(0) = k(0, z_1) + i\, k(0, z_2)\)</span>. The magnitudes add in quadrature:
-<span class="arithmatex">\(|\Psi(0)|^2 = k(0, z_1)^2 + k(0, z_2)^2\)</span> — <strong>no interference</strong> at the
+<p><strong>Case C: Quadrature (<span class="arithmatex">\(\phi_1 = 0\)</span>, <span class="arithmatex">\(\phi_2 = \pi/2\)</span>).</strong> At the midpoint,
+<span class="arithmatex">\(\Psi(0) = k(0, z_1) + i k(0, z_2)\)</span>. The magnitudes add in quadrature:
+<span class="arithmatex">\(|\Psi(0)|^2 = k(0, z_1)^2 + k(0, z_2)^2\)</span>, with <strong>no interference</strong> at the
 midpoint, just magnitude addition.</p>
 <p>The same two particles produce three qualitatively different value landscapes
 depending on phase. <strong>Phase is a knob that shapes the reinforcement landscape
@@ -2871,19 +2899,19 @@ without changing what events occurred.</strong></p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">complex_rbf</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">z_i</span><span class="p">,</span> <span class="n">ell</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Real Gaussian amplitude; phase carried by the particle weight.&quot;&quot;&quot;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="sd">"""Real Gaussian amplitude; phase carried by the particle weight."""</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">z</span> <span class="o">-</span> <span class="n">z_i</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">ell</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">psi</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">particles</span><span class="p">,</span> <span class="n">ell</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Complex wavefunction at z.&quot;&quot;&quot;</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="sd">"""Complex wavefunction at z."""</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">out</span> <span class="o">=</span> <span class="mf">0.0</span> <span class="o">+</span> <span class="mf">0.0</span><span class="n">j</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">particles</span><span class="p">:</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        <span class="n">c</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;w&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;phi&quot;</span><span class="p">])</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        <span class="n">out</span> <span class="o">+=</span> <span class="n">c</span> <span class="o">*</span> <span class="n">complex_rbf</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;z&quot;</span><span class="p">],</span> <span class="n">ell</span><span class="p">)</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        <span class="n">c</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s2">"w"</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s2">"phi"</span><span class="p">])</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        <span class="n">out</span> <span class="o">+=</span> <span class="n">c</span> <span class="o">*</span> <span class="n">complex_rbf</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="s2">"z"</span><span class="p">],</span> <span class="n">ell</span><span class="p">)</span>
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="k">return</span> <span class="n">out</span>
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
 </span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">def</span><span class="w"> </span><span class="nf">value</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">particles</span><span class="p">,</span> <span class="n">ell</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Born-rule value |Psi(z)|^2.&quot;&quot;&quot;</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="sd">"""Born-rule value |Psi(z)|^2."""</span>
 </span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="n">amp</span> <span class="o">=</span> <span class="n">psi</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">particles</span><span class="p">,</span> <span class="n">ell</span><span class="p">)</span>
 </span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="k">return</span> <span class="p">(</span><span class="n">amp</span><span class="o">.</span><span class="n">conjugate</span><span class="p">()</span> <span class="o">*</span> <span class="n">amp</span><span class="p">)</span><span class="o">.</span><span class="n">real</span>  <span class="c1"># == abs(amp)**2</span>
 </span></code></pre></div>
@@ -2894,34 +2922,34 @@ the interference structure.</p>
 <h2 id="3-gradients-in-the-complex-setting">3. Gradients in the Complex Setting<a class="headerlink" href="#3-gradients-in-the-complex-setting" title="Permanent link">&para;</a></h2>
 <p>The GRL policy ascends the value landscape:
 <span class="arithmatex">\(a \leftarrow a + \eta \nabla_a V(s, a)\)</span>. With <span class="arithmatex">\(V = |\Psi|^2\)</span>, the gradient is</p>
-<div class="arithmatex">\[\nabla_z V(z) \;=\; \nabla_z \big(\Psi^*(z)\,\Psi(z)\big) \;=\; 2 \, \mathrm{Re}\!\left\{ \Psi^*(z)\, \nabla_z \Psi(z) \right\}\]</div>
+<div class="arithmatex">\[\nabla_z V(z)  =  \nabla_z \big(\Psi^*(z)\Psi(z)\big)  =  2  \mathrm{Re}\left\{ \Psi^*(z) \nabla_z \Psi(z) \right\}\]</div>
 <p>This is standard Wirtinger calculus. The <strong>direction</strong> of steepest ascent is
 not just "up the kernel," it is modulated by the complex conjugate of the
-current amplitude — the gradient rotates as the phase rotates.</p>
+current amplitude, so the gradient rotates as the phase rotates.</p>
 <h3 id="explicit-form-for-a-complex-gaussian-kernel">Explicit form for a complex Gaussian kernel<a class="headerlink" href="#explicit-form-for-a-complex-gaussian-kernel" title="Permanent link">&para;</a></h3>
 <p>With <span class="arithmatex">\(k_{\mathbb{C}}(z, z_i) = k_{\mathrm{RBF}}(z, z_i) \cdot e^{i\phi_i(z)}\)</span>
 and the simplest case of constant per-particle phase <span class="arithmatex">\(\phi_i\)</span>:</p>
-<div class="arithmatex">\[\nabla_z \Psi(z) \;=\; \sum_i c_i\, \nabla_z k_{\mathrm{RBF}}(z, z_i) \, e^{i\phi_i} \;=\; -\sum_i c_i \, e^{i\phi_i} \frac{z - z_i}{\ell^2}\, k_{\mathrm{RBF}}(z, z_i)\]</div>
-<p>Plug into <span class="arithmatex">\(\nabla_z V = 2\,\mathrm{Re}\{\Psi^* \nabla_z \Psi\}\)</span> and you have a
+<div class="arithmatex">\[\nabla_z \Psi(z)  =  \sum_i c_i \nabla_z k_{\mathrm{RBF}}(z, z_i)  e^{i\phi_i}  =  -\sum_i c_i  e^{i\phi_i} \frac{z - z_i}{\ell^2} k_{\mathrm{RBF}}(z, z_i)\]</div>
+<p>Plug into <span class="arithmatex">\(\nabla_z V = 2\mathrm{Re}\{\Psi^* \nabla_z \Psi\}\)</span> and you have a
 closed-form policy gradient. <strong>This is the direct analogue of the real-valued
-<code>build_gradient</code> function in Notebook 2</strong> — same structure, one extra complex
+<code>build_gradient</code> function in Notebook 2</strong>: same structure, one extra complex
 multiplication per term.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">grad_value</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">particles</span><span class="p">,</span> <span class="n">ell</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="sd">"""</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="sd">    Gradient of V(z) = |Psi(z)|^2 with respect to z.</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="sd">    Returns a real-valued gradient vector.</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="sd">    """</span>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">amp</span> <span class="o">=</span> <span class="n">psi</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">particles</span><span class="p">,</span> <span class="n">ell</span><span class="p">)</span>           <span class="c1"># complex scalar</span>
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">grad_psi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">particles</span><span class="p">:</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        <span class="n">c</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;w&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;phi&quot;</span><span class="p">])</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        <span class="n">disp</span> <span class="o">=</span> <span class="n">z</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;z&quot;</span><span class="p">]</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        <span class="n">c</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s2">"w"</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s2">"phi"</span><span class="p">])</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        <span class="n">disp</span> <span class="o">=</span> <span class="n">z</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="s2">"z"</span><span class="p">]</span>
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        <span class="n">kern</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">disp</span><span class="p">,</span> <span class="n">disp</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">ell</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
 </span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>        <span class="n">grad_psi</span> <span class="o">+=</span> <span class="n">c</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="n">disp</span> <span class="o">/</span> <span class="n">ell</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">kern</span>
 </span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="k">return</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">conjugate</span><span class="p">(</span><span class="n">amp</span><span class="p">)</span> <span class="o">*</span> <span class="n">grad_psi</span><span class="p">)</span>
 </span></code></pre></div>
 <p>If you are working in PyTorch/JAX with complex dtypes, <code>autograd</code> handles all
-of this — you just need to call <code>.abs().pow(2)</code> on the field and let the
+of this: you just need to call <code>.abs().pow(2)</code> on the field and let the
 framework differentiate. In a reference NumPy implementation, the closed-form
 above is preferable because it's numerically stable and obvious to inspect.</p>
 <hr />
@@ -2930,7 +2958,7 @@ above is preferable because it's numerically stable and obvious to inspect.</p>
 Five concrete patterns, each with a one-line recipe and a caveat.</p>
 <h3 id="pattern-1-temporal-credit-assignment-via-rotating-phase">Pattern 1 — Temporal credit assignment via rotating phase<a class="headerlink" href="#pattern-1-temporal-credit-assignment-via-rotating-phase" title="Permanent link">&para;</a></h3>
 <p><strong>Recipe:</strong> At experience time <span class="arithmatex">\(t_i\)</span>, store particle with phase
-<span class="arithmatex">\(\phi_i = \omega\, t_i\)</span> for some angular frequency <span class="arithmatex">\(\omega\)</span>.</p>
+<span class="arithmatex">\(\phi_i = \omega t_i\)</span> for some angular frequency <span class="arithmatex">\(\omega\)</span>.</p>
 <p><strong>What you get:</strong> Experiences close in time interfere constructively; those
 separated by half a period cancel. The value landscape naturally emphasizes
 recent experience without an explicit exponential discount.</p>
@@ -2943,7 +2971,7 @@ experiences cancel spuriously. A useful heuristic: set
 horizon of interest.</p>
 <h3 id="pattern-2-multi-task-multi-context-separation-via-discrete-phase">Pattern 2 — Multi-task / multi-context separation via discrete phase<a class="headerlink" href="#pattern-2-multi-task-multi-context-separation-via-discrete-phase" title="Permanent link">&para;</a></h3>
 <p><strong>Recipe:</strong> For context <span class="arithmatex">\(c \in \{0, 1, \dots, C-1\}\)</span>, set
-<span class="arithmatex">\(\phi_i = 2\pi\, c_i / C\)</span>. Same-context particles align; different-context
+<span class="arithmatex">\(\phi_i = 2\pi c_i / C\)</span>. Same-context particles align; different-context
 particles separate around the phase circle.</p>
 <p><strong>What you get:</strong> Task-separated value landscapes in a single shared memory.
 Queries from context <span class="arithmatex">\(c\)</span> naturally read out values aligned with that context's
@@ -2957,7 +2985,7 @@ hard separation, use a phase-mask projection at query time (see §7).</p>
 <h3 id="pattern-3-directional-preference-via-position-dependent-phase">Pattern 3 — Directional preference via position-dependent phase<a class="headerlink" href="#pattern-3-directional-preference-via-position-dependent-phase" title="Permanent link">&para;</a></h3>
 <p><strong>Recipe:</strong> For navigation-style problems where the relevant structure is a
 direction in state-action space, define
-<span class="arithmatex">\(k_{\mathbb{C}}(z, z') = k_{\mathrm{RBF}}(z, z') \exp\!\bigl(i\, \mathbf{n} \cdot (z - z')\bigr)\)</span>
+<span class="arithmatex">\(k_{\mathbb{C}}(z, z') = k_{\mathrm{RBF}}(z, z') \exp\bigl(i \mathbf{n} \cdot (z - z')\bigr)\)</span>
 for a chosen direction vector <span class="arithmatex">\(\mathbf{n}\)</span>.</p>
 <p><strong>What you get:</strong> Particles "in front of" the agent (aligned with <span class="arithmatex">\(\mathbf{n}\)</span>)
 interfere constructively; particles "behind" interfere destructively. The
@@ -2972,11 +3000,11 @@ random-walk policy).</p>
 <p><strong>Recipe:</strong> Train a small network <span class="arithmatex">\(\phi_\psi: \mathcal{Z} \to [0, 2\pi)\)</span> that
 predicts phase from (possibly auxiliary) features. The forward model looks
 like
-<span class="arithmatex">\(k_{\mathbb{C}}(z, z') = k_{\mathrm{RBF}}(z, z') \exp\!\bigl(i[\phi_\psi(z) - \phi_\psi(z')]\bigr)\)</span>.</p>
+<span class="arithmatex">\(k_{\mathbb{C}}(z, z') = k_{\mathrm{RBF}}(z, z') \exp\bigl(i[\phi_\psi(z) - \phi_\psi(z')]\bigr)\)</span>.</p>
 <p><strong>What you get:</strong> A data-adaptive phase structure that discovers whatever
 interference pattern actually helps on your task. Combines with the
-learned-kernel direction from
-<code>dev/GRL_extensions/learned_kernels/00-scope.md</code> (private development notes, not part of the published docs).</p>
+learned-kernel direction of
+<a href="../../../action_operator/03-from-fixed-to-learned-kernels/">Action Operators, Part 3</a>.</p>
 <p><strong>When it helps:</strong> When none of Patterns 1–3 obviously applies but the task
 seems to have latent temporal or contextual structure.</p>
 <p><strong>Caveat:</strong> Phase is periodic; naive regression will fight the wrap-around.
@@ -2989,25 +3017,25 @@ anti-collapse regularization is needed just as for the learned-kernel case
 valley), introduce two particles of equal magnitude and phase difference
 <span class="arithmatex">\(\pi\)</span> straddling <span class="arithmatex">\(z_-\)</span>. The destructive interference zeros out the value
 on the line between them.</p>
-<p><strong>What you get:</strong> A <strong>node</strong> — a region where <span class="arithmatex">\(|\Psi|^2 = 0\)</span> — which is
+<p><strong>What you get:</strong> A <strong>node</strong>, a region where <span class="arithmatex">\(|\Psi|^2 = 0\)</span>, which is
 qualitatively different from a region of low value. Gradients vanish at a
 node, and the node is persistent under uniform scaling.</p>
 <p><strong>When it helps:</strong> Modeling hard constraints (obstacles, infeasible
 operator parameters) through the field itself rather than external masks.</p>
 <p><strong>Caveat:</strong> Nodes are zero-measure structures. They are visible in
 <span class="arithmatex">\(|\Psi|^2\)</span> but fragile under smoothing or noise. Not appropriate for soft
-constraints — use negative weights for those.</p>
+constraints; use negative weights for those.</p>
 <hr />
 <h2 id="5-reading-out-a-policy">5. Reading Out a Policy<a class="headerlink" href="#5-reading-out-a-policy" title="Permanent link">&para;</a></h2>
 <p>In real-valued GRL, the policy is gradient ascent on <span class="arithmatex">\(Q^+(s, a)\)</span> over the
 action parameter <span class="arithmatex">\(a\)</span>. In complex-valued GRL there are three reasonable
 choices, and which one you pick matters.</p>
 <h3 id="choice-1-ascend-psi2-directly-recommended-default">Choice 1 — Ascend <span class="arithmatex">\(|\Psi|^2\)</span> directly (recommended default)<a class="headerlink" href="#choice-1-ascend-psi2-directly-recommended-default" title="Permanent link">&para;</a></h3>
-<div class="arithmatex">\[a \leftarrow a + \eta\, \nabla_a |\Psi(s, a)|^2 = a + 2\eta\, \mathrm{Re}\!\left\{\Psi^*(s, a)\, \nabla_a \Psi(s, a)\right\}\]</div>
+<div class="arithmatex">\[a \leftarrow a + \eta \nabla_a |\Psi(s, a)|^2 = a + 2\eta \mathrm{Re}\left\{\Psi^*(s, a) \nabla_a \Psi(s, a)\right\}\]</div>
 <p>This is the natural generalization and preserves the Born-rule interpretation.
 <strong>Default unless you have a specific reason otherwise.</strong></p>
 <h3 id="choice-2-boltzmann-policy-on-psi2">Choice 2 — Boltzmann policy on <span class="arithmatex">\(|\Psi|^2\)</span><a class="headerlink" href="#choice-2-boltzmann-policy-on-psi2" title="Permanent link">&para;</a></h3>
-<div class="arithmatex">\[\pi(a \mid s) \propto \exp\!\bigl(\beta\, |\Psi(s, a)|^2\bigr)\]</div>
+<div class="arithmatex">\[\pi(a \mid s) \propto \exp\bigl(\beta |\Psi(s, a)|^2\bigr)\]</div>
 <p>Useful for stochastic policies and for the path-integral connection in
 Chapter 09. Samples are drawn from the squared-amplitude distribution, which
 is exactly the Born rule in RL clothing.</p>
@@ -3017,10 +3045,10 @@ is exactly the Born rule in RL clothing.</p>
 This reads out only the value aligned with context <span class="arithmatex">\(c\)</span>, ignoring particles
 whose phase is orthogonal to <span class="arithmatex">\(\phi_c\)</span>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">project_on_phase</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">particles</span><span class="p">,</span> <span class="n">phi_target</span><span class="p">,</span> <span class="n">ell</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="sd">"""</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="sd">    Read out the value component aligned with phase phi_target.</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="sd">    For context-conditional policies.</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="sd">    """</span>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">amp</span> <span class="o">=</span> <span class="n">psi</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">particles</span><span class="p">,</span> <span class="n">ell</span><span class="p">)</span>
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">phi_target</span><span class="p">)</span> <span class="o">*</span> <span class="n">amp</span><span class="p">)</span>
 </span></code></pre></div>
@@ -3035,15 +3063,15 @@ whose phase is orthogonal to <span class="arithmatex">\(\phi_c\)</span>.</p>
 <tbody>
 <tr>
 <td>Single task, phase is a structural prior</td>
-<td>Choice 1 — <span class="arithmatex">\(\lvert\Psi\rvert^2\)</span></td>
+<td>Choice 1: <span class="arithmatex">\(\lvert\Psi\rvert^2\)</span></td>
 </tr>
 <tr>
 <td>Multi-task, phase encodes context</td>
-<td>Choice 3 — phase-projected</td>
+<td>Choice 3: phase-projected</td>
 </tr>
 <tr>
 <td>Stochastic exploration / path-integral view</td>
-<td>Choice 2 — Boltzmann on <span class="arithmatex">\(\lvert\Psi\rvert^2\)</span></td>
+<td>Choice 2: Boltzmann on <span class="arithmatex">\(\lvert\Psi\rvert^2\)</span></td>
 </tr>
 <tr>
 <td>Temporal credit assignment (Pattern 1)</td>
@@ -3058,24 +3086,24 @@ a target value. The complex extension generalizes to <strong>complex particles</
 with complex weights, but the training signal is usually still real-valued
 (rewards). So you need a loss on <span class="arithmatex">\(|\Psi|^2\)</span>, not on <span class="arithmatex">\(\Psi\)</span> directly.</p>
 <h3 id="loss-functions">Loss functions<a class="headerlink" href="#loss-functions" title="Permanent link">&para;</a></h3>
-<p><strong>Option A — Born-rule MSE (no phase supervision).</strong> The phase of each
+<p><strong>Option A: Born-rule MSE (no phase supervision).</strong> The phase of each
 particle is a free parameter; the loss only sees magnitude.</p>
-<div class="arithmatex">\[\mathcal{L}(\{c_i\}) = \sum_j \bigl(\, |\Psi(z_j)|^2 - y_j \,\bigr)^2, \qquad y_j \in \mathbb{R}\]</div>
+<div class="arithmatex">\[\mathcal{L}(\{c_i\}) = \sum_j \bigl( |\Psi(z_j)|^2 - y_j \bigr)^2, \qquad y_j \in \mathbb{R}\]</div>
 <p>This is a non-convex objective (product <span class="arithmatex">\(\Psi^* \Psi\)</span> is bilinear in <span class="arithmatex">\(c_i\)</span>),
 so initialization matters. Warm-starting phases with one of Patterns 1–3 is a
 good strategy.</p>
-<p><strong>Option B — Phase-aware loss (when you have a phase signal).</strong> If the task
+<p><strong>Option B: Phase-aware loss (when you have a phase signal).</strong> If the task
 provides a phase target (e.g., time-of-experience, context ID), regularize:</p>
-<div class="arithmatex">\[\mathcal{L} = \sum_j \bigl(\,|\Psi(z_j)|^2 - y_j\bigr)^2 + \lambda \sum_i \bigl(\phi_i - \phi_i^{\text{target}}\bigr)^2_\circ\]</div>
+<div class="arithmatex">\[\mathcal{L} = \sum_j \bigl(|\Psi(z_j)|^2 - y_j\bigr)^2 + \lambda \sum_i \bigl(\phi_i - \phi_i^{\text{target}}\bigr)^2_\circ\]</div>
 <p>where <span class="arithmatex">\((\cdot)^2_\circ\)</span> is the circular-squared-distance (handles wrap-around).</p>
-<p><strong>Option C — Complex-amplitude regression.</strong> If you <em>can</em> produce complex
+<p><strong>Option C: Complex-amplitude regression.</strong> If you <em>can</em> produce complex
 targets (e.g., in simulation where amplitudes are meaningful), fit directly
 <span class="arithmatex">\(\mathcal{L} = \sum_j |\Psi(z_j) - \psi_j^{\text{target}}|^2\)</span>. This is convex
-in <span class="arithmatex">\(\{c_i\}\)</span> and has a closed-form solution — the complex analogue of
+in <span class="arithmatex">\(\{c_i\}\)</span> and has a closed-form solution: the complex analogue of
 kernel ridge regression.</p>
 <h3 id="complex-memoryupdate-sketch">Complex MemoryUpdate (sketch)<a class="headerlink" href="#complex-memoryupdate-sketch" title="Permanent link">&para;</a></h3>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">memory_update_complex</span><span class="p">(</span><span class="n">memory</span><span class="p">,</span> <span class="n">z_new</span><span class="p">,</span> <span class="n">y_new</span><span class="p">,</span> <span class="n">phi_new</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">ell</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">ridge</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">):</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="sd">"""</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="sd">    Add a particle and refit complex weights.</span>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="sd">    Args:</span>
@@ -3083,20 +3111,20 @@ kernel ridge regression.</p>
 </span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="sd">        z_new:  new experience location.</span>
 </span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="sd">        y_new:  observed real-valued return (or reward).</span>
 </span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="sd">        phi_new: phase assigned to the new particle (user-chosen per Pattern 1-4).</span>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="n">memory</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">&quot;z&quot;</span><span class="p">:</span> <span class="n">z_new</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">&quot;phi&quot;</span><span class="p">:</span> <span class="n">phi_new</span><span class="p">})</span>
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    <span class="n">Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">p</span><span class="p">[</span><span class="s2">&quot;z&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">memory</span><span class="p">])</span>
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">p</span><span class="p">[</span><span class="s2">&quot;w&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;phi&quot;</span><span class="p">])</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">memory</span><span class="p">])</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="sd">    """</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="n">memory</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"z"</span><span class="p">:</span> <span class="n">z_new</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"phi"</span><span class="p">:</span> <span class="n">phi_new</span><span class="p">})</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    <span class="n">Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">p</span><span class="p">[</span><span class="s2">"z"</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">memory</span><span class="p">])</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">p</span><span class="p">[</span><span class="s2">"w"</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s2">"phi"</span><span class="p">])</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">memory</span><span class="p">])</span>
 </span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">complex_rbf</span><span class="p">(</span><span class="n">zi</span><span class="p">,</span> <span class="n">zj</span><span class="p">,</span> <span class="n">ell</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="p">(</span><span class="n">pi</span> <span class="o">-</span> <span class="n">pj</span><span class="p">))</span>
-</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>                   <span class="k">for</span> <span class="n">pj</span><span class="p">,</span> <span class="n">zj</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">([</span><span class="n">p</span><span class="p">[</span><span class="s2">&quot;phi&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">memory</span><span class="p">],</span> <span class="n">Z</span><span class="p">)]</span>
-</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>                  <span class="k">for</span> <span class="n">pi</span><span class="p">,</span> <span class="n">zi</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">([</span><span class="n">p</span><span class="p">[</span><span class="s2">&quot;phi&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">memory</span><span class="p">],</span> <span class="n">Z</span><span class="p">)])</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>                   <span class="k">for</span> <span class="n">pj</span><span class="p">,</span> <span class="n">zj</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">([</span><span class="n">p</span><span class="p">[</span><span class="s2">"phi"</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">memory</span><span class="p">],</span> <span class="n">Z</span><span class="p">)]</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>                  <span class="k">for</span> <span class="n">pi</span><span class="p">,</span> <span class="n">zi</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">([</span><span class="n">p</span><span class="p">[</span><span class="s2">"phi"</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">memory</span><span class="p">],</span> <span class="n">Z</span><span class="p">)])</span>
 </span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>    <span class="c1"># Solve for magnitudes that reproduce observed |Psi|^2 at memory points.</span>
-</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>    <span class="c1"># This is one iteration; in practice you&#39;d run a short local optimizer</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>    <span class="c1"># This is one iteration; in practice you'd run a short local optimizer</span>
 </span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>    <span class="c1"># since the objective is non-convex in the phase block.</span>
 </span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>    <span class="o">...</span>
 </span></code></pre></div>
 <p>(A full implementation belongs in <code>src/grl/core/</code> alongside the planned
-reference RF-SARSA — deferred until the baseline is in place.)</p>
+reference RF-SARSA, and is deferred until the baseline is in place.)</p>
 <hr />
 <h2 id="7-a-concrete-walk-through-context-switching-gridworld">7. A Concrete Walk-Through: Context-Switching Gridworld<a class="headerlink" href="#7-a-concrete-walk-through-context-switching-gridworld" title="Permanent link">&para;</a></h2>
 <p>To make this concrete, consider a <strong>two-context gridworld</strong>:</p>
@@ -3127,21 +3155,21 @@ inference time. This is the concrete win.</p>
 - Each <code>MemoryUpdate</code> call tags the new particle with the current context's
   phase.
 - Each query provides the context, which selects the readout projection.
-- No new learning algorithm, no new capacity — just phase bookkeeping.</p>
+- No new learning algorithm, no new capacity, just phase bookkeeping.</p>
 <p>This is the kind of leverage complex kernels offer: <strong>structural priors
 that compose through phase rather than through separate models.</strong></p>
 <hr />
 <h2 id="8-pitfalls">8. Pitfalls<a class="headerlink" href="#8-pitfalls" title="Permanent link">&para;</a></h2>
 <h3 id="phase-drift-under-online-updates">Phase drift under online updates<a class="headerlink" href="#phase-drift-under-online-updates" title="Permanent link">&para;</a></h3>
 <p>If phases are free parameters and you update them by gradient descent,
-they can rotate collectively without changing <span class="arithmatex">\(|\Psi|^2\)</span> — a gauge
+they can rotate collectively without changing <span class="arithmatex">\(|\Psi|^2\)</span>, which is a gauge
 symmetry. This manifests as apparent non-convergence. Fix: either pin one
 particle's phase to 0 (break the gauge), or project gradients onto the
 phase-difference subspace.</p>
 <h3 id="loss-of-monotonicity">Loss of monotonicity<a class="headerlink" href="#loss-of-monotonicity" title="Permanent link">&para;</a></h3>
 <p>Real <span class="arithmatex">\(Q^+\)</span> is linear in particle weights, so adding a positive-weight
 particle monotonically increases value everywhere. <span class="arithmatex">\(|\Psi|^2\)</span> is
-<strong>not</strong> monotone in magnitudes — a new particle can <em>reduce</em> value through
+<strong>not</strong> monotone in magnitudes: a new particle can <em>reduce</em> value through
 destructive interference. Don't rely on monotone heuristics (e.g.,
 "more particles is always better") in tests.</p>
 <h3 id="over-interpretation-of-phase">Over-interpretation of phase<a class="headerlink" href="#over-interpretation-of-phase" title="Permanent link">&para;</a></h3>
@@ -3152,7 +3180,7 @@ supposed to encode.</p>
 <h3 id="normalization">Normalization<a class="headerlink" href="#normalization" title="Permanent link">&para;</a></h3>
 <p>Unlike quantum mechanics, GRL does not require <span class="arithmatex">\(\int |\Psi|^2 = 1\)</span>. The
 reinforcement field is an <strong>energy/value</strong>, not a probability density. You
-can scale <span class="arithmatex">\(\Psi \to \alpha \Psi\)</span> freely — it scales <span class="arithmatex">\(V\)</span> by <span class="arithmatex">\(|\alpha|^2\)</span>
+can scale <span class="arithmatex">\(\Psi \to \alpha \Psi\)</span> freely; it scales <span class="arithmatex">\(V\)</span> by <span class="arithmatex">\(|\alpha|^2\)</span>
 but preserves relative ordering. If you <em>choose</em> to normalize (e.g., for
 a Boltzmann policy), do it explicitly at the readout step, not in the
 field definition.</p>
@@ -3165,11 +3193,11 @@ batched matmuls.</p>
 <h2 id="9-when-not-to-use-complex-kernels">9. When NOT to Use Complex Kernels<a class="headerlink" href="#9-when-not-to-use-complex-kernels" title="Permanent link">&para;</a></h2>
 <p>Complex kernels are not free lunch. Reach for them only when:</p>
 <ol>
-<li><strong>Your task has a natural phase structure</strong> — time, context, direction,
+<li><strong>Your task has a natural phase structure</strong>: time, context, direction,
    or a cycle. If you can't articulate what phase means, don't add it.</li>
 <li><strong>You want interference, not just separation.</strong> If Pattern 2 (multi-task)
    is your use case, you could equally well use <span class="arithmatex">\(C\)</span> independent real-valued
-   memories — which is simpler and has the same expressive power as
+   memories, which is simpler and has the same expressive power as
    hard-projected complex GRL.</li>
 <li><strong>You have visualization discipline.</strong> Debugging <span class="arithmatex">\(|\Psi|^2\)</span> landscapes
    without separately inspecting magnitude and phase is painful.</li>
@@ -3221,33 +3249,32 @@ that phase addresses.</p>
 </tbody>
 </table>
 <p><strong>Cross-references:</strong>
-- <a href="../03-complex-rkhs/">Chapter 03</a> — theoretical foundations and Hermitian
+- <a href="../03-complex-rkhs/">Chapter 03</a>: theoretical foundations and Hermitian
   kernel math.
-- <a href="../04-action-and-state-fields/">Chapter 04</a> — action/state projections
+- <a href="../04-action-and-state-fields/">Chapter 04</a>: action/state projections
   generalize to complex projections naturally; Pattern 2's phase projection
   is the action-field projection with <span class="arithmatex">\(e^{i\phi}\)</span> modulation.
-- <a href="../07-learning-the-field-beyond-gp/">Chapter 07</a> — non-GP learning
+- <a href="../07-learning-the-field-beyond-gp/">Chapter 07</a>: non-GP learning
   mechanisms; §6 of this chapter sketches how they extend to complex
   amplitudes.
-- <a href="../09-path-integrals-and-action-principles/">Chapter 09</a> — path-integral
+- <a href="../09-path-integrals-and-action-principles/">Chapter 09</a>: path-integral
   formulation and genuine quantum interference; the Boltzmann readout
   (Choice 2 in §5) is the link.
-- <a href="../../../action_operator/03-from-fixed-to-learned-kernels/">Action Operators, Part 3</a>
-  — learned feature maps; Pattern 4 (learned phase) is the complex-valued
-  analogue. Scoping notes live in the private
-  <code>dev/GRL_extensions/learned_kernels/</code>.</p>
+- <a href="../../../action_operator/03-from-fixed-to-learned-kernels/">Action Operators, Part 3</a>:
+  learned feature maps; Pattern 4 (learned phase) is the complex-valued
+  analogue.</p>
 <hr />
 <h2 id="11-next-steps">11. Next Steps<a class="headerlink" href="#11-next-steps" title="Permanent link">&para;</a></h2>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Companion notebook</strong>: <code>notebooks/field_series/03_complex_fields.ipynb</code>
-  — visualize the two-particle example from §2 across the three phase cases;
+  to visualize the two-particle example from §2 across the three phase cases;
   then implement the context-switching gridworld from §7.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Complex kernel module</strong>: scaffold <code>src/grl/kernels/complex.py</code> once
   <code>src/grl/core/</code> exists, with the RBF + phase kernel from §1 as the
   reference implementation.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Spectral clustering on complex Gram matrices</strong>: cross-promote this
   tutorial's Pattern 2 to Part II of the tutorial series (Emergent Structure
-  &amp; Spectral Abstraction) — complex eigendecomposition naturally produces
+  &amp; Spectral Abstraction), where complex eigendecomposition naturally produces
   phase-coherent concept subspaces.</li>
 </ul>
 <hr />
@@ -3327,10 +3354,10 @@ that phase addresses.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

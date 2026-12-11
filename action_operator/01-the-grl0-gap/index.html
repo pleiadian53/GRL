@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1559,10 +1559,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#piece-1-action-as-transformation-not-parameter" class="md-nav__link">
+  <a href="#piece-1-the-action-is-the-transformation-parameters-are-its-coordinates" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Piece 1: Action as Transformation (Not Parameter)
+        Piece 1: The Action Is the Transformation; Parameters Are Its Coordinates
       
     </span>
   </a>
@@ -1653,6 +1653,34 @@
     
   
     Part 1a: The Action Operator in GRL0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
   
 
     
@@ -1775,10 +1803,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="">
             
   
   
@@ -1796,8 +1824,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2643,10 +2671,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#piece-1-action-as-transformation-not-parameter" class="md-nav__link">
+  <a href="#piece-1-the-action-is-the-transformation-parameters-are-its-coordinates" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Piece 1: Action as Transformation (Not Parameter)
+        Piece 1: The Action Is the Transformation; Parameters Are Its Coordinates
       
     </span>
   </a>
@@ -2741,7 +2769,7 @@
 <h1 id="part-1-the-grl0-gap-from-parametric-actions-to-the-operator-imperative">Part 1: The GRL0 Gap — From Parametric Actions to the Operator Imperative<a class="headerlink" href="#part-1-the-grl0-gap-from-parametric-actions-to-the-operator-imperative" title="Permanent link">&para;</a></h1>
 <p><strong>Series:</strong> Action Operators in Generalized Reinforcement Learning<br />
 <strong>Part:</strong> 1 of 4<br />
-<strong>Audience:</strong> Self-reference and interview prep<br />
+<strong>Audience:</strong> Readers who know GRL0 and want the case for actions as operators<br />
 <strong>Prerequisites:</strong> Familiarity with standard RL (MDP, Q-learning), basic functional analysis</p>
 <hr />
 <h2 id="1-what-grl0-got-right">1. What GRL0 Got Right<a class="headerlink" href="#1-what-grl0-got-right" title="Permanent link">&para;</a></h2>
@@ -2779,28 +2807,28 @@
 </tbody>
 </table>
 <p>The parametric action view opened up several innovations that were genuinely ahead of their time:</p>
-<p><strong>1. Augmented State Space.</strong> By forming <span class="arithmatex">\(x = (s, \theta) \in \mathcal{X} = \mathcal{S} \times \Theta\)</span>, GRL0 treated state-action pairs as points in a joint continuous space. This enabled geometric reasoning about RL — actions weren't isolated choices but coordinates in a landscape.</p>
-<p><strong>2. Energy Function.</strong> The value field <span class="arithmatex">\(Q^+(x) = Q^+(s, \theta)\)</span> over augmented space could be re-read as an <em>energy landscape</em> via <span class="arithmatex">\(E(x) = -Q^+(x)\)</span> — the energy-based-model (EBM) convention in which <strong>low energy = good</strong>. Low-energy configurations (equivalently, high value) form basins of attraction; high-energy regions form barriers. The probabilistic reading <span class="arithmatex">\(p(x) \propto e^{-E(x)}\)</span> makes the intuition precise: low-energy states are plausible/certain, high-energy states implausible/uncertain.</p>
-<p><strong>3. Reinforcement Field.</strong> The negative gradient <span class="arithmatex">\(-\nabla_x E(x)\)</span> defined a vector field — the <em>reinforcement field</em> (a force field) — over augmented space. Policy improvement became gradient descent on energy: follow the field downhill toward lower-energy (higher-value) configurations. This collapsed value estimation, policy improvement, and exploration into a single geometric object.</p>
+<p><strong>1. Augmented State Space.</strong> By forming <span class="arithmatex">\(x = (s, \theta) \in \mathcal{X} = \mathcal{S} \times \Theta\)</span>, GRL0 treated state-action pairs as points in a joint continuous space. This enabled geometric reasoning about RL: actions were no longer isolated choices but coordinates in a landscape.</p>
+<p><strong>2. Energy Function.</strong> The value field <span class="arithmatex">\(Q^+(x) = Q^+(s, \theta)\)</span> over augmented space could be re-read as an <em>energy landscape</em> via <span class="arithmatex">\(E(x) = -Q^+(x)\)</span>, the energy-based-model (EBM) convention in which <strong>low energy = good</strong>. Low-energy configurations (equivalently, high value) form basins of attraction; high-energy regions form barriers. The probabilistic reading <span class="arithmatex">\(p(x) \propto e^{-E(x)}\)</span> makes the intuition precise: low-energy states are plausible/certain, high-energy states implausible/uncertain.</p>
+<p><strong>3. Reinforcement Field.</strong> The negative gradient <span class="arithmatex">\(-\nabla_x E(x)\)</span> defined a vector field over augmented space, the <em>reinforcement field</em>, which acts as a force field. Policy improvement became gradient descent on energy: follow the field downhill toward lower-energy (higher-value) configurations. This collapsed value estimation, policy improvement, and exploration into a single geometric object.</p>
 <p><strong>4. Experience Particles.</strong> Transitions were stored as particles <span class="arithmatex">\((x_i, w_i)\)</span> in augmented space, with the value function reconstructed via kernel superposition:
-$<span class="arithmatex">\(Q^+(x) = \sum_i w_i \, k(x, x_i)\)</span>$</p>
+$<span class="arithmatex">\(Q^+(x) = \sum_i w_i  k(x, x_i)\)</span>$</p>
 <p><strong>5. RKHS as Native Workspace.</strong> Everything lived in a reproducing kernel Hilbert space. The GP posterior mean was guaranteed to be in RKHS. Functional gradients, inner products, and Riesz representers all applied rigorously.</p>
 <p>These ideas anticipated energy-based models, score-based methods, neural fields, and diffusion-based policies by years.</p>
 <hr />
 <h2 id="2-where-grl0-hit-a-wall">2. Where GRL0 Hit a Wall<a class="headerlink" href="#2-where-grl0-hit-a-wall" title="Permanent link">&para;</a></h2>
-<p>Despite the rich continuous machinery, GRL0 made a critical compromise at the point of <em>action execution</em>. The parametric action <span class="arithmatex">\(\theta\)</span> told the agent <em>where in parameter space</em> a good action lived, and GRL0 even sketched how a parameter becomes a state transformation (Section III.A of the paper) — but it never made that transformation the <em>general, executable</em> engine of the framework.</p>
+<p>Despite the rich continuous machinery, GRL0 made a critical compromise at the point of <em>action execution</em>. The parametric action <span class="arithmatex">\(\theta\)</span> told the agent <em>where in parameter space</em> a good action lived, and GRL0 even sketched how a parameter becomes a state transformation (Section III.A of the paper), but it never made that transformation the <em>general, executable</em> engine of the framework.</p>
 <p>The gap can be stated precisely:</p>
 <blockquote>
-<p><strong>GRL0 introduced the action operator and a parameter-to-operator map — but only in nascent form, never developed into a <em>general, differentiable, algebraically-structured</em> formalism. In practice the learning algorithm still ran on a <em>discretized</em> parameter space.</strong></p>
+<p><strong>GRL0 introduced the action operator and a parameter-to-operator map, but only in nascent form, never developed into a <em>general, differentiable, algebraically-structured</em> formalism. In practice the learning algorithm still ran on a <em>discretized</em> parameter space.</strong></p>
 </blockquote>
-<p>The reinforcement field could point toward a region of <span class="arithmatex">\(\Theta\)</span> with high value, but turning a chosen <span class="arithmatex">\(\theta\)</span> into a next state was handled by a hand-specified per-domain transform, while the learning algorithm itself fell back on discretizing <span class="arithmatex">\(\Theta\)</span>. (GRL0's worked examples <em>did</em> specify <span class="arithmatex">\(\theta \mapsto s'\)</span> concretely — see <a href="../01a-what-grl0-already-had/">What GRL0 Already Had</a> — a priori and per domain, exactly as standard RL fixes its action semantics as a modeling choice.) In practice, this forced two compromises:</p>
+<p>The reinforcement field could point toward a region of <span class="arithmatex">\(\Theta\)</span> with high value, but turning a chosen <span class="arithmatex">\(\theta\)</span> into a next state was handled by a hand-specified per-domain transform, while the learning algorithm itself fell back on discretizing <span class="arithmatex">\(\Theta\)</span>. GRL0's worked examples <em>did</em> specify <span class="arithmatex">\(\theta \mapsto s'\)</span> concretely, a priori and per domain, exactly as standard RL fixes its action semantics as a modeling choice; <a href="../01a-what-grl0-already-had/">What GRL0 Already Had</a> collects them. In practice, this forced two compromises:</p>
 <h3 id="compromise-1-discretization-of-theta">Compromise 1: Discretization of <span class="arithmatex">\(\Theta\)</span><a class="headerlink" href="#compromise-1-discretization-of-theta" title="Permanent link">&para;</a></h3>
 <p>To make the problem tractable with existing RL algorithms (SARSA, Q-learning), the continuous parameter space <span class="arithmatex">\(\Theta\)</span> had to be partitioned into bins:</p>
 <div class="arithmatex">\[\Theta \approx \{\theta_1, \theta_2, \ldots, \theta_m\}\]</div>
 <p>The RF-SARSA algorithm (Section IV of the original paper) had a two-layer architecture:</p>
 <ul>
-<li><strong>Layer 1 (Primitive):</strong> Standard SARSA on discrete state-action pairs — provides TD signals</li>
-<li><strong>Layer 2 (Field):</strong> GP regression over augmented space — provides spatial generalization</li>
+<li><strong>Layer 1 (Primitive):</strong> Standard SARSA on discrete state-action pairs, which provides TD signals</li>
+<li><strong>Layer 2 (Field):</strong> GP regression over augmented space, which provides spatial generalization</li>
 </ul>
 <p>But the primitive layer operated on a <em>discretized</em> action set. The continuous parameter space was partitioned, and Q-values were maintained for each partition. The field layer generalized across partitions via the kernel, but the control policy ultimately selected from finite options.</p>
 <p>This defeated the purpose. The whole motivation was to escape discrete action sets, but the execution mechanism forced a return to them.</p>
@@ -2810,19 +2838,26 @@ $<span class="arithmatex">\(Q^+(x) = \sum_i w_i \, k(x, x_i)\)</span>$</p>
 <p>The agent had no say in <em>how</em> <span class="arithmatex">\(\theta\)</span> transforms <span class="arithmatex">\(s\)</span>. The environment remained a black box that consumed action parameters and produced next states. The agent's role was still restricted to <em>selecting</em> parameters, not <em>constructing</em> transformations.</p>
 <h3 id="the-structural-problem">The Structural Problem<a class="headerlink" href="#the-structural-problem" title="Permanent link">&para;</a></h3>
 <p>The root cause was architectural. GRL0 had two powerful sides that were never unified into a single, general mechanism:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Value side:      E(s, θ) = −Q⁺(s, θ) → −∇E → reinforcement field → &quot;which θ is good&quot;
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Execution side:  θ → Ô_θ → s&#39;         (prescribed per domain; not a general, learned mechanism)
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Value side:      E(s, θ) = −Q⁺(s, θ) → −∇E → reinforcement field → "which θ is good"
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Execution side:  θ → Ô_θ → s'         (prescribed per domain; not a general, learned mechanism)
 </span></code></pre></div>
-<p>The value function knew which <span class="arithmatex">\(\theta\)</span> values were desirable at each state, and each domain supplied a mapping from <span class="arithmatex">\(\theta\)</span> to a state transformation — prescribed manually, as part of the model, exactly as standard RL fixes its action set and effects as a modeling choice. What was missing was a <em>general</em> mechanism: one that produces the transformation for any <span class="arithmatex">\(\theta\)</span> across domains, is differentiable end to end, and lets the value and execution sides drive each other without discretizing <span class="arithmatex">\(\Theta\)</span>. That general, reusable, learnable bridge — the operator generator <span class="arithmatex">\(\Phi\)</span> — is what Part 2 introduces.</p>
+<p>The value function knew which <span class="arithmatex">\(\theta\)</span> values were desirable at each state, and each domain supplied a mapping from <span class="arithmatex">\(\theta\)</span> to a state transformation, prescribed manually as part of the model, exactly as standard RL fixes its action set and effects as a modeling choice. What was missing was a <em>general</em> mechanism: one that produces the transformation for any <span class="arithmatex">\(\theta\)</span> across domains, is differentiable end to end, and lets the value and execution sides drive each other without discretizing <span class="arithmatex">\(\Theta\)</span>. That general, reusable, learnable bridge, the operator generator <span class="arithmatex">\(\Phi\)</span>, is what Part 2 introduces.</p>
 <hr />
 <h2 id="3-what-was-missing-three-conceptual-pieces">3. What Was Missing: Three Conceptual Pieces<a class="headerlink" href="#3-what-was-missing-three-conceptual-pieces" title="Permanent link">&para;</a></h2>
 <p>Looking back, three things needed to be formalized to close the gap:</p>
-<p>Two of the three were already <em>present in nascent form</em> in GRL0 — it defined an action as a function <span class="arithmatex">\(a(\mathbf{x}_a): s \mapsto s'\)</span> and a higher-order "generative function" mapping parameters to such operators (a proto-generator). Read the pieces below as the clean targets Part 2 <em>formalizes and makes executable</em>, not as concepts wholly absent from GRL0 (see <a href="../01a-what-grl0-already-had/">01a</a>). The genuinely new piece is the third.</p>
-<h3 id="piece-1-action-as-transformation-not-parameter">Piece 1: Action as Transformation (Not Parameter)<a class="headerlink" href="#piece-1-action-as-transformation-not-parameter" title="Permanent link">&para;</a></h3>
-<p>GRL0 parameterized actions and, in Section III.A, <em>did</em> take the step of treating an action as a function <span class="arithmatex">\(a(\mathbf{x}_a): s \mapsto s'\)</span>. Part 2 makes this the foundation rather than an aside — an action <strong>is</strong> a <strong>function on state space</strong>:</p>
+<p>Two of the three were already <em>present in nascent form</em> in GRL0: it defined an action as a function <span class="arithmatex">\(a(\mathbf{x}_a): s \mapsto s'\)</span> and a higher-order "generative function" mapping parameters to such operators (a proto-generator). Read the pieces below as the clean targets Part 2 <em>formalizes and makes executable</em>, not as concepts wholly absent from GRL0 (see <a href="../01a-what-grl0-already-had/">01a</a>). The genuinely new piece is the third.</p>
+<h3 id="piece-1-the-action-is-the-transformation-parameters-are-its-coordinates">Piece 1: The Action Is the Transformation; Parameters Are Its Coordinates<a class="headerlink" href="#piece-1-the-action-is-the-transformation-parameters-are-its-coordinates" title="Permanent link">&para;</a></h3>
+<p>GRL0 parameterized actions and, in Section III.A, <em>did</em> take the step of treating an action as a function <span class="arithmatex">\(a(\mathbf{x}_a): s \mapsto s'\)</span>. Part 2 makes this the foundation rather than an aside. An action <strong>is</strong> a <strong>function on state space</strong>:</p>
 <div class="arithmatex">\[\hat{O}: \mathcal{S} \to \mathcal{S}\]</div>
-<p>Not a parameter that the environment interprets, but a transformation that the agent constructs and applies. The transition becomes:</p>
-<div class="arithmatex">\[s' = \hat{O}(s) + \xi\]</div>
+<p>This is not a move away from parameters. Operators are parameterized too: <span class="arithmatex">\(\hat{O}_\theta\)</span> is a member of a family indexed by <span class="arithmatex">\(\theta\)</span>, and Piece 2 is precisely the map from <span class="arithmatex">\(\theta\)</span> to the operator. What changes is which object is primary. In GRL0 the parameter vector was the action, and what it did to the state was supplied separately by each domain. Here the transformation is the action, and <span class="arithmatex">\(\theta\)</span> is a coordinate on a family of transformations.</p>
+<p>Putting the transformation first is the more general theory, and it is extensible in ways a parameter vector alone is not:</p>
+<ul>
+<li><strong>It contains the parametric view.</strong> Any parametric action is recovered by choosing a family and reading <span class="arithmatex">\(\theta\)</span> as its coordinates, so nothing GRL0 could express is lost.</li>
+<li><strong>Families can be swapped and extended.</strong> Affine maps, vector fields, potentials, or a neural network can serve as the family without changing the rest of the framework, and a family can itself be learned. The sibling project ssl-lab, for example, builds its operators as learned weightings of a shared basis of generators.</li>
+<li><strong>Operators carry structure that parameters do not.</strong> Two transformations compose into a third, and the identity is the action that does nothing. Composition, inverses and the Lie-algebra structure of Part 2 §4 are statements about transformations; a parameter vector by itself has no notion of "do this, then that."</li>
+<li><strong>The agent constructs the transition.</strong> A parameter has to be interpreted by something else; a transformation can be applied directly. The transition becomes</li>
+</ul>
+<div class="arithmatex">\[s' = \hat{O}_\theta(s) + \xi\]</div>
 <p>where <span class="arithmatex">\(\xi\)</span> is environmental noise. The agent <em>constructs</em> the transition; the environment provides only stochastic perturbation.</p>
 <h3 id="piece-2-parameter-to-operator-mapping-the-generator">Piece 2: Parameter-to-Operator Mapping (The Generator)<a class="headerlink" href="#piece-2-parameter-to-operator-mapping-the-generator" title="Permanent link">&para;</a></h3>
 <p>Once we define actions as operators, we need a formal bridge from parameters to operators:</p>
@@ -2836,12 +2871,12 @@ $<span class="arithmatex">\(Q^+(x) = \sum_i w_i \, k(x, x_i)\)</span>$</p>
 <p>With the generator in place, the full chain becomes differentiable:</p>
 <div class="arithmatex">\[s \xrightarrow{\pi_\psi} \theta \xrightarrow{\Phi} \hat{O}_\theta \xrightarrow{\text{apply}} s' = \hat{O}_\theta(s) + \xi\]</div>
 <p>No discretization needed. Gradients flow from the reward signal through the transition, through the operator generator, back to the policy parameters <span class="arithmatex">\(\psi\)</span>. The reinforcement field and the execution mechanism are unified.</p>
-<p>The full learning mechanism this enables — the actor–critic loop, the supporting deep-RL components, and exactly how this gradient is computed — is developed in the <a href="../../learning_with_action_operator/00-overview/">Learning with Action Operators</a> series.</p>
+<p>The full learning mechanism this enables, including the actor–critic loop, the supporting deep-RL components, and exactly how this gradient is computed, is developed in the <a href="../../learning_with_action_operator/00-overview/">Learning with Action Operators</a> series.</p>
 <hr />
 <h2 id="4-the-proto-operator-in-grl0">4. The Proto-Operator in GRL0<a class="headerlink" href="#4-the-proto-operator-in-grl0" title="Permanent link">&para;</a></h2>
 <p>GRL0 had more of the operator concept than "proto-" suggests. "Action operator" is in the paper's <em>title</em> and has its own section (III.A), where an action is defined as a function that "operates" on an input state and produces an output state. It was made concrete in three ways: the 2D navigation operator (Figs 1, 3), an explicit matrix / linear-operator form</p>
 <div class="arithmatex">\[s' = A_\theta \cdot s\]</div>
-<p>(the affine family with <span class="arithmatex">\(b = 0\)</span>, written out as Eq. 11 of the paper), and a higher-order <em>generative function</em> <span class="arithmatex">\(f_\theta: \mathbf{x}_a \mapsto a(\mathbf{x}_a)\)</span> mapping parameters to operators — a clear precursor of the generator <span class="arithmatex">\(\Phi\)</span>. The paper even anticipates general nonlinear operators and "a family of action operators."</p>
+<p>(the affine family with <span class="arithmatex">\(b = 0\)</span>, written out as Eq. 11 of the paper), and a higher-order <em>generative function</em> <span class="arithmatex">\(f_\theta: \mathbf{x}_a \mapsto a(\mathbf{x}_a)\)</span> mapping parameters to operators, a clear precursor of the generator <span class="arithmatex">\(\Phi\)</span>. The paper even anticipates general nonlinear operators and "a family of action operators."</p>
 <p>What GRL0 did <em>not</em> do was build this into the central formalism. The paper didn't:</p>
 <ul>
 <li>Define a general operator space <span class="arithmatex">\(\mathcal{O}\)</span></li>
@@ -2850,7 +2885,7 @@ $<span class="arithmatex">\(Q^+(x) = \sum_i w_i \, k(x, x_i)\)</span>$</p>
 <li>Connect the operator formalism to the reinforcement field as the execution engine</li>
 <li>Prove that classical RL is a special case</li>
 </ul>
-<p>The concept was named, written out, and demonstrated case by case — but it stayed conceptual: the learning algorithm (RF-SARSA) still ran on a discretized <span class="arithmatex">\(\Theta\)</span>, with no differentiable, algebraically-structured pipeline. The leap from "actions can be parameterized as operators, domain by domain" to "actions <em>are</em> operators on state space, with a full and executable mathematical structure" is what Part 2 accomplishes. See <a href="../01a-what-grl0-already-had/">What GRL0 Already Had</a>.</p>
+<p>The concept was named, written out, and demonstrated case by case, but it stayed conceptual: the learning algorithm (RF-SARSA) still ran on a discretized <span class="arithmatex">\(\Theta\)</span>, with no differentiable, algebraically-structured pipeline. The leap from "actions can be parameterized as operators, domain by domain" to "actions <em>are</em> operators on state space, with a full and executable mathematical structure" is what Part 2 accomplishes. See <a href="../01a-what-grl0-already-had/">What GRL0 Already Had</a>. A second GRL0 idea, the soft state, has followed a similar path; <a href="../01b-what-the-soft-state-became/">What the Soft State Became</a> traces it into the tools that now make it precise.</p>
 <hr />
 <h2 id="5-the-gp-based-spectral-clustering-connection">5. The GP-Based Spectral Clustering Connection<a class="headerlink" href="#5-the-gp-based-spectral-clustering-connection" title="Permanent link">&para;</a></h2>
 <p>One of GRL0's underappreciated contributions was using GP-based spectral clustering to discover structure in the augmented space. The mechanism:</p>
@@ -2859,12 +2894,12 @@ $<span class="arithmatex">\(Q^+(x) = \sum_i w_i \, k(x, x_i)\)</span>$</p>
 <li>Compute the Gram matrix <span class="arithmatex">\(K_{ij} = k(x_i, x_j)\)</span> over accumulated particles</li>
 <li>Eigendecompose <span class="arithmatex">\(K\)</span> to find coherent subspaces</li>
 </ol>
-<p>The Gram matrix acts as a <strong>neighborhood graph induced by the kernel</strong>. If <span class="arithmatex">\(k(x, x') \approx 1\)</span>, the two configurations are "neighbors" — they should have similar values. If <span class="arithmatex">\(k(x, x') \approx 0\)</span>, they're independent. The kernel defines what "similar" means in augmented space.</p>
-<p>The eigendecomposition discovers <strong>functional subspaces</strong> — groups of configurations that share similar value structure. This is post-hoc feature discovery: the kernel is fixed, but the spectral decomposition reveals latent structure.</p>
+<p>The Gram matrix acts as a <strong>neighborhood graph induced by the kernel</strong>. If <span class="arithmatex">\(k(x, x') \approx 1\)</span>, the two configurations are "neighbors" and should have similar values. If <span class="arithmatex">\(k(x, x') \approx 0\)</span>, they're independent. The kernel defines what "similar" means in augmented space.</p>
+<p>The eigendecomposition discovers <strong>functional subspaces</strong>: groups of configurations that share similar value structure. This is post-hoc feature discovery: the kernel is fixed, but the spectral decomposition reveals latent structure.</p>
 <p>This is deeply connected to the feature map interpretation. The Gram matrix <span class="arithmatex">\(K\)</span> can be written as:</p>
 <div class="arithmatex">\[K_{ij} = k(x_i, x_j) = \langle \varphi(x_i), \varphi(x_j) \rangle\]</div>
-<p>The eigendecomposition of <span class="arithmatex">\(K\)</span> is equivalent to PCA in the feature space defined by <span class="arithmatex">\(\varphi\)</span>. The top eigenvectors are the principal directions of variation — the most informative features for distinguishing augmented-state configurations.</p>
-<p>But the feature map <span class="arithmatex">\(\varphi\)</span> is fixed by the choice of kernel. An RBF kernel imposes a specific notion of similarity (Euclidean distance scaled by lengthscale). If the true structure of the value function doesn't align with this similarity — e.g., if value depends on nonlinear combinations of state and action features — the fixed kernel will underfit.</p>
+<p>The eigendecomposition of <span class="arithmatex">\(K\)</span> is equivalent to PCA in the feature space defined by <span class="arithmatex">\(\varphi\)</span>. The top eigenvectors are the principal directions of variation, the most informative features for distinguishing augmented-state configurations.</p>
+<p>But the feature map <span class="arithmatex">\(\varphi\)</span> is fixed by the choice of kernel. An RBF kernel imposes a specific notion of similarity (Euclidean distance scaled by lengthscale). If the true structure of the value function doesn't align with this similarity, for example when value depends on nonlinear combinations of state and action features, the fixed kernel will underfit.</p>
 <p>This sets up the transition to Part 3, where we replace the fixed <span class="arithmatex">\(\varphi\)</span> with a learned <span class="arithmatex">\(\varphi_\psi\)</span>.</p>
 <hr />
 <h2 id="6-summary-the-three-gaps-and-their-solutions">6. Summary: The Three Gaps and Their Solutions<a class="headerlink" href="#6-summary-the-three-gaps-and-their-solutions" title="Permanent link">&para;</a></h2>
@@ -2894,9 +2929,9 @@ $<span class="arithmatex">\(Q^+(x) = \sum_i w_i \, k(x, x_i)\)</span>$</p>
 </tr>
 </tbody>
 </table>
-<p>The first two gaps are closed by the action operator formalization (Part 2). The third gap — moving from fixed to learned kernels — opens a further extension that bridges GRL0's RKHS machinery to modern deep learning (Part 3).</p>
+<p>The first two gaps are closed by the action operator formalization (Part 2). The third gap, moving from fixed to learned kernels, opens a further extension that bridges GRL0's RKHS machinery to modern deep learning (Part 3).</p>
 <hr />
-<p><strong>Next:</strong> <a href="../02-action-operator-formalization/">Part 2: Action Operator Formalization</a> — the three definitions, concrete operator families, algebraic structure, and how they close the gap.</p>
+<p><strong>Next:</strong> <a href="../02-action-operator-formalization/">Part 2: Action Operator Formalization</a>: the three definitions, concrete operator families, algebraic structure, and how they close the gap.</p>
 <hr />
 <p><strong>Related documents:</strong>
 - <a href="../../GRL0/tutorials/01-core-concepts/">GRL0: Core Concepts</a>
@@ -2976,10 +3011,10 @@ $<span class="arithmatex">\(Q^+(x) = \sum_i w_i \, k(x, x_i)\)</span>$</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

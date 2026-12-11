@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2118,6 +2118,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -2217,10 +2245,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -2238,8 +2266,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3620,7 +3648,7 @@
 
 
 <h1 id="chapter-4-the-reinforcement-field">Chapter 4: The Reinforcement Field<a class="headerlink" href="#chapter-4-the-reinforcement-field" title="Permanent link">&para;</a></h1>
-<p><strong>Purpose</strong>: Understand GRL's central object — the reinforcement field<br />
+<p><strong>Purpose</strong>: Understand GRL's central object, the reinforcement field<br />
 <strong>Prerequisites</strong>: Chapter 3 (Energy and Fitness)<br />
 <strong>Key Concepts</strong>: Functional field, RKHS gradient, policy as geometry, continuous-time dynamics</p>
 <hr />
@@ -3713,13 +3741,13 @@ A reinforcement field is a vector field whose vectors are elements of a reproduc
 <h3 id="value-function-representation">Value Function Representation<a class="headerlink" href="#value-function-representation" title="Permanent link">&para;</a></h3>
 <p>The value function is represented as:</p>
 <div class="arithmatex">\[
-Q^+(z) = \sum_{i=1}^N w_i \, k(z, z_i)
+Q^+(z) = \sum_{i=1}^N w_i  k(z, z_i)
 \]</div>
 <p>where <span class="arithmatex">\(z_i\)</span> are particle locations and <span class="arithmatex">\(w_i\)</span> are weights.</p>
 <h3 id="functional-gradient">Functional Gradient<a class="headerlink" href="#functional-gradient" title="Permanent link">&para;</a></h3>
 <p>The gradient of <span class="arithmatex">\(Q^+\)</span> at any point <span class="arithmatex">\(z\)</span> is:</p>
 <p>$$</p>
-<p>\nabla_z Q^+(z) = \sum_{i=1}^N w_i \, \nabla_z k(z, z_i)
+<p>\nabla_z Q^+(z) = \sum_{i=1}^N w_i  \nabla_z k(z, z_i)
 $$</p>
 <p>This gradient is:</p>
 <ul>
@@ -3737,7 +3765,7 @@ $$</p>
 <p>The original paper presents two key equations for policy learning:</p>
 <p><strong>Discrete update (Equation 12)</strong>:
 $$</p>
-<p>\theta_{t+1} = \theta_t + \eta \, \frac{\partial Q^+(s_t, \theta)}{\partial \theta} \Big|_{\theta=\theta_t}
+<p>\theta_{t+1} = \theta_t + \eta  \frac{\partial Q^+(s_t, \theta)}{\partial \theta} \Big|_{\theta=\theta_t}
 $$</p>
 <p>This updates action parameters by moving toward higher value.</p>
 <p><strong>Continuous-time flow (Equation 13)</strong>:
@@ -3750,7 +3778,7 @@ $$</p>
 <blockquote>
 <p>The policy evolves along the steepest ascent direction of a <strong>functional defined in RKHS</strong>, evaluated at the current augmented state.</p>
 </blockquote>
-<p>The trajectory is not "gradient ascent in <span class="arithmatex">\(\mathbb{R}^d\)</span>" — it is <strong>gradient flow in the geometry induced by the kernel</strong>.</p>
+<p>The trajectory is not "gradient ascent in <span class="arithmatex">\(\mathbb{R}^d\)</span>" but <strong>gradient flow in the geometry induced by the kernel</strong>.</p>
 <hr />
 <h2 id="6-why-functional-field-is-the-right-name">6. Why "Functional Field" Is the Right Name<a class="headerlink" href="#6-why-functional-field-is-the-right-name" title="Permanent link">&para;</a></h2>
 <h3 id="three-properties-hidden-by-vector-field">Three Properties Hidden by "Vector Field"<a class="headerlink" href="#three-properties-hidden-by-vector-field" title="Permanent link">&para;</a></h3>
@@ -3760,7 +3788,7 @@ $$</p>
 <h3 id="62-directions-are-induced-not-specified">6.2 Directions Are Induced, Not Specified<a class="headerlink" href="#62-directions-are-induced-not-specified" title="Permanent link">&para;</a></h3>
 <p>The field direction emerges from the RKHS inner product structure. It's computed from functional geometry, not assigned arbitrarily.</p>
 <h3 id="63-generalizes-to-infinite-dimensions">6.3 Generalizes to Infinite Dimensions<a class="headerlink" href="#63-generalizes-to-infinite-dimensions" title="Permanent link">&para;</a></h3>
-<p>States, actions, or operators can live in function spaces, manifolds, or operator spaces — without changing the definition. A classical vector field wouldn't survive this generalization.</p>
+<p>States, actions, or operators can live in function spaces, manifolds, or operator spaces, without changing the definition. A classical vector field wouldn't survive this generalization.</p>
 <hr />
 <h2 id="7-policy-as-geometry">7. Policy as Geometry<a class="headerlink" href="#7-policy-as-geometry" title="Permanent link">&para;</a></h2>
 <h3 id="the-central-insight">The Central Insight<a class="headerlink" href="#the-central-insight" title="Permanent link">&para;</a></h3>
@@ -3815,9 +3843,9 @@ $$</p>
 <h3 id="langevin-dynamics">Langevin Dynamics<a class="headerlink" href="#langevin-dynamics" title="Permanent link">&para;</a></h3>
 <p>Adding stochasticity for exploration:</p>
 <p>$$</p>
-<p>d\theta_t = -\nabla_\theta E(s_t, \theta_t) \, dt + \sqrt{2\beta^{-1}} \, dW_t
+<p>d\theta_t = -\nabla_\theta E(s_t, \theta_t)  dt + \sqrt{2\beta^{-1}}  dW_t
 $$</p>
-<p>This is <strong>Langevin dynamics</strong> in the augmented space — a principled way to add exploration while respecting the energy landscape.</p>
+<p>This is <strong>Langevin dynamics</strong> in the augmented space, a principled way to add exploration while respecting the energy landscape.</p>
 <h3 id="connection-to-diffusion-models">Connection to Diffusion Models<a class="headerlink" href="#connection-to-diffusion-models" title="Permanent link">&para;</a></h3>
 <p>The reinforcement field gradient is analogous to the <strong>score function</strong> in diffusion models:</p>
 <p>$$</p>
@@ -3855,7 +3883,7 @@ $$</p>
 </tr>
 </tbody>
 </table>
-<p>These are not separate objects — they're aspects of one unified field.</p>
+<p>These are not separate objects. They're aspects of one unified field.</p>
 <h3 id="field-quantities">Field Quantities<a class="headerlink" href="#field-quantities" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4071,10 +4099,10 @@ Q^+(z) = w_1 k(z, z_1) + w_2 k(z, z_2) + w_3 k(z, z_3)
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

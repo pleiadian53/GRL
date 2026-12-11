@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2090,6 +2090,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -2189,10 +2217,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -2210,8 +2238,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3566,7 +3594,7 @@
 <h1 id="chapter-6-the-agents-state-and-belief-evolution">Chapter 6: The Agent's State and Belief Evolution<a class="headerlink" href="#chapter-6-the-agents-state-and-belief-evolution" title="Permanent link">&para;</a></h1>
 <h2 id="motivation">Motivation<a class="headerlink" href="#motivation" title="Permanent link">&para;</a></h2>
 <p>Throughout this series, we've discussed "the state" <span class="arithmatex">\(Q^+\)</span>, projections like <span class="arithmatex">\(Q^+(s, a)\)</span>, and operations like MemoryUpdate. But what exactly <strong>is</strong> the agent's state in GRL?</p>
-<p>This is not a philosophical question—it's a precise technical question with important implications:</p>
+<p>This is not a philosophical question but a precise technical question with important implications:</p>
 <ul>
 <li>What object encodes the agent's knowledge?</li>
 <li>What changes when the agent learns?</li>
@@ -3635,8 +3663,8 @@
 </tr>
 </tbody>
 </table>
-<p><strong>The wavefunction <span class="arithmatex">\(\psi(x)\)</span> is not the state—it's a coordinate representation of the state.</strong></p>
-<p><strong>Same in GRL:</strong> <span class="arithmatex">\(Q^+(s, a)\)</span> is not the state—it's a coordinate representation (amplitude) of the state.</p>
+<p><strong>The wavefunction <span class="arithmatex">\(\psi(x)\)</span> is not the state but a coordinate representation of the state.</strong></p>
+<p><strong>Same in GRL:</strong> <span class="arithmatex">\(Q^+(s, a)\)</span> is not the state but a coordinate representation (amplitude) of the state.</p>
 <hr />
 <h3 id="particle-memory-is-the-state">Particle Memory IS the State<a class="headerlink" href="#particle-memory-is-the-state" title="Permanent link">&para;</a></h3>
 <p><strong>Critical insight:</strong></p>
@@ -3697,7 +3725,7 @@
 <p><strong>This fixes the belief state:</strong></p>
 <div class="arithmatex">\[Q^+_t = \sum_{i=1}^{N_t} w_i^{(t)} k(z_i^{(t)}, \cdot)\]</div>
 <p><strong>Meaning:</strong> "Conditional on the current memory, the agent's knowledge is <span class="arithmatex">\(Q^+_t\)</span>."</p>
-<p><strong>This is NOT learning—it's just stating what the current belief is.</strong></p>
+<p><strong>This is NOT learning; it's just stating what the current belief is.</strong></p>
 <hr />
 <h3 id="operation-b-querying-the-state-inference">Operation B: Querying the State (Inference)<a class="headerlink" href="#operation-b-querying-the-state-inference" title="Permanent link">&para;</a></h3>
 <p><strong>Given fixed <span class="arithmatex">\(Q^+_t\)</span>, compute:</strong></p>
@@ -3823,7 +3851,7 @@
 <p><strong>This can be written as:</strong></p>
 <div class="arithmatex">\[\mu(z) = \sum_{i=1}^N w_i k(z_i, z)\]</div>
 <p>where <span class="arithmatex">\(\mathbf{w} = (\mathbf{K} + \sigma^2 \mathbf{I})^{-1} \mathbf{y}\)</span>.</p>
-<p><strong>The weights <span class="arithmatex">\(w_i\)</span> are not learned—they're computed from the data and kernel!</strong></p>
+<p><strong>The weights <span class="arithmatex">\(w_i\)</span> are not learned. They're computed from the data and kernel!</strong></p>
 <hr />
 <h3 id="in-grl">In GRL<a class="headerlink" href="#in-grl" title="Permanent link">&para;</a></h3>
 <p><strong>Similar structure:</strong></p>
@@ -3859,7 +3887,7 @@
 <li>Coefficients = weights <span class="arithmatex">\(w_i\)</span></li>
 <li>Function = reinforcement field <span class="arithmatex">\(Q^+\)</span></li>
 </ul>
-<p><strong>So the particle representation is not arbitrary—it's the optimal form given the RKHS structure!</strong></p>
+<p><strong>So the particle representation is not arbitrary; it's the optimal form given the RKHS structure!</strong></p>
 <hr />
 <h2 id="5-memoryupdate-as-belief-transition-operator">5. MemoryUpdate as Belief Transition Operator<a class="headerlink" href="#5-memoryupdate-as-belief-transition-operator" title="Permanent link">&para;</a></h2>
 <h3 id="formal-definition">Formal Definition<a class="headerlink" href="#formal-definition" title="Permanent link">&para;</a></h3>
@@ -3883,7 +3911,7 @@
 <p><strong>Step 3: Weight propagation (optional)</strong></p>
 <p>For particles with high association:</p>
 <div class="arithmatex">\[w_i^{(t+1)} = w_i^{(t)} + \lambda \cdot a_i \cdot w_{new}\]</div>
-<p><strong>This is "experience association"—evidence spreads through kernel geometry!</strong></p>
+<p><strong>This is "experience association": evidence spreads through kernel geometry!</strong></p>
 <hr />
 <p><strong>Step 4: Memory integration</strong></p>
 <div class="arithmatex">\[\Omega_{t+1} = \Omega_t \cup \{(z_{new}, w_{new})\}\]</div>
@@ -3924,14 +3952,14 @@
 <hr />
 <h2 id="6-experience-association-what-it-really-is">6. Experience Association: What It Really Is<a class="headerlink" href="#6-experience-association-what-it-really-is" title="Permanent link">&para;</a></h2>
 <h3 id="the-original-papers-description">The Original Paper's Description<a class="headerlink" href="#the-original-papers-description" title="Permanent link">&para;</a></h3>
-<p>Section IV-A describes "experience association"—new experience affects nearby particles through kernel overlap.</p>
+<p>Section IV-A describes "experience association": new experience affects nearby particles through kernel overlap.</p>
 <p><strong>Formalizing experience association:</strong></p>
 <hr />
 <h3 id="experience-association-as-operator">Experience Association as Operator<a class="headerlink" href="#experience-association-as-operator" title="Permanent link">&para;</a></h3>
 <p><strong>Experience association is the weight propagation step in MemoryUpdate:</strong></p>
 <div class="arithmatex">\[\mathcal{A}: (Q^+_t, z_{new}, w_{new}) \mapsto Q^+_t + \Delta Q^+\]</div>
 <p>where:</p>
-<div class="arithmatex">\[\Delta Q^+ = \sum_{i: a_i &gt; \varepsilon} (\lambda \cdot a_i \cdot w_{new}) \, k(z_i, \cdot)\]</div>
+<div class="arithmatex">\[\Delta Q^+ = \sum_{i: a_i &gt; \varepsilon} (\lambda \cdot a_i \cdot w_{new})  k(z_i, \cdot)\]</div>
 <p><strong>In words:</strong></p>
 <ul>
 <li>New evidence at <span class="arithmatex">\(z_{new}\)</span> with strength <span class="arithmatex">\(w_{new}\)</span></li>
@@ -4031,7 +4059,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>This is not poetry—it's the same mathematical structure!</strong></p>
+<p><strong>This is not poetry. It's the same mathematical structure!</strong></p>
 <hr />
 <h2 id="8-practical-implications">8. Practical Implications<a class="headerlink" href="#8-practical-implications" title="Permanent link">&para;</a></h2>
 <h3 id="for-implementation">For Implementation<a class="headerlink" href="#for-implementation" title="Permanent link">&para;</a></h3>
@@ -4042,12 +4070,12 @@
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">particles</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># List of (z_i, w_i)</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">query</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">z_query</span><span class="p">):</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute Q^+(z_query) from particles&quot;&quot;&quot;</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">        </span><span class="sd">"""Compute Q^+(z_query) from particles"""</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">w_i</span> <span class="o">*</span> <span class="n">kernel</span><span class="p">(</span><span class="n">z_i</span><span class="p">,</span> <span class="n">z_query</span><span class="p">)</span> 
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>                   <span class="k">for</span> <span class="n">z_i</span><span class="p">,</span> <span class="n">w_i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">particles</span><span class="p">)</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experience</span><span class="p">):</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;MemoryUpdate: evolve belief state&quot;&quot;&quot;</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">        </span><span class="sd">"""MemoryUpdate: evolve belief state"""</span>
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        <span class="n">z_new</span><span class="p">,</span> <span class="n">r_new</span> <span class="o">=</span> <span class="n">experience</span>
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        <span class="n">w_new</span> <span class="o">=</span> <span class="n">r_new</span>  <span class="c1"># or more complex mapping</span>
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
@@ -4093,9 +4121,9 @@
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="c1"># Plot belief evolution</span>
 </span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">history</span><span class="p">)</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Time (MemoryUpdate events)&#39;</span><span class="p">)</span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Q^+(z_test)&#39;</span><span class="p">)</span>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Belief Evolution at Test Point&#39;</span><span class="p">)</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Time (MemoryUpdate events)'</span><span class="p">)</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Q^+(z_test)'</span><span class="p">)</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Belief Evolution at Test Point'</span><span class="p">)</span>
 </span></code></pre></div>
 <hr />
 <h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
@@ -4297,10 +4325,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

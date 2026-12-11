@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1784,6 +1784,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -1883,10 +1911,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -1904,8 +1932,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2964,7 +2992,7 @@
 <h2 id="the-limitation-of-traditional-rl">The Limitation of Traditional RL<a class="headerlink" href="#the-limitation-of-traditional-rl" title="Permanent link">&para;</a></h2>
 <p>In standard reinforcement learning, an agent interacts with an environment through a fixed action space. Whether discrete (like game controls) or continuous (like motor torques), actions are typically treated as <strong>symbols</strong> or <strong>vectors</strong> that the agent selects.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Standard RL:
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  State s → Policy π → Action a ∈ A → Next State s&#39;
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  State s → Policy π → Action a ∈ A → Next State s'
 </span></code></pre></div>
 <p>This works well for many problems, but it has a fundamental limitation: <strong>the action space is predetermined</strong>. The agent can only choose from what the designer provides.</p>
 <p>Consider these scenarios where fixed actions fall short:</p>
@@ -2978,7 +3006,7 @@
 <h2 id="the-grl-perspective-actions-as-operators">The GRL Perspective: Actions as Operators<a class="headerlink" href="#the-grl-perspective-actions-as-operators" title="Permanent link">&para;</a></h2>
 <p>GRL takes a radically different view. Instead of treating actions as symbols to select, GRL treats them as <strong>mathematical operators</strong> that transform the state space.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>GRL:
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  State s → Policy π → Operator Ô → New State s&#39; = Ô(s)
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  State s → Policy π → Operator Ô → New State s' = Ô(s)
 </span></code></pre></div>
 <p>Think of it this way:</p>
 <ul>
@@ -3039,7 +3067,7 @@
 </thead>
 <tbody>
 <tr>
-<td down="down" left_="left," right_="right," up_="up,">Discrete:</td>
+<td down left_ right_ up_>Discrete:</td>
 <td>Continuous: direction ∈ [0, 2π]</td>
 </tr>
 <tr>
@@ -3070,7 +3098,7 @@ $$</p>
 <hr />
 <h2 id="the-reinforcement-field">The Reinforcement Field<a class="headerlink" href="#the-reinforcement-field" title="Permanent link">&para;</a></h2>
 <p>Traditional RL learns a value function <span class="arithmatex">\(V(s)\)</span> or <span class="arithmatex">\(Q(s, a)\)</span> that assigns values to states or state-action pairs.</p>
-<p>GRL learns a <strong>reinforcement field</strong> <span class="arithmatex">\(Q^+(z) = Q^+(s, \theta)\)</span> — a smooth function over the entire augmented space that tells us the value of each possible state-action configuration.</p>
+<p>GRL learns a <strong>reinforcement field</strong> <span class="arithmatex">\(Q^+(z) = Q^+(s, \theta)\)</span>, a smooth function over the entire augmented space that tells us the value of each possible state-action configuration.</p>
 <p>Because this function lives in a special mathematical space (a Reproducing Kernel Hilbert Space, which we'll explore later), it has nice properties:</p>
 <ul>
 <li>Smoothness: Nearby configurations have similar values</li>
@@ -3092,7 +3120,7 @@ $$</p>
 <li>The reinforcement field emerges from the particle ensemble</li>
 <li>Action selection queries the field to find high-value regions</li>
 </ol>
-<p>This is similar to how a swarm of samples can approximate a probability distribution — except here, the particles approximate a value landscape.</p>
+<p>This is similar to how a swarm of samples can approximate a probability distribution, except that here the particles approximate a value landscape.</p>
 <hr />
 <h2 id="why-this-matters">Why This Matters<a class="headerlink" href="#why-this-matters" title="Permanent link">&para;</a></h2>
 <p>GRL's operator view offers several advantages:</p>
@@ -3137,7 +3165,7 @@ $$</p>
 </ul>
 <hr />
 <h2 id="beyond-this-tutorial-quantum-inspired-extensions">Beyond This Tutorial: Quantum-Inspired Extensions<a class="headerlink" href="#beyond-this-tutorial-quantum-inspired-extensions" title="Permanent link">&para;</a></h2>
-<p>One of GRL's most distinctive theoretical contributions is its connection to <strong>quantum mechanical formalism</strong>—not in physics, but in the mathematical structure of probability.</p>
+<p>One of GRL's most distinctive theoretical contributions is its connection to <strong>quantum mechanical formalism</strong>, not in physics but in the mathematical structure of probability.</p>
 <h3 id="probability-amplitudes-in-ml">Probability Amplitudes in ML<a class="headerlink" href="#probability-amplitudes-in-ml" title="Permanent link">&para;</a></h3>
 <p>Traditional ML uses probabilities directly: <span class="arithmatex">\(p(x)\)</span>. GRL, through its RKHS formulation, naturally introduces:</p>
 <ul>
@@ -3237,10 +3265,10 @@ $$</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

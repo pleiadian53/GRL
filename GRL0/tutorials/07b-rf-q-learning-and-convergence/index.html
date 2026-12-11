@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1473,6 +1473,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -1572,10 +1600,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -1593,8 +1621,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2831,11 +2859,11 @@
 <hr />
 <h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
 <p>Chapter 7 introduced RF-SARSA as GRL's core learning algorithm. A natural question arises: <strong>why SARSA and not Q-learning?</strong></p>
-<p>In classical RL, Q-learning is often preferred over SARSA because it is off-policy — it can learn the optimal policy while following an exploratory behavior policy, and it can reuse experience from replay buffers. However, Q-learning with function approximation is notoriously unstable, a problem known as the <strong>deadly triad</strong>.</p>
+<p>In classical RL, Q-learning is often preferred over SARSA because it is off-policy: it can learn the optimal policy while following an exploratory behavior policy, and it can reuse experience from replay buffers. However, Q-learning with function approximation is notoriously unstable, a problem known as the <strong>deadly triad</strong>.</p>
 <p>This chapter asks two questions:</p>
 <ol>
 <li><strong>Does GRL's reinforcement field have any special protection against the deadly triad?</strong></li>
-<li><strong>Is RF-Q-learning viable — and if so, under what conditions?</strong></li>
+<li><strong>Is RF-Q-learning viable, and if so, under what conditions?</strong></li>
 </ol>
 <p>The answers turn out to be nuanced: GRL's RKHS structure provides several structural safeguards that standard neural network approximators lack, but these safeguards mitigate rather than eliminate the fundamental instability. Understanding <em>why</em> reveals deep connections between kernel geometry, belief dynamics, and the nature of off-policy learning.</p>
 <hr />
@@ -2843,11 +2871,11 @@
 <h3 id="11-the-three-conditions">1.1 The three conditions<a class="headerlink" href="#11-the-three-conditions" title="Permanent link">&para;</a></h3>
 <p>Sutton &amp; Barto (2018, Ch. 11) identified three conditions that, when combined, can cause value estimates to diverge:</p>
 <ol>
-<li><strong>Function approximation</strong> — the value function is represented by a parameterized model (neural network, linear features, etc.) rather than a lookup table</li>
-<li><strong>Bootstrapping</strong> — the update target includes a value estimate (as in TD learning), rather than waiting for the full Monte Carlo return</li>
-<li><strong>Off-policy learning</strong> — the agent learns about a policy (the <em>target</em> policy) different from the one generating the data (the <em>behavior</em> policy)</li>
+<li><strong>Function approximation</strong>: the value function is represented by a parameterized model (neural network, linear features, etc.) rather than a lookup table</li>
+<li><strong>Bootstrapping</strong>: the update target includes a value estimate (as in TD learning), rather than waiting for the full Monte Carlo return</li>
+<li><strong>Off-policy learning</strong>: the agent learns about a policy (the <em>target</em> policy) different from the one generating the data (the <em>behavior</em> policy)</li>
 </ol>
-<p>Any two of these three are safe. All three together can cause unbounded growth of value estimates — even in simple MDPs.</p>
+<p>Any two of these three are safe. All three together can cause unbounded growth of value estimates, even in simple MDPs.</p>
 <h3 id="12-why-the-combination-is-dangerous">1.2 Why the combination is dangerous<a class="headerlink" href="#12-why-the-combination-is-dangerous" title="Permanent link">&para;</a></h3>
 <p>The intuition is:</p>
 <ul>
@@ -2855,7 +2883,7 @@
 <li><strong>Bootstrapping</strong> means the update target depends on the current value estimates (self-referential)</li>
 <li><strong>Off-policy learning</strong> means the distribution of updates doesn't match the distribution the target policy would visit</li>
 </ul>
-<p>When all three combine, a positive error at one state can propagate to neighbors (via function approximation), inflate the bootstrap target (via bootstrapping), and never get corrected (because the behavior policy doesn't visit the states where the error is worst — off-policy). The result is a self-reinforcing feedback loop that drives values to infinity.</p>
+<p>When all three combine, a positive error at one state can propagate to neighbors (via function approximation), inflate the bootstrap target (via bootstrapping), and never get corrected (because, being off-policy, the behavior policy doesn't visit the states where the error is worst). The result is a self-reinforcing feedback loop that drives values to infinity.</p>
 <h3 id="13-where-rf-sarsa-sits">1.3 Where RF-SARSA sits<a class="headerlink" href="#13-where-rf-sarsa-sits" title="Permanent link">&para;</a></h3>
 <p>Let's check RF-SARSA against the triad:</p>
 <table>
@@ -2899,11 +2927,11 @@ $<span class="arithmatex">\(\delta = r + \gamma \max_\theta Q^+(s', \theta) - Q^
 <h3 id="22-what-changes-in-the-pipeline">2.2 What changes in the pipeline<a class="headerlink" href="#22-what-changes-in-the-pipeline" title="Permanent link">&para;</a></h3>
 <p>The rest of the RF-SARSA pipeline would remain identical:</p>
 <ol>
-<li><strong>Field queries</strong> for action selection — unchanged</li>
-<li><strong>Environment interaction</strong> — unchanged</li>
-<li><strong>Primitive update</strong> — changed from SARSA to Q-learning (the <span class="arithmatex">\(\max\)</span>)</li>
-<li><strong>Particle reinforcement</strong> via MemoryUpdate — unchanged (but now receives off-policy TD signals)</li>
-<li><strong>ARD</strong> — unchanged</li>
+<li><strong>Field queries</strong> for action selection: unchanged</li>
+<li><strong>Environment interaction</strong>: unchanged</li>
+<li><strong>Primitive update</strong>: changed from SARSA to Q-learning (the <span class="arithmatex">\(\max\)</span>)</li>
+<li><strong>Particle reinforcement</strong> via MemoryUpdate: unchanged (but now receives off-policy TD signals)</li>
+<li><strong>ARD</strong>: unchanged</li>
 </ol>
 <p>The critical difference: the TD error <span class="arithmatex">\(\delta\)</span> now reflects the <em>optimal</em> policy's value, not the behavior policy's value. This <span class="arithmatex">\(\delta\)</span> is then propagated through MemoryUpdate into the particle memory, reshaping the field <span class="arithmatex">\(Q^+\)</span> toward the optimal value landscape rather than the behavior policy's landscape.</p>
 <h3 id="23-why-this-is-appealing">2.3 Why this is appealing<a class="headerlink" href="#23-why-this-is-appealing" title="Permanent link">&para;</a></h3>
@@ -2920,8 +2948,8 @@ $<span class="arithmatex">\(\delta = r + \gamma \max_\theta Q^+(s', \theta) - Q^
 <div class="arithmatex">\[Q^+(z) = \sum_i \alpha_i k(z, z_i) \quad \text{with} \quad \|Q^+\|_{\mathcal{H}_k}^2 = \alpha^\top K \alpha\]</div>
 <p>The regularized GP objective is:</p>
 <div class="arithmatex">\[\min_\alpha \|q - K\alpha\|^2 + \sigma_n^2 \|\alpha\|_{K}^2\]</div>
-<p>This penalizes functions with large RKHS norm — effectively bounding how "wild" the value function can become.</p>
-<p><strong>Does this help?</strong> <strong>Partially.</strong> RKHS regularization prevents the value function from developing arbitrarily sharp peaks or oscillations. In the deadly triad, divergence often manifests as unbounded growth of value estimates. The RKHS norm penalty resists this by penalizing large <span class="arithmatex">\(\alpha\)</span> coefficients. However, if the particle values <span class="arithmatex">\(q_i\)</span> themselves grow unboundedly (driven by bootstrapping), the GP will faithfully interpolate those growing values — the regularization controls the <em>shape</em> of <span class="arithmatex">\(Q^+\)</span>, not the <em>scale</em> of the particle values feeding into it.</p>
+<p>This penalizes functions with large RKHS norm, effectively bounding how "wild" the value function can become.</p>
+<p><strong>Does this help?</strong> <strong>Partially.</strong> RKHS regularization prevents the value function from developing arbitrarily sharp peaks or oscillations. In the deadly triad, divergence often manifests as unbounded growth of value estimates. The RKHS norm penalty resists this by penalizing large <span class="arithmatex">\(\alpha\)</span> coefficients. However, if the particle values <span class="arithmatex">\(q_i\)</span> themselves grow unboundedly (driven by bootstrapping), the GP will faithfully interpolate those growing values: the regularization controls the <em>shape</em> of <span class="arithmatex">\(Q^+\)</span>, not the <em>scale</em> of the particle values feeding into it.</p>
 <p><strong>Verdict</strong>: Mitigates but does not eliminate divergence risk.</p>
 <hr />
 <h3 id="32-kernel-smoothness-as-implicit-regularization">3.2 Kernel smoothness as implicit regularization<a class="headerlink" href="#32-kernel-smoothness-as-implicit-regularization" title="Permanent link">&para;</a></h3>
@@ -2932,11 +2960,11 @@ $<span class="arithmatex">\(\delta = r + \gamma \max_\theta Q^+(s', \theta) - Q^
 <li>The influence of any single particle decays smoothly with distance</li>
 <li>No single update can cause a discontinuous jump in the field</li>
 </ul>
-<p>This is analogous to the stability advantage of <strong>local</strong> function approximators (tile coding, RBFs) over <strong>global</strong> ones (neural networks) — and it is well-known that the deadly triad is less severe with local approximators.</p>
+<p>This is analogous to the stability advantage of <strong>local</strong> function approximators (tile coding, RBFs) over <strong>global</strong> ones (neural networks), and it is well-known that the deadly triad is less severe with local approximators.</p>
 <p><strong>Verdict</strong>: Provides meaningful protection against the <em>propagation</em> mechanism of divergence.</p>
 <hr />
 <h3 id="33-memoryupdate-as-a-controlled-belief-transition">3.3 MemoryUpdate as a controlled belief transition<a class="headerlink" href="#33-memoryupdate-as-a-controlled-belief-transition" title="Permanent link">&para;</a></h3>
-<p><strong>Property</strong>: MemoryUpdate (Algorithm 1) doesn't simply overwrite values — it performs a kernel-weighted association and update:</p>
+<p><strong>Property</strong>: MemoryUpdate (Algorithm 1) doesn't simply overwrite values. Instead, it performs a kernel-weighted association and update:</p>
 <ul>
 <li>New particles are associated with existing particles via kernel similarity</li>
 <li>Weight updates are modulated by the association strength</li>
@@ -2948,11 +2976,11 @@ $<span class="arithmatex">\(\delta = r + \gamma \max_\theta Q^+(s', \theta) - Q^
 <li>If associated: blends the new value with existing particle values (weighted average)</li>
 <li>If not associated: creates a new particle (no interference with existing field)</li>
 </ol>
-<p>This means a single large TD error cannot arbitrarily distort the entire field — it is absorbed and smoothed by the particle ensemble. This is structurally similar to <strong>experience averaging</strong>, which is known to stabilize off-policy learning.</p>
+<p>This means a single large TD error cannot arbitrarily distort the entire field, because it is absorbed and smoothed by the particle ensemble. This is structurally similar to <strong>experience averaging</strong>, which is known to stabilize off-policy learning.</p>
 <p><strong>Verdict</strong>: Provides significant damping against error amplification.</p>
 <hr />
 <h3 id="34-non-parametric-representation-avoids-catastrophic-interference">3.4 Non-parametric representation avoids catastrophic interference<a class="headerlink" href="#34-non-parametric-representation-avoids-catastrophic-interference" title="Permanent link">&para;</a></h3>
-<p><strong>Property</strong>: GRL's particle memory is non-parametric — adding a new particle doesn't modify existing particles (unlike updating weights in a neural network, which changes predictions everywhere).</p>
+<p><strong>Property</strong>: GRL's particle memory is non-parametric: adding a new particle doesn't modify existing particles (unlike updating weights in a neural network, which changes predictions everywhere).</p>
 <p><strong>Does this help?</strong> <strong>Yes, strongly.</strong> One of the most pernicious aspects of the deadly triad with neural networks is <strong>catastrophic interference</strong>: updating the network to correct one state-action pair can silently corrupt estimates at other state-action pairs. This creates a "whack-a-mole" dynamic where fixing one error creates others.</p>
 <p>In GRL, particles are independent data points. Adding particle <span class="arithmatex">\((z_{\text{new}}, q_{\text{new}})\)</span> to <span class="arithmatex">\(\Omega\)</span> changes the GP posterior everywhere (because GP prediction depends on all data), but:</p>
 <ul>
@@ -2970,13 +2998,13 @@ $<span class="arithmatex">\(\delta = r + \gamma \max_\theta Q^+(s', \theta) - Q^
 <p>we are selecting the action parameter that maximizes the <em>estimated</em> field value. If the field has estimation errors (which it always does, especially in under-explored regions), the <span class="arithmatex">\(\max\)</span> preferentially selects the action where the error is most positive. This is the <strong>maximization bias</strong> (Sutton &amp; Barto, Ch. 6.7).</p>
 <p>In RF-Q-learning, this bias enters the particle values:</p>
 <ol>
-<li>Compute <span class="arithmatex">\(\delta = r + \gamma \max_\theta Q^+(s', \theta) - Q^+(s, \theta)\)</span> — biased high</li>
-<li>Update particle value <span class="arithmatex">\(q \leftarrow Q(s,a) + \alpha \delta\)</span> — biased high</li>
+<li>Compute <span class="arithmatex">\(\delta = r + \gamma \max_\theta Q^+(s', \theta) - Q^+(s, \theta)\)</span>, which is biased high</li>
+<li>Update particle value <span class="arithmatex">\(q \leftarrow Q(s,a) + \alpha \delta\)</span>, which is biased high</li>
 <li>GP interpolates biased particle values → field <span class="arithmatex">\(Q^+\)</span> is biased high everywhere</li>
 <li>Next <span class="arithmatex">\(\max\)</span> query on biased field → even more biased</li>
 <li>Feedback loop</li>
 </ol>
-<p>The RKHS regularization controls the <em>shape</em> but not the <em>level</em> of <span class="arithmatex">\(Q^+\)</span>. If all particle values drift upward uniformly, the GP will faithfully represent this uniform inflation — the RKHS norm doesn't penalize constant offsets.</p>
+<p>The RKHS regularization controls the <em>shape</em> but not the <em>level</em> of <span class="arithmatex">\(Q^+\)</span>. If all particle values drift upward uniformly, the GP will faithfully represent this uniform inflation, since the RKHS norm doesn't penalize constant offsets.</p>
 <p><strong>Verdict</strong>: This is the primary remaining vulnerability. GRL's structure slows the feedback loop (via damping and smoothness) but does not break it.</p>
 <hr />
 <h2 id="4-assessment-is-rf-q-learning-viable">4. Assessment: Is RF-Q-Learning Viable?<a class="headerlink" href="#4-assessment-is-rf-q-learning-viable" title="Permanent link">&para;</a></h2>
@@ -3019,7 +3047,7 @@ $<span class="arithmatex">\(\delta = r + \gamma \max_\theta Q^+(s', \theta) - Q^
 </table>
 <h3 id="42-the-honest-answer">4.2 The honest answer<a class="headerlink" href="#42-the-honest-answer" title="Permanent link">&para;</a></h3>
 <p><strong>RF-Q-learning is more viable than standard neural-network-based Q-learning, but less reliable than RF-SARSA.</strong></p>
-<p>GRL's RKHS structure provides genuine structural protection that neural networks lack. The kernel smoothness, MemoryUpdate damping, and non-parametric representation collectively address three of the four mechanisms by which the deadly triad causes divergence. The remaining vulnerability — maximization bias amplification — is the same fundamental issue that affects all forms of Q-learning with function approximation, and GRL's structure slows it but doesn't eliminate it.</p>
+<p>GRL's RKHS structure provides genuine structural protection that neural networks lack. The kernel smoothness, MemoryUpdate damping, and non-parametric representation collectively address three of the four mechanisms by which the deadly triad causes divergence. The remaining vulnerability, maximization bias amplification, is the same fundamental issue that affects all forms of Q-learning with function approximation, and GRL's structure slows it but doesn't eliminate it.</p>
 <p><strong>Practical expectation</strong>: RF-Q-learning would likely work in many problems where neural-network Q-learning diverges, but would still be less stable than RF-SARSA in problems with:</p>
 <ul>
 <li>Sparse rewards (large regions of uncertain <span class="arithmatex">\(Q^+\)</span> → large maximization bias)</li>
@@ -3034,20 +3062,20 @@ $<span class="arithmatex">\(\delta = r + \gamma \max_\theta Q^+(s', \theta) - Q^
 <div class="arithmatex">\[\delta = r + \gamma Q_B^+(s', \arg\max_\theta Q_A^+(s', \theta)) - Q_A^+(s, \theta)\]</div>
 <p>This breaks the maximization bias because the action selected by <span class="arithmatex">\(Q_A^+\)</span> is evaluated by <span class="arithmatex">\(Q_B^+\)</span>, which has independent estimation errors.</p>
 <p><strong>In GRL</strong>: This requires maintaining two separate particle memories and alternating which one is updated. The computational cost roughly doubles, but the stability improvement is substantial.</p>
-<p><strong>GRL advantage</strong>: Unlike neural network Double DQN (which requires two separate networks), GRL's two particle memories are naturally independent — they share the kernel but have separate particles. This makes the independence assumption more credible.</p>
+<p><strong>GRL advantage</strong>: Unlike neural network Double DQN (which requires two separate networks), GRL's two particle memories are naturally independent: they share the kernel but have separate particles. This makes the independence assumption more credible.</p>
 <h3 id="52-pessimistic-value-estimation-conservative-q-learning">5.2 Pessimistic value estimation (conservative Q-learning)<a class="headerlink" href="#52-pessimistic-value-estimation-conservative-q-learning" title="Permanent link">&para;</a></h3>
 <p><strong>Idea</strong>: Instead of using the GP posterior mean for the <span class="arithmatex">\(\max\)</span>, use a <strong>lower confidence bound</strong>:</p>
-<div class="arithmatex">\[\max_\theta \left[ Q^+(s', \theta) - \kappa \, \sigma(s', \theta) \right]\]</div>
+<div class="arithmatex">\[\max_\theta \left[ Q^+(s', \theta) - \kappa  \sigma(s', \theta) \right]\]</div>
 <p>where <span class="arithmatex">\(\sigma(s', \theta)\)</span> is the GP posterior standard deviation and <span class="arithmatex">\(\kappa &gt; 0\)</span> controls pessimism.</p>
 <p><strong>Why this helps</strong>: In under-explored regions, <span class="arithmatex">\(\sigma\)</span> is large, so the lower confidence bound is low. The <span class="arithmatex">\(\max\)</span> will avoid selecting actions in uncertain regions, reducing the optimistic bias.</p>
-<p><strong>GRL advantage</strong>: GP regression provides uncertainty estimates <span class="arithmatex">\(\sigma(z)\)</span> for free — this is a natural capability of the reinforcement field that neural networks lack (or require expensive ensembles to approximate). This makes pessimistic RF-Q-learning particularly natural in GRL.</p>
+<p><strong>GRL advantage</strong>: GP regression provides uncertainty estimates <span class="arithmatex">\(\sigma(z)\)</span> for free. This is a natural capability of the reinforcement field that neural networks lack (or require expensive ensembles to approximate). This makes pessimistic RF-Q-learning particularly natural in GRL.</p>
 <h3 id="53-soft-maximization-mellowmax-or-boltzmann">5.3 Soft maximization (mellowmax or Boltzmann)<a class="headerlink" href="#53-soft-maximization-mellowmax-or-boltzmann" title="Permanent link">&para;</a></h3>
 <p><strong>Idea</strong>: Replace the hard <span class="arithmatex">\(\max\)</span> with a soft version:</p>
-<div class="arithmatex">\[\text{softmax}_\beta Q^+(s', \theta) = \frac{1}{\beta} \log \mathbb{E}_{\theta \sim \text{Uniform}} \left[ \exp(\beta \, Q^+(s', \theta)) \right]\]</div>
+<div class="arithmatex">\[\text{softmax}_\beta Q^+(s', \theta) = \frac{1}{\beta} \log \mathbb{E}_{\theta \sim \text{Uniform}} \left[ \exp(\beta  Q^+(s', \theta)) \right]\]</div>
 <p>For finite <span class="arithmatex">\(\beta\)</span>, this averages over actions rather than selecting the single best one, reducing the maximization bias.</p>
 <p><strong>Connection to GRL</strong>: The Boltzmann policy <span class="arithmatex">\(\pi(\theta | s) \propto \exp(\beta Q^+(s, \theta))\)</span> already uses soft maximization for action <em>selection</em>. Extending this to the bootstrap <em>target</em> creates a consistent framework:</p>
 <div class="arithmatex">\[\delta = r + \gamma \mathbb{E}_{\theta' \sim \pi(\cdot | s')} [Q^+(s', \theta')] - Q^+(s, \theta)\]</div>
-<p>This is essentially <strong>Expected SARSA</strong> — an algorithm that interpolates between SARSA (<span class="arithmatex">\(\beta \to 0\)</span>) and Q-learning (<span class="arithmatex">\(\beta \to \infty\)</span>). In GRL, this is particularly natural because the Boltzmann policy is already the default action selection mechanism.</p>
+<p>This is essentially <strong>Expected SARSA</strong>, an algorithm that interpolates between SARSA (<span class="arithmatex">\(\beta \to 0\)</span>) and Q-learning (<span class="arithmatex">\(\beta \to \infty\)</span>). In GRL, this is particularly natural because the Boltzmann policy is already the default action selection mechanism.</p>
 <h3 id="54-experience-replay-with-kernel-weighted-prioritization">5.4 Experience replay with kernel-weighted prioritization<a class="headerlink" href="#54-experience-replay-with-kernel-weighted-prioritization" title="Permanent link">&para;</a></h3>
 <p><strong>Idea</strong>: Since RF-Q-learning is off-policy, we can maintain a replay buffer and resample old transitions. Prioritize transitions where the TD error is large <em>and</em> the kernel similarity to current particles is high:</p>
 <div class="arithmatex">\[p(\text{replay } i) \propto |\delta_i| \cdot \max_j k(z_i, z_j)\]</div>
@@ -3108,7 +3136,7 @@ $<span class="arithmatex">\(\delta = r + \gamma \max_\theta Q^+(s', \theta) - Q^
 <li>The action space is well-explored (reducing maximization bias risk)</li>
 <li>You implement at least one safeguard (Double Q, pessimism, or soft max)</li>
 </ol>
-<p>The <strong>Expected SARSA</strong> variant (Section 5.3) is a particularly attractive middle ground — it provides some off-policy benefit while retaining most of SARSA's stability.</p>
+<p>The <strong>Expected SARSA</strong> variant (Section 5.3) is a particularly attractive middle ground: it provides some off-policy benefit while retaining most of SARSA's stability.</p>
 <hr />
 <h2 id="7-a-deeper-perspective-why-grl-is-structurally-different">7. A Deeper Perspective: Why GRL Is Structurally Different<a class="headerlink" href="#7-a-deeper-perspective-why-grl-is-structurally-different" title="Permanent link">&para;</a></h2>
 <h3 id="71-the-deadly-triad-through-grls-lens">7.1 The deadly triad through GRL's lens<a class="headerlink" href="#71-the-deadly-triad-through-grls-lens" title="Permanent link">&para;</a></h3>
@@ -3121,10 +3149,10 @@ $<span class="arithmatex">\(\delta = r + \gamma \max_\theta Q^+(s', \theta) - Q^
 <p>GRL's architecture addresses each channel differently than standard RL:</p>
 <p><strong>Spatial propagation</strong> is controlled by the kernel. In neural networks, a weight update affects predictions globally and unpredictably. In GRL, the kernel defines a precise, smooth, and local influence function. The "blast radius" of any single update is bounded by the kernel lengthscale.</p>
 <p><strong>Temporal propagation</strong> is mediated by MemoryUpdate. Rather than directly modifying a parameter vector, TD errors are absorbed into the particle ensemble through a controlled association process. This acts as a low-pass filter on the temporal error signal.</p>
-<p><strong>Distributional mismatch</strong> remains the primary vulnerability. GRL's non-parametric representation helps (no catastrophic forgetting), but the maximization bias is a statistical phenomenon that no representation can fully eliminate — it requires algorithmic solutions (Double Q, pessimism, etc.).</p>
+<p><strong>Distributional mismatch</strong> remains the primary vulnerability. GRL's non-parametric representation helps (no catastrophic forgetting), but the maximization bias is a statistical phenomenon that no representation can fully eliminate. It requires algorithmic solutions (Double Q, pessimism, etc.).</p>
 <h3 id="72-the-particle-memory-as-a-stabilizing-mechanism">7.2 The particle memory as a stabilizing mechanism<a class="headerlink" href="#72-the-particle-memory-as-a-stabilizing-mechanism" title="Permanent link">&para;</a></h3>
 <p>There is a deeper reason why GRL's particle-based representation is more stable than parametric approximators for off-policy learning.</p>
-<p>In parametric Q-learning (e.g., DQN), the value function is <span class="arithmatex">\(Q_w(s, a)\)</span> where <span class="arithmatex">\(w\)</span> is a weight vector. An update at <span class="arithmatex">\((s, a)\)</span> changes <span class="arithmatex">\(w\)</span>, which changes <span class="arithmatex">\(Q_w\)</span> <em>everywhere</em>. The mapping from update to global effect is mediated by the network architecture — complex, nonlinear, and hard to predict.</p>
+<p>In parametric Q-learning (e.g., DQN), the value function is <span class="arithmatex">\(Q_w(s, a)\)</span> where <span class="arithmatex">\(w\)</span> is a weight vector. An update at <span class="arithmatex">\((s, a)\)</span> changes <span class="arithmatex">\(w\)</span>, which changes <span class="arithmatex">\(Q_w\)</span> <em>everywhere</em>. The mapping from update to global effect is mediated by the network architecture, which makes it complex, nonlinear, and hard to predict.</p>
 <p>In GRL, the value function is <span class="arithmatex">\(Q^+(z) = \sum_i \alpha_i k(z, z_i)\)</span>. An update at <span class="arithmatex">\(z\)</span> either:</p>
 <ul>
 <li><strong>Modifies an existing particle's weight</strong> <span class="arithmatex">\(\alpha_i\)</span> (local effect, kernel-bounded)</li>
@@ -3132,7 +3160,7 @@ $<span class="arithmatex">\(\delta = r + \gamma \max_\theta Q^+(s', \theta) - Q^
 </ul>
 <p>This is a fundamentally more controlled update mechanism. The particle memory acts as a <strong>buffer</strong> between raw TD signals and the value function, absorbing noise and preventing the kind of rapid, global changes that trigger divergence in neural networks.</p>
 <h3 id="73-connection-to-kernel-td-convergence-theory">7.3 Connection to kernel TD convergence theory<a class="headerlink" href="#73-connection-to-kernel-td-convergence-theory" title="Permanent link">&para;</a></h3>
-<p>Engel et al. (2005) showed that kernel-based TD learning converges under milder conditions than linear TD. The key insight is that the RKHS provides a <strong>fixed feature space</strong> (the kernel sections <span class="arithmatex">\(k(z_i, \cdot)\)</span>) that doesn't change during learning — unlike neural network features, which co-adapt with the value function.</p>
+<p>Engel et al. (2005) showed that kernel-based TD learning converges under milder conditions than linear TD. The key insight is that the RKHS provides a <strong>fixed feature space</strong> (the kernel sections <span class="arithmatex">\(k(z_i, \cdot)\)</span>) that doesn't change during learning. Neural network features, by contrast, co-adapt with the value function.</p>
 <p>This fixed-feature property means that kernel TD is equivalent to <strong>linear TD in a (potentially infinite-dimensional) feature space</strong>, and linear TD has well-understood convergence guarantees (Tsitsiklis &amp; Van Roy, 1997). Off-policy linear TD can still diverge, but the conditions for divergence are more restrictive and better characterized.</p>
 <p>For RF-Q-learning, this suggests that convergence is more likely when:</p>
 <ul>
@@ -3146,10 +3174,10 @@ $<span class="arithmatex">\(\delta = r + \gamma \max_\theta Q^+(s', \theta) - Q^
 <p><strong>Not in its current form (RF-SARSA)</strong>, because it is on-policy. The triad requires all three conditions, and RF-SARSA only has two (function approximation + bootstrapping).</p>
 <p><strong>An RF-Q-learning variant would introduce the third condition</strong> (off-policy learning), but GRL's RKHS structure provides four layers of protection that standard neural network approximators lack:</p>
 <ol>
-<li><strong>RKHS norm regularization</strong> — bounds function complexity</li>
-<li><strong>Kernel smoothness</strong> — prevents catastrophic error propagation</li>
-<li><strong>MemoryUpdate damping</strong> — absorbs and smooths TD errors</li>
-<li><strong>Non-parametric representation</strong> — eliminates catastrophic interference</li>
+<li><strong>RKHS norm regularization</strong>: bounds function complexity</li>
+<li><strong>Kernel smoothness</strong>: prevents catastrophic error propagation</li>
+<li><strong>MemoryUpdate damping</strong>: absorbs and smooths TD errors</li>
+<li><strong>Non-parametric representation</strong>: eliminates catastrophic interference</li>
 </ol>
 <p>These safeguards make RF-Q-learning <strong>more viable than neural-network Q-learning</strong>, but they do not eliminate the fundamental <strong>maximization bias</strong> that is intrinsic to the <span class="arithmatex">\(\max\)</span> operator.</p>
 <h3 id="82-is-rf-q-learning-possible-and-reliable">8.2 Is RF-Q-learning possible and reliable?<a class="headerlink" href="#82-is-rf-q-learning-possible-and-reliable" title="Permanent link">&para;</a></h3>
@@ -3270,10 +3298,10 @@ $<span class="arithmatex">\(\delta = r + \gamma \max_\theta Q^+(s', \theta) - Q^
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2223,6 +2223,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -2322,10 +2350,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -2343,8 +2371,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3849,7 +3877,7 @@
 <h3 id="simple-analogy-first-3d-vectors-and-coordinates">Simple Analogy First: 3D Vectors and Coordinates<a class="headerlink" href="#simple-analogy-first-3d-vectors-and-coordinates" title="Permanent link">&para;</a></h3>
 <p>Before the formal definition, let's build intuition with a familiar example.</p>
 <p>Consider a vector in 3D space, like a velocity: <span class="arithmatex">\(\mathbf{v}\)</span>.</p>
-<p><strong>The vector itself</strong> is a geometric object—an arrow with direction and magnitude. This exists independent of any coordinate system.</p>
+<p><strong>The vector itself</strong> is a geometric object: an arrow with direction and magnitude. This exists independent of any coordinate system.</p>
 <p>But to work with it numerically, we express it in coordinates:</p>
 <p><strong>In Cartesian coordinates</strong> <span class="arithmatex">\((x, y, z)\)</span>:</p>
 <div class="arithmatex">\[\mathbf{v} = \begin{bmatrix} 3 \\ 4 \\ 0 \end{bmatrix}\]</div>
@@ -3896,12 +3924,12 @@
 <p><strong>Analogy:</strong> If <span class="arithmatex">\(\mathbf{v} = [3, 4]\)</span>, the "<span class="arithmatex">\(x\)</span>-coordinate" is 3 (how much of <span class="arithmatex">\(\mathbf{v}\)</span> is in the <span class="arithmatex">\(\mathbf{e}_x\)</span> direction).</p>
 <hr />
 <p><strong>Now let's use a DIFFERENT coordinate system:</strong></p>
-<p>So far, we've been working in the <strong>computational basis</strong> <span class="arithmatex">\(\{|0\rangle, |1\rangle\}\)</span>—think of this as our "Cartesian coordinates."</p>
+<p>So far, we've been working in the <strong>computational basis</strong> <span class="arithmatex">\(\{|0\rangle, |1\rangle\}\)</span>. Think of this as our "Cartesian coordinates."</p>
 <p>Now let's define a <strong>second coordinate system</strong>, the <strong>Hadamard basis</strong>:</p>
 <div class="arithmatex">\[|+\rangle = \frac{1}{\sqrt{2}}(|0\rangle + |1\rangle) = \frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ 1 \end{bmatrix}\]</div>
 <div class="arithmatex">\[|-\rangle = \frac{1}{\sqrt{2}}(|0\rangle - |1\rangle) = \frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ -1 \end{bmatrix}\]</div>
 <p><strong>Important:</strong> These coordinates <span class="arithmatex">\([1/\sqrt{2}, 1/\sqrt{2}]\)</span> are expressed <strong>in the computational basis</strong>. We're defining new basis vectors by specifying their coordinates in the old basis.</p>
-<p><strong>Analogy:</strong> Like defining polar coordinates by saying: <span class="arithmatex">\(\hat{r} = \cos\theta \, \mathbf{e}_x + \sin\theta \, \mathbf{e}_y\)</span> (new basis vectors in terms of old).</p>
+<p><strong>Analogy:</strong> Like defining polar coordinates by saying: <span class="arithmatex">\(\hat{r} = \cos\theta  \mathbf{e}_x + \sin\theta  \mathbf{e}_y\)</span> (new basis vectors in terms of old).</p>
 <hr />
 <p><strong>Key observation:</strong> Our state <span class="arithmatex">\(|\psi\rangle\)</span> and the basis vector <span class="arithmatex">\(|+\rangle\)</span> have the <strong>same coordinates</strong> in the computational basis:</p>
 <div class="arithmatex">\[|\psi\rangle = \frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ 1 \end{bmatrix} = |+\rangle\]</div>
@@ -4007,7 +4035,7 @@ $<span class="arithmatex">\(x = \mathbf{e}_x \cdot \mathbf{v} = [1, 0, 0] \cdot 
 <p><strong>Analogy:</strong> If your velocity is <span class="arithmatex">\(\mathbf{v} = [1, 0]\)</span> m/s (heading east), you could also use that same vector <span class="arithmatex">\([1, 0]\)</span> as the x-axis of a new coordinate system. Same vector, different roles!</p>
 <hr />
 <p><strong>The key insight:</strong></p>
-<p>The <strong>state</strong> <span class="arithmatex">\(|\psi\rangle\)</span> is the same geometric object in both cases—it's the same quantum system!</p>
+<p>The <strong>state</strong> <span class="arithmatex">\(|\psi\rangle\)</span> is the same geometric object in both cases, because it's the same quantum system!</p>
 <p>But its <strong>wavefunction</strong> (coordinate representation) is different:</p>
 <table>
 <thead>
@@ -4078,7 +4106,7 @@ $<span class="arithmatex">\(x = \mathbf{e}_x \cdot \mathbf{v} = [1, 0, 0] \cdot 
 </tbody>
 </table>
 <p><strong>Critical distinction:</strong> <span class="arithmatex">\(|x\rangle\)</span> is NOT a position vector like <span class="arithmatex">\(\mathbf{r} = [x, y, z]\)</span> in classical mechanics. It's a basis vector in Hilbert space that represents a particular position eigenstate.</p>
-<p><strong>Important:</strong> <span class="arithmatex">\(|\psi\rangle\)</span> is <strong>NOT</strong> a basis vector—it's the <strong>state</strong> (the thing we're analyzing), expressed as a combination of basis vectors!</p>
+<p><strong>Important:</strong> <span class="arithmatex">\(|\psi\rangle\)</span> is <strong>NOT</strong> a basis vector; it's the <strong>state</strong> (the thing we're analyzing), expressed as a combination of basis vectors!</p>
 <hr />
 <p><strong>Wavefunction:</strong> For each position <span class="arithmatex">\(x\)</span>, compute the projection:</p>
 <div class="arithmatex">\[\psi(x) = \langle x | \psi \rangle\]</div>
@@ -4175,7 +4203,7 @@ $<span class="arithmatex">\(x = \mathbf{e}_x \cdot \mathbf{v} = [1, 0, 0] \cdot 
 </tbody>
 </table>
 <p><strong><span class="arithmatex">\(|\psi\rangle\)</span> is expressed AS A COMBINATION of basis vectors <span class="arithmatex">\(|x\rangle\)</span>:</strong></p>
-<div class="arithmatex">\[|\psi\rangle = \int_{-\infty}^{\infty} \psi(x) \, |x\rangle \, dx\]</div>
+<div class="arithmatex">\[|\psi\rangle = \int_{-\infty}^{\infty} \psi(x)  |x\rangle  dx\]</div>
 <p>This is like writing: <span class="arithmatex">\(\mathbf{v} = 3\mathbf{e}_x + 4\mathbf{e}_y\)</span></p>
 <hr />
 <h3 id="your-classical-intuition-is-rightbut-quantum-is-different">Your Classical Intuition Is Right—But Quantum Is Different!<a class="headerlink" href="#your-classical-intuition-is-rightbut-quantum-is-different" title="Permanent link">&para;</a></h3>
@@ -4243,24 +4271,24 @@ $<span class="arithmatex">\(|\psi\rangle = \frac{1}{\sqrt{2}}|0\rangle + \frac{1
 <li><span class="arithmatex">\(|x\rangle\)</span> for every <span class="arithmatex">\(x \in \mathbb{R}\)</span></li>
 </ul>
 <p><strong>State (the thing we're analyzing):</strong>
-$<span class="arithmatex">\(|\psi\rangle = \int_{-\infty}^{\infty} \psi(x) \, |x\rangle \, dx\)</span>$</p>
+$<span class="arithmatex">\(|\psi\rangle = \int_{-\infty}^{\infty} \psi(x)  |x\rangle  dx\)</span>$</p>
 <p>where <span class="arithmatex">\(\psi(x) = \langle x | \psi \rangle\)</span> are the coordinates (wavefunction).</p>
 <p><strong>Is <span class="arithmatex">\(|\psi\rangle\)</span> a basis vector?</strong> NO! It's a <strong>continuous combination</strong> of basis vectors <span class="arithmatex">\(|x\rangle\)</span>.</p>
 <hr />
 <h3 id="classical-vs-quantum-interpretation">Classical vs. Quantum Interpretation<a class="headerlink" href="#classical-vs-quantum-interpretation" title="Permanent link">&para;</a></h3>
 <p><strong>Common expectation:</strong> "An arbitrary position x should be expressible in terms of chosen basis vectors."</p>
 <p><strong>Classical mechanics (YES):</strong> Position <span class="arithmatex">\(\mathbf{r}\)</span> is expressed as <span class="arithmatex">\(\mathbf{r} = x\mathbf{e}_x + y\mathbf{e}_y + z\mathbf{e}_z\)</span>.</p>
-<p><strong>Quantum mechanics (DIFFERENT!):</strong> We're not expressing positions—we're expressing <strong>states</strong>!</p>
+<p><strong>Quantum mechanics (DIFFERENT!):</strong> We're not expressing positions; we're expressing <strong>states</strong>!</p>
 <p>The state <span class="arithmatex">\(|\psi\rangle\)</span> is expressed in the position basis as:
 $<span class="arithmatex">\(|\psi\rangle = \int \psi(x) |x\rangle dx\)</span>$</p>
-<p><strong>The basis vectors <span class="arithmatex">\(|x\rangle\)</span> are NOT expressing positions—they ARE quantum states</strong> (states of "definitely at position x").</p>
+<p><strong>The basis vectors <span class="arithmatex">\(|x\rangle\)</span> are NOT expressing positions. They ARE quantum states</strong> (states of "definitely at position x").</p>
 <hr />
 <h3 id="why-this-is-confusing">Why This Is Confusing<a class="headerlink" href="#why-this-is-confusing" title="Permanent link">&para;</a></h3>
 <p>The notation <span class="arithmatex">\(|x\rangle\)</span> looks like it should mean "position x", but it actually means:</p>
 <blockquote>
 <p><strong>"The quantum state where the particle is definitely located at position x"</strong></p>
 </blockquote>
-<p>So <span class="arithmatex">\(|x\rangle\)</span> is not a point in space—it's a <strong>vector in Hilbert space</strong> representing a specific quantum state.</p>
+<p>So <span class="arithmatex">\(|x\rangle\)</span> is not a point in space but a <strong>vector in Hilbert space</strong> representing a specific quantum state.</p>
 <p><strong>Better notation (if we could redesign QM):</strong></p>
 <ul>
 <li><span class="arithmatex">\(|x\rangle\)</span> → <span class="arithmatex">\(|\text{definitely at } x\rangle\)</span> (clearer!)</li>
@@ -4324,7 +4352,7 @@ $<span class="arithmatex">\(|\psi\rangle = \int \psi(x) |x\rangle dx\)</span>$</
 <li>Classical: Position <span class="arithmatex">\(\mathbf{r}\)</span> <strong>is expressed using</strong> basis vectors <span class="arithmatex">\(\mathbf{e}_x, \mathbf{e}_y, \mathbf{e}_z\)</span></li>
 <li>Quantum: Basis vector <span class="arithmatex">\(|x\rangle\)</span> <strong>represents the state</strong> "particle at position x"</li>
 </ul>
-<p><strong>This is why quantum mechanics feels weird!</strong> We're not representing positions anymore—we're representing <strong>states</strong>, and the basis vectors themselves encode "where the particle is."</p>
+<p><strong>This is why quantum mechanics feels weird!</strong> We're not representing positions anymore. We're representing <strong>states</strong>, and the basis vectors themselves encode "where the particle is."</p>
 <hr />
 <h3 id="key-distinction-now-clear">Key Distinction (Now Clear!)<a class="headerlink" href="#key-distinction-now-clear" title="Permanent link">&para;</a></h3>
 <blockquote>
@@ -4369,7 +4397,7 @@ $<span class="arithmatex">\(|\psi\rangle = \int \psi(x) |x\rangle dx\)</span>$</
 </tbody>
 </table>
 <p><strong>Why this matters for GRL:</strong></p>
-<p>In GRL, the reinforcement field <span class="arithmatex">\(Q^+(z)\)</span> is like a wavefunction—it's the <strong>coordinate representation</strong> of a state vector in RKHS, expressed in the kernel-induced basis <span class="arithmatex">\(\{k(z_i, \cdot)\}\)</span>.</p>
+<p>In GRL, the reinforcement field <span class="arithmatex">\(Q^+(z)\)</span> is like a wavefunction: it's the <strong>coordinate representation</strong> of a state vector in RKHS, expressed in the kernel-induced basis <span class="arithmatex">\(\{k(z_i, \cdot)\}\)</span>.</p>
 <p>This maps cleanly onto RKHS language, as we'll see in Section 5.</p>
 <hr />
 <h2 id="2-what-does-the-wavefunction-represent">2. What Does the Wavefunction Represent?<a class="headerlink" href="#2-what-does-the-wavefunction-represent" title="Permanent link">&para;</a></h2>
@@ -4405,7 +4433,7 @@ $<span class="arithmatex">\(|\psi\rangle = \int \psi(x) |x\rangle dx\)</span>$</
 <li>Interference-like effects</li>
 <li>Superposition-based reasoning</li>
 </ul>
-<p>—without invoking physics mysticism.</p>
+<p>It does so without invoking physics mysticism.</p>
 <hr />
 <h2 id="3-why-one-state-many-wavefunctions">3. Why "One State, Many Wavefunctions"?<a class="headerlink" href="#3-why-one-state-many-wavefunctions" title="Permanent link">&para;</a></h2>
 <p>From the examples above, you've seen that <strong>one state</strong> <span class="arithmatex">\(|\psi\rangle\)</span> can have <strong>different coordinate representations</strong> depending on the basis.</p>
@@ -4424,7 +4452,7 @@ $<span class="arithmatex">\(\psi(x) = \langle x | \psi \rangle \quad \text{(posi
 $<span class="arithmatex">\(\tilde{\psi}(p) = \langle p | \psi \rangle \quad \text{(momentum wavefunction)}\)</span>$</p>
 <p><strong>Energy basis:</strong>
 $<span class="arithmatex">\(c_n = \langle E_n | \psi \rangle \quad \text{(energy amplitudes)}\)</span>$</p>
-<p>These are <strong>not different physical states</strong>—they are <strong>different coordinate charts on the same object</strong>, like Cartesian vs. polar coordinates for the same vector.</p>
+<p>These are <strong>not different physical states</strong> but <strong>different coordinate charts on the same object</strong>, like Cartesian vs. polar coordinates for the same vector.</p>
 <h3 id="connection-to-grl">Connection to GRL<a class="headerlink" href="#connection-to-grl" title="Permanent link">&para;</a></h3>
 <p>In GRL, when we talk about "wavefunction-like amplitude fields," we mean:</p>
 <p>The reinforcement field <span class="arithmatex">\(Q^+(z)\)</span> is <strong>one representation</strong> of the state in RKHS, specifically the representation in the kernel-induced basis <span class="arithmatex">\(\{k(z_i, \cdot)\}\)</span>.</p>
@@ -4457,7 +4485,7 @@ $<span class="arithmatex">\(c_n = \langle E_n | \psi \rangle \quad \text{(energy
 <p>Let's translate each component with discipline.</p>
 <h3 id="a-what-corresponds-to-the-quantum-state">(a) What Corresponds to the Quantum State?<a class="headerlink" href="#a-what-corresponds-to-the-quantum-state" title="Permanent link">&para;</a></h3>
 <p>In GRL, the reinforcement field is:</p>
-<div class="arithmatex">\[Q^+(\cdot) = \sum_i w_i \, k(z_i, \cdot)\]</div>
+<div class="arithmatex">\[Q^+(\cdot) = \sum_i w_i  k(z_i, \cdot)\]</div>
 <p>This is best interpreted as:</p>
 <blockquote>
 <p><strong>The GRL state is the entire reinforcement field as an element of RKHS</strong></p>
@@ -4592,7 +4620,7 @@ $<span class="arithmatex">\(c_n = \langle E_n | \psi \rangle \quad \text{(energy
 <h3 id="for-understanding">For Understanding<a class="headerlink" href="#for-understanding" title="Permanent link">&para;</a></h3>
 <p>Nothing here requires claiming GRL <em>is</em> quantum mechanics.</p>
 <p><strong>Only that it lives in the same mathematical universe.</strong></p>
-<p>That's not mysticism—it's functional analysis doing what it always does.</p>
+<p>That's not mysticism; it's functional analysis doing what it always does.</p>
 <hr />
 <h2 id="10-next-steps-what-operators-does-grl-define">10. Next Steps: What Operators Does GRL Define?<a class="headerlink" href="#10-next-steps-what-operators-does-grl-define" title="Permanent link">&para;</a></h2>
 <p>The natural next move is to formalize <strong>which operators GRL implicitly defines</strong>, because that's where the analogy becomes productive rather than decorative.</p>
@@ -4661,7 +4689,7 @@ $<span class="arithmatex">\(\hat{A}: (Q^+, s) \mapsto \theta^* = \arg\max_\theta
 <li>Dynamics = operators on the state</li>
 <li>Structure = revealed by spectral decomposition</li>
 </ul>
-<p>This is not analogy—it is <strong>mathematical identity</strong>.</p>
+<p>This is not analogy. It is <strong>mathematical identity</strong>.</p>
 <hr />
 <h2 id="further-reading">Further Reading<a class="headerlink" href="#further-reading" title="Permanent link">&para;</a></h2>
 <h3 id="within-this-tutorial">Within This Tutorial<a class="headerlink" href="#within-this-tutorial" title="Permanent link">&para;</a></h3>
@@ -4763,10 +4791,10 @@ $<span class="arithmatex">\(\hat{A}: (Q^+, s) \mapsto \theta^* = \arg\max_\theta
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

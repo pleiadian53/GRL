@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1891,6 +1891,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -1990,10 +2018,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -2011,8 +2039,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3167,7 +3195,7 @@
 
 <h1 id="rkhs-and-quantum-mechanics-a-structural-parallel">RKHS and Quantum Mechanics: A Structural Parallel<a class="headerlink" href="#rkhs-and-quantum-mechanics-a-structural-parallel" title="Permanent link">&para;</a></h1>
 <h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
-<p>GRL's reinforcement field framework exhibits a deep structural similarity to quantum mechanics—not as a loose analogy, but as a <strong>mathematical identity</strong>. Both frameworks are built on the same underlying structure:</p>
+<p>GRL's reinforcement field framework exhibits a deep structural similarity to quantum mechanics, not as a loose analogy, but as a <strong>mathematical identity</strong>. Both frameworks are built on the same underlying structure:</p>
 <p><strong>Hilbert space + inner product + superposition</strong></p>
 <p>This document explores this connection and its implications for probabilistic machine learning.</p>
 <hr />
@@ -3182,7 +3210,7 @@
 <blockquote>
 <p><em>Each eigenstate defines a basis vector in Hilbert space, and the wavefunction is expressed as a superposition of these states.</em></p>
 </blockquote>
-<p><strong>This is not analogy—it is structural identity.</strong></p>
+<p><strong>This is not analogy; it is structural identity.</strong></p>
 <p>In both cases:</p>
 <ul>
 <li>The <strong>state of the system</strong> is a vector in a Hilbert space (not a point)</li>
@@ -3198,18 +3226,18 @@
 <h2 id="precise-mathematical-correspondence">Precise Mathematical Correspondence<a class="headerlink" href="#precise-mathematical-correspondence" title="Permanent link">&para;</a></h2>
 <h3 id="1-particles-basis-states">1. Particles ↔ Basis States<a class="headerlink" href="#1-particles-basis-states" title="Permanent link">&para;</a></h3>
 <p><strong>In GRL:</strong></p>
-<p>Each particle <span class="arithmatex">\(z_i\)</span> induces a function—a vector in RKHS:</p>
+<p>Each particle <span class="arithmatex">\(z_i\)</span> induces a function, which is a vector in RKHS:</p>
 <div class="arithmatex">\[z_i \mapsto k(z_i, \cdot) \in \mathcal{H}_k\]</div>
 <p><strong>In Quantum Mechanics:</strong></p>
 <p>Each basis state is a vector in Hilbert space:</p>
 <div class="arithmatex">\[|i\rangle \in \mathcal{H}\]</div>
-<p>Neither is a "thing in the world"—both are <strong>representational primitives</strong>.</p>
+<p>Neither is a "thing in the world"; both are <strong>representational primitives</strong>.</p>
 <hr />
 <h3 id="2-reinforcement-field-wavefunction">2. Reinforcement Field ↔ Wavefunction<a class="headerlink" href="#2-reinforcement-field-wavefunction" title="Permanent link">&para;</a></h3>
 <p><strong>In GRL:</strong></p>
-<div class="arithmatex">\[Q^+(\cdot) = \sum_i w_i \, k(z_i, \cdot)\]</div>
+<div class="arithmatex">\[Q^+(\cdot) = \sum_i w_i  k(z_i, \cdot)\]</div>
 <p><strong>In Quantum Mechanics:</strong></p>
-<div class="arithmatex">\[|\psi\rangle = \sum_i c_i \, |i\rangle\]</div>
+<div class="arithmatex">\[|\psi\rangle = \sum_i c_i  |i\rangle\]</div>
 <p>The parallel is exact:</p>
 <ul>
 <li>Coefficients: <span class="arithmatex">\(w_i \leftrightarrow c_i\)</span></li>
@@ -3234,7 +3262,7 @@
 </li>
 <li>Orthogonality = conceptual independence</li>
 </ul>
-<p><strong>Why spectral clustering works:</strong> It decomposes the space by overlap structure—exactly what eigendecomposition does in quantum mechanics.</p>
+<p><strong>Why spectral clustering works:</strong> It decomposes the space by overlap structure, which is exactly what eigendecomposition does in quantum mechanics.</p>
 <hr />
 <h2 id="probability-amplitudes-vs-direct-probabilities">Probability Amplitudes vs. Direct Probabilities<a class="headerlink" href="#probability-amplitudes-vs-direct-probabilities" title="Permanent link">&para;</a></h2>
 <h3 id="in-quantum-mechanics">In Quantum Mechanics<a class="headerlink" href="#in-quantum-mechanics" title="Permanent link">&para;</a></h3>
@@ -3247,7 +3275,7 @@
 <p>Similarly:</p>
 <ul>
 <li>The reinforcement field <span class="arithmatex">\(Q^+(z)\)</span> is not a probability</li>
-<li>Policy <span class="arithmatex">\(\pi(a|s) \propto \exp(\beta \, Q^+(s, a))\)</span> is derived from the field</li>
+<li>Policy <span class="arithmatex">\(\pi(a|s) \propto \exp(\beta  Q^+(s, a))\)</span> is derived from the field</li>
 <li>Inner products <span class="arithmatex">\(k(z_i, z_j)\)</span> measure compatibility (amplitude overlap)</li>
 </ul>
 <h3 id="why-this-matters">Why This Matters<a class="headerlink" href="#why-this-matters" title="Permanent link">&para;</a></h3>
@@ -3267,7 +3295,7 @@
 <div class="arithmatex">\[\langle O \rangle = \langle \psi | \hat{O} | \psi \rangle\]</div>
 <h3 id="in-grl_1">In GRL<a class="headerlink" href="#in-grl_1" title="Permanent link">&para;</a></h3>
 <p>The expected value at a configuration:</p>
-<div class="arithmatex">\[V(z) = \sum_i w_i \, k(z_i, z) = \langle Q^+, k(z, \cdot) \rangle\]</div>
+<div class="arithmatex">\[V(z) = \sum_i w_i  k(z_i, z) = \langle Q^+, k(z, \cdot) \rangle\]</div>
 <p>The value function is an expectation over the particle distribution, weighted by kernel overlap.</p>
 <p><strong>Parallel:</strong> Both frameworks compute expectations as inner products in Hilbert space.</p>
 <hr />
@@ -3307,7 +3335,7 @@
 <li><strong>Spectral clustering</strong> groups by amplitude overlap</li>
 <li><strong>Concepts emerge</strong> as eigenmodes of the kernel matrix</li>
 </ul>
-<p>This is why Part II (Emergent Structure &amp; Spectral Abstraction) uses spectral methods—they're the natural tool for analyzing Hilbert space structure.</p>
+<p>This is why Part II (Emergent Structure &amp; Spectral Abstraction) uses spectral methods: they're the natural tool for analyzing Hilbert space structure.</p>
 <h3 id="3-richer-dynamics">3. Richer Dynamics<a class="headerlink" href="#3-richer-dynamics" title="Permanent link">&para;</a></h3>
 <p>With complex-valued RKHS (see <a href="../03-complex-rkhs/">Chapter 3</a>):</p>
 <ul>
@@ -3330,7 +3358,7 @@
 <li>❌ Requiring quantum computers</li>
 <li>❌ Just a metaphor or analogy</li>
 </ul>
-<p>The mathematics is literally the same—but applied to learning, not physics.</p>
+<p>The mathematics is literally the same, but applied to learning, not physics.</p>
 <hr />
 <h2 id="connection-to-part-i-and-part-ii">Connection to Part I and Part II<a class="headerlink" href="#connection-to-part-i-and-part-ii" title="Permanent link">&para;</a></h2>
 <h3 id="part-i-particle-based-learning">Part I: Particle-Based Learning<a class="headerlink" href="#part-i-particle-based-learning" title="Permanent link">&para;</a></h3>
@@ -3451,10 +3479,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

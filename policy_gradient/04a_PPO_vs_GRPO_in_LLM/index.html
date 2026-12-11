@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1473,6 +1473,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -1572,10 +1600,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -1593,8 +1621,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2555,7 +2583,7 @@
 <h2 id="1-the-credit-assignment-problem-in-llms">1. The Credit Assignment Problem in LLMs<a class="headerlink" href="#1-the-credit-assignment-problem-in-llms" title="Permanent link">&para;</a></h2>
 <p>When fine-tuning a language model with RL, the fundamental challenge is <strong>credit assignment</strong>: a reward model scores the <em>entire response</em>, but the policy made a decision at <em>every token</em>. Which tokens were responsible for the good (or bad) outcome?</p>
 <p>Consider a model generating a 200-token math solution. The reward is binary: 1 if the final answer is correct, 0 otherwise. The model needs to learn that token 47 (where it chose the right algebraic step) mattered far more than token 150 (where it wrote "therefore"). But the reward signal says nothing about individual tokens.</p>
-<p>This is the <strong>temporal credit assignment problem</strong> — familiar from RL in general, but especially acute in LLMs because:</p>
+<p>This is the <strong>temporal credit assignment problem</strong>, familiar from RL in general but especially acute in LLMs because:</p>
 <ul>
 <li>Sequences are long (hundreds to thousands of tokens)</li>
 <li>Rewards are sparse (typically given only at the end)</li>
@@ -2567,10 +2595,10 @@
 <p>In the standard RLHF pipeline, PPO trains a <strong>value network</strong> <span class="arithmatex">\(V_\psi(s_t)\)</span> that predicts the expected return from each token position <span class="arithmatex">\(t\)</span>:</p>
 <div class="arithmatex">\[V_\psi(s_t) = \mathbb{E}\left[ R \mid \text{tokens generated so far} = (o_1, \ldots, o_t) \right]\]</div>
 <p>The advantage at each token is then computed via GAE:</p>
-<div class="arithmatex">\[\hat{A}_t = \sum_{l=0}^{T-t} (\gamma \lambda)^l \, \delta_{t+l}, \quad \delta_t = r_t + \gamma V_\psi(s_{t+1}) - V_\psi(s_t)\]</div>
-<p>In principle, this gives <strong>token-level credit</strong> — each token gets its own advantage. In practice, there are two problems:</p>
-<p><strong>Problem 1 — The value function is hard to train.</strong> The "state" <span class="arithmatex">\(s_t\)</span> is the entire token sequence so far. The value network must generalize across all possible prefixes of all possible responses to all possible prompts. This is a harder learning problem than the policy itself.</p>
-<p><strong>Problem 2 — Sparse rewards degrade the signal.</strong> When the reward is given only at the final token, the TD errors <span class="arithmatex">\(\delta_t\)</span> for intermediate tokens depend entirely on the value function's predictions. If <span class="arithmatex">\(V_\psi\)</span> is inaccurate (and it usually is early in training), the per-token advantages are noisy. Many implementations fall back to <strong>response-level advantages</strong> — assigning the same advantage to every token in the sequence:</p>
+<div class="arithmatex">\[\hat{A}_t = \sum_{l=0}^{T-t} (\gamma \lambda)^l  \delta_{t+l}, \quad \delta_t = r_t + \gamma V_\psi(s_{t+1}) - V_\psi(s_t)\]</div>
+<p>In principle, this gives <strong>token-level credit</strong>: each token gets its own advantage. In practice, there are two problems:</p>
+<p><strong>Problem 1: The value function is hard to train.</strong> The "state" <span class="arithmatex">\(s_t\)</span> is the entire token sequence so far. The value network must generalize across all possible prefixes of all possible responses to all possible prompts. This is a harder learning problem than the policy itself.</p>
+<p><strong>Problem 2: Sparse rewards degrade the signal.</strong> When the reward is given only at the final token, the TD errors <span class="arithmatex">\(\delta_t\)</span> for intermediate tokens depend entirely on the value function's predictions. If <span class="arithmatex">\(V_\psi\)</span> is inaccurate (and it usually is early in training), the per-token advantages are noisy. Many implementations fall back to <strong>response-level advantages</strong>, assigning the same advantage to every token in the sequence:</p>
 <div class="arithmatex">\[\hat{A}_t \approx R - b \quad \text{for all } t\]</div>
 <p>where <span class="arithmatex">\(b\)</span> is some baseline (e.g., the mean reward in the batch). This is simpler but throws away all temporal structure.</p>
 <hr />
@@ -2580,9 +2608,9 @@
 <p>This advantage <span class="arithmatex">\(\hat{A}_i\)</span> is the <strong>same for all tokens</strong> in response <span class="arithmatex">\(i\)</span>. GRPO does not assign per-token credit through a value function.</p>
 <h3 id="31-clarifying-a-common-confusion">3.1 Clarifying a Common Confusion<a class="headerlink" href="#31-clarifying-a-common-confusion" title="Permanent link">&para;</a></h3>
 <p>There is a widespread misconception that "GRPO uses token-level credit assignment." This confusion arises from two different meanings of "value model":</p>
-<p><strong>Meaning A — A learned critic network <span class="arithmatex">\(V_\psi(s_t)\)</span>:</strong></p>
+<p><strong>Meaning A: A learned critic network <span class="arithmatex">\(V_\psi(s_t)\)</span></strong></p>
 <p>A separate neural network trained to predict values at each token position. This is what PPO uses. GRPO does <strong>not</strong> have this. This is what papers mean when they say "GRPO requires no value model."</p>
-<p><strong>Meaning B — Any mechanism that produces per-token advantage signals:</strong></p>
+<p><strong>Meaning B: Any mechanism that produces per-token advantage signals</strong></p>
 <p>All RL algorithms need <em>some</em> way to weight the policy gradient at each token. GRPO applies the same response-level advantage <span class="arithmatex">\(\hat{A}_i\)</span> to every token in the response, but the PPO-style clipped ratio <span class="arithmatex">\(r_{i,t}(\theta)\)</span> is still computed <strong>per token</strong>:</p>
 <div class="arithmatex">\[r_{i,t}(\theta) = \frac{\pi_\theta(o_{i,t} \mid q, o_{i,&lt;t})}{\pi_{\theta_k}(o_{i,t} \mid q, o_{i,&lt;t})}\]</div>
 <p>So the <em>gradient signal</em> varies across tokens (because the ratio varies), even though the <em>advantage</em> is constant. This can look like "token-level credit" in practice, but the mechanism is fundamentally different from a learned critic.</p>
@@ -2649,7 +2677,7 @@
 <li>Intermediate steps have independent quality (each step in a proof can be right or wrong)</li>
 <li>The task requires fine-grained behavioral shaping (tone, style, safety at specific points)</li>
 </ul>
-<p>This is why <strong>process reward models</strong> (PRMs) — which score intermediate reasoning steps, not just the final answer — are an active research direction. They provide dense reward signals that can be used with either PPO or GRPO.</p>
+<p>This is why <strong>process reward models</strong> (PRMs), which score intermediate reasoning steps and not just the final answer, are an active research direction. They provide dense reward signals that can be used with either PPO or GRPO.</p>
 <hr />
 <h2 id="6-the-full-picture-post-training-pipeline">6. The Full Picture: Post-Training Pipeline<a class="headerlink" href="#6-the-full-picture-post-training-pipeline" title="Permanent link">&para;</a></h2>
 <p>The modern LLM post-training pipeline typically follows:</p>
@@ -2708,9 +2736,9 @@
 <hr />
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>[Shao et al., 2024]</strong> — <em>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.</em> <a href="https://arxiv.org/abs/2402.03300">arXiv:2402.03300</a> (GRPO)</li>
-<li><strong>[Zheng et al., 2023]</strong> — <em>Secrets of RLHF in Large Language Models Part I: PPO.</em> <a href="https://arxiv.org/abs/2307.04964">arXiv:2307.04964</a></li>
-<li><strong>[Lightman et al., 2023]</strong> — <em>Let's Verify Step by Step.</em> <a href="https://arxiv.org/abs/2305.20050">arXiv:2305.20050</a> (Process reward models)</li>
+<li><strong>[Shao et al., 2024]</strong>: <em>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.</em> <a href="https://arxiv.org/abs/2402.03300">arXiv:2402.03300</a> (GRPO)</li>
+<li><strong>[Zheng et al., 2023]</strong>: <em>Secrets of RLHF in Large Language Models Part I: PPO.</em> <a href="https://arxiv.org/abs/2307.04964">arXiv:2307.04964</a></li>
+<li><strong>[Lightman et al., 2023]</strong>: <em>Let's Verify Step by Step.</em> <a href="https://arxiv.org/abs/2305.20050">arXiv:2305.20050</a> (Process reward models)</li>
 </ul>
 <hr />
 <p><em>Previous: <a href="../04_PPO_variants/">PPO Variants and Modern Descendants</a></em> | <em>See also: <a href="../03a_PG_in_PPO/">Where Is the Policy Gradient in PPO?</a></em></p>
@@ -2789,10 +2817,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

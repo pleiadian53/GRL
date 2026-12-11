@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1473,6 +1473,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -1572,10 +1600,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -1593,8 +1621,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2610,14 +2638,14 @@
 <hr />
 <h2 id="1-the-policy-gradient-idea">1. The Policy Gradient Idea<a class="headerlink" href="#1-the-policy-gradient-idea" title="Permanent link">&para;</a></h2>
 <p>In value-based RL (Q-learning, SARSA), we learn a value function and derive a policy from it. <strong>Policy gradient methods take a different approach</strong>: parameterize the policy directly and optimize it by gradient ascent on expected return.</p>
-<p>We have a <strong>policy</strong> <span class="arithmatex">\(\pi_\theta(a \mid s)\)</span> — a probability distribution over actions given a state, parameterized by <span class="arithmatex">\(\theta\)</span> (typically the weights of a neural network). The objective is to maximize expected cumulative reward:</p>
+<p>We have a <strong>policy</strong> <span class="arithmatex">\(\pi_\theta(a \mid s)\)</span>, a probability distribution over actions given a state, parameterized by <span class="arithmatex">\(\theta\)</span> (typically the weights of a neural network). The objective is to maximize expected cumulative reward:</p>
 <div class="arithmatex">\[J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta}\left[ \sum_{t=0}^{T} \gamma^t r_t \right]\]</div>
 <p>where <span class="arithmatex">\(\tau = (s_0, a_0, r_0, s_1, a_1, r_1, \ldots)\)</span> is a trajectory sampled by running policy <span class="arithmatex">\(\pi_\theta\)</span> in the environment, and <span class="arithmatex">\(\gamma \in [0, 1]\)</span> is the discount factor.</p>
 <p>The idea is simple: <strong>compute <span class="arithmatex">\(\nabla_\theta J(\theta)\)</span> and take gradient ascent steps.</strong></p>
 <hr />
 <h2 id="2-the-policy-gradient-theorem">2. The Policy Gradient Theorem<a class="headerlink" href="#2-the-policy-gradient-theorem" title="Permanent link">&para;</a></h2>
 <p>The key theoretical result (Sutton et al., 2000) gives us a tractable expression for the gradient:</p>
-<div class="arithmatex">\[\nabla_\theta J(\theta) = \mathbb{E}_{s_t, a_t \sim \pi_\theta} \left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t) \; \Psi_t \right]\]</div>
+<div class="arithmatex">\[\nabla_\theta J(\theta) = \mathbb{E}_{s_t, a_t \sim \pi_\theta} \left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t)   \Psi_t \right]\]</div>
 <p>where <span class="arithmatex">\(\Psi_t\)</span> is some measure of how good the action was. Different choices of <span class="arithmatex">\(\Psi_t\)</span> give different algorithms:</p>
 <table>
 <thead>
@@ -2666,13 +2694,13 @@
 <ol>
 <li>Collect a trajectory <span class="arithmatex">\(\tau\)</span> by running <span class="arithmatex">\(\pi_\theta\)</span></li>
 <li>For each time step <span class="arithmatex">\(t\)</span>, compute the reward-to-go <span class="arithmatex">\(\hat{R}_t\)</span></li>
-<li>Update: <span class="arithmatex">\(\theta \leftarrow \theta + \alpha \sum_{t} \nabla_\theta \log \pi_\theta(a_t \mid s_t) \, \hat{R}_t\)</span></li>
+<li>Update: <span class="arithmatex">\(\theta \leftarrow \theta + \alpha \sum_{t} \nabla_\theta \log \pi_\theta(a_t \mid s_t)  \hat{R}_t\)</span></li>
 </ol>
-<p>This works, but has <strong>high variance</strong> — the gradient estimates are noisy because <span class="arithmatex">\(\hat{R}_t\)</span> depends on all future randomness (stochastic transitions, stochastic actions).</p>
+<p>This works, but has <strong>high variance</strong>: the gradient estimates are noisy because <span class="arithmatex">\(\hat{R}_t\)</span> depends on all future randomness (stochastic transitions, stochastic actions).</p>
 <h3 id="31-variance-reduction-via-baselines">3.1 Variance reduction via baselines<a class="headerlink" href="#31-variance-reduction-via-baselines" title="Permanent link">&para;</a></h3>
 <p>Subtracting a <strong>baseline</strong> <span class="arithmatex">\(b(s_t)\)</span> from the return does not change the expected gradient (it's still unbiased), but can dramatically reduce variance:</p>
 <div class="arithmatex">\[\nabla_\theta J(\theta) = \mathbb{E}\left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t) \left( \hat{R}_t - b(s_t) \right) \right]\]</div>
-<p>The optimal baseline is approximately <span class="arithmatex">\(V(s_t)\)</span> — the expected return from state <span class="arithmatex">\(s_t\)</span>. This gives us the advantage:</p>
+<p>The optimal baseline is approximately <span class="arithmatex">\(V(s_t)\)</span>, the expected return from state <span class="arithmatex">\(s_t\)</span>. This gives us the advantage:</p>
 <div class="arithmatex">\[\hat{A}_t = \hat{R}_t - V(s_t)\]</div>
 <p>In practice, we learn <span class="arithmatex">\(V_\phi(s)\)</span> (a neural network with parameters <span class="arithmatex">\(\phi\)</span>) alongside the policy. This is the <strong>actor-critic</strong> architecture:</p>
 <ul>
@@ -2689,7 +2717,7 @@
 <li><strong>Compute</strong> advantage estimates <span class="arithmatex">\(\hat{A}_t = \hat{R}_t - V_{\phi_k}(s_t)\)</span></li>
 <li><strong>Update policy</strong> via gradient ascent:</li>
 </ol>
-<div class="arithmatex">\[\theta_{k+1} = \theta_k + \alpha \, \hat{g}_k\]</div>
+<div class="arithmatex">\[\theta_{k+1} = \theta_k + \alpha  \hat{g}_k\]</div>
 <p>where:</p>
 <div class="arithmatex">\[\hat{g}_k = \frac{1}{|\mathcal{D}_k|} \sum_{\tau \in \mathcal{D}_k} \sum_{t=0}^{T} \nabla_\theta \log \pi_\theta(a_t \mid s_t) \Big|_{\theta_k} \hat{A}_t\]</div>
 <ol>
@@ -2716,19 +2744,19 @@
 </li>
 </ol>
 <p>The result: <strong>training instability, performance collapse, oscillation.</strong></p>
-<p>Unlike supervised learning — where a bad gradient step just temporarily increases the loss — a bad policy gradient step <strong>changes the data distribution itself</strong> (because the policy determines which states the agent visits). This creates a vicious cycle: bad update → bad data → worse update.</p>
+<p>Unlike supervised learning, where a bad gradient step just temporarily increases the loss, a bad policy gradient step <strong>changes the data distribution itself</strong> (because the policy determines which states the agent visits). This creates a vicious cycle: bad update → bad data → worse update.</p>
 <h3 id="51-why-step-size-in-parameter-space-is-the-wrong-metric">5.1 Why step size in parameter space is the wrong metric<a class="headerlink" href="#51-why-step-size-in-parameter-space-is-the-wrong-metric" title="Permanent link">&para;</a></h3>
-<p>The fundamental issue is that the learning rate <span class="arithmatex">\(\alpha\)</span> controls the step size in <strong>parameter space</strong> (<span class="arithmatex">\(\|\Delta\theta\|\)</span>), but what matters is the step size in <strong>policy space</strong> — how much the distribution <span class="arithmatex">\(\pi_\theta(\cdot \mid s)\)</span> changes.</p>
+<p>The fundamental issue is that the learning rate <span class="arithmatex">\(\alpha\)</span> controls the step size in <strong>parameter space</strong> (<span class="arithmatex">\(\|\Delta\theta\|\)</span>), but what matters is the step size in <strong>policy space</strong>, that is, how much the distribution <span class="arithmatex">\(\pi_\theta(\cdot \mid s)\)</span> changes.</p>
 <p>Two parameter vectors close in Euclidean distance can produce wildly different policies, and vice versa. The geometry of parameter space doesn't match the geometry of policy space.</p>
 <blockquote>
-<p><strong>This is the core problem that TRPO and PPO solve</strong> — by constraining updates in policy space rather than parameter space.</p>
+<p><strong>This is the core problem that TRPO and PPO solve</strong>: they constrain updates in policy space rather than parameter space.</p>
 </blockquote>
 <hr />
 <h2 id="6-generalized-advantage-estimation-gae">6. Generalized Advantage Estimation (GAE)<a class="headerlink" href="#6-generalized-advantage-estimation-gae" title="Permanent link">&para;</a></h2>
 <p>Before moving to TRPO and PPO, there's one more important ingredient: <strong>how to compute good advantage estimates</strong>.</p>
 <p>The simple advantage <span class="arithmatex">\(\hat{A}_t = \hat{R}_t - V(s_t)\)</span> uses the full Monte Carlo return, which is unbiased but high-variance. The 1-step TD advantage <span class="arithmatex">\(\hat{A}_t = r_t + \gamma V(s_{t+1}) - V(s_t)\)</span> is low-variance but biased (because <span class="arithmatex">\(V\)</span> is approximate).</p>
 <p><strong>GAE</strong> (Schulman et al., 2016) interpolates between these extremes using a parameter <span class="arithmatex">\(\lambda \in [0, 1]\)</span>:</p>
-<div class="arithmatex">\[\hat{A}_t^{\text{GAE}(\gamma, \lambda)} = \sum_{l=0}^{T-t} (\gamma \lambda)^l \, \delta_{t+l}\]</div>
+<div class="arithmatex">\[\hat{A}_t^{\text{GAE}(\gamma, \lambda)} = \sum_{l=0}^{T-t} (\gamma \lambda)^l  \delta_{t+l}\]</div>
 <p>where <span class="arithmatex">\(\delta_t = r_t + \gamma V(s_{t+1}) - V(s_t)\)</span> is the 1-step TD error.</p>
 <table>
 <thead>
@@ -2767,7 +2795,7 @@
 <p>After collecting data from <span class="arithmatex">\(\pi_{\theta_k}\)</span>, we want to evaluate the gradient for a <em>different</em> policy <span class="arithmatex">\(\pi_\theta\)</span>. The importance sampling ratio:</p>
 <div class="arithmatex">\[r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)}\]</div>
 <p>reweights the old data to account for the policy change. The surrogate objective becomes:</p>
-<div class="arithmatex">\[L(\theta) = \mathbb{E}_{s_t, a_t \sim \pi_{\theta_k}} \left[ r_t(\theta) \, \hat{A}_t \right]\]</div>
+<div class="arithmatex">\[L(\theta) = \mathbb{E}_{s_t, a_t \sim \pi_{\theta_k}} \left[ r_t(\theta)  \hat{A}_t \right]\]</div>
 <p>This is exact when <span class="arithmatex">\(\theta = \theta_k\)</span> (where <span class="arithmatex">\(r_t = 1\)</span>), and a good approximation when <span class="arithmatex">\(\theta\)</span> is close to <span class="arithmatex">\(\theta_k\)</span>.</p>
 <p><strong>The problem</strong>: nothing prevents <span class="arithmatex">\(r_t(\theta)\)</span> from becoming very large (or very small), which makes the surrogate objective a poor approximation and leads to destructive updates. This is precisely what TRPO constrains (via KL divergence) and PPO clips (via the <span class="arithmatex">\([1-\epsilon, 1+\epsilon]\)</span> bound).</p>
 <hr />
@@ -2836,15 +2864,15 @@
 <ol>
 <li><strong>Direct optimization</strong> of the quantity we care about (expected return)</li>
 <li><strong>Natural handling of continuous actions</strong> (no need for <span class="arithmatex">\(\max_a Q(s,a)\)</span>)</li>
-<li><strong>Stochastic policies</strong> — exploration is built into the policy itself</li>
-<li><strong>Theoretical foundation</strong> — the policy gradient theorem provides an unbiased gradient estimator</li>
+<li><strong>Stochastic policies</strong>: exploration is built into the policy itself</li>
+<li><strong>Theoretical foundation</strong>: the policy gradient theorem provides an unbiased gradient estimator</li>
 </ol>
 <h3 id="what-goes-wrong">What goes wrong<a class="headerlink" href="#what-goes-wrong" title="Permanent link">&para;</a></h3>
 <ol>
-<li><strong>High variance</strong> — gradient estimates are noisy, requiring large batches or variance reduction (baselines, GAE)</li>
-<li><strong>Destructive updates</strong> — no mechanism to prevent catastrophically large policy changes</li>
-<li><strong>Sample inefficiency</strong> — on-policy methods discard data after each update</li>
-<li><strong>Step size sensitivity</strong> — parameter-space learning rates don't correspond to policy-space changes</li>
+<li><strong>High variance</strong>: gradient estimates are noisy, requiring large batches or variance reduction (baselines, GAE)</li>
+<li><strong>Destructive updates</strong>: no mechanism to prevent catastrophically large policy changes</li>
+<li><strong>Sample inefficiency</strong>: on-policy methods discard data after each update</li>
+<li><strong>Step size sensitivity</strong>: parameter-space learning rates don't correspond to policy-space changes</li>
 </ol>
 <h3 id="the-path-forward">The path forward<a class="headerlink" href="#the-path-forward" title="Permanent link">&para;</a></h3>
 <p>The destructive update problem is the most critical. Two solutions emerged:</p>
@@ -2855,10 +2883,10 @@
 <hr />
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>[Williams, 1992]</strong> — <em>Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning.</em> Machine Learning, 8(3-4), 229-256. (REINFORCE)</li>
-<li><strong>[Sutton et al., 2000]</strong> — <em>Policy Gradient Methods for Reinforcement Learning with Function Approximation.</em> NeurIPS 2000. (Policy gradient theorem)</li>
-<li><strong>[Schulman et al., 2016]</strong> — <em>High-Dimensional Continuous Control Using Generalized Advantage Estimation.</em> ICLR 2016. <a href="https://arxiv.org/abs/1506.02438">arXiv:1506.02438</a> (GAE)</li>
-<li><strong>[OpenAI Spinning Up]</strong> — <a href="https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html">spinningup.openai.com/en/latest/spinningup/rl_intro3.html</a> (Policy optimization introduction)</li>
+<li><strong>[Williams, 1992]</strong>: <em>Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning.</em> Machine Learning, 8(3-4), 229-256. (REINFORCE)</li>
+<li><strong>[Sutton et al., 2000]</strong>: <em>Policy Gradient Methods for Reinforcement Learning with Function Approximation.</em> NeurIPS 2000. (Policy gradient theorem)</li>
+<li><strong>[Schulman et al., 2016]</strong>: <em>High-Dimensional Continuous Control Using Generalized Advantage Estimation.</em> ICLR 2016. <a href="https://arxiv.org/abs/1506.02438">arXiv:1506.02438</a> (GAE)</li>
+<li><strong>[OpenAI Spinning Up]</strong>: <a href="https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html">spinningup.openai.com/en/latest/spinningup/rl_intro3.html</a> (Policy optimization introduction)</li>
 </ul>
 <hr />
 <p><em>Next: <a href="../02_TRPO/">Trust Region Policy Optimization (TRPO)</a> — how to constrain policy updates for guaranteed improvement.</em></p>
@@ -2938,10 +2966,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

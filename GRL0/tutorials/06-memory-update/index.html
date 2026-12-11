@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2223,6 +2223,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -2322,10 +2350,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -2343,8 +2371,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3835,9 +3863,9 @@
 <strong>Key Concepts:</strong> Belief update, particle evolution, kernel association, functional memory</p>
 <hr />
 <h2 id="why-this-chapter-matters">Why This Chapter Matters<a class="headerlink" href="#why-this-chapter-matters" title="Permanent link">&para;</a></h2>
-<p>In Chapter 5, we learned that <strong>memory is a functional representation</strong>—a weighted set of experience particles that induce a reinforcement field.</p>
+<p>In Chapter 5, we learned that <strong>memory is a functional representation</strong>: a weighted set of experience particles that induce a reinforcement field.</p>
 <p>But how does this representation <strong>change</strong> as the agent experiences new things?</p>
-<p>This chapter introduces <strong>Algorithm 1: MemoryUpdate</strong>—the core mechanism that:</p>
+<p>This chapter introduces <strong>Algorithm 1: MemoryUpdate</strong>, the core mechanism that:</p>
 <ul>
 <li>Converts new experiences into particles</li>
 <li>Associates them with existing knowledge</li>
@@ -3846,7 +3874,7 @@
 </ul>
 <p><strong>Critical insight:</strong></p>
 <blockquote>
-<p>MemoryUpdate is not just "memory management"—it is the <strong>belief-state transition operator</strong> of GRL, expressed in RKHS rather than probability space.</p>
+<p>MemoryUpdate is not just "memory management" but the <strong>belief-state transition operator</strong> of GRL, expressed in RKHS rather than probability space.</p>
 </blockquote>
 <p>Everything downstream (policy inference, reinforcement propagation, soft transitions, POMDP) emerges from this single operation.</p>
 <hr />
@@ -3885,7 +3913,7 @@
 <h3 id="1-particle-instantiation">1. Particle Instantiation<a class="headerlink" href="#1-particle-instantiation" title="Permanent link">&para;</a></h3>
 <p><strong>What:</strong> Convert experience <span class="arithmatex">\((s_t, \theta_t, r_t)\)</span> into an augmented state-action particle</p>
 <div class="arithmatex">\[z_{new} = (s_t, \theta_t)\]</div>
-<p><strong>Why:</strong> This particle is a <strong>hypothesis</strong> about what matters—a point in augmented space where something significant happened.</p>
+<p><strong>Why:</strong> This particle is a <strong>hypothesis</strong> about what matters: a point in augmented space where something significant happened.</p>
 <p><strong>Not:</strong> Just storing a tuple. The particle becomes a <strong>functional basis element</strong> in RKHS.</p>
 <hr />
 <h3 id="2-geometric-association">2. Geometric Association<a class="headerlink" href="#2-geometric-association" title="Permanent link">&para;</a></h3>
@@ -4038,9 +4066,9 @@
 <p>"This experience is a hypothesis about what actions matter in what states."</p>
 </blockquote>
 <p><strong>Why particle form?</strong></p>
-<p>Because in RKHS, every particle <span class="arithmatex">\(z_i\)</span> induces a <strong>kernel section</strong> <span class="arithmatex">\(k(z_i, \cdot)\)</span>—a function in <span class="arithmatex">\(\mathcal{H}_k\)</span> that carries influence throughout the augmented space.</p>
+<p>Because in RKHS, every particle <span class="arithmatex">\(z_i\)</span> induces a <strong>kernel section</strong> <span class="arithmatex">\(k(z_i, \cdot)\)</span>, a function in <span class="arithmatex">\(\mathcal{H}_k\)</span> that carries influence throughout the augmented space.</p>
 <p><strong>Geometric view:</strong></p>
-<p>You're adding a "probe" into the value landscape—a point that will shape the field around it.</p>
+<p>You're adding a "probe" into the value landscape, a point that will shape the field around it.</p>
 <hr />
 <h3 id="step-2-kernel-association">Step 2: Kernel Association<a class="headerlink" href="#step-2-kernel-association" title="Permanent link">&para;</a></h3>
 <p><strong>Plain language:</strong></p>
@@ -4056,7 +4084,7 @@
 <li>If <span class="arithmatex">\(z_{new}\)</span> far from <span class="arithmatex">\(z_i\)</span>: <span class="arithmatex">\(a_i \approx 0\)</span> (low similarity)</li>
 <li>Intermediate distances: <span class="arithmatex">\(a_i \in (0, 1)\)</span> (partial similarity)</li>
 </ul>
-<p>This is <strong>soft association</strong>—every particle contributes, weighted by distance.</p>
+<p>This is <strong>soft association</strong>: every particle contributes, weighted by distance.</p>
 <hr />
 <h3 id="step-3-energy-contribution-initialization">Step 3: Energy Contribution Initialization<a class="headerlink" href="#step-3-energy-contribution-initialization" title="Permanent link">&para;</a></h3>
 <p><strong>Plain language:</strong></p>
@@ -4083,13 +4111,13 @@
 </blockquote>
 <p>After this step, the energy functional is:</p>
 <div class="arithmatex">\[E(z) = -\sum_{i=1}^{N+1} w_i k(z_i, z)\]</div>
-<p>This is the <strong>new belief state</strong> of the agent—a functional representation of all experiences so far.</p>
-<p><strong>Key insight:</strong> Memory grows <strong>functionally</strong>, not discretely. The agent doesn't just "remember more tuples"—it maintains a richer <strong>functional prior</strong> for policy inference.</p>
+<p>This is the <strong>new belief state</strong> of the agent, a functional representation of all experiences so far.</p>
+<p><strong>Key insight:</strong> Memory grows <strong>functionally</strong>, not discretely. The agent doesn't just "remember more tuples" but maintains a richer <strong>functional prior</strong> for policy inference.</p>
 <hr />
 <h3 id="step-5-association-driven-adjustment">Step 5: Association-Driven Adjustment<a class="headerlink" href="#step-5-association-driven-adjustment" title="Permanent link">&para;</a></h3>
 <p><strong>Plain language:</strong></p>
 <blockquote>
-<p>"New evidence doesn't just affect the new particle—it propagates to related experiences."</p>
+<p>"New evidence doesn't just affect the new particle. It propagates to related experiences."</p>
 </blockquote>
 <p>This is <strong>subtle and powerful</strong>.</p>
 <p><strong>Example:</strong></p>
@@ -4103,7 +4131,7 @@
 <div class="arithmatex">\[w_1 \leftarrow 2.0 + \lambda \cdot 0.8 \cdot 3.0 = 2.0 + 2.4\lambda\]</div>
 <p>If <span class="arithmatex">\(\lambda = 0.5\)</span>, then <span class="arithmatex">\(w_1 = 3.2\)</span>.</p>
 <p><strong>Interpretation:</strong> The new positive experience at <span class="arithmatex">\(z_{new}\)</span> <strong>reinforces</strong> the nearby particle <span class="arithmatex">\(z_1\)</span>, even though they have different action parameters.</p>
-<p>This is how GRL <strong>generalizes without Bellman backups</strong>—evidence spreads through kernel geometry.</p>
+<p>This is how GRL <strong>generalizes without Bellman backups</strong>: evidence spreads through kernel geometry.</p>
 <hr />
 <h3 id="step-6-memory-regularization">Step 6: Memory Regularization<a class="headerlink" href="#step-6-memory-regularization" title="Permanent link">&para;</a></h3>
 <p><strong>Plain language:</strong></p>
@@ -4180,7 +4208,7 @@
 <div class="arithmatex">\[w_1 \leftarrow 5.0 + 0.5 \cdot 0.58 \cdot 10.0 = 5.0 + 2.9 = 7.9\]</div>
 <p>Updated memory:</p>
 <div class="arithmatex">\[\mathcal{M} = \{(z_1, +7.9), (z_2, -2.0), (z_{new}, +10.0)\}\]</div>
-<p><strong>Interpretation:</strong> The new positive experience <strong>reinforces</strong> <span class="arithmatex">\(z_1\)</span> because they're geometrically close—generalization via kernel association!</p>
+<p><strong>Interpretation:</strong> The new positive experience <strong>reinforces</strong> <span class="arithmatex">\(z_1\)</span> because they're geometrically close. This is generalization via kernel association!</p>
 <hr />
 <p><strong>Step 6: Memory Regularization</strong> (simplified)</p>
 <p>Apply weight decay with <span class="arithmatex">\(\gamma_w = 0.99\)</span>:</p>
@@ -4213,7 +4241,7 @@ $$w_{new} \leftarrow 0.99 \cdot 10.0 = 9.90\]</div>
 <div class="arithmatex">\[\pi(\theta | s) \propto \exp(\beta \cdot Q^+(s, \theta))\]</div>
 <p>But <span class="arithmatex">\(Q^+\)</span> is determined by particle memory:</p>
 <div class="arithmatex">\[Q^+(s, \theta) = \sum_i w_i k((s, \theta), z_i)\]</div>
-<p>So <strong>changing <span class="arithmatex">\(\mathcal{M}\)</span> directly changes the policy</strong>—no separate policy update needed.</p>
+<p>So <strong>changing <span class="arithmatex">\(\mathcal{M}\)</span> directly changes the policy</strong>, with no separate policy update needed.</p>
 <p><strong>Example from above:</strong> After the update, <span class="arithmatex">\(\pi(\theta | s=9)\)</span> will strongly favor <span class="arithmatex">\(\theta \approx +0.8\)</span> because <span class="arithmatex">\(w_{new} = +9.90\)</span> creates high <span class="arithmatex">\(Q^+\)</span> there.</p>
 <hr />
 <h3 id="2-memoryupdate-implements-reinforcement-propagation">2. MemoryUpdate Implements Reinforcement Propagation<a class="headerlink" href="#2-memoryupdate-implements-reinforcement-propagation" title="Permanent link">&para;</a></h3>
@@ -4234,7 +4262,7 @@ $$w_{new} \leftarrow 0.99 \cdot 10.0 = 9.90\]</div>
 <p>GRL has <strong>no explicit transition model</strong>. Instead, transitions are <strong>implicitly soft</strong> due to kernel overlap.</p>
 <p><strong>How?</strong></p>
 <p>When the agent observes <span class="arithmatex">\((s_t, \theta_t, r_t)\)</span>, it creates particle <span class="arithmatex">\(z_t = (s_t, \theta_t)\)</span>. This particle associates with <strong>multiple</strong> existing particles via <span class="arithmatex">\(a_i = k(z_t, z_i)\)</span>, each representing a different "hypothesis" about what state-action is relevant.</p>
-<p>The agent maintains <strong>belief over multiple hypotheses simultaneously</strong>—emergent uncertainty from geometry!</p>
+<p>The agent maintains <strong>belief over multiple hypotheses simultaneously</strong>: emergent uncertainty from geometry!</p>
 <hr />
 <h3 id="4-memoryupdate-is-the-pomdp-belief-update">4. MemoryUpdate Is the POMDP Belief Update<a class="headerlink" href="#4-memoryupdate-is-the-pomdp-belief-update" title="Permanent link">&para;</a></h3>
 <p>In a POMDP, belief updates follow:</p>
@@ -4244,7 +4272,7 @@ $$w_{new} \leftarrow 0.99 \cdot 10.0 = 9.90\]</div>
 <p>MemoryUpdate transitions:</p>
 <div class="arithmatex">\[b_t(z) \xrightarrow{\text{MemoryUpdate}} b_{t+1}(z)\]</div>
 <p>But instead of Bayesian filtering over a discrete state space, we're doing <strong>functional belief evolution in RKHS</strong>.</p>
-<p><strong>Key insight:</strong> POMDP structure emerges <strong>for free</strong> from the particle representation—no need to specify observation or transition models!</p>
+<p><strong>Key insight:</strong> POMDP structure emerges <strong>for free</strong> from the particle representation, with no need to specify observation or transition models!</p>
 <hr />
 <h2 id="connection-to-other-grl-components">Connection to Other GRL Components<a class="headerlink" href="#connection-to-other-grl-components" title="Permanent link">&para;</a></h2>
 <p>Let's see how MemoryUpdate connects to the rest of the GRL framework.</p>
@@ -4256,7 +4284,7 @@ $$w_{new} \leftarrow 0.99 \cdot 10.0 = 9.90\]</div>
 <li>Particle locations <span class="arithmatex">\(\{z_i\}\)</span> (by adding new particles)</li>
 <li>Particle weights <span class="arithmatex">\(\{w_i\}\)</span> (by adjusting in response to new evidence)</li>
 </ul>
-<p><strong>Result:</strong> The field <strong>reshapes</strong> to reflect new experience—peaks form in high-value regions, valleys in low-value regions.</p>
+<p><strong>Result:</strong> The field <strong>reshapes</strong> to reflect new experience: peaks form in high-value regions, valleys in low-value regions.</p>
 <hr />
 <h3 id="memoryupdate-particle-memory">MemoryUpdate + Particle Memory<a class="headerlink" href="#memoryupdate-particle-memory" title="Permanent link">&para;</a></h3>
 <p><strong>Chapter 5:</strong> Memory is a <strong>functional representation</strong> of experience.</p>
@@ -4407,12 +4435,12 @@ $$w_{new} \leftarrow 0.99 \cdot 10.0 = 9.90\]</div>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">update_memory_vectorized</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">z_new</span><span class="p">,</span> <span class="n">r_t</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">lambda_prop</span><span class="o">=</span><span class="mf">0.5</span><span class="p">):</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="sd">"""</span>
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="sd">    Z: (N, d) array of particle locations</span>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="sd">    W: (N,) array of particle weights</span>
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="sd">    z_new: (d,) new particle location</span>
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="sd">    r_t: scalar reward</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="sd">    """</span>
 </span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="c1"># Step 2: Compute all associations at once</span>
 </span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="n">dists_sq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">Z</span> <span class="o">-</span> <span class="n">z_new</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:])</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 </span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">dists_sq</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">sigma</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>  <span class="c1"># (N,) association vector</span>
@@ -4556,7 +4584,7 @@ $$w_{new} \leftarrow 0.99 \cdot 10.0 = 9.90\]</div>
 </ol>
 <hr />
 <h2 id="looking-ahead">Looking Ahead<a class="headerlink" href="#looking-ahead" title="Permanent link">&para;</a></h2>
-<p>In the next chapter, we'll introduce <strong>RF-SARSA</strong>—the algorithm that determines <em>what reinforcement signal</em> to send to MemoryUpdate.</p>
+<p>In the next chapter, we'll introduce <strong>RF-SARSA</strong>, the algorithm that determines <em>what reinforcement signal</em> to send to MemoryUpdate.</p>
 <p><strong>Spoiler:</strong> RF-SARSA implements <strong>temporal-difference learning in RKHS</strong>, enabling the agent to bootstrap value estimates from the reinforcement field itself.</p>
 <p>Together, MemoryUpdate and RF-SARSA form a <strong>two-layer learning system</strong>:</p>
 <ul>
@@ -4585,9 +4613,9 @@ $$w_{new} \leftarrow 0.99 \cdot 10.0 = 9.90\]</div>
 <p><strong><a href="../06a-advanced-memory-dynamics/">Chapter 06a: Advanced Memory Dynamics →</a></strong></p>
 <p>Practical improvements:</p>
 <ul>
-<li><strong>Top-k Adaptive Neighbors</strong> — Density-aware, no global threshold</li>
-<li><strong>Surprise-Gated Consolidation</strong> — Data-driven, bounded memory growth</li>
-<li><strong>Hybrid Approach</strong> — Combines both methods</li>
+<li><strong>Top-k Adaptive Neighbors</strong>: Density-aware, no global threshold</li>
+<li><strong>Surprise-Gated Consolidation</strong>: Data-driven, bounded memory growth</li>
+<li><strong>Hybrid Approach</strong>: Combines both methods</li>
 <li>Code examples and decision guides</li>
 </ul>
 <p>For full theoretical treatment:</p>
@@ -4678,10 +4706,10 @@ $$w_{new} \leftarrow 0.99 \cdot 10.0 = 9.90\]</div>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

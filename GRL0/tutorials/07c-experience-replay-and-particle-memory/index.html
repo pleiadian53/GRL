@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1473,6 +1473,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -1572,10 +1600,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -1593,8 +1621,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2970,7 +2998,7 @@
 <hr />
 <h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
 <p>In 2013, DeepMind's DQN paper introduced <strong>experience replay</strong> as one of two key innovations (alongside target networks) that made deep Q-learning stable enough to play Atari games at superhuman level. The idea was simple: instead of learning from each transition once and discarding it, store transitions in a buffer and resample them for training.</p>
-<p>Experience replay is now ubiquitous in off-policy deep RL. But the core idea — <strong>reusing past experience to improve learning efficiency</strong> — is older than DQN and, as we'll see, was already present in GRL's particle memory (2010), albeit in a fundamentally different form.</p>
+<p>Experience replay is now ubiquitous in off-policy deep RL. But the core idea of <strong>reusing past experience to improve learning efficiency</strong> is older than DQN and, as we'll see, was already present in GRL's particle memory (2010), albeit in a fundamentally different form.</p>
 <p>This chapter covers:</p>
 <ol>
 <li>What experience replay is and why it matters</li>
@@ -2990,7 +3018,7 @@
 </ol>
 <p>This is enormously wasteful. Each interaction with the environment produces information that is used exactly once. In domains where environment interactions are expensive (robotics, simulation, real-world deployment), this is unacceptable.</p>
 <h3 id="12-online-learning-is-correlated">1.2 Online learning is correlated<a class="headerlink" href="#12-online-learning-is-correlated" title="Permanent link">&para;</a></h3>
-<p>Consecutive transitions are highly correlated — <span class="arithmatex">\(s_{t+1}\)</span> is similar to <span class="arithmatex">\(s_t\)</span>, the agent visits the same region of state space for many steps before moving on. Training a function approximator on correlated data violates the i.i.d. assumption that underlies stochastic gradient descent, leading to:</p>
+<p>Consecutive transitions are highly correlated: <span class="arithmatex">\(s_{t+1}\)</span> is similar to <span class="arithmatex">\(s_t\)</span>, the agent visits the same region of state space for many steps before moving on. Training a function approximator on correlated data violates the i.i.d. assumption that underlies stochastic gradient descent, leading to:</p>
 <ul>
 <li><strong>Oscillation</strong>: The approximator overfits to the current region, then overcorrects when the agent moves elsewhere</li>
 <li><strong>Catastrophic forgetting</strong>: Learning about new states erases knowledge about old ones</li>
@@ -3017,10 +3045,10 @@
 <ul>
 <li><strong>Uniform sampling</strong>: Each transition is equally likely to be sampled</li>
 <li><strong>FIFO eviction</strong>: When the buffer is full, the oldest transitions are discarded</li>
-<li><strong>Off-policy</strong>: The transitions in the buffer were generated by old policies — the current policy may be very different</li>
+<li><strong>Off-policy</strong>: The transitions in the buffer were generated by old policies, and the current policy may be very different</li>
 </ul>
 <h3 id="22-prioritized-experience-replay">2.2 Prioritized experience replay<a class="headerlink" href="#22-prioritized-experience-replay" title="Permanent link">&para;</a></h3>
-<p>Schaul et al. (2016) observed that not all transitions are equally useful. Transitions with <strong>large TD errors</strong> are more informative — they indicate regions where the value function is most wrong.</p>
+<p>Schaul et al. (2016) observed that not all transitions are equally useful. Transitions with <strong>large TD errors</strong> are more informative because they indicate regions where the value function is most wrong.</p>
 <p><strong>Priority</strong>: Assign each transition a priority proportional to its TD error:</p>
 <div class="arithmatex">\[p_i = |\delta_i| + \epsilon\]</div>
 <p>where <span class="arithmatex">\(\delta_i = r_i + \gamma \max_{a'} Q(s_{i+1}, a') - Q(s_i, a_i)\)</span> and <span class="arithmatex">\(\epsilon &gt; 0\)</span> prevents zero priority.</p>
@@ -3076,7 +3104,7 @@
 <p><strong>Function 1: Temporal persistence of information</strong></p>
 <p>Without replay, information from a transition is used once and lost. Replay ensures that the <em>information content</em> of past experience persists and continues to influence learning.</p>
 <p><strong>Function 2: Distributional smoothing</strong></p>
-<p>Online learning sees a non-stationary, correlated stream of data. Replay transforms this into a more uniform, decorrelated distribution — closer to the stationary distribution needed for convergence.</p>
+<p>Online learning sees a non-stationary, correlated stream of data. Replay transforms this into a more uniform, decorrelated distribution, closer to the stationary distribution needed for convergence.</p>
 <p><strong>Function 3: Multi-use of scarce data</strong></p>
 <p>Each environment interaction is expensive. Replay extracts more learning signal per interaction by revisiting transitions multiple times.</p>
 <h3 id="32-the-key-abstraction">3.2 The key abstraction<a class="headerlink" href="#32-the-key-abstraction" title="Permanent link">&para;</a></h3>
@@ -3084,13 +3112,13 @@
 <blockquote>
 <p><strong>Information from past interactions persists and influences future updates.</strong></p>
 </blockquote>
-<p>This is exactly what GRL's particle memory does — but through a completely different mechanism.</p>
+<p>This is exactly what GRL's particle memory does, but through a completely different mechanism.</p>
 <hr />
 <h2 id="4-grls-particle-memory-as-implicit-experience-replay">4. GRL's Particle Memory as Implicit Experience Replay<a class="headerlink" href="#4-grls-particle-memory-as-implicit-experience-replay" title="Permanent link">&para;</a></h2>
 <h3 id="41-the-structural-parallel">4.1 The structural parallel<a class="headerlink" href="#41-the-structural-parallel" title="Permanent link">&para;</a></h3>
 <p>In GRL, when the agent experiences a transition and RF-SARSA produces a TD update, the result is a particle <span class="arithmatex">\((z, q)\)</span> added to memory <span class="arithmatex">\(\Omega\)</span>. This particle then influences <strong>every future field query</strong> <span class="arithmatex">\(Q^+(z')\)</span> through the kernel:</p>
-<div class="arithmatex">\[Q^+(z') = \sum_{i=1}^N \alpha_i \, k(z', z_i)\]</div>
-<p>Every past experience — encoded as a particle — contributes to every future prediction. The particle doesn't need to be "replayed" or "resampled" because it is <strong>always active</strong> as a basis function in the field representation.</p>
+<div class="arithmatex">\[Q^+(z') = \sum_{i=1}^N \alpha_i  k(z', z_i)\]</div>
+<p>Every past experience, encoded as a particle, contributes to every future prediction. The particle doesn't need to be "replayed" or "resampled" because it is <strong>always active</strong> as a basis function in the field representation.</p>
 <p>This is experience replay, but at the <strong>function level</strong> rather than the <strong>data level</strong>.</p>
 <h3 id="42-side-by-side-comparison">4.2 Side-by-side comparison<a class="headerlink" href="#42-side-by-side-comparison" title="Permanent link">&para;</a></h3>
 <table>
@@ -3176,22 +3204,22 @@
 <h3 id="51-temporal-persistence-of-information">5.1 Temporal persistence of information<a class="headerlink" href="#51-temporal-persistence-of-information" title="Permanent link">&para;</a></h3>
 <p><strong>Replay buffer</strong>: Transitions persist in the buffer until evicted (FIFO or priority-based). Information is lost when transitions are overwritten.</p>
 <p><strong>Particle memory</strong>: Particles persist indefinitely (subject to merging/pruning). Even when particles are merged, their information is preserved in the merged particle's weight and position. Information loss is gradual and controlled, not abrupt.</p>
-<p><strong>Verdict</strong>: Particle memory provides <strong>stronger</strong> temporal persistence. Information is never abruptly discarded — it is smoothly absorbed into the field.</p>
+<p><strong>Verdict</strong>: Particle memory provides <strong>stronger</strong> temporal persistence. Information is never abruptly discarded. It is smoothly absorbed into the field.</p>
 <h3 id="52-distributional-smoothing">5.2 Distributional smoothing<a class="headerlink" href="#52-distributional-smoothing" title="Permanent link">&para;</a></h3>
 <p><strong>Replay buffer</strong>: Random sampling from the buffer approximates a uniform distribution over past experience. This breaks temporal correlations.</p>
-<p><strong>Particle memory</strong>: The kernel provides automatic smoothing. When the agent queries <span class="arithmatex">\(Q^+(z)\)</span>, the prediction is a kernel-weighted average over <strong>all</strong> particles — not a random sample. This is a deterministic, smooth interpolation that naturally decorrelates the influence of any single experience.</p>
-<p><strong>Verdict</strong>: Particle memory provides <strong>deterministic</strong> distributional smoothing (via kernel), compared to replay's <strong>stochastic</strong> smoothing (via random sampling). The kernel approach is arguably more principled — it weights past experience by <em>relevance</em> (kernel similarity) rather than by <em>chance</em> (random sampling).</p>
+<p><strong>Particle memory</strong>: The kernel provides automatic smoothing. When the agent queries <span class="arithmatex">\(Q^+(z)\)</span>, the prediction is a kernel-weighted average over <strong>all</strong> particles, not a random sample. This is a deterministic, smooth interpolation that naturally decorrelates the influence of any single experience.</p>
+<p><strong>Verdict</strong>: Particle memory provides <strong>deterministic</strong> distributional smoothing (via kernel), compared to replay's <strong>stochastic</strong> smoothing (via random sampling). The kernel approach is arguably more principled because it weights past experience by <em>relevance</em> (kernel similarity) rather than by <em>chance</em> (random sampling).</p>
 <h3 id="53-multi-use-of-scarce-data">5.3 Multi-use of scarce data<a class="headerlink" href="#53-multi-use-of-scarce-data" title="Permanent link">&para;</a></h3>
 <p><strong>Replay buffer</strong>: Each transition is sampled <span class="arithmatex">\(\sim k\)</span> times on average before eviction. The replay ratio (updates per environment step) controls how much each transition is reused.</p>
 <p><strong>Particle memory</strong>: Each particle contributes to <strong>every</strong> field query for its entire lifetime. A particle added at step 1 is still influencing predictions at step 10,000 (with influence decaying smoothly via the kernel as the agent moves to distant regions of augmented space).</p>
-<p><strong>Verdict</strong>: Particle memory achieves <strong>maximal</strong> data reuse — every past experience influences every future prediction, weighted by relevance. This is the theoretical ideal that replay buffers approximate through sampling.</p>
+<p><strong>Verdict</strong>: Particle memory achieves <strong>maximal</strong> data reuse: every past experience influences every future prediction, weighted by relevance. This is the theoretical ideal that replay buffers approximate through sampling.</p>
 <hr />
 <h2 id="6-prioritized-replay-and-kernel-similarity">6. Prioritized Replay and Kernel Similarity<a class="headerlink" href="#6-prioritized-replay-and-kernel-similarity" title="Permanent link">&para;</a></h2>
 <h3 id="61-an-unexpected-parallel">6.1 An unexpected parallel<a class="headerlink" href="#61-an-unexpected-parallel" title="Permanent link">&para;</a></h3>
 <p>Prioritized experience replay (Schaul et al., 2016) samples transitions with probability proportional to their TD error. The intuition: transitions where the value function is most wrong are most informative.</p>
 <p>GRL's particle memory has an analogous mechanism, but it operates through <strong>kernel similarity</strong> rather than explicit prioritization:</p>
 <p>When the agent queries <span class="arithmatex">\(Q^+(z)\)</span>, each particle <span class="arithmatex">\(i\)</span> contributes:</p>
-<div class="arithmatex">\[\text{contribution}_i = \alpha_i \, k(z, z_i)\]</div>
+<div class="arithmatex">\[\text{contribution}_i = \alpha_i  k(z, z_i)\]</div>
 <p>Particles that are <strong>close</strong> to the query point (high <span class="arithmatex">\(k(z, z_i)\)</span>) contribute more. Particles that are <strong>far</strong> contribute less. This is <strong>automatic, implicit prioritization by relevance</strong>.</p>
 <h3 id="62-relevance-vs-surprise">6.2 Relevance vs. surprise<a class="headerlink" href="#62-relevance-vs-surprise" title="Permanent link">&para;</a></h3>
 <p>The two prioritization schemes optimize for different things:</p>
@@ -3224,7 +3252,7 @@
 <p><strong>Insight</strong>: These are complementary. Surprise-based prioritization helps <em>learning</em> (focus updates where errors are large). Relevance-based weighting helps <em>inference</em> (focus predictions on nearby evidence).</p>
 <h3 id="63-can-grl-benefit-from-surprise-based-prioritization">6.3 Can GRL benefit from surprise-based prioritization?<a class="headerlink" href="#63-can-grl-benefit-from-surprise-based-prioritization" title="Permanent link">&para;</a></h3>
 <p>Yes. MemoryUpdate already incorporates the TD error <span class="arithmatex">\(\delta\)</span> when updating particle weights (Chapter 6). Particles associated with large <span class="arithmatex">\(|\delta|\)</span> receive larger weight updates. This is a form of surprise-based prioritization at the <strong>update</strong> level, complementing the relevance-based weighting at the <strong>query</strong> level.</p>
-<p>A more explicit version could weight particles by both kernel similarity and accumulated TD error magnitude — combining the strengths of both approaches.</p>
+<p>A more explicit version could weight particles by both kernel similarity and accumulated TD error magnitude, combining the strengths of both approaches.</p>
 <hr />
 <h2 id="7-where-replay-buffers-struggle-and-particle-memory-doesnt">7. Where Replay Buffers Struggle and Particle Memory Doesn't<a class="headerlink" href="#7-where-replay-buffers-struggle-and-particle-memory-doesnt" title="Permanent link">&para;</a></h2>
 <h3 id="71-the-staleness-problem">7.1 The staleness problem<a class="headerlink" href="#71-the-staleness-problem" title="Permanent link">&para;</a></h3>
@@ -3235,9 +3263,9 @@
 <li>The replay distribution diverges from the current policy's distribution</li>
 <li>Importance sampling corrections become high-variance</li>
 </ul>
-<p><strong>Particle memory</strong>: Particles are not "stale" in the same way. A particle <span class="arithmatex">\((z_i, w_i)\)</span> represents a <strong>belief about the value at location <span class="arithmatex">\(z_i\)</span></strong>, not a raw transition. MemoryUpdate continuously revises particle weights as new evidence arrives. Old particles don't represent old policies — they represent the agent's <strong>current best estimate</strong> at that location, informed by all evidence accumulated so far.</p>
+<p><strong>Particle memory</strong>: Particles are not "stale" in the same way. A particle <span class="arithmatex">\((z_i, w_i)\)</span> represents a <strong>belief about the value at location <span class="arithmatex">\(z_i\)</span></strong>, not a raw transition. MemoryUpdate continuously revises particle weights as new evidence arrives. Old particles don't represent old policies. They represent the agent's <strong>current best estimate</strong> at that location, informed by all evidence accumulated so far.</p>
 <h3 id="72-the-capacity-problem">7.2 The capacity problem<a class="headerlink" href="#72-the-capacity-problem" title="Permanent link">&para;</a></h3>
-<p>Replay buffers have fixed capacity. When full, old transitions are evicted — permanently losing information. Choosing what to evict is a non-trivial problem (FIFO? priority-based? reservoir sampling?).</p>
+<p>Replay buffers have fixed capacity. When full, old transitions are evicted, and their information is lost permanently. Choosing what to evict is a non-trivial problem (FIFO? priority-based? reservoir sampling?).</p>
 <p><strong>Particle memory</strong>: Particles can be <strong>merged</strong> rather than evicted. When two particles are close in augmented space, they can be combined into a single particle that preserves the aggregate information. This is information-preserving compression, not information-destroying eviction.</p>
 <h3 id="73-the-representation-gap">7.3 The representation gap<a class="headerlink" href="#73-the-representation-gap" title="Permanent link">&para;</a></h3>
 <p>A replay buffer stores raw data. The function approximator (neural network) must learn to extract useful representations from this data. There is a <strong>gap</strong> between what is stored (transitions) and what is needed (value function).</p>
@@ -3246,7 +3274,7 @@
 <h2 id="8-where-particle-memory-struggles-and-replay-buffers-dont">8. Where Particle Memory Struggles and Replay Buffers Don't<a class="headerlink" href="#8-where-particle-memory-struggles-and-replay-buffers-dont" title="Permanent link">&para;</a></h2>
 <p>The comparison is not one-sided. Replay buffers have genuine advantages:</p>
 <h3 id="81-scalability-vanilla-gp-only-not-inherent-to-grl">8.1 Scalability (vanilla GP only — not inherent to GRL)<a class="headerlink" href="#81-scalability-vanilla-gp-only-not-inherent-to-grl" title="Permanent link">&para;</a></h3>
-<p>A common concern is that particle memory requires <span class="arithmatex">\(O(N^3)\)</span> GP inference. <strong>This is a limitation of vanilla GP, not of GRL itself.</strong> The reinforcement field formalism is agnostic to the learning mechanism — GP is one choice among many.</p>
+<p>A common concern is that particle memory requires <span class="arithmatex">\(O(N^3)\)</span> GP inference. <strong>This is a limitation of vanilla GP, not of GRL itself.</strong> The reinforcement field formalism is agnostic to the learning mechanism. GP is one choice among many.</p>
 <p>As established in <a href="../../quantum_inspired/07-learning-the-field-beyond-gp/">Chapter 7 of the quantum-inspired series</a>, GRL supports multiple alternatives:</p>
 <table>
 <thead>
@@ -3290,15 +3318,15 @@
 </tr>
 </tbody>
 </table>
-<p>With online SGD or neural field representations, GRL scales comparably to replay-buffer-based methods. The key insight from that chapter: <em>"The state-as-field formalism is agnostic to the learning mechanism — you can swap the inference engine while preserving GRL's structure."</em></p>
+<p>With online SGD or neural field representations, GRL scales comparably to replay-buffer-based methods. The key insight from that chapter: <em>"The state-as-field formalism is agnostic to the learning mechanism: you can swap the inference engine while preserving GRL's structure."</em></p>
 <p>That said, replay buffers still have a simplicity advantage: <span class="arithmatex">\(O(1)\)</span> insertion and <span class="arithmatex">\(O(1)\)</span> random access with no inference overhead at storage time. The cost is deferred to training time.</p>
 <h3 id="82-flexibility-with-function-approximators">8.2 Flexibility with function approximators<a class="headerlink" href="#82-flexibility-with-function-approximators" title="Permanent link">&para;</a></h3>
-<p>In its original kernel-based form, particle memory is tied to a specific representation. Replay buffers are <strong>agnostic</strong> — they work with any function approximator trainable on mini-batches.</p>
+<p>In its original kernel-based form, particle memory is tied to a specific representation. Replay buffers are <strong>agnostic</strong>: they work with any function approximator trainable on mini-batches.</p>
 <p>However, GRL's hybrid architectures (neural net + particle memory, as in <a href="../../quantum_inspired/07-learning-the-field-beyond-gp/">Chapter 7 of the quantum-inspired series</a>, Section 6) bridge this gap. A neural network provides the base value estimate <span class="arithmatex">\(Q_\theta(z)\)</span>, while a small particle memory provides fast episodic adaptation:</p>
-<div class="arithmatex">\[Q^+(z) = Q_\theta(z) + \beta \sum_{i \in \text{recent}} w_i \, k(z_i, z)\]</div>
+<div class="arithmatex">\[Q^+(z) = Q_\theta(z) + \beta \sum_{i \in \text{recent}} w_i  k(z_i, z)\]</div>
 <p>This combines the scalability and representational power of neural networks with the principled, uncertainty-aware interpolation of kernel methods.</p>
 <h3 id="83-off-policy-learning">8.3 Off-policy learning<a class="headerlink" href="#83-off-policy-learning" title="Permanent link">&para;</a></h3>
-<p>Replay buffers are designed for off-policy learning — the whole point is to reuse data from old policies. Particle memory, as used in RF-SARSA, is on-policy. Using particle memory for off-policy learning requires the safeguards discussed in Chapter 07b.</p>
+<p>Replay buffers are designed for off-policy learning: the whole point is to reuse data from old policies. Particle memory, as used in RF-SARSA, is on-policy. Using particle memory for off-policy learning requires the safeguards discussed in Chapter 07b.</p>
 <h3 id="84-high-dimensional-state-spaces">8.4 High-dimensional state spaces<a class="headerlink" href="#84-high-dimensional-state-spaces" title="Permanent link">&para;</a></h3>
 <p>Kernel methods suffer from the curse of dimensionality in high-dimensional spaces (images, raw sensor data). Replay buffers combined with deep neural networks handle high-dimensional inputs naturally through learned representations.</p>
 <p><strong>Mitigation</strong>: Learned embeddings (Chapter 07a, Section 4) or hybrid architectures.</p>
@@ -3319,12 +3347,12 @@
 <h3 id="93-what-grl-got-right-early">9.3 What GRL got right early<a class="headerlink" href="#93-what-grl-got-right-early" title="Permanent link">&para;</a></h3>
 <p>GRL's particle memory anticipated several ideas that the deep RL community discovered later:</p>
 <ol>
-<li><strong>Prioritization by relevance</strong> (kernel similarity) — formalized by Schaul et al. (2016) as prioritized replay</li>
-<li><strong>Information-preserving compression</strong> (particle merging) — echoed in compressed replay buffers and memory-efficient replay</li>
-<li><strong>Continuous reuse</strong> (every particle always active) — the theoretical ideal that high replay ratios approximate</li>
-<li><strong>Uncertainty-aware inference</strong> (GP variance) — now pursued through ensemble methods and distributional RL</li>
+<li><strong>Prioritization by relevance</strong> (kernel similarity): formalized by Schaul et al. (2016) as prioritized replay</li>
+<li><strong>Information-preserving compression</strong> (particle merging): echoed in compressed replay buffers and memory-efficient replay</li>
+<li><strong>Continuous reuse</strong> (every particle always active): the theoretical ideal that high replay ratios approximate</li>
+<li><strong>Uncertainty-aware inference</strong> (GP variance): now pursued through ensemble methods and distributional RL</li>
 </ol>
-<p>What GRL did <em>not</em> anticipate was the scalability of deep neural networks and the practical dominance of data-level replay in high-dimensional domains. The kernel-based approach is more principled but less scalable — a trade-off that the field is still navigating.</p>
+<p>What GRL did <em>not</em> anticipate was the scalability of deep neural networks and the practical dominance of data-level replay in high-dimensional domains. The kernel-based approach is more principled but less scalable, a trade-off that the field is still navigating.</p>
 <hr />
 <h2 id="10-bridging-the-two-worlds">10. Bridging the Two Worlds<a class="headerlink" href="#10-bridging-the-two-worlds" title="Permanent link">&para;</a></h2>
 <h3 id="101-hybrid-architectures">10.1 Hybrid architectures<a class="headerlink" href="#101-hybrid-architectures" title="Permanent link">&para;</a></h3>
@@ -3389,7 +3417,7 @@
 </table>
 <h3 id="114-the-key-insight">11.4 The key insight<a class="headerlink" href="#114-the-key-insight" title="Permanent link">&para;</a></h3>
 <blockquote>
-<p><strong>Experience replay and particle memory solve the same problem — making past experience available for current learning — but at different levels of abstraction. Replay operates at the data level (store and resample transitions). Particle memory operates at the function level (experience <em>is</em> the value function). GRL's particle memory can be understood as experience replay elevated from data management to functional representation.</strong></p>
+<p><strong>Experience replay and particle memory solve the same problem of making past experience available for current learning, but at different levels of abstraction. Replay operates at the data level (store and resample transitions). Particle memory operates at the function level (experience <em>is</em> the value function). GRL's particle memory can be understood as experience replay elevated from data management to functional representation.</strong></p>
 </blockquote>
 <hr />
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
@@ -3483,10 +3511,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

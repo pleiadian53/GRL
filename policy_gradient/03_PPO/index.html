@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1473,6 +1473,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -1572,10 +1600,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -1593,8 +1621,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2688,11 +2716,11 @@
 <hr />
 <h2 id="1-introduction">1. Introduction<a class="headerlink" href="#1-introduction" title="Permanent link">&para;</a></h2>
 <p>Proximal Policy Optimization (PPO) was introduced by <a href="https://arxiv.org/abs/1707.06347">Schulman et al. (2017)</a> as a simpler alternative to TRPO that achieves comparable or better performance. It has since become the <strong>default policy gradient algorithm</strong> in deep RL, powering everything from game-playing agents to RLHF for large language models.</p>
-<p>PPO's core insight: replace TRPO's computationally expensive constrained optimization (conjugate gradient + line search) with a <strong>clipped surrogate objective</strong> that can be optimized with standard first-order methods (SGD, Adam). The clipping acts as a soft trust region — it doesn't guarantee the KL constraint is satisfied, but in practice it provides similar stability.</p>
+<p>PPO's core insight: replace TRPO's computationally expensive constrained optimization (conjugate gradient + line search) with a <strong>clipped surrogate objective</strong> that can be optimized with standard first-order methods (SGD, Adam). The clipping acts as a soft trust region: it doesn't guarantee the KL constraint is satisfied, but in practice it provides similar stability.</p>
 <hr />
 <h2 id="2-from-trpo-to-ppo-the-motivation">2. From TRPO to PPO: The Motivation<a class="headerlink" href="#2-from-trpo-to-ppo-the-motivation" title="Permanent link">&para;</a></h2>
 <p>Recall from <a href="../02_TRPO/">Chapter 02</a> that TRPO solves:</p>
-<div class="arithmatex">\[\max_\theta \; \mathbb{E}\left[ \frac{\pi_\theta(a \mid s)}{\pi_{\theta_k}(a \mid s)} \hat{A}_t \right] \quad \text{subject to} \quad \bar{D}_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_\theta) \leq \delta\]</div>
+<div class="arithmatex">\[\max_\theta   \mathbb{E}\left[ \frac{\pi_\theta(a \mid s)}{\pi_{\theta_k}(a \mid s)} \hat{A}_t \right] \quad \text{subject to} \quad \bar{D}_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_\theta) \leq \delta\]</div>
 <p>This works well but has practical drawbacks:</p>
 <ul>
 <li><strong>Second-order optimization</strong>: requires computing the Fisher information matrix (via conjugate gradient)</li>
@@ -2712,26 +2740,26 @@
 <li><span class="arithmatex">\(r_t(\theta) &lt; 1\)</span>: new policy is <strong>less likely</strong> to take this action</li>
 </ul>
 <p>The surrogate objective from TRPO can be written as:</p>
-<div class="arithmatex">\[L^{\text{CPI}}(\theta) = \mathbb{E}_t \left[ r_t(\theta) \, \hat{A}_t \right]\]</div>
-<p>(CPI = conservative policy iteration.) Without any constraint, maximizing <span class="arithmatex">\(L^{\text{CPI}}\)</span> would lead to excessively large policy updates — the same destructive update problem from <a href="../01_PG/">Chapter 01, Section 5</a>.</p>
+<div class="arithmatex">\[L^{\text{CPI}}(\theta) = \mathbb{E}_t \left[ r_t(\theta)  \hat{A}_t \right]\]</div>
+<p>(CPI = conservative policy iteration.) Without any constraint, maximizing <span class="arithmatex">\(L^{\text{CPI}}\)</span> would lead to excessively large policy updates, the same destructive update problem from <a href="../01_PG/">Chapter 01, Section 5</a>.</p>
 <hr />
 <h2 id="4-the-ppo-clip-objective">4. The PPO-Clip Objective<a class="headerlink" href="#4-the-ppo-clip-objective" title="Permanent link">&para;</a></h2>
 <p>PPO's key contribution is replacing the KL constraint with a <strong>clipped objective</strong>:</p>
-<div class="arithmatex">\[L^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\Big( r_t(\theta) \, \hat{A}_t, \;\; \text{clip}\big(r_t(\theta),\; 1-\epsilon,\; 1+\epsilon\big) \, \hat{A}_t \Big) \right]\]</div>
+<div class="arithmatex">\[L^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\Big( r_t(\theta)  \hat{A}_t,    \text{clip}\big(r_t(\theta),  1-\epsilon,  1+\epsilon\big)  \hat{A}_t \Big) \right]\]</div>
 <p>where <span class="arithmatex">\(\epsilon\)</span> is a hyperparameter (typically <span class="arithmatex">\(\epsilon = 0.2\)</span>).</p>
 <h3 id="41-what-does-the-clipping-do">4.1 What does the clipping do?<a class="headerlink" href="#41-what-does-the-clipping-do" title="Permanent link">&para;</a></h3>
-<p>The clip function restricts the ratio to the interval <span class="arithmatex">\([1-\epsilon, \; 1+\epsilon]\)</span>:</p>
+<p>The clip function restricts the ratio to the interval <span class="arithmatex">\([1-\epsilon,   1+\epsilon]\)</span>:</p>
 <div class="arithmatex">\[\text{clip}(r, 1-\epsilon, 1+\epsilon) = \begin{cases} 1-\epsilon &amp; \text{if } r &lt; 1-\epsilon \\ r &amp; \text{if } 1-\epsilon \leq r \leq 1+\epsilon \\ 1+\epsilon &amp; \text{if } r &gt; 1+\epsilon \end{cases}\]</div>
 <p>With <span class="arithmatex">\(\epsilon = 0.2\)</span>, the ratio is clamped to <span class="arithmatex">\([0.8, 1.2]\)</span>. The new policy cannot assign more than 20% more (or less) probability to any action before the clipping kicks in.</p>
 <h3 id="42-why-the-minimum">4.2 Why the minimum?<a class="headerlink" href="#42-why-the-minimum" title="Permanent link">&para;</a></h3>
 <p>The <span class="arithmatex">\(\min\)</span> is the subtle and important part. It creates different behavior depending on the sign of the advantage:</p>
-<p><strong>Case 1: <span class="arithmatex">\(\hat{A}_t &gt; 0\)</span> (good action — we want to increase its probability)</strong></p>
+<p><strong>Case 1: <span class="arithmatex">\(\hat{A}_t &gt; 0\)</span> (good action, so we want to increase its probability)</strong></p>
 <ul>
 <li>The unclipped term <span class="arithmatex">\(r_t \hat{A}_t\)</span> rewards increasing <span class="arithmatex">\(r_t\)</span> (making the action more likely)</li>
 <li>The clipped term caps the reward at <span class="arithmatex">\((1+\epsilon) \hat{A}_t\)</span></li>
 <li>The <span class="arithmatex">\(\min\)</span> ensures that once <span class="arithmatex">\(r_t &gt; 1+\epsilon\)</span>, there is <strong>no further incentive</strong> to increase the ratio</li>
 </ul>
-<p><strong>Case 2: <span class="arithmatex">\(\hat{A}_t &lt; 0\)</span> (bad action — we want to decrease its probability)</strong></p>
+<p><strong>Case 2: <span class="arithmatex">\(\hat{A}_t &lt; 0\)</span> (bad action, so we want to decrease its probability)</strong></p>
 <ul>
 <li>The unclipped term <span class="arithmatex">\(r_t \hat{A}_t\)</span> rewards decreasing <span class="arithmatex">\(r_t\)</span> (making the action less likely)</li>
 <li>The clipped term caps the reward at <span class="arithmatex">\((1-\epsilon) \hat{A}_t\)</span></li>
@@ -2739,12 +2767,12 @@
 </ul>
 <p>In both cases, the clipping creates a <strong>flat region</strong> in the objective beyond the trust region boundary. The gradient becomes zero once the policy has moved "far enough," which naturally stops the optimizer from taking destructive steps.</p>
 <h3 id="43-the-pessimistic-bound">4.3 The pessimistic bound<a class="headerlink" href="#43-the-pessimistic-bound" title="Permanent link">&para;</a></h3>
-<p>By taking the minimum of the clipped and unclipped objectives, PPO always uses the <strong>more conservative</strong> estimate. This creates a <strong>lower bound</strong> on the true policy improvement — the agent never gets credit for policy changes beyond the trust region. This is the same conservatism principle that underlies TRPO, implemented through a different mechanism.</p>
+<p>By taking the minimum of the clipped and unclipped objectives, PPO always uses the <strong>more conservative</strong> estimate. This creates a <strong>lower bound</strong> on the true policy improvement: the agent never gets credit for policy changes beyond the trust region. This is the same conservatism principle that underlies TRPO, implemented through a different mechanism.</p>
 <hr />
 <h2 id="5-the-full-ppo-algorithm">5. The Full PPO Algorithm<a class="headerlink" href="#5-the-full-ppo-algorithm" title="Permanent link">&para;</a></h2>
 <h3 id="51-the-combined-loss">5.1 The combined loss<a class="headerlink" href="#51-the-combined-loss" title="Permanent link">&para;</a></h3>
 <p>In practice, PPO optimizes a combined objective that includes three terms:</p>
-<div class="arithmatex">\[L(\theta, \phi) = L^{\text{CLIP}}(\theta) - c_1 \, L^{\text{VF}}(\phi) + c_2 \, S[\pi_\theta]\]</div>
+<div class="arithmatex">\[L(\theta, \phi) = L^{\text{CLIP}}(\theta) - c_1  L^{\text{VF}}(\phi) + c_2  S[\pi_\theta]\]</div>
 <p>where:</p>
 <ul>
 <li><span class="arithmatex">\(L^{\text{CLIP}}(\theta)\)</span>: the clipped surrogate objective (Section 4)</li>
@@ -2765,19 +2793,19 @@
 <li>Shuffle <span class="arithmatex">\(\mathcal{D}_k\)</span> into minibatches of size <span class="arithmatex">\(M\)</span></li>
 <li>For each minibatch, compute and ascend the gradient of <span class="arithmatex">\(L(\theta, \phi)\)</span>:</li>
 </ol>
-<div class="arithmatex">\[\theta \leftarrow \theta + \alpha \, \nabla_\theta L^{\text{CLIP}}(\theta)\]</div>
-<div class="arithmatex">\[\phi \leftarrow \phi - \alpha \, \nabla_\phi L^{\text{VF}}(\phi)\]</div>
+<div class="arithmatex">\[\theta \leftarrow \theta + \alpha  \nabla_\theta L^{\text{CLIP}}(\theta)\]</div>
+<div class="arithmatex">\[\phi \leftarrow \phi - \alpha  \nabla_\phi L^{\text{VF}}(\phi)\]</div>
 <h3 id="53-multiple-epochs-on-the-same-data">5.3 Multiple epochs on the same data<a class="headerlink" href="#53-multiple-epochs-on-the-same-data" title="Permanent link">&para;</a></h3>
 <p>A key practical feature of PPO: it performs <strong>multiple gradient steps</strong> (epochs) on the same batch of collected data. This is more sample-efficient than vanilla policy gradient or TRPO, which use each batch for a single update.</p>
-<p>The clipping mechanism makes this safe — even after several gradient steps, the ratio <span class="arithmatex">\(r_t(\theta)\)</span> is prevented from drifting too far from 1, so the surrogate objective remains a reasonable approximation.</p>
+<p>The clipping mechanism makes this safe: even after several gradient steps, the ratio <span class="arithmatex">\(r_t(\theta)\)</span> is prevented from drifting too far from 1, so the surrogate objective remains a reasonable approximation.</p>
 <hr />
 <h2 id="6-ppo-penalty-the-kl-alternative">6. PPO-Penalty: The KL Alternative<a class="headerlink" href="#6-ppo-penalty-the-kl-alternative" title="Permanent link">&para;</a></h2>
 <p>PPO also proposed a second variant that uses an adaptive KL penalty instead of clipping:</p>
-<div class="arithmatex">\[L^{\text{KLPEN}}(\theta) = \mathbb{E}_t \left[ r_t(\theta) \, \hat{A}_t - \beta \, D_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_\theta) \right]\]</div>
+<div class="arithmatex">\[L^{\text{KLPEN}}(\theta) = \mathbb{E}_t \left[ r_t(\theta)  \hat{A}_t - \beta  D_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_\theta) \right]\]</div>
 <p>where <span class="arithmatex">\(\beta\)</span> is adapted based on the observed KL divergence:</p>
 <ul>
-<li>If <span class="arithmatex">\(D_{\mathrm{KL}} &gt; 1.5 \, d_{\text{targ}}\)</span>: increase <span class="arithmatex">\(\beta\)</span> (penalize more — policy moved too far)</li>
-<li>If <span class="arithmatex">\(D_{\mathrm{KL}} &lt; d_{\text{targ}} / 1.5\)</span>: decrease <span class="arithmatex">\(\beta\)</span> (penalize less — policy is too conservative)</li>
+<li>If <span class="arithmatex">\(D_{\mathrm{KL}} &gt; 1.5  d_{\text{targ}}\)</span>: increase <span class="arithmatex">\(\beta\)</span> (penalize more, because the policy moved too far)</li>
+<li>If <span class="arithmatex">\(D_{\mathrm{KL}} &lt; d_{\text{targ}} / 1.5\)</span>: decrease <span class="arithmatex">\(\beta\)</span> (penalize less, because the policy is too conservative)</li>
 </ul>
 <p>In practice, <strong>PPO-Clip outperforms PPO-Penalty</strong> on most benchmarks and is simpler to implement. PPO-Clip is what people mean when they say "PPO."</p>
 <hr />
@@ -2834,7 +2862,7 @@
 </tbody>
 </table>
 <h3 id="why-ppo-won">Why PPO won<a class="headerlink" href="#why-ppo-won" title="Permanent link">&para;</a></h3>
-<p>PPO's dominance is not because it is theoretically superior — TRPO has stronger guarantees. PPO won because:</p>
+<p>PPO's dominance is not because it is theoretically superior. TRPO has stronger guarantees. PPO won because:</p>
 <ol>
 <li><strong>Simplicity</strong>: easy to implement, debug, and modify</li>
 <li><strong>Compatibility</strong>: works naturally with shared architectures, recurrent policies, and multi-task setups</li>
@@ -2856,7 +2884,7 @@
 <li>The <strong>reward</strong> comes from the reward model</li>
 <li>The <strong>KL penalty</strong> (PPO-Penalty variant) is often added to prevent the LM from drifting too far from the pre-trained model</li>
 </ul>
-<p>PPO's stability is critical here — a destructive update to a language model can cause it to produce gibberish, and recovery is expensive.</p>
+<p>PPO's stability is critical here, because a destructive update to a language model can cause it to produce gibberish, and recovery is expensive.</p>
 <h3 id="challenges-of-ppo-for-llms">Challenges of PPO for LLMs<a class="headerlink" href="#challenges-of-ppo-for-llms" title="Permanent link">&para;</a></h3>
 <p>Despite its success, PPO for RLHF has known difficulties:</p>
 <ul>
@@ -2935,17 +2963,17 @@
 <p><strong>Probability ratio:</strong></p>
 <div class="arithmatex">\[r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)}\]</div>
 <p><strong>PPO-Clip objective:</strong></p>
-<div class="arithmatex">\[L^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\Big( r_t(\theta) \, \hat{A}_t, \;\; \text{clip}\big(r_t(\theta),\; 1-\epsilon,\; 1+\epsilon\big) \, \hat{A}_t \Big) \right]\]</div>
+<div class="arithmatex">\[L^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\Big( r_t(\theta)  \hat{A}_t,    \text{clip}\big(r_t(\theta),  1-\epsilon,  1+\epsilon\big)  \hat{A}_t \Big) \right]\]</div>
 <p><strong>Combined loss:</strong></p>
-<div class="arithmatex">\[L(\theta, \phi) = L^{\text{CLIP}}(\theta) - c_1 \, L^{\text{VF}}(\phi) + c_2 \, S[\pi_\theta]\]</div>
+<div class="arithmatex">\[L(\theta, \phi) = L^{\text{CLIP}}(\theta) - c_1  L^{\text{VF}}(\phi) + c_2  S[\pi_\theta]\]</div>
 <hr />
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>[Schulman et al., 2017]</strong> — <em>Proximal Policy Optimization Algorithms.</em> <a href="https://arxiv.org/abs/1707.06347">arXiv:1707.06347</a> (PPO)</li>
-<li><strong>[Schulman et al., 2015]</strong> — <em>Trust Region Policy Optimization.</em> ICML 2015. <a href="https://arxiv.org/abs/1502.05477">arXiv:1502.05477</a> (TRPO)</li>
-<li><strong>[Schulman et al., 2016]</strong> — <em>High-Dimensional Continuous Control Using Generalized Advantage Estimation.</em> ICLR 2016. <a href="https://arxiv.org/abs/1506.02438">arXiv:1506.02438</a> (GAE)</li>
-<li><strong>[Zheng et al., 2023]</strong> — <em>Secrets of RLHF in Large Language Models Part I: PPO.</em> <a href="https://arxiv.org/abs/2307.04964">arXiv:2307.04964</a></li>
-<li><strong>[OpenAI Spinning Up: PPO]</strong> — <a href="https://spinningup.openai.com/en/latest/algorithms/ppo.html">spinningup.openai.com/en/latest/algorithms/ppo.html</a></li>
+<li><strong>[Schulman et al., 2017]</strong>: <em>Proximal Policy Optimization Algorithms.</em> <a href="https://arxiv.org/abs/1707.06347">arXiv:1707.06347</a> (PPO)</li>
+<li><strong>[Schulman et al., 2015]</strong>: <em>Trust Region Policy Optimization.</em> ICML 2015. <a href="https://arxiv.org/abs/1502.05477">arXiv:1502.05477</a> (TRPO)</li>
+<li><strong>[Schulman et al., 2016]</strong>: <em>High-Dimensional Continuous Control Using Generalized Advantage Estimation.</em> ICLR 2016. <a href="https://arxiv.org/abs/1506.02438">arXiv:1506.02438</a> (GAE)</li>
+<li><strong>[Zheng et al., 2023]</strong>: <em>Secrets of RLHF in Large Language Models Part I: PPO.</em> <a href="https://arxiv.org/abs/2307.04964">arXiv:2307.04964</a></li>
+<li><strong>[OpenAI Spinning Up: PPO]</strong>: <a href="https://spinningup.openai.com/en/latest/algorithms/ppo.html">spinningup.openai.com/en/latest/algorithms/ppo.html</a></li>
 </ul>
 <hr />
 <p><em>Previous: <a href="../02_TRPO/">Trust Region Policy Optimization (TRPO)</a></em> | <em>Next: <a href="../04_PPO_variants/">PPO Variants and Modern Descendants</a></em></p>
@@ -3025,10 +3053,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1473,6 +1473,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../action_operator/01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../action_operator/02-action-operator-formalization/" class="md-nav__link">
         
   
@@ -1572,10 +1600,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -1593,8 +1621,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2687,22 +2715,22 @@
 <hr />
 <h2 id="1-introduction">1. Introduction<a class="headerlink" href="#1-introduction" title="Permanent link">&para;</a></h2>
 <p>Trust Region Policy Optimization (TRPO) was introduced by <a href="https://arxiv.org/abs/1502.05477">Schulman et al. (2015)</a> as a principled approach to a long-standing problem in policy gradient methods: <strong>how do you take the largest possible improvement step without accidentally destroying a good policy?</strong></p>
-<p>TRPO is an <strong>on-policy</strong> algorithm that works with both discrete and continuous action spaces. It serves as the direct predecessor to <a href="../03_PPO/">Proximal Policy Optimization (PPO)</a>, which simplifies TRPO's constrained optimization into a clipped objective — but understanding TRPO first makes PPO's design choices much clearer.</p>
+<p>TRPO is an <strong>on-policy</strong> algorithm that works with both discrete and continuous action spaces. It serves as the direct predecessor to <a href="../03_PPO/">Proximal Policy Optimization (PPO)</a>, which simplifies TRPO's constrained optimization into a clipped objective, but understanding TRPO first makes PPO's design choices much clearer.</p>
 <hr />
 <h2 id="2-motivation-why-not-just-use-vanilla-policy-gradient">2. Motivation: Why Not Just Use Vanilla Policy Gradient?<a class="headerlink" href="#2-motivation-why-not-just-use-vanilla-policy-gradient" title="Permanent link">&para;</a></h2>
 <h3 id="the-vanilla-policy-gradient-update">The vanilla policy gradient update<a class="headerlink" href="#the-vanilla-policy-gradient-update" title="Permanent link">&para;</a></h3>
 <p>The simplest policy gradient method (REINFORCE) updates parameters by ascending the gradient of expected return:</p>
-<div class="arithmatex">\[\theta_{k+1} = \theta_k + \alpha \, \hat{g}_k\]</div>
+<div class="arithmatex">\[\theta_{k+1} = \theta_k + \alpha  \hat{g}_k\]</div>
 <p>where <span class="arithmatex">\(\hat{g}_k\)</span> is an estimate of <span class="arithmatex">\(\nabla_\theta J(\theta)\)</span>, the gradient of the expected cumulative reward with respect to the policy parameters, and <span class="arithmatex">\(\alpha\)</span> is a fixed learning rate.</p>
 <h3 id="the-problem-sensitivity-to-step-size">The problem: sensitivity to step size<a class="headerlink" href="#the-problem-sensitivity-to-step-size" title="Permanent link">&para;</a></h3>
 <p>This looks straightforward, but in practice it is <strong>extremely fragile</strong>:</p>
 <ul>
-<li><strong>Too large a step</strong> — the policy changes drastically, performance collapses, and the agent may never recover. In deep RL this is especially dangerous because the policy is a neural network: a small change in <span class="arithmatex">\(\theta\)</span> can produce a very different distribution over actions.</li>
-<li><strong>Too small a step</strong> — learning is painfully slow, and the agent wastes millions of environment interactions making negligible progress.</li>
+<li><strong>Too large a step</strong>: the policy changes drastically, performance collapses, and the agent may never recover. In deep RL this is especially dangerous because the policy is a neural network: a small change in <span class="arithmatex">\(\theta\)</span> can produce a very different distribution over actions.</li>
+<li><strong>Too small a step</strong>: learning is painfully slow, and the agent wastes millions of environment interactions making negligible progress.</li>
 </ul>
 <p>Unlike supervised learning, where a bad gradient step just increases the loss temporarily, a bad policy gradient step <strong>changes the data distribution itself</strong> (because the policy determines which states the agent visits). This creates a vicious cycle: a bad update leads to bad data, which leads to worse updates.</p>
 <h3 id="the-core-insight">The core insight<a class="headerlink" href="#the-core-insight" title="Permanent link">&para;</a></h3>
-<p>What we really want is not to limit the step size in <strong>parameter space</strong> (<span class="arithmatex">\(\|\Delta\theta\|\)</span>), but in <strong>policy space</strong> — i.e., we want to ensure the new policy <span class="arithmatex">\(\pi_{\theta_{k+1}}\)</span> behaves similarly to the old policy <span class="arithmatex">\(\pi_{\theta_k}\)</span> in terms of the actions it actually produces. Two parameter vectors that are close in Euclidean distance can produce wildly different policies, and vice versa.</p>
+<p>What we really want is not to limit the step size in <strong>parameter space</strong> (<span class="arithmatex">\(\|\Delta\theta\|\)</span>), but in <strong>policy space</strong>. That is, we want to ensure the new policy <span class="arithmatex">\(\pi_{\theta_{k+1}}\)</span> behaves similarly to the old policy <span class="arithmatex">\(\pi_{\theta_k}\)</span> in terms of the actions it actually produces. Two parameter vectors that are close in Euclidean distance can produce wildly different policies, and vice versa.</p>
 <blockquote>
 <p><strong>Key idea:</strong> TRPO replaces the fixed learning rate with a <em>constraint on how much the policy is allowed to change</em>, measured by KL divergence in the space of action distributions.</p>
 </blockquote>
@@ -2786,23 +2814,23 @@
 <p>Rather than directly optimizing expected return (which requires new on-policy samples for every candidate <span class="arithmatex">\(\theta\)</span>), TRPO optimizes a <strong>surrogate objective</strong> that can be evaluated using data collected under the <em>current</em> policy <span class="arithmatex">\(\pi_{\theta_k}\)</span>:</p>
 <div class="arithmatex">\[L(\theta) = \mathbb{E}_{s, a \sim \pi_{\theta_k}} \left[ \frac{\pi_\theta(a \mid s)}{\pi_{\theta_k}(a \mid s)} \hat{A}_t \right]\]</div>
 <p>The ratio <span class="arithmatex">\(\frac{\pi_\theta(a \mid s)}{\pi_{\theta_k}(a \mid s)}\)</span> is called the <strong>importance sampling ratio</strong>. It reweights the old data to account for the fact that we are evaluating a <em>different</em> policy <span class="arithmatex">\(\pi_\theta\)</span> than the one that collected the data <span class="arithmatex">\(\pi_{\theta_k}\)</span>.</p>
-<p><strong>Intuition:</strong> If the new policy assigns <em>higher</em> probability to actions that had <em>positive</em> advantage (i.e., were better than average), the surrogate objective increases — which is exactly what we want.</p>
+<p><strong>Intuition:</strong> If the new policy assigns <em>higher</em> probability to actions that had <em>positive</em> advantage (i.e., were better than average), the surrogate objective increases, which is exactly what we want.</p>
 <h3 id="42-the-trust-region-constraint">4.2 The trust region constraint<a class="headerlink" href="#42-the-trust-region-constraint" title="Permanent link">&para;</a></h3>
 <p>The surrogate objective is only a good approximation to the true objective when <span class="arithmatex">\(\pi_\theta\)</span> is close to <span class="arithmatex">\(\pi_{\theta_k}\)</span>. TRPO enforces this by adding a <strong>constraint</strong>:</p>
-<div class="arithmatex">\[\max_\theta \; L(\theta) \quad \text{subject to} \quad \bar{D}_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_\theta) \leq \delta\]</div>
+<div class="arithmatex">\[\max_\theta   L(\theta) \quad \text{subject to} \quad \bar{D}_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_\theta) \leq \delta\]</div>
 <p>where <span class="arithmatex">\(\bar{D}_{\mathrm{KL}}\)</span> is the <strong>average KL divergence</strong> over states visited under <span class="arithmatex">\(\pi_{\theta_k}\)</span>:</p>
-<div class="arithmatex">\[\bar{D}_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_\theta) = \mathbb{E}_{s \sim \pi_{\theta_k}} \left[ D_{\mathrm{KL}}\big(\pi_{\theta_k}(\cdot \mid s) \;\|\; \pi_\theta(\cdot \mid s)\big) \right]\]</div>
-<p>The hyperparameter <span class="arithmatex">\(\delta\)</span> controls the <strong>radius of the trust region</strong> — how far the new policy is allowed to deviate from the old one. Typical values are <span class="arithmatex">\(\delta \in [0.001, 0.05]\)</span>.</p>
+<div class="arithmatex">\[\bar{D}_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_\theta) = \mathbb{E}_{s \sim \pi_{\theta_k}} \left[ D_{\mathrm{KL}}\big(\pi_{\theta_k}(\cdot \mid s)  \|  \pi_\theta(\cdot \mid s)\big) \right]\]</div>
+<p>The hyperparameter <span class="arithmatex">\(\delta\)</span> controls the <strong>radius of the trust region</strong>: how far the new policy is allowed to deviate from the old one. Typical values are <span class="arithmatex">\(\delta \in [0.001, 0.05]\)</span>.</p>
 <p><strong>Why KL divergence?</strong> KL divergence measures how different two probability distributions are. Unlike Euclidean distance in parameter space, it directly captures how differently the two policies <em>behave</em>. A small KL divergence guarantees that the surrogate objective remains a faithful approximation.</p>
 <h3 id="43-solving-the-constrained-problem-efficiently">4.3 Solving the constrained problem efficiently<a class="headerlink" href="#43-solving-the-constrained-problem-efficiently" title="Permanent link">&para;</a></h3>
-<p>Directly solving the constrained optimization above would require computing and inverting the Hessian matrix <span class="arithmatex">\(\hat{H}_k\)</span> of the KL divergence — an <span class="arithmatex">\(n \times n\)</span> matrix where <span class="arithmatex">\(n\)</span> is the number of policy parameters. For neural network policies with millions of parameters, this is infeasible.</p>
+<p>Directly solving the constrained optimization above would require computing and inverting the Hessian matrix <span class="arithmatex">\(\hat{H}_k\)</span> of the KL divergence, an <span class="arithmatex">\(n \times n\)</span> matrix where <span class="arithmatex">\(n\)</span> is the number of policy parameters. For neural network policies with millions of parameters, this is infeasible.</p>
 <p>TRPO's practical contribution is a two-part trick:</p>
 <ol>
 <li>
-<p><strong>Conjugate gradient (CG) method</strong> — computes <span class="arithmatex">\(\hat{H}_k^{-1} \hat{g}_k\)</span> <em>without ever forming or storing</em> <span class="arithmatex">\(\hat{H}_k\)</span>. CG only needs <strong>Hessian-vector products</strong> <span class="arithmatex">\(\hat{H}_k v\)</span>, which can be computed efficiently via automatic differentiation.</p>
+<p><strong>Conjugate gradient (CG) method</strong>: computes <span class="arithmatex">\(\hat{H}_k^{-1} \hat{g}_k\)</span> <em>without ever forming or storing</em> <span class="arithmatex">\(\hat{H}_k\)</span>. CG only needs <strong>Hessian-vector products</strong> <span class="arithmatex">\(\hat{H}_k v\)</span>, which can be computed efficiently via automatic differentiation.</p>
 </li>
 <li>
-<p><strong>Backtracking line search</strong> — after computing the search direction, TRPO tries progressively smaller steps until it finds one that (a) actually improves the surrogate objective and (b) satisfies the KL constraint.</p>
+<p><strong>Backtracking line search</strong>: after computing the search direction, TRPO tries progressively smaller steps until it finds one that (a) actually improves the surrogate objective and (b) satisfies the KL constraint.</p>
 </li>
 </ol>
 <hr />
@@ -2843,12 +2871,12 @@
 <div class="arithmatex">\[\hat{x}_k \approx \hat{H}_k^{-1} \hat{g}_k\]</div>
 <p>where <span class="arithmatex">\(\hat{H}_k\)</span> is the Hessian of the sample average KL divergence with respect to <span class="arithmatex">\(\theta\)</span>.</p>
 </blockquote>
-<p>This is the <strong>natural gradient</strong> direction. While the ordinary gradient <span class="arithmatex">\(\hat{g}_k\)</span> gives the steepest ascent direction in parameter space, the natural gradient <span class="arithmatex">\(\hat{H}_k^{-1} \hat{g}_k\)</span> gives the steepest ascent direction in <strong>policy distribution space</strong> — accounting for the geometry of the probability manifold.</p>
+<p>This is the <strong>natural gradient</strong> direction. While the ordinary gradient <span class="arithmatex">\(\hat{g}_k\)</span> gives the steepest ascent direction in parameter space, the natural gradient <span class="arithmatex">\(\hat{H}_k^{-1} \hat{g}_k\)</span> gives the steepest ascent direction in <strong>policy distribution space</strong>, because it accounts for the geometry of the probability manifold.</p>
 <p>The conjugate gradient algorithm computes this in roughly 10–20 iterations, each requiring one Hessian-vector product (computed via automatic differentiation), without ever forming the full Hessian matrix.</p>
 <h3 id="step-6-update-the-policy-via-backtracking-line-search">Step 6 — Update the policy via backtracking line search<a class="headerlink" href="#step-6-update-the-policy-via-backtracking-line-search" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Set:</p>
-<div class="arithmatex">\[\theta_{k+1} = \theta_k + \alpha^j \sqrt{\frac{2\delta}{\hat{x}_k^T \hat{H}_k \hat{x}_k}} \; \hat{x}_k\]</div>
+<div class="arithmatex">\[\theta_{k+1} = \theta_k + \alpha^j \sqrt{\frac{2\delta}{\hat{x}_k^T \hat{H}_k \hat{x}_k}}   \hat{x}_k\]</div>
 <p>where <span class="arithmatex">\(j \in \{0, 1, 2, \ldots, K\}\)</span> is the smallest value such that the update (a) improves the surrogate loss and (b) satisfies <span class="arithmatex">\(\bar{D}_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_{\theta_{k+1}}) \leq \delta\)</span>.</p>
 </blockquote>
 <p><strong>Breaking this down:</strong></p>
@@ -2913,7 +2941,7 @@
 <p><strong>Monotonic improvement guarantee.</strong> The theoretical foundation of TRPO (<a href="https://dl.acm.org/doi/10.5555/645531.656005">Kakade &amp; Langford, 2002</a>; <a href="https://arxiv.org/abs/1502.05477">Schulman et al., 2015</a>) shows that constraining the KL divergence provides a <strong>lower bound</strong> on the true policy improvement. Each update is guaranteed (in the exact case) to not make the policy worse.</p>
 </li>
 <li>
-<p><strong>Invariance to parameterization.</strong> The natural gradient is invariant to how the policy is parameterized. If you reparameterize the same policy (e.g., change the network architecture in a way that represents the same function), the natural gradient direction stays the same — whereas the vanilla gradient can change dramatically.</p>
+<p><strong>Invariance to parameterization.</strong> The natural gradient is invariant to how the policy is parameterized. If you reparameterize the same policy (e.g., change the network architecture in a way that represents the same function), the natural gradient direction stays the same, whereas the vanilla gradient can change dramatically.</p>
 </li>
 <li>
 <p><strong>Adaptive effective step size.</strong> In regions where the policy is sensitive (small changes in <span class="arithmatex">\(\theta\)</span> cause large changes in behavior), TRPO automatically takes smaller steps. In flat regions, it takes larger steps. This is exactly the behavior we want.</p>
@@ -2928,7 +2956,7 @@
 <li><strong>Incompatibility with shared architectures.</strong> When the policy and value function share parameters (common in practice), the KL constraint applies only to the policy head, making the optimization awkward.</li>
 <li><strong>Sample efficiency.</strong> As an on-policy method, TRPO discards all collected data after each update. Off-policy methods (like SAC) can reuse old data.</li>
 </ul>
-<p>These limitations are precisely what PPO addresses — see the <a href="../03_PPO/">PPO tutorial</a> for details.</p>
+<p>These limitations are precisely what PPO addresses. See the <a href="../03_PPO/">PPO tutorial</a> for details.</p>
 <hr />
 <h2 id="8-connection-to-actor-critic-methods">8. Connection to Actor-Critic Methods<a class="headerlink" href="#8-connection-to-actor-critic-methods" title="Permanent link">&para;</a></h2>
 <p>TRPO is naturally an <strong>actor-critic</strong> algorithm:</p>
@@ -2949,14 +2977,14 @@
 <li>It provides <strong>theoretical monotonic improvement guarantees</strong> under the KL constraint.</li>
 <li>It introduces the <strong>surrogate objective</strong> with importance sampling, which PPO later simplifies.</li>
 </ol>
-<p>The key takeaway: <strong>don't limit how far you move in parameter space — limit how much the policy's behavior changes.</strong> This single insight underlies both TRPO and PPO, and is one of the most important ideas in modern deep RL.</p>
+<p>The key takeaway: <strong>don't limit how far you move in parameter space; limit how much the policy's behavior changes.</strong> This single insight underlies both TRPO and PPO, and is one of the most important ideas in modern deep RL.</p>
 <hr />
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>[Schulman et al., 2015]</strong> — <em>Trust Region Policy Optimization.</em> ICML 2015. <a href="https://arxiv.org/abs/1502.05477">arXiv:1502.05477</a></li>
-<li><strong>[Kakade &amp; Langford, 2002]</strong> — <em>Approximately Optimal Approximate Reinforcement Learning.</em> ICML 2002.</li>
-<li><strong>[Schulman et al., 2016]</strong> — <em>High-Dimensional Continuous Control Using Generalized Advantage Estimation.</em> ICLR 2016. <a href="https://arxiv.org/abs/1506.02438">arXiv:1506.02438</a></li>
-<li><strong>[OpenAI Spinning Up: TRPO]</strong> — <a href="https://spinningup.openai.com/en/latest/algorithms/trpo.html">spinningup.openai.com/en/latest/algorithms/trpo.html</a></li>
+<li><strong>[Schulman et al., 2015]</strong>: <em>Trust Region Policy Optimization.</em> ICML 2015. <a href="https://arxiv.org/abs/1502.05477">arXiv:1502.05477</a></li>
+<li><strong>[Kakade &amp; Langford, 2002]</strong>: <em>Approximately Optimal Approximate Reinforcement Learning.</em> ICML 2002.</li>
+<li><strong>[Schulman et al., 2016]</strong>: <em>High-Dimensional Continuous Control Using Generalized Advantage Estimation.</em> ICLR 2016. <a href="https://arxiv.org/abs/1506.02438">arXiv:1506.02438</a></li>
+<li><strong>[OpenAI Spinning Up: TRPO]</strong>: <a href="https://spinningup.openai.com/en/latest/algorithms/trpo.html">spinningup.openai.com/en/latest/algorithms/trpo.html</a></li>
 </ul>
 <hr />
 <p><em>Previous: <a href="../01_PG/">Policy Gradient Fundamentals</a></em> | <em>Next: <a href="../03_PPO/">Proximal Policy Optimization (PPO)</a> — how to get TRPO-level stability with a simple clipped objective.</em></p>
@@ -3035,10 +3063,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       
