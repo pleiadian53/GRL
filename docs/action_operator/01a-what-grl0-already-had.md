@@ -80,4 +80,4 @@ GRL0 named and demonstrated the action operator and an early generator. [Part 2]
 
 ---
 
-**Back to:** [Part 1: The GRL0 Gap](./01-the-grl0-gap.md) · **Next:** [Part 2: Action Operator Formalization](./02-action-operator-formalization.md)
+**Back to:** [Part 1: The GRL0 Gap](./01-the-grl0-gap.md) · **See also:** [Part 1b: What the Soft State Became](./01b-what-the-soft-state-became.md) · **Next:** [Part 2: Action Operator Formalization](./02-action-operator-formalization.md)

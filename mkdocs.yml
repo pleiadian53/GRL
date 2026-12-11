@@ -164,6 +164,7 @@ nav:
   - 'Action Operators':
       - 'Part 1: The GRL0 Gap': action_operator/01-the-grl0-gap.md
       - 'Part 1a: The Action Operator in GRL0': action_operator/01a-what-grl0-already-had.md
+      - 'Part 1b: What the Soft State Became': action_operator/01b-what-the-soft-state-became.md
       - 'Part 2: Action Operator Formalization': action_operator/02-action-operator-formalization.md
       - 'Part 3: From Fixed to Learned Kernels': action_operator/03-from-fixed-to-learned-kernels.md
       - 'Part 4: The Minimum Viable Experiment': action_operator/04-the-minimum-viable-experiment.md
