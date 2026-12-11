@@ -10,7 +10,7 @@
 
 In the previous chapters, we've described the reinforcement field as a function $Q^+(z)$ over augmented space. But what does this function represent? How should we interpret its values?
 
-The original GRL paper called this a **fitness function** — higher values mean better configurations. Modern machine learning often uses **energy functions** — lower values mean better configurations.
+The original GRL paper called this a **fitness function**, where higher values mean better configurations. Modern machine learning often uses **energy functions**, where lower values mean better configurations.
 
 These are two views of the same landscape, like looking at a mountain from above (where peaks are high) versus mapping depth (where valleys are low). Understanding this relationship is essential for:
 
@@ -282,7 +282,7 @@ GRL's particle-based representation naturally handles multi-modal landscapes:
 
 ### Energy Wells and Basins
 
-An **energy well** is a local minimum of $E(z)$ — a region where actions are good. The **basin of attraction** is the set of points that flow toward that well under gradient descent.
+An **energy well** is a local minimum of $E(z)$, a region where actions are good. The **basin of attraction** is the set of points that flow toward that well under gradient descent.
 
 GRL's particle memory implicitly defines these basins through kernel overlap. Similar particles reinforce each other, creating deeper wells.
 

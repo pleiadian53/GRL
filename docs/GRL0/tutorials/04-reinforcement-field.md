@@ -1,6 +1,6 @@
 # Chapter 4: The Reinforcement Field
 
-**Purpose**: Understand GRL's central object — the reinforcement field  
+**Purpose**: Understand GRL's central object, the reinforcement field  
 **Prerequisites**: Chapter 3 (Energy and Fitness)  
 **Key Concepts**: Functional field, RKHS gradient, policy as geometry, continuous-time dynamics
 
@@ -179,7 +179,7 @@ These equations should be read as:
 
 > The policy evolves along the steepest ascent direction of a **functional defined in RKHS**, evaluated at the current augmented state.
 
-The trajectory is not "gradient ascent in $\mathbb{R}^d$" — it is **gradient flow in the geometry induced by the kernel**.
+The trajectory is not "gradient ascent in $\mathbb{R}^d$" but **gradient flow in the geometry induced by the kernel**.
 
 ---
 
@@ -199,7 +199,7 @@ The field direction emerges from the RKHS inner product structure. It's computed
 
 ### 6.3 Generalizes to Infinite Dimensions
 
-States, actions, or operators can live in function spaces, manifolds, or operator spaces — without changing the definition. A classical vector field wouldn't survive this generalization.
+States, actions, or operators can live in function spaces, manifolds, or operator spaces, without changing the definition. A classical vector field wouldn't survive this generalization.
 
 ---
 
@@ -254,7 +254,7 @@ $$
 d\theta_t = -\nabla_\theta E(s_t, \theta_t) \, dt + \sqrt{2\beta^{-1}} \, dW_t
 $$
 
-This is **Langevin dynamics** in the augmented space — a principled way to add exploration while respecting the energy landscape.
+This is **Langevin dynamics** in the augmented space, a principled way to add exploration while respecting the energy landscape.
 
 ### Connection to Diffusion Models
 
@@ -285,7 +285,7 @@ The reinforcement field simultaneously encodes:
 | **Generalization** | Kernel-mediated similarity |
 | **Policy structure** | Geometry (gradients, level sets) |
 
-These are not separate objects — they're aspects of one unified field.
+These are not separate objects. They're aspects of one unified field.
 
 ### Field Quantities
 

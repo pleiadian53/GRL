@@ -143,7 +143,7 @@ $$
 \nabla_z Q^+(z) = \sum_i w_i \nabla_z k(z, z_i)
 $$
 
-This gradient exists and is smooth—essential for policy improvement.
+This gradient exists and is smooth, which is essential for policy improvement.
 
 ---
 
@@ -155,7 +155,7 @@ Classical ML treats data points as primary objects and functions as derived. RKH
 
 > **Functions are primary. Points exist only through how they act on functions.**
 
-Each point $x$ is represented by the function $k(x, \cdot)$ — its "feature representation." Two points are compared via:
+Each point $x$ is represented by the function $k(x, \cdot)$, its "feature representation." Two points are compared via:
 
 $$
 
@@ -182,7 +182,7 @@ This is **epistemic, not just geometric**. The kernel defines what counts as rel
 
 - **RKHS** is the mathematical framework that makes GRL work
 - **Gaussian Processes** are ONE tool for building functions in RKHS
-- **GRL does not require GPs** — any method that constructs kernel superpositions works
+- **GRL does not require GPs**: any method that constructs kernel superpositions works
 
 GRL is fundamentally about:
 
@@ -210,7 +210,7 @@ $$
 \mu(x) = \sum_{i=1}^n \alpha_i k(x, x_i)
 $$
 
-This is exactly a finite linear combination of kernel sections — by definition, an element of the RKHS.
+This is exactly a finite linear combination of kernel sections and therefore, by definition, an element of the RKHS.
 
 **For GRL**: The value function $Q^+$ can be constructed as a kernel superposition (whether via GP regression, kernel ridge regression, or direct weighted sum), which means it is guaranteed to be in the RKHS. All the nice mathematical properties apply.
 
@@ -292,7 +292,7 @@ In both cases, probability is a derived quantity, not a primitive input.
 3. **Richer uncertainty**: Multi-modal distributions via superposition
 4. **Novel algorithms**: Amplitude-based reasoning opens new learning mechanisms
 
-**GRL introduces this formulation to reinforcement learning**—potentially opening entirely new directions for probabilistic ML.
+**GRL introduces this formulation to reinforcement learning**, potentially opening entirely new directions for probabilistic ML.
 
 See Part II (Emergent Structure & Spectral Abstraction) for spectral methods and concept discovery that leverage this framework.
 
@@ -363,7 +363,7 @@ Similarity, value, policy, and learning are all geometric consequences of the RK
 2. **The kernel** defines the inner product: $k(x, x') = \langle k(x, \cdot), k(x', \cdot) \rangle$
 3. **Value functions** in GRL are vectors in RKHS: $Q^+ = \sum_i w_i k(z_i, \cdot)$
 4. **Smoothness and generalization** are inherited from the kernel
-5. **GP posterior means** are always in RKHS — validating GRL's mathematical foundation
+5. **GP posterior means** are always in RKHS, which validates GRL's mathematical foundation
 6. **Inner products measure compatibility**, not just distance
 7. **Points exist through functions**: $x$ is represented by $k(x, \cdot)$
 

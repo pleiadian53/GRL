@@ -1,6 +1,6 @@
 # Chapter 03a: The Principle of Least Action (Supplement)
 
-**Purpose**: This supplement bridges classical physics and reinforcement learning, showing why GRL's energy-based formulation is not just convenient notation—it's a principled framework grounded in one of the most fundamental laws of physics: the **principle of least action**.
+**Purpose**: This supplement bridges classical physics and reinforcement learning, showing why GRL's energy-based formulation is not just convenient notation but a principled framework grounded in one of the most fundamental laws of physics: the **principle of least action**.
 
 **Why this matters for GRL**:
 
@@ -38,7 +38,7 @@ The action is:
 
 $$S[\gamma] = \int_{t_0}^{t_f} \frac{1}{2}m\dot{q}^2 \, dt$$
 
-**Result**: The trajectory that minimizes action is a straight line at constant velocity—Newton's first law emerges from a variational principle!
+**Result**: The trajectory that minimizes action is a straight line at constant velocity, so Newton's first law emerges from a variational principle!
 
 ---
 
@@ -169,7 +169,7 @@ $$\pi^*(\theta|s) \propto \exp\left(-\frac{1}{\lambda} E(s, \theta)\right) = \ex
 
 **This is exactly GRL's Boltzmann policy!**
 
-It's not an ad-hoc choice—it's the optimal policy under the action minimization principle.
+It's not an ad-hoc choice. It's the optimal policy under the action minimization principle.
 
 ---
 
@@ -253,7 +253,7 @@ $$\theta_t \sim \pi_\phi(\theta|s_t) = \frac{\exp(Q_\phi(s_t, \theta)/\lambda)}{
 
 **This is Langevin Monte Carlo sampling from the Boltzmann distribution!**
 
-The agent doesn't need a pre-defined action set—it **samples actions from the energy landscape** shaped by learning.
+The agent doesn't need a pre-defined action set. It **samples actions from the energy landscape** shaped by learning.
 
 ---
 
@@ -458,7 +458,7 @@ def compute_loss(Q_phi, trajectories, lambda_temp, lambda_kinetic):
 
 **Physics justification**:
 
-- Energy-based formulation is not arbitrary—it's grounded in fundamental physics
+- Energy-based formulation is not arbitrary: it's grounded in fundamental physics
 - Boltzmann policy emerges naturally from action minimization
 - Smooth trajectories are optimal, not just convenient
 

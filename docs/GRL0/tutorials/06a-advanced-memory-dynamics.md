@@ -228,7 +228,7 @@ Top-3 neighbors (by similarity):
 2. $s = 5.3$ (second closest)
 3. $s = 5.1$ (third closest)
 
-**Only these 3 are updated** — efficient and appropriate!
+**Only these 3 are updated**, which is efficient and appropriate!
 
 ---
 
@@ -707,21 +707,21 @@ For even more advanced approaches, see Chapter 08:
 
 ### Key Takeaways
 
-1. **Hard thresholds are brittle** — density-adaptive and data-driven alternatives are better
+1. **Hard thresholds are brittle**: density-adaptive and data-driven alternatives are better
 
-2. **Top-k Adaptive Neighbors** — Simple, practical improvement
+2. **Top-k Adaptive Neighbors**: Simple, practical improvement
    - No global threshold
    - Self-normalizing across density
    - $k = 5$ is a good default
 
-3. **Surprise-Gated Consolidation** — Data-driven memory growth
+3. **Surprise-Gated Consolidation**: Data-driven memory growth
    - High TD-error → new particle
    - Low TD-error → consolidate
    - Bounded memory growth
 
-4. **Hybrid approach is best** for production — combines both benefits
+4. **Hybrid approach is best** for production, since it combines both benefits
 
-5. **Implementation is straightforward** — code examples provided, minimal overhead
+5. **Implementation is straightforward**: code examples provided, minimal overhead
 
 ---
 

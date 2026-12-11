@@ -118,7 +118,7 @@ This unified view enables:
 
 Traditional RL learns a value function $V(s)$ or $Q(s, a)$ that assigns values to states or state-action pairs.
 
-GRL learns a **reinforcement field** $Q^+(z) = Q^+(s, \theta)$ — a smooth function over the entire augmented space that tells us the value of each possible state-action configuration.
+GRL learns a **reinforcement field** $Q^+(z) = Q^+(s, \theta)$, a smooth function over the entire augmented space that tells us the value of each possible state-action configuration.
 
 Because this function lives in a special mathematical space (a Reproducing Kernel Hilbert Space, which we'll explore later), it has nice properties:
 
@@ -144,7 +144,7 @@ Through interaction with the environment:
 3. The reinforcement field emerges from the particle ensemble
 4. Action selection queries the field to find high-value regions
 
-This is similar to how a swarm of samples can approximate a probability distribution — except here, the particles approximate a value landscape.
+This is similar to how a swarm of samples can approximate a probability distribution, except that here the particles approximate a value landscape.
 
 ---
 
@@ -208,7 +208,7 @@ By the end, you'll understand:
 
 ## Beyond This Tutorial: Quantum-Inspired Extensions
 
-One of GRL's most distinctive theoretical contributions is its connection to **quantum mechanical formalism**—not in physics, but in the mathematical structure of probability.
+One of GRL's most distinctive theoretical contributions is its connection to **quantum mechanical formalism**, not in physics but in the mathematical structure of probability.
 
 ### Probability Amplitudes in ML
 

@@ -10,7 +10,7 @@ In Chapter 4, we said:
 
 But what does that mean? And why is it important for GRL?
 
-This chapter unpacks the **Riesz representation theorem**—the mathematical machinery that lets us talk about "gradients" in infinite-dimensional function spaces.
+This chapter unpacks the **Riesz representation theorem**, the mathematical machinery that lets us talk about "gradients" in infinite-dimensional function spaces.
 
 **Prerequisites:** Chapter 2 (RKHS Foundations)
 
@@ -40,7 +40,7 @@ This gives the **directional derivative** of $f$ in direction $v$.
 
 ### In Infinite Dimensions (Function Space)
 
-Now suppose you have a **functional**—a function that takes functions as input and returns a scalar:
+Now suppose you have a **functional**: a function that takes functions as input and returns a scalar:
 
 $$L[f] = \int_0^1 f(x)^2 \, dx$$
 
@@ -204,7 +204,7 @@ In GRL, when we talk about the "gradient" $\nabla Q^+$, we mean:
 
 > The unique function in $\mathcal{H}_k$ that represents how $Q^+$ changes in response to perturbations.
 
-This gradient is **not** a finite-dimensional vector—it's an element of the infinite-dimensional RKHS.
+This gradient is **not** a finite-dimensional vector. It's an element of the infinite-dimensional RKHS.
 
 ### 2. The Reinforcement Field Is a Gradient Field
 
@@ -216,7 +216,7 @@ Using the Riesz representation, this gradient is:
 
 $$\nabla_z Q^+(z) = \sum_i w_i \nabla_z k(z_i, z)$$
 
-Each $\nabla_z k(z_i, z)$ is itself a Riesz representer—the function that represents how $k(z_i, \cdot)$ changes at $z$.
+Each $\nabla_z k(z_i, z)$ is itself a Riesz representer: the function that represents how $k(z_i, \cdot)$ changes at $z$.
 
 ### 3. Inner Products Compute Directional Derivatives
 
@@ -332,7 +332,7 @@ Because RKHS gradients have Riesz representers, we can compute them explicitly:
 
 $$\nabla Q^+(z) = \sum_i w_i \nabla_z k(z_i, z)$$
 
-No need for finite differences or backpropagation—the gradient is analytical.
+No need for finite differences or backpropagation, because the gradient is analytical.
 
 ### 2. Gradients Guide Policy
 
@@ -346,7 +346,7 @@ $$\theta^* = \theta_0 + \alpha \nabla_\theta Q^+(s, \theta_0)$$
 
 ### 3. Gradients Enable Continuous Optimization
 
-Because gradients exist and are smooth (for smooth kernels), we can use gradient-based optimization for action selection—even though the "action space" is infinite-dimensional!
+Because gradients exist and are smooth (for smooth kernels), we can use gradient-based optimization for action selection, even though the "action space" is infinite-dimensional!
 
 ### 4. Functional Derivatives Are Well-Defined
 
@@ -358,11 +358,11 @@ The Riesz representation theorem guarantees that all the functional derivatives 
 
 ### Misconception 1: "The Gradient Is a Vector"
 
-**Reality:** In RKHS, the gradient is a **function**—an element of the same Hilbert space.
+**Reality:** In RKHS, the gradient is a **function**, an element of the same Hilbert space.
 
 ### Misconception 2: "RKHS Gradients Are Approximations"
 
-**Reality:** RKHS gradients are **exact**—they are the Riesz representers defined by the inner product structure.
+**Reality:** RKHS gradients are **exact**: they are the Riesz representers defined by the inner product structure.
 
 ### Misconception 3: "We Need to Discretize to Compute Gradients"
 

@@ -77,7 +77,7 @@ where:
 
 ### Why Augment?
 
-In standard RL, we might learn $Q(s, a)$ — the value of taking action $a$ in state $s$. In GRL, we learn $Q^+(z) = Q^+(s, \theta)$ — a value function over the *entire* augmented space.
+In standard RL, we might learn $Q(s, a)$, the value of taking action $a$ in state $s$. In GRL, we learn $Q^+(z) = Q^+(s, \theta)$, a value function over the *entire* augmented space.
 
 This has several advantages:
 
@@ -85,7 +85,7 @@ This has several advantages:
 
 **Unified Representation**: State and action are treated symmetrically, enabling richer representations.
 
-**Gradient Information**: We can compute $\nabla_\theta Q^+(s, \theta)$ — how value changes with action parameters.
+**Gradient Information**: We can compute $\nabla_\theta Q^+(s, \theta)$, which tells us how value changes with action parameters.
 
 ### Embedding Functions
 
@@ -235,7 +235,7 @@ $$
 f(z) = \sum_{i=1}^{N} w_i \, k(z, z_i)
 $$
 
-This is the **reinforcement field** — a smooth function that assigns values to every point in augmented space based on the weighted contributions of all particles.
+This is the **reinforcement field**: a smooth function that assigns values to every point in augmented space based on the weighted contributions of all particles.
 
 This representation:
 
@@ -294,9 +294,9 @@ Imagine a 2D augmented space where:
 
 Each particle is a point in this 2D space with an associated weight (color/size indicating value).
 
-The kernel defines how much each particle influences nearby points — like a Gaussian "bump" centered at each particle.
+The kernel defines how much each particle influences nearby points, like a Gaussian "bump" centered at each particle.
 
-The reinforcement field is the sum of all these bumps — a smooth landscape over the entire space.
+The reinforcement field is the sum of all these bumps: a smooth landscape over the entire space.
 
 **High regions**: Good state-action combinations (high expected return)
 

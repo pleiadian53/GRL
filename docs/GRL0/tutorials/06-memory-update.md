@@ -8,11 +8,11 @@
 
 ## Why This Chapter Matters
 
-In Chapter 5, we learned that **memory is a functional representation**—a weighted set of experience particles that induce a reinforcement field.
+In Chapter 5, we learned that **memory is a functional representation**: a weighted set of experience particles that induce a reinforcement field.
 
 But how does this representation **change** as the agent experiences new things?
 
-This chapter introduces **Algorithm 1: MemoryUpdate**—the core mechanism that:
+This chapter introduces **Algorithm 1: MemoryUpdate**, the core mechanism that:
 
 - Converts new experiences into particles
 - Associates them with existing knowledge
@@ -21,7 +21,7 @@ This chapter introduces **Algorithm 1: MemoryUpdate**—the core mechanism that:
 
 **Critical insight:**
 
-> MemoryUpdate is not just "memory management"—it is the **belief-state transition operator** of GRL, expressed in RKHS rather than probability space.
+> MemoryUpdate is not just "memory management" but the **belief-state transition operator** of GRL, expressed in RKHS rather than probability space.
 
 Everything downstream (policy inference, reinforcement propagation, soft transitions, POMDP) emerges from this single operation.
 
@@ -71,7 +71,7 @@ Before diving into the algorithm, let's understand its four core operations:
 
 $$z_{new} = (s_t, \theta_t)$$
 
-**Why:** This particle is a **hypothesis** about what matters—a point in augmented space where something significant happened.
+**Why:** This particle is a **hypothesis** about what matters: a point in augmented space where something significant happened.
 
 **Not:** Just storing a tuple. The particle becomes a **functional basis element** in RKHS.
 
@@ -261,11 +261,11 @@ Let's unpack what each step **really means** for the agent.
 
 **Why particle form?**
 
-Because in RKHS, every particle $z_i$ induces a **kernel section** $k(z_i, \cdot)$—a function in $\mathcal{H}_k$ that carries influence throughout the augmented space.
+Because in RKHS, every particle $z_i$ induces a **kernel section** $k(z_i, \cdot)$, a function in $\mathcal{H}_k$ that carries influence throughout the augmented space.
 
 **Geometric view:**
 
-You're adding a "probe" into the value landscape—a point that will shape the field around it.
+You're adding a "probe" into the value landscape, a point that will shape the field around it.
 
 ---
 
@@ -287,7 +287,7 @@ $$a_i = \exp\left(-\frac{\|z_{new} - z_i\|^2}{2\sigma^2}\right)$$
 - If $z_{new}$ far from $z_i$: $a_i \approx 0$ (low similarity)
 - Intermediate distances: $a_i \in (0, 1)$ (partial similarity)
 
-This is **soft association**—every particle contributes, weighted by distance.
+This is **soft association**: every particle contributes, weighted by distance.
 
 ---
 
@@ -323,9 +323,9 @@ After this step, the energy functional is:
 
 $$E(z) = -\sum_{i=1}^{N+1} w_i k(z_i, z)$$
 
-This is the **new belief state** of the agent—a functional representation of all experiences so far.
+This is the **new belief state** of the agent, a functional representation of all experiences so far.
 
-**Key insight:** Memory grows **functionally**, not discretely. The agent doesn't just "remember more tuples"—it maintains a richer **functional prior** for policy inference.
+**Key insight:** Memory grows **functionally**, not discretely. The agent doesn't just "remember more tuples" but maintains a richer **functional prior** for policy inference.
 
 ---
 
@@ -333,7 +333,7 @@ This is the **new belief state** of the agent—a functional representation of a
 
 **Plain language:**
 
-> "New evidence doesn't just affect the new particle—it propagates to related experiences."
+> "New evidence doesn't just affect the new particle. It propagates to related experiences."
 
 This is **subtle and powerful**.
 
@@ -353,7 +353,7 @@ If $\lambda = 0.5$, then $w_1 = 3.2$.
 
 **Interpretation:** The new positive experience at $z_{new}$ **reinforces** the nearby particle $z_1$, even though they have different action parameters.
 
-This is how GRL **generalizes without Bellman backups**—evidence spreads through kernel geometry.
+This is how GRL **generalizes without Bellman backups**: evidence spreads through kernel geometry.
 
 ---
 
@@ -472,7 +472,7 @@ Updated memory:
 
 $$\mathcal{M} = \{(z_1, +7.9), (z_2, -2.0), (z_{new}, +10.0)\}$$
 
-**Interpretation:** The new positive experience **reinforces** $z_1$ because they're geometrically close—generalization via kernel association!
+**Interpretation:** The new positive experience **reinforces** $z_1$ because they're geometrically close. This is generalization via kernel association!
 
 ---
 
@@ -525,7 +525,7 @@ But $Q^+$ is determined by particle memory:
 
 $$Q^+(s, \theta) = \sum_i w_i k((s, \theta), z_i)$$
 
-So **changing $\mathcal{M}$ directly changes the policy**—no separate policy update needed.
+So **changing $\mathcal{M}$ directly changes the policy**, with no separate policy update needed.
 
 **Example from above:** After the update, $\pi(\theta | s=9)$ will strongly favor $\theta \approx +0.8$ because $w_{new} = +9.90$ creates high $Q^+$ there.
 
@@ -561,7 +561,7 @@ GRL has **no explicit transition model**. Instead, transitions are **implicitly 
 
 When the agent observes $(s_t, \theta_t, r_t)$, it creates particle $z_t = (s_t, \theta_t)$. This particle associates with **multiple** existing particles via $a_i = k(z_t, z_i)$, each representing a different "hypothesis" about what state-action is relevant.
 
-The agent maintains **belief over multiple hypotheses simultaneously**—emergent uncertainty from geometry!
+The agent maintains **belief over multiple hypotheses simultaneously**: emergent uncertainty from geometry!
 
 ---
 
@@ -581,7 +581,7 @@ $$b_t(z) \xrightarrow{\text{MemoryUpdate}} b_{t+1}(z)$$
 
 But instead of Bayesian filtering over a discrete state space, we're doing **functional belief evolution in RKHS**.
 
-**Key insight:** POMDP structure emerges **for free** from the particle representation—no need to specify observation or transition models!
+**Key insight:** POMDP structure emerges **for free** from the particle representation, with no need to specify observation or transition models!
 
 ---
 
@@ -600,7 +600,7 @@ $$Q^+(z) = \sum_i w_i k(z_i, z)$$
 - Particle locations $\{z_i\}$ (by adding new particles)
 - Particle weights $\{w_i\}$ (by adjusting in response to new evidence)
 
-**Result:** The field **reshapes** to reflect new experience—peaks form in high-value regions, valleys in low-value regions.
+**Result:** The field **reshapes** to reflect new experience: peaks form in high-value regions, valleys in low-value regions.
 
 ---
 
@@ -894,7 +894,7 @@ $$w_i \leftarrow w_i + \lambda \cdot a_i \cdot w_{new}$$
 
 ## Looking Ahead
 
-In the next chapter, we'll introduce **RF-SARSA**—the algorithm that determines *what reinforcement signal* to send to MemoryUpdate.
+In the next chapter, we'll introduce **RF-SARSA**, the algorithm that determines *what reinforcement signal* to send to MemoryUpdate.
 
 **Spoiler:** RF-SARSA implements **temporal-difference learning in RKHS**, enabling the agent to bootstrap value estimates from the reinforcement field itself.
 
@@ -931,9 +931,9 @@ For principled alternatives to hard threshold $\tau$:
 
 Practical improvements:
 
-- **Top-k Adaptive Neighbors** — Density-aware, no global threshold
-- **Surprise-Gated Consolidation** — Data-driven, bounded memory growth
-- **Hybrid Approach** — Combines both methods
+- **Top-k Adaptive Neighbors**: Density-aware, no global threshold
+- **Surprise-Gated Consolidation**: Data-driven, bounded memory growth
+- **Hybrid Approach**: Combines both methods
 - Code examples and decision guides
 
 For full theoretical treatment:

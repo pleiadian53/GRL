@@ -17,7 +17,7 @@ In Chapters 1-4, we've built up the mathematical foundation:
 
 Now we address a fundamental question: **How does GRL store and use experience?**
 
-Traditional RL uses replay buffers — collections of transitions $(s, a, r, s')$ that are sampled for training. GRL takes a radically different approach: **particle memory**.
+Traditional RL uses replay buffers: collections of transitions $(s, a, r, s')$ that are sampled for training. GRL takes a radically different approach: **particle memory**.
 
 This chapter explains:
 
@@ -95,7 +95,7 @@ Each particle $(z_i, w_i)$ contributes a "bump" to this landscape:
 
 ### Particles ARE the Function
 
-The particles don't just *influence* the value function — they **define** it completely. The function exists only through the particles.
+The particles don't just *influence* the value function. They **define** it completely. The function exists only through the particles.
 
 > **The particle memory is the value function in its nonparametric representation.**
 
@@ -105,7 +105,7 @@ This is like how:
 - A Fourier series is defined by its frequency components
 - A neural network is defined by its weights
 
-Particles are the "parameters" of the reinforcement field — but they're not learned in the usual sense. They're **accumulated** from experience.
+Particles are the "parameters" of the reinforcement field, but they're not learned in the usual sense. They're **accumulated** from experience.
 
 ---
 
@@ -137,7 +137,7 @@ This belief is encoded in the kernel function $k(\cdot, \cdot)$.
 
 "I am uncertain about regions far from any particle."
 
-Where particles are sparse, the field is weak — signaling uncertainty.
+Where particles are sparse, the field is weak, which signals uncertainty.
 
 ---
 
@@ -204,7 +204,7 @@ $$
 
 **When**: During action selection or policy evaluation
 
-**Complexity**: $O(N)$ — must sum over all particles
+**Complexity**: $O(N)$, since we must sum over all particles
 
 ### 6.3 Merge
 
@@ -269,7 +269,7 @@ Particles don't exist in isolation. They interact through:
 
 ### The POMDP Perspective
 
-In a Partially Observable Markov Decision Process (POMDP), the agent maintains a **belief state** $b(s)$ — a probability distribution over possible states.
+In a Partially Observable Markov Decision Process (POMDP), the agent maintains a **belief state** $b(s)$, a probability distribution over possible states.
 
 GRL's particle memory plays an analogous role, but in function space rather than probability space.
 
@@ -407,11 +407,11 @@ To decide action in state $(4, 4)$:
 
 ### Key Insights
 
-1. **Particles ARE the value function** — they define $Q^+$ completely
-2. **Memory IS a belief state** — not just data storage
-3. **Kernel similarity defines generalization** — how experience spreads
-4. **Particles interact** — creating emergent landscape structure
-5. **Dynamic memory** — grows, shrinks, and reshapes over time
+1. **Particles ARE the value function**: they define $Q^+$ completely
+2. **Memory IS a belief state**, not just data storage
+3. **Kernel similarity defines generalization**: how experience spreads
+4. **Particles interact**, creating emergent landscape structure
+5. **Dynamic memory**: grows, shrinks, and reshapes over time
 
 ### Why This Matters
 
