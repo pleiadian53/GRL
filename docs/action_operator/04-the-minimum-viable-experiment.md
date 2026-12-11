@@ -2,7 +2,7 @@
 
 **Series:** Action Operators in Generalized Reinforcement Learning
 **Part:** 4 of 4
-**Audience:** Self-reference and interview prep
+**Audience:** Readers of Parts 1-3 who want to see the formalism put in front of real data
 **Prerequisites:** Parts 1-3. Part 2 §4.4 (Lie group structure) and Part 3 §10 (the full arc) are the direct antecedents.
 
 ---
@@ -15,13 +15,15 @@ Part 3 closed by naming the frontier and stopping there:
 
 What it did not have was an experiment. Parts 1 through 3 are formal from end to end: they argue that actions should be operators, show how to construct one from parameters, and extend the kernel machinery to learned feature maps, without ever putting a number in front of a measurement.
 
-That experiment now exists, and it is running somewhere else: in the sibling project **ssl-lab** ([github.com/pleiadian53/ssl-lab](https://github.com/pleiadian53/ssl-lab)), on real biological data. This chapter says what it is, why that domain was chosen, what has come back so far, and what is meant to return to this repository once it matures.
+The action operator is this repository's idea, and its formalism is a living one. It first appeared in the original GRL paper (Chiu and Huber, 2022, referred to here as GRL0), where an action was a parameter vector, each domain supplied its own rule for how a parameter transforms the state, and learning ran over a discretized parameter space. Parts 1 to 3 are the second version: actions become operators the agent constructs, with a general generator, an algebra to compose them in, and learned kernels. This chapter begins the third, in which the formalism is revised by what experiments return. Each version keeps what held up in the last and states plainly what changed, so GRL0 remains the record of where the ideas started rather than their current statement.
+
+The formalism lives here. Its methodology, meaning how to parameterize an operator, how to train it, and how to tell whether it did any work, is being developed in the sibling project **ssl-lab** ([github.com/pleiadian53/ssl-lab](https://github.com/pleiadian53/ssl-lab)) through special cases of the framework. Each special case is chosen because real data exists for it and because it pins some of the framework's dials, so that what is learned there can be carried back with its scope known. The first special case is **cell-perturbation response**: a single intervention, activating one gene or two genes at once, carries a population of cells from one state to another, so the operator is applied once. The second, still pending, is **digital phenotyping**: a person's state is followed over time through sensor data, and interventions arrive in sequence, so operators compose in time. This chapter is about the first. It says what the experiment is, why that domain was chosen, what sixteen rounds of experiments have returned, and what is meant to return to this repository.
 
 Two framings need to be set straight at the outset, because the honest version is more useful than the flattering one.
 
-**First: the theory in this repository has never been executed.** Part 2 §4.4 proposes the Lie-algebra parameterization, where the policy emits an algebra element $X$ and the exponential map $\exp$ carries it into the group. Part 2 §3.6 lists the Hamiltonian operator $\exp(\tau J \nabla H)$ and marks it "(Planned)." Neither is implemented. There is no matrix exponential anywhere in this codebase. The operators in `src/grl/operators/` are raw affine, field, and kernel maps. `ComposedOperator` exists in `src/grl/operators/base.py`, but nothing outside the test suite constructs one, and it is not exported from the package's `__init__.py`. The algebraic structure that Part 2 §4 spends a section on is, as of today, a section.
+**First: the theory in this repository has never been executed here.** Part 2 §4.4 proposes the Lie-algebra parameterization, where the policy emits an algebra element $X$ and the exponential map $\exp$ carries it into the group. Part 2 §3.6 lists the Hamiltonian operator $\exp(\tau J \nabla H)$ and marks it "(Planned)." Neither is implemented. There is no matrix exponential anywhere in this codebase. The operators in `src/grl/operators/` are raw affine, field, and kernel maps. `ComposedOperator` exists in `src/grl/operators/base.py`, but nothing outside the test suite constructs one, and it is not exported from the package's `__init__.py`. The algebraic structure that Part 2 §4 spends a section on is, as of today, a section.
 
-**Second: ssl-lab is ahead of this repository on the operator, and its headline result is negative.** It built the exponential-map parameterization, it composes in the group, and it measured what came out. What came out is that the operator ties the baseline it was meant to beat. That is worth reporting precisely, because a negative result obtained against a real ground truth is the thing this series has been missing, and it is more informative than a fourth untested formalism would be.
+**Second: ssl-lab built the operator, and its headline results do not favor it.** It built the exponential-map parameterization, composed operators in the group, and measured what came out over sixteen rounds. The operator ties a transport flow, a simpler model of the same transition. Every learned model the project has built, the operator included, trails a reference that needs no training and simply adds the two single-gene effects. The bracket did not predict the genetic interaction biology measured. And on these data, the exponential map, nonlinearity and time dependence each turned out to do no measurable work. Those results are worth reporting precisely, because negative results obtained against a real ground truth are what this series had been missing, and because much of what they teach is methodological and travels to other domains.
 
 ---
 
@@ -49,21 +51,24 @@ That last point is what makes the domain a minimum viable experiment rather than
 
 ssl-lab's setup is a *special case* of the framework in Parts 1-3, and being exact about which dials are pinned is what makes the generalization path legible later.
 
-The latent operator is the object being learned. A frozen JEPA encoder $E$ maps the expression profile to $z = E(s) \in \mathbb{R}^{256}$, and the operator acts there:
+The latent operator is the object being learned. An encoder $E$ maps the expression profile to $z = E(s) \in \mathbb{R}^{256}$, and the operator acts there. In the first rounds $E$ was a JEPA encoder, pretrained by masked prediction and then frozen. Later rounds added encoders trained jointly with the decoder that turns latents back into expression, and a frozen single-cell foundation model, Geneformer, projected to 256 dimensions, so that a result about the operator could be checked across more than one representation.
 
-$$z' = f_\theta(z), \qquad f_\theta(z) = A_\theta z, \qquad A_\theta = \exp(M_\theta).$$
+The parameterization ssl-lab built is Part 2 §4.4's, with a policy that constructs the operator from a shared basis:
 
-This is Part 2 §4.4's parameterization, built. The generator $M_\theta$ is the Lie algebra element; $A_\theta$ is the group element. In ssl-lab's current round each target gene $g$ owns a generator $M_g$ learned directly, initialized at zero so that $A_g = \exp(0) = I$ and every operator starts at the identity.
+$$c = e(p), \qquad \alpha = \pi(c), \qquad M_p = \sum_{i=1}^{16} \alpha_i B_i, \qquad A_p = \exp(M_p), \qquad z' = A_p z + b_p.$$
+
+Here $p$ is the perturbation, meaning the gene or pair of genes activated. $e(p)$ is a learned embedding of $p$; for a pair it is built from the two genes' embeddings by addition, so that a pair never seen in training still has one. $\pi$ is a small network, the policy, which emits 16 coefficients $\alpha_1, \ldots, \alpha_{16}$. The $B_i$ are 16 learned $256 \times 256$ basis generators shared by every perturbation. $M_p$ is the Lie-algebra element and $A_p$ the group element. $b_p$ is a shift computed from $c$ by a second small network; the first operator rounds had no shift, and round 16 added it. The policy's last layer starts at zero, so at the start of training $M_p = 0$, $A_p = \exp(0) = I$, and every operator begins as "this perturbation does nothing." A least-action penalty on $\lVert M_p \rVert_F^2$, the squared Frobenius norm defined in §4, pulls the generator back toward zero. Round 4 replaced the basis and policy with one dense generator per gene, $M_g$, and composed a pair in the group rather than in the embedding; §5.3 reports that round.
 
 Against the general framework, the following are pinned:
 
 | Dial | General framework | ssl-lab's instance |
 |---|---|---|
 | Number of applications $T$ | A trajectory $z_0 \to z_1 \to \cdots$ | $1$: control population to perturbed population |
-| Operator family | Affine, field, potential, kernel, attention | Linear only, $v(z) = M z$ |
-| Policy $\pi: \mathcal{S} \to \Delta(\Theta)$ | State chooses the parameters | None. One operator per intervention, shared by every cell |
+| Actions per application | Any | One gene, or two genes delivered at once |
+| Operator family | Affine, field, potential, kernel, attention | Affine, $A_p z + b_p$; round 16 also nonlinear velocity fields |
+| Policy $\pi: \mathcal{S} \to \Delta(\Theta)$ | State chooses the parameters | The perturbation chooses the coefficients and the state does not, so one operator serves every cell of a perturbation |
 | Reward | Drives the Bellman recursion | None. No environment, no return |
-| Composition rule | Ordered, a time-ordered product | Unordered: both genes are applied at once |
+| Composition rule | Ordered, a time-ordered product | Unordered: both genes are applied at once, composed in the embedding (basis model) or in the group (round 4) |
 | Training signal | TD / actor-critic | Distribution matching between two unpaired populations |
 
 Two of those restrictions are worth dwelling on, because they are not arbitrary simplifications. They are what the domain forces.
@@ -76,7 +81,7 @@ $$\mathcal{L}_{\text{equiv}} = \lVert E(\hat{O}_\theta(s)) - f_\theta(E(s)) \rVe
 
 **cannot be computed at all** in this domain. There is no pair to take the difference of. ssl-lab replaces it with marginal matching between the two clouds via the energy distance, and observes that the per-pair squared error is the special case where the coupling happens to be given. That is a genuine contribution flowing back: it says the equivariance loss is not the general form, but the lucky corner of one.
 
-**A consequence that should be recorded as a limit, not a detail:** $A = \exp(M)$ is always invertible, hence a diffeomorphism, hence it cannot split a connected cloud into two. Where a perturbation drives cells to a bimodal fate, this operator family cannot express the outcome. Invertibility is sold in Part 2 §4.3 as a feature. Here it bites.
+**A consequence that should be recorded as a limit, not a detail:** $A = \exp(M)$ is always invertible, hence a diffeomorphism, hence it cannot split a connected cloud into two. Where a perturbation drives cells to a bimodal fate, this operator family cannot express the outcome. Invertibility is sold in Part 2 §4.3 as a feature. Here it bites, and round 16 measured how often. For each perturbation it asked how much better two Gaussian clusters describe the perturbed cells than one does, minus the same gain on a control sample of equal size. For 63% to 75% of perturbations, depending on the encoder, the perturbed cells carry structure of that kind, such as a responding and a non-responding subpopulation, that no invertible image of the control cloud can produce. On the mean-effect endpoint this cost nothing measurable, because a mean does not see the split. It is the reason a transition with randomness in it, judged on how well its generated populations match the real ones, remains an open follow-up.
 
 ---
 
@@ -132,7 +137,7 @@ Read the table as a division of labour. ssl-lab takes the even half of the brack
 
 Read ahead before relying on this: ssl-lab has since run that even-half test, and **it failed**. §5.3 reports the result and §5.4 draws the line around what it does and does not license. The division of labour still describes the structure correctly, i.e. which half of the algebra each setting can see. What it no longer describes is a validated half handing off to an untested one. Both halves are now open, and the even one has a negative result attached.
 
-This also supplies a concrete instruction for this repository, recorded here and detailed in `dev/planning/action_operator/`: `ComposedOperator` should be rebuilt as the time-ordered product. Writing $c_k$ for the action taken at step $k$, and $M_{c_k}$ for the generator that action configures, a plan of $T$ actions carries the latent from $z_0$ to $z_T$ by
+This also supplies a concrete instruction for this repository: `ComposedOperator` should be rebuilt as the time-ordered product. Writing $c_k$ for the action taken at step $k$, and $M_{c_k}$ for the generator that action configures, a plan of $T$ actions carries the latent from $z_0$ to $z_T$ by
 
 $$z_T = \left( \prod_{k=T-1}^{0} \exp(M_{c_k}) \right) z_0 = \exp(M_{c_{T-1}}) \cdots \exp(M_{c_1}) \exp(M_{c_0}) z_0.$$
 
@@ -144,11 +149,13 @@ Any sum-inside-the-exponential form, $\exp(\sum_k M_{c_k})$, should be kept only
 
 ## 5. What Has Come Back So Far
 
-The status below is current as of 2026-07-16. ssl-lab maintains an append-only results ledger; that ledger, not this chapter, is authoritative.
+The status below is current as of 2026-12-11, after sixteen rounds. ssl-lab keeps an append-only [results ledger](https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/docs/results/index.md) with one page per round, and that ledger, not this chapter, is authoritative.
 
-### 5.1 The operator ties the flow, and both lose to the baseline
+Every round scores the same benchmark: the twenty two-gene combinations held out from Norman's data, three training seeds per model, and simultaneous 95% intervals from a joint bootstrap, so that several contrasts can be read together without inflating the chance of a false positive. The primary endpoint is the **$\Delta$-correlation**, $\Delta r$. For each held-out pair it takes the 20 genes whose mean expression the perturbation changes most, computes the change from control cells that the model predicts and the change that was measured, and reports their Pearson correlation, averaged over pairs. A score of 1 means the predicted change points exactly along the measured one. Because a correlation ignores size, later rounds added the **relative error** of the predicted change, $e_p$: the length of the difference between predicted and measured change, divided by the length of the measured change, on the same 20 genes. An $e_p$ of $0.3$ means the prediction misses by 30% of the effect.
 
-On the primary endpoint, the $\Delta$-correlation between predicted and true mean expression shift on each held-out perturbation's top differentially-expressed genes, across 20 held-out two-gene combinations and 3 seeds:
+### 5.1 The first comparison: the operator ties the flow, and both lose to the baseline
+
+Round 3 was the first time the operator met the data. On the frozen JEPA encoder, under the conventions of the time:
 
 | Configuration | $\Delta r$ |
 |---|---|
@@ -156,11 +163,11 @@ On the primary endpoint, the $\Delta$-correlation between predicted and true mea
 | **Action operator** (deterministic) | 0.645 |
 | Conditional NB-VAE (the baseline) | **0.766** |
 
-With simultaneous 95% intervals from a joint bootstrap, operator minus transport flow is $-0.003$, interval $[-0.030, +0.024]$: a dead tie. Operator minus baseline is $-0.121$, interval $[-0.228, -0.014]$: the baseline wins, significantly. A from-scratch conditional variational autoencoder beats the operator framework by about $0.12$ on the task both were built for.
+Operator minus transport flow is $-0.003$, interval $[-0.030, +0.024]$: a dead tie. Operator minus baseline is $-0.121$, interval $[-0.228, -0.014]$: the baseline wins, significantly. A from-scratch conditional variational autoencoder with a negative-binomial count model, the NB-VAE, beat the operator framework by about $0.12$ on the task both were built for.
 
-### 5.2 Why the tie is not evidence for anything
+### 5.2 Why the tie was not evidence for anything
 
-The temptation is to read "linear operator ties expressive nonlinear flow" as support for the Koopman premise. ssl-lab refuses that reading, and the refusal is the most transferable methodological result of the project.
+The temptation is to read "linear operator ties expressive nonlinear flow" as support for the Koopman premise. ssl-lab refused that reading, and the refusal is the most transferable methodological result of the project.
 
 A ceiling analysis decomposed the pipeline into an oracle ladder, replacing each stage in turn with a perfect one and measuring what the metric could reach:
 
@@ -170,9 +177,9 @@ A ceiling analysis decomposed the pipeline into an oracle ladder, replacing each
 | Decoder | 0.852 | 0.679 | 0.173 |
 | Transition | 0.679 | 0.648 | 0.031 |
 
-**The transition stage is saturated.** It scores $0.648$ against a ceiling of $0.679$. There is at most $0.031$ of headroom in the stage where the operator lives, no matter how that stage is modelled. A metric with three points of room cannot distinguish a linear transition from a nonlinear one. The tie was preordained by the measurement instrument, and reporting it as evidence would have been reporting the instrument's noise floor.
+**The transition stage was saturated.** It scored $0.648$ against a ceiling of $0.679$. There was at most $0.031$ of headroom in the stage where the operator lives, no matter how that stage was modelled. A metric with three points of room cannot distinguish a linear transition from a nonlinear one. The tie was preordained by the measurement instrument, and reporting it as evidence would have been reporting the instrument's noise floor.
 
-The bottleneck is the decoder, at $0.173$, and the representation was never the problem: a plain linear readout of the frozen latent scores $0.852$, well above the baseline's $0.766$. The information was in the latent the whole time. The readout was losing it.
+The bottleneck was the decoder, at $0.173$, and the representation was not the problem: a plain linear readout of the frozen latent scored $0.852$, well above the baseline's $0.766$. The information was in the latent. The readout was losing it. §5.5 follows that lead to its end.
 
 For this repository the lesson generalizes past the biology. **Before attributing a result to your operator, prove the stage the operator occupies has room to move the metric.** That is a discipline Parts 1-3 do not currently impose on themselves.
 
@@ -180,7 +187,7 @@ For this repository the lesson generalizes past the biology. **Before attributin
 
 This is the round that would most directly justify Part 2 §4's algebra section. It ran, and **the claim did not survive.**
 
-The pre-committed claim was
+Round 4 gave each single gene its own dense generator $M_g$ and composed a pair in the group, through the symmetric product $\exp(\tfrac{1}{2}M_A)\exp(M_B)\exp(\tfrac{1}{2}M_A)$, which is symmetric because both genes arrive at once. The pre-committed claim was
 
 $$\mathrm{corr}\big(\lVert [M_A, M_B] \rVert_F, \mathrm{GI}(A,B)\big) > 0.$$
 
@@ -210,9 +217,9 @@ Two things about how this was measured are worth more to GRL than the result.
 
 Fitting the response demands a **large** generator. An interpretable bracket demands a **small** one. The operator cannot do both, and it pays $0.13$ of $\Delta r$ to buy a valid bracket. That is not a tuning problem. It indicts the premise the whole design rested on: *"effects are small shifts on a large baseline."* That premise is true of **expression**, where a few genes move among thousands. It does **not** survive the encoder into **latent** coordinates, where the same response is a large rotation. **The near-identity prior was imported from the wrong space.** Part 2 §4.4's exponential map and Part 2 §4.2's least-action energy both quietly assume the operator lives near the identity. This is the first evidence about *which space* that assumption is a statement about, and the answer is that it does not transfer across an encoder for free.
 
-The diagnosed cause of the null itself is **identifiability**. Each $M_g$ carries $256 \times 256 = 65{,}536$ parameters, and the loss only ever asks it to push one cloud of control cells onto one target marginal. The bracket lives in directions that loss never constrains, so it is free to be arbitrary. Even at near-identity it still correlated at $\rho = 0.63$ with the norm product. A shared low-rank basis, which would confine brackets to $\mathrm{span}([B_i, B_j])$, is the obvious next parameterization, but it needs pre-registering as a new experiment rather than bolting on as a rescue.
+The diagnosed cause of the null itself is **identifiability**. Each $M_g$ carries $256 \times 256 = 65{,}536$ parameters, and the loss only ever asks it to push one cloud of control cells onto one target marginal. The bracket lives in directions that loss never constrains, so it is free to be arbitrary. Even at near-identity it still correlated at $\rho = 0.63$ with the norm product. A shared basis would confine brackets to $\mathrm{span}([B_i, B_j])$. The basis model of §3 has one, but it composes a pair in the embedding rather than in the group, so its brackets have never been tested against interaction; doing so would be a new experiment, pre-registered as such rather than bolted on as a rescue.
 
-For contrast: the algebra itself is fine. On synthetic generators the bracket tracks non-additivity at Spearman $0.89$. And the biology has real signal, with the pairs spanning $\lambda \in [0.655, 1.266]$ (9 super-additive, 7 sub-additive, 4 neither). The mathematics works and the biology varies. **What failed is the attempt to connect them through generators this under-determined.**
+For contrast: the algebra itself is fine. On synthetic generators the bracket tracks non-additivity at Spearman $0.89$. And the biology has real signal, with the pairs' interaction coefficient $\lambda$, the factor by which the measured pair effect departs from the sum of the singles, spanning $[0.655, 1.266]$ (9 super-additive, 7 sub-additive, 4 neither). The mathematics works and the biology varies. **What failed is the attempt to connect them through generators this under-determined.**
 
 ### 5.4 What the refutation does and does not license
 
@@ -235,27 +242,72 @@ That last row deserves the emphasis rather than the first three. "Effects are sm
 
 **A sequential domain is not a retry of this experiment.** It is a different test. Cell perturbation is simultaneous, so as §4 established, only the swap-even half of the bracket was ever observable, and that half reads as epistasis. Sequencing the actions exposes the swap-odd half, which reads as path-dependence, and that is GRL's own claim. It has never been tested, here or anywhere. So the honest position is that the even half has been tried once, in the domain least able to support it, and failed for reasons that are largely diagnosable and largely local; while the odd half remains untested and lives in domains where three of the four failure modes are structurally weaker.
 
-**The caution against reading that too warmly.** Three levers have now failed in a row, and a fourth should inherit a lower prior, not a fresh one. The mechanism that killed this round, a high-capacity operator fit to a thin training signal, recurs anywhere supervision is weak, and digital phenotyping supplies its own thin signals: missing sensor data, noisy labels, non-stationarity, and heterogeneity between subjects. The correct move is not to assume the next domain rescues the idea. It is to carry the diagnostic forward and let it fail fast again if it is going to.
+**The caution against reading that too warmly.** By round 4, three levers had failed in a row, and a fourth should inherit a lower prior, not a fresh one. The mechanism that killed this round, a high-capacity operator fit to a thin training signal, recurs anywhere supervision is weak, and digital phenotyping supplies its own thin signals: missing sensor data, noisy labels, non-stationarity, and heterogeneity between subjects. The correct move is not to assume the next domain rescues the idea. It is to carry the diagnostic forward and let it fail fast again if it is going to.
 
-### 5.5 A finding this repository should adopt
+### 5.5 The stages around the operator carried the gains
 
-Three separate times in ssl-lab, a change that improved the training objective made the model worse on the endpoint: an optimal-transport coupling, a dispersion anchor, and a stochastic operator arm whose energy distance fell while its downstream score dropped. **A better training loss is not a better model.** Part 2 §4.2 offers a subadditive composition-energy bound as though the energy functional were self-evidently the right thing to minimize. Three instances of that inference failing on real data is worth more than the bound.
+The ceiling analysis of §5.2 said the transition had at most $0.03$ to give and the decoder was losing $0.173$. Later rounds followed that lead, and it held.
+
+Round 10 found that the decoder's loss was not lost information but an offset: decoded expression sat below the measured profile by the same amount for every condition, and that offset was inside every predicted change. Round 11 traced it to the decoder's likelihood, which multiplied its predicted expression profile by a library size, the cell's total count, taken over all measured genes, about $3.2$ times the total over the 5,000 genes the decoder actually models. Counting it over the modeled genes, a one-line change, removed the offset and raised every decoder-based model. Round 12 then trained the encoder and the decoder together by reconstruction, which raised the readout ceiling, the score the pipeline would reach with a perfect transition, from $0.865$ to $0.936$. Round 13 found that the same joint training from randomly initialized weights reaches $0.948$ and $0.961$, so the gain is accounted for by joint training rather than by the JEPA pretraining.
+
+The operator rode that rise with no change to its family. On round 13's encoder, under round 16's protocol:
+
+| Model | $\Delta r$ | $e_p$ |
+|---|---|---|
+| Readout ceiling (the real perturbed latents, decoded) | 0.961 | |
+| Transport flow | 0.921 | 0.461 |
+| Nonlinear field $dz/dt = v(z, c)$ | 0.921 | 0.430 |
+| **Affine operator** $(I + M_p)z + b_p$ | **0.917** | 0.441 |
+| Exponential operator $\exp(M_p)z + b_p$ | 0.916 | 0.441 |
+
+Round 3's operator scored $0.645$; the same basis-and-policy operator now scores $0.917$, and none of that came from the operator. It came from the encoder and the decoder, exactly where the ceiling analysis had pointed. Two outside references frame the table. The conditional NB-VAE, with an encoder that also reads the perturbation and the corrected library size, scores $0.939$ in $\Delta r$ and $0.455$ in $e_p$, from round 11; it was not tested against these operators in one round. The additive reference of §5.6 scores $0.961$ and $0.289$.
+
+### 5.6 No learned model beats adding the singles
+
+The sharpest result for GRL's compositional claim did not come from the bracket. Round 7 scored a reference that needs no training: predict a pair's change as the sum of its two genes' measured single-gene changes, in log-normalized expression ($\log(1 + x)$ of counts per 10,000). It assumes the two genes do not interact. It scores $\Delta r$ $0.961$, above every learned model the project has built. Round 8's relative error widened the gap: $0.29$ for the sum, against $0.455$ for the conditional NB-VAE and $0.44$ for the best operator. Round 7b gave the gene-set embedding the freedom to depart from a sum, and it did not help.
+
+The scope matters as much as the number. The result holds on twenty held-out pairs, on each pair's top 20 genes, with additivity taken in log-normalized expression. It does not say the genes do not interact: round 4 measured real interactions on these same pairs. It says that a model which learns composition from 105 singles and 91 training pairs, all delivered simultaneously, has not learned the departure from additivity well enough to beat ignoring it. For GRL this is a statement about how thin a signal simultaneous pairs provide, not about whether composition has structure.
+
+### 5.7 The response is close to affine, and the exponential adds nothing at $T = 1$
+
+Part 2 motivates a linear operator through Koopman theory: in the right coordinates, nonlinear dynamics act linearly. Round 5 asked whether the frozen JEPA latents already respond that way. A probe fit the best affine map from control to perturbed cells and a nonlinear map, and compared how much of the held-out response each explains, using a calibrated energy distance. The nonlinear map explains about $1.5\%$ more. Round 4's large generators were large, not curved: what failed there was the near-identity assumption, not linearity.
+
+Round 16 then asked which assumption in the transition does any measurable work. It trained four transitions by the same objective, each changing one assumption from its neighbor:
+
+1. an affine map, $z' = (I + M_p) z + b_p$;
+2. the same map written through the exponential, $z' = \exp(M_p) z + b_p$;
+3. a nonlinear velocity field that does not depend on time, $dz/dt = v(z, c)$, integrated from $t = 0$ to $t = 1$;
+4. a nonlinear field that does, $dz/dt = v(z, t, c)$.
+
+All four were trained by the energy distance plus a least-action penalty, $\lVert M_p \rVert_F^2$ for the operators and the kinetic energy of the path for the fields, on four encoders: the frozen JEPA encoder, both jointly trained encoders, and projected Geneformer. Pooled over encoders they score $0.882$, $0.882$, $0.884$ and $0.883$ in $\Delta r$. Every adjacent contrast's simultaneous interval lies inside $\pm 0.02$, the margin fixed in advance as too small to matter: the exponential within about $0.001$ of the affine map, nonlinearity within $0.013$, time dependence within $0.002$. The probe, rerun on all four encoders, finds each encoder's response affine to within about $1.5\%$, and the fitted fields move cells along paths only 1% to 2% longer than a straight line.
+
+**What this means for GRL.** Part 2 §4.4 chooses the exponential map for what it guarantees: invertibility, a group to compose in, and an algebra whose bracket measures non-commutativity. None of those guarantees is exercised by a single application. At $T = 1$, $\exp(M)$ and $I + M$ are two parameterizations of the same family of affine maps, and on these data they predict identically. The case for the exponential therefore rests on composition in time, which is exactly what cell perturbation cannot reach. This sharpens §5.4: the claims that distinguish an operator from a learned displacement all live at $T > 1$.
+
+One observation bears on the near-identity finding, though it was not tested. With the shift $b_p$ alongside the matrix, round 16's operators stayed close to the identity at the weak penalty of $10^{-4}$: the median of $\lVert A_p - I \rVert_F$ over perturbations is $1.4$ to $2.1$ across encoders, against about $6$ for round 3's shift-free operator and about $11$ for round 4's per-gene generators. A separate shift may let the matrix leave the mean displacement to $b_p$ and stay near the identity, which would ease the conflict of §5.3. Whether it does is a question for a pre-registered comparison, not this cross-round reading.
+
+### 5.8 A finding this repository should adopt
+
+Four separate times in ssl-lab, a change that improved the training objective did not improve, or worsened, the model on the endpoint: an optimal-transport coupling, a dispersion anchor, and a stochastic operator arm whose energy distance fell while its downstream score dropped; and in round 16, nonlinear fields whose transported latent clouds matched the real held-out ones better than the operators did on every encoder (energy distance $0.519$ against $0.445$ on one of the jointly trained encoders), with no gain once decoded into expression. **A better training loss is not a better model.** Part 2 §4.2 offers a subadditive composition-energy bound as though the energy functional were self-evidently the right thing to minimize. Four instances of that inference failing on real data is worth more than the bound.
 
 ---
 
 ## 6. What Comes Home, and When
 
-The intended flow is that ssl-lab develops the constructs against a real domain, and once they hold, the abstractions refactor into `src/grl/`. §5.3 changes what "hold" means for one of them, so the candidates are now ranked by what actually survived:
+The intended flow is that ssl-lab develops the constructs against a real domain, and once they hold, the abstractions refactor into `src/grl/`. The candidates, ranked by what actually survived:
 
-- **The near-identity diagnostic. This is the most valuable artifact of the round**, and it was not even on the original list. Measure $\lVert M \rVert_F$ and $\lVert A - I \rVert$, and gate on them, because a bracket read outside the near-identity regime is a magnitude readout wearing a theorem's clothes. It nearly produced a fake refutation here. Any GRL code that exponentiates a generator should carry this check from the first commit.
-- **The exponential-map parameterization.** Per-action generators with $A = \exp(M)$, zero-initialized to the identity, with a least-action penalty on $\lVert M \rVert_F^2$. This is Part 2 §4.4 in working code, and it is buildable and stable independent of the negative result. Carry the caveat with it: the near-identity prior is a claim about a *space*, and it did not survive the encoder here.
-- **The group composition rule**, generalized from the symmetric product ssl-lab uses for simultaneous pairs to the time-ordered product GRL needs for sequences. Untouched by the refutation, which tested the even half; the time-ordered product is how the odd half becomes visible at all.
-- **The bracket as a first-class computable.** $[M_A, M_B]$ and its Frobenius norm. **Demoted to a diagnostic, not a training signal.** As a quantity to inspect it is fine. As a thing to fit, it failed here, and the diagnosed cause was identifiability rather than anything about biology. If it returns as a training signal it needs a parameterization that constrains it, e.g. a shared low-rank basis confining brackets to $\mathrm{span}([B_i, B_j])$, and it needs pre-registering as a new experiment rather than bolting on as a rescue.
+- **The near-identity diagnostic.** Measure $\lVert M \rVert_F$ and $\lVert A - I \rVert$, and gate on them, because a bracket read outside the near-identity regime is a magnitude readout wearing a theorem's clothes. It nearly produced a fake refutation in round 4. Any GRL code that exponentiates a generator should carry this check from the first commit.
+- **Ceiling before attribution, and one assumption per arm.** Before crediting an operator, measure how much the stage it occupies can move the metric. When comparing operator forms, change one assumption per arm and fix an equivalence margin in advance, so that "this assumption does no measurable work" is a reading the experiment can return rather than a failure to reject. Round 16 is the template.
+- **The basis-and-policy parameterization.** A policy maps the condition to coefficients on a shared basis of generators, zero-initialized so every operator starts at the identity, with a least-action penalty on $\lVert M \rVert_F^2$ and a separate shift. This is GRL's "the policy constructs the operator" at the $T = 1$ corner, and it is stable and cheap to train.
+- **The exponential map, with its scope stated.** $A = \exp(M)$ is buildable and stable, and at $T = 1$ indistinguishable from $I + M$. It earns its place only where operators compose in time. One implementation detail travels with it: apply the operator as its departure from the identity, $z + (A - I)z$. On GPUs, PyTorch's default matrix multiplication rounds its inputs to TF32, a reduced-precision format, so $Az$ moves a vector slightly even when $A$ is exactly $I$; the departure form keeps an identity operator exact.
+- **The group composition rule**, generalized from the symmetric product ssl-lab used for simultaneous pairs to the time-ordered product GRL needs for sequences. Untouched by the refutation, which tested the even half; the time-ordered product is how the odd half becomes visible at all.
+- **The bracket as a first-class computable.** $[M_A, M_B]$ and its Frobenius norm, **demoted to a diagnostic, not a training signal.** As a quantity to inspect it is fine. As a thing to fit, it failed, and the diagnosed cause was identifiability rather than anything about biology.
 - **Marginal matching via energy distance**, for the regime where paired transitions do not exist, with per-pair error kept as the given-coupling special case. Lower priority for GRL, which usually has the pair, but conceptually clarifying.
 
-The trigger for the `examples/` convention is worth stating plainly, because it governs when this repository grows a topic directory. Per the working convention, `examples/<topic>` exists to put code into real use *while* the reusable abstraction is built under `src/`, so the examples test whether the abstraction is correct rather than demonstrating it after the fact. That means a topic directory earns its place the moment there is a generator or exponential map in `src/grl/operators/` for it to exercise. Creating one before then would produce a plan filed in a directory reserved for software. The plan lives in `dev/planning/action_operator/` until the code arrives.
+The trigger for the `examples/` convention is worth stating plainly, because it governs when this repository grows a topic directory. `examples/<topic>` exists to put code into real use *while* the reusable abstraction is built under `src/`, so the examples test whether the abstraction is correct rather than demonstrating it after the fact. That means a topic directory earns its place the moment there is a generator or exponential map in `src/grl/operators/` for it to exercise. Creating one before then would produce a plan filed in a directory reserved for software.
 
-What returns is not a toy coming home to the real thing. It is a parameterization, a composition rule, a diagnostic, and a bracket-versus-interaction result that was put in front of real data and told to hold up. It did not.
+**The next special case is sequential.** ssl-lab's next application, still pending, is digital phenotyping: passive sensor streams from a phone or wearable, such as continuous glucose monitoring in diabetes, encoded into a latent state, with interventions such as a medication change, a meal or a behavioral nudge. It lifts three of the restrictions in §3 at once. There is a clock. The same person is observed before and after an intervention, so transitions are paired and the equivariance loss of Part 3 §8 becomes available. And interventions arrive in sequence, so the order of two actions is observable and the swap-odd half of the bracket, GRL's own claim, can finally be tested. ssl-lab's [worked diabetes example](https://github.com/pleiadian53/ssl-lab/blob/main/docs/operator_world_models/05-worked-example-diabetes.md) sets out what that model would look like.
+
+What returns is not a toy coming home to the real thing. It is a parameterization, a composition rule, two diagnostics, an ablation discipline, and a bracket-versus-interaction result that was put in front of real data and told to hold up. It did not.
 
 ---
 
@@ -265,12 +317,13 @@ Parts 1-3 argued that actions should be operators, showed how to construct them 
 
 Part 4's contribution is that the experiment now exists and has produced findings that constrain the theory rather than decorate it:
 
-1. **The exponential map works and is buildable.** Part 2 §4.4 is not aspirational. It runs.
-2. **The bracket remains the right object mathematically, and the one attempt to tie it to a measurement failed.** Both halves of that sentence are load-bearing. The theorem is a theorem, and confirmed synthetically. The empirical bridge, from a learned generator's bracket to a measured interaction, broke on identifiability, in the domain least able to support it. §5.4 draws the boundary: the even half has one negative result attached; the odd half, which is GRL's own claim, is untested.
-3. **The operator did not beat a simpler baseline**, and, more importantly, the domain lacked the headroom to tell whether it could have. Both facts stand.
-4. **Ceiling analysis before attribution** is a discipline the operator framework needs and does not yet have.
-5. **A near-identity claim is a claim about a coordinate system**, and it does not cross an encoder for free. This is the finding this series should absorb most carefully, because Part 2 §4.4's exponential map and §4.2's least-action energy both assume the operator lives near the identity without ever asking near the identity *of what space*. Here the assumption held in the observation coordinates and failed in the latent ones, and buying it back cost $0.13$ of the headline metric. Measure it; do not assume it.
-6. **Sequential actions remain the frontier**, unchanged, and are now the *only* place the compositional claim can still be tested as intended. Crediting which step of a multi-action skill earned the outcome is the classic hard problem, and it returns the instant operators compose in time.
+1. **The exponential map works and is buildable, and at $T = 1$ it does no measurable work.** Part 2 §4.4 is not aspirational; it runs. On a single application it predicts exactly as the plain affine map does, so its value is a claim about sequences.
+2. **The bracket remains the right object mathematically, and the one attempt to tie it to a measurement failed.** The theorem is a theorem, and confirmed synthetically. The empirical bridge, from a learned generator's bracket to a measured interaction, broke on identifiability, in the domain least able to support it. The even half has one negative result attached; the odd half, which is GRL's own claim, is untested.
+3. **The operator did not beat simpler models.** It ties a transport flow on every encoder tried, and every learned model, operator included, trails the training-free sum of the single-gene effects.
+4. **Ceiling analysis before attribution works.** It said the transition had nothing to give and the decoder was losing the signal. The pipeline then rose from $0.645$ to $0.917$ through the encoder and the decoder, with the operator family unchanged.
+5. **A near-identity claim is a claim about a coordinate system**, and it does not cross an encoder for free. Part 2 §4.4's exponential map and §4.2's least-action energy both assume the operator lives near the identity without asking near the identity *of what space*. Measure it; do not assume it.
+6. **In these latent coordinates the response is close to affine, but the populations are not single clouds.** A nonlinear map adds about $1.5\%$, and nonlinear or time-dependent fields predict no better. Yet most perturbations split cells into groups that no invertible map of the control cloud can produce, which points to transitions with randomness in them rather than to more expressive deterministic ones.
+7. **Sequential actions remain the frontier**, and are now the *only* place the compositional claim can still be tested as intended. Digital phenotyping is where ssl-lab will meet them next.
 
 The honest summary is that the operator formalism is now known to be *implementable*, known *not* to be better on the one benchmark that could measure it, and its compositional claim is refuted in the even half and untested in the odd. Whether that reads as a dead end or as a well-scoped remaining question depends entirely on whether the next experiment can supply what this one structurally could not: a clock, paired transitions, and an encoder trained on the dynamics it is asked to linearize.
 
@@ -278,18 +331,18 @@ The honest summary is that the operator formalism is now known to be *implementa
 
 **Related documents:**
 
-- Part 1: [The GRL0 Gap](./01-the-grl0-gap.md)
+- Part 1: [The GRL0 Gap](./01-the-grl0-gap.md). What the first version of the formalism left open, and how Part 2 closes it.
 - Part 2: [Action Operator Formalization](./02-action-operator-formalization.md). Sections 3.6 and 4.4 are what ssl-lab built.
 - Part 3: [From Fixed Kernels to Learned Kernels](./03-from-fixed-to-learned-kernels.md). Section 10's frontier is this chapter's subject.
-- Refactor plan and milestone tracking: `dev/planning/action_operator/grl-4-ssl-lab-refactor-plan.md`
 
 **In ssl-lab** ([github.com/pleiadian53/ssl-lab](https://github.com/pleiadian53/ssl-lab)):
 
 | Document | What it covers |
 |---|---|
-| `docs/action_operator/` | The on-ramp series: operator gallery, the algebra of composition, and the JEPA connection |
-| `docs/operator_world_models/` | The world-model reading: conditioning JEPA on actions, generator bases, a worked clinical example |
-| `examples/perturbation_response/docs/conditional-flow-jepa/07-modeling-the-transition-action-operators.md` | The operator chapter: the commuting square, the unpaired crack, marginal matching |
-| `examples/perturbation_response/docs/conditional-flow-jepa/09-why-the-operator-is-linear-koopman.md` | The Koopman argument for why the operator may be linear, and the premise the encoder never satisfied |
-| `examples/perturbation_response/docs/conditional-flow-jepa/results-ledger.md` | The authoritative running scoreboard |
-| `docs/experimental-method/07-the-ceiling.md` | The ceiling analysis |
+| [Action operators: the on-ramp series](https://github.com/pleiadian53/ssl-lab/tree/main/docs/action_operator) | From actions to operators, the operator gallery, the algebra of composition, and the JEPA connection |
+| [Operator world models](https://github.com/pleiadian53/ssl-lab/blob/main/docs/operator_world_models/index.md) | The world-model reading: conditioning JEPA on actions, generator bases, and a worked diabetes example |
+| [The action-operator arm](https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/action-operator/README.md) | The operator for perturbation response: its code, a development series from what an operator is to training it, and its open questions |
+| [Why the operator may be linear](https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/action-operator/docs/02-why-linear-koopman.md) | The Koopman argument, and the premise the encoder never satisfied |
+| [The results ledger](https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/docs/results/index.md) | The authoritative running scoreboard, with one page per round |
+| Round pages: [3](https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/docs/results/round-03-action-operator.md), [4](https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/docs/results/round-04-operator-algebra.md), [5](https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/docs/results/round-05-koopman-probe.md), [7](https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/docs/results/round-07-additive-reference.md), [16](https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/docs/results/round-16-transition-form.md) | The operator, the bracket test, the linearity probe, the additive reference, and the form of the transition |
+| [The ceiling](https://github.com/pleiadian53/ssl-lab/blob/main/docs/experimental-method/07-the-ceiling.md) | The ceiling analysis |
