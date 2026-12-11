@@ -30,7 +30,7 @@ $$\mathcal{O} = \{\hat{O}: \mathcal{S} \to \mathcal{S} \mid \hat{O} \text{ is me
 
 In practice, we restrict to smooth or Lipschitz operators for well-behaved dynamics. Each operator carries an **energy functional** $E(\hat{O}) \geq 0$ that measures transformation magnitude, enabling least-action regularization.
 
-**What this means:** An action is no longer a symbol or a parameter vector. It is a *function* — a complete specification of how every state in $\mathcal{S}$ would be transformed. The agent doesn't say "apply force 2.5 to joint 3"; it says "here is a function that maps every possible state to its successor."
+**What this means:** An action is no longer a symbol or a parameter vector. It is a *function*: a complete specification of how every state in $\mathcal{S}$ would be transformed. The agent doesn't say "apply force 2.5 to joint 3"; it says "here is a function that maps every possible state to its successor."
 
 **The transition rule** becomes:
 
@@ -48,7 +48,7 @@ where $\Theta \subseteq \mathbb{R}^d$ is the parameter space. For fixed $\theta 
 
 $$\hat{O}_\theta(s) := \Phi(\theta, s)$$
 
-The set $\{\hat{O}_\theta : \theta \in \Theta\}$ defines a **parametric operator manifold** — a smooth surface embedded in the (generally infinite-dimensional) operator space $\mathcal{O}$.
+The set $\{\hat{O}_\theta : \theta \in \Theta\}$ defines a **parametric operator manifold**, a smooth surface embedded in the (generally infinite-dimensional) operator space $\mathcal{O}$.
 
 **What this means:** This is the missing bridge from Part 1. GRL0 had continuous parameters $\theta$ but no formal way to convert them into state transformations. The generator $\Phi$ does exactly this: given any $\theta$, it produces a concrete operator that can be applied to any state.
 
@@ -68,7 +68,7 @@ that assigns to each state a distribution over operator parameters. For determin
 
 $$s \xrightarrow{\pi_\psi} \theta \xrightarrow{\Phi} \hat{O}_\theta \xrightarrow{\text{apply}} s' = \hat{O}_\theta(s) + \xi$$
 
-**What this means:** The policy is a *meta-function* — it outputs not a primitive value but a specification for a state transformation. The architecture has two components:
+**What this means:** The policy is a *meta-function*: it outputs not a primitive value but a specification for a state transformation. The architecture has two components:
 
 1. **Policy network** $\pi_\psi$: maps states to operator parameters
 2. **Operator generator** $\Phi$: maps parameters and states to transformed states
@@ -97,7 +97,7 @@ flowchart TB
     style SP fill:#c8e6c9,stroke:#388e3c,stroke-width:3px,color:#000
 ```
 
-Definition 1 says what an action *is*. Definition 2 says how to *construct* one from parameters. Definition 3 says how to *choose* parameters given the current state. Together, they provide a complete, differentiable pipeline from state to next state — no discretization required.
+Definition 1 says what an action *is*. Definition 2 says how to *construct* one from parameters. Definition 3 says how to *choose* parameters given the current state. Together, they provide a complete, differentiable pipeline from state to next state, with no discretization required.
 
 ---
 
@@ -115,7 +115,7 @@ $$\hat{O}(s) = As + b$$
 
 **Energy:** $E(\hat{O}) = \|A - I\|_F^2 + \|b\|_2^2$
 
-**Why it matters:** This is the bridge to classical RL. When $A = I$, the operator reduces to $\hat{O}(s) = s + b$, which is exactly the displacement model in standard continuous RL — the "action" is a vector added to the state. Affine operators generalize this by allowing the transformation to depend on the current state through the matrix $A$.
+**Why it matters:** This is the bridge to classical RL. When $A = I$, the operator reduces to $\hat{O}(s) = s + b$, which is exactly the displacement model in standard continuous RL, where the "action" is a vector added to the state. Affine operators generalize this by allowing the transformation to depend on the current state through the matrix $A$.
 
 **When to use:** Linear control problems, systems where the dynamics are approximately linear near the operating point, or as a baseline to validate the framework.
 
@@ -131,9 +131,9 @@ $$\hat{O}(s) = s + F_\theta(s)$$
 
 **Energy:** $E(\hat{O}) = \mathbb{E}_s[\|F_\theta(s)\|^2]$
 
-**Why it matters:** This is the operator family most directly connected to GRL0's reinforcement field concept. In GRL0, the reinforcement field $\nabla E$ was the value gradient — it pointed toward better configurations. In the operator framework, the field *is* the action: the agent generates a vector field $F_\theta$ that specifies the displacement at every state.
+**Why it matters:** This is the operator family most directly connected to GRL0's reinforcement field concept. In GRL0, the reinforcement field $\nabla E$ was the value gradient, which pointed toward better configurations. In the operator framework, the field *is* the action: the agent generates a vector field $F_\theta$ that specifies the displacement at every state.
 
-The key difference: in GRL0, the field emerged from the value function and was used to *select* action parameters. Here, the field *is* the operator itself — it directly defines the state transition.
+The key difference: in GRL0, the field emerged from the value function and was used to *select* action parameters. Here, the field *is* the operator itself, and it directly defines the state transition.
 
 **Connection to neural ODEs:** The field operator $\hat{O}(s) = s + \Delta t \cdot F_\theta(s)$ is an Euler step of the ODE $\dot{s} = F_\theta(s)$. For small $\Delta t$, this approximates the flow of a dynamical system. The agent is learning an infinitesimal generator of dynamics.
 
@@ -149,11 +149,11 @@ $$\hat{O}(s) = s - \eta \nabla_s \phi_\theta(s)$$
 
 **Energy:** $E(\hat{O}) = \mathbb{E}_s[\|\nabla \phi(s)\|^2]$
 
-**Why it matters:** This is a *conservative* field operator — the displacement is always the gradient of a scalar potential, so the induced dynamics are curl-free. The agent learns a potential landscape, and the action is gradient descent on that landscape.
+**Why it matters:** This is a *conservative* field operator. The displacement is always the gradient of a scalar potential, so the induced dynamics are curl-free. The agent learns a potential landscape, and the action is gradient descent on that landscape.
 
 **Connection to physics:** This is exactly how conservative forces work in classical mechanics. The potential $\phi$ plays the role of a learned energy landscape, and the operator moves the state downhill on that landscape.
 
-**Implementation note:** The gradient $\nabla_s \phi$ is computed via `torch.autograd.grad`, making this fully differentiable. The potential network outputs a scalar, and the gradient gives the displacement vector — the operator never explicitly constructs the vector field.
+**Implementation note:** The gradient $\nabla_s \phi$ is computed via `torch.autograd.grad`, making this fully differentiable. The potential network outputs a scalar, and the gradient gives the displacement vector, so the operator never explicitly constructs the vector field.
 
 **When to use:** Systems with conservative dynamics (gravity, electrostatics), or when you want the operator to have provably convergent dynamics (gradient flows always decrease the potential).
 
@@ -167,9 +167,9 @@ $$\hat{O}(s) = s + \sum_{i=1}^{M} w_i \exp\left(-\frac{\|s - c_i\|^2}{2\sigma^2}
 
 **Energy:** $E(\hat{O}) = \sum_i \|d_i\|^2$ (magnitude of displacement directions)
 
-**Why it matters:** This creates *localized* operator effects — attractors and repellers at specific locations in state space. It directly bridges to GRL0's particle concept: in GRL0, particles defined the value function; here, particles define the operator.
+**Why it matters:** This creates *localized* operator effects: attractors and repellers at specific locations in state space. It directly bridges to GRL0's particle concept: in GRL0, particles defined the value function; here, particles define the operator.
 
-**Connection to GRL0:** In GRL0, particles $(x_i, w_i)$ stored experience and shaped the energy landscape $Q^+ = \sum w_i k(x, x_i)$. In the RBF operator, learned centers $(c_i, d_i)$ shape the *action field*. The mathematical form is identical — the interpretation shifts from "evidence about value" to "specification of transformation."
+**Connection to GRL0:** In GRL0, particles $(x_i, w_i)$ stored experience and shaped the energy landscape $Q^+ = \sum w_i k(x, x_i)$. In the RBF operator, learned centers $(c_i, d_i)$ shape the *action field*. The mathematical form is identical, but the interpretation shifts from "evidence about value" to "specification of transformation."
 
 **When to use:** Navigation with obstacles (centers as repellers), multi-modal control (different centers for different behavioral modes), spatially varying dynamics.
 
@@ -185,7 +185,7 @@ where $\alpha_i(s) = \text{softmax}(f_\text{attn}(s))_i$ and $T_i$ are basis tra
 
 **Energy:** Entropy of attention weights (encourages committing to specific transformations).
 
-**Why it matters:** This is the most expressive implemented family. The operator adapts its behavior based on the current state — in one region of state space it might apply transformation $T_1$, in another it might blend $T_2$ and $T_3$. This is a kernel operator in the generalized sense: the "kernel" is the attention function that determines which basis transformations are active.
+**Why it matters:** This is the most expressive implemented family. The operator adapts its behavior based on the current state: in one region of state space it might apply transformation $T_1$, in another it might blend $T_2$ and $T_3$. This is a kernel operator in the generalized sense: the "kernel" is the attention function that determines which basis transformations are active.
 
 **When to use:** Complex tasks with multiple behavioral modes, tool-use scenarios, tasks requiring different strategies in different regions of state space.
 
@@ -201,11 +201,11 @@ where $J$ is the symplectic matrix and $H$ is the Hamiltonian.
 
 ## 4. Algebraic Structure: Why It Matters
 
-Operators aren't just individual objects — they compose, and the algebraic structure of composition has deep implications for how GRL works.
+Operators aren't just individual objects. They compose, and the algebraic structure of composition has deep implications for how GRL works.
 
 ### 4.1 Composition and Monoid Structure
 
-Operators compose naturally: $(\hat{O}_2 \circ \hat{O}_1)(s) = \hat{O}_2(\hat{O}_1(s))$. With the identity operator $I(s) = s$, the triple $(\mathcal{O}, \circ, I)$ forms a **monoid** — closure, associativity, identity.
+Operators compose naturally: $(\hat{O}_2 \circ \hat{O}_1)(s) = \hat{O}_2(\hat{O}_1(s))$. With the identity operator $I(s) = s$, the triple $(\mathcal{O}, \circ, I)$ forms a **monoid**, with closure, associativity, and identity.
 
 **Why it matters for RL:** Sequential application of operators is just composition. A trajectory of $K$ timesteps is the composition $\hat{O}_K \circ \cdots \circ \hat{O}_1$. This means a **skill** is a fixed composition of operators, and **hierarchical RL** is meta-policy over operator compositions.
 
@@ -219,7 +219,7 @@ This bounds the complexity of composed operators and connects to the least-actio
 
 ### 4.3 Invertibility and Group Structure
 
-For invertible operator families (affine with $\det(A) \neq 0$, Hamiltonian always), we get a **group** structure — operators can be undone. This enables:
+For invertible operator families (affine with $\det(A) \neq 0$, Hamiltonian always), we get a **group** structure, in which operators can be undone. This enables:
 
 - Reversible dynamics (undo the last action)
 - Time-reversal symmetry
@@ -231,7 +231,7 @@ When the operator group is also a smooth manifold, we get a **Lie group**. The L
 
 $$\hat{O}_t = \exp(t \cdot X), \quad X \in \mathfrak{g}$$
 
-**Architectural implication:** The policy network can output a Lie algebra element $X$ (which lives in a vector space — easy to parameterize), and exponentiation produces the operator (which lives in the nonlinear group). This is exactly how rotations work: output an angle (Lie algebra $\mathfrak{so}(2) = \mathbb{R}$), exponentiate to get a rotation matrix (Lie group $SO(2)$).
+**Architectural implication:** The policy network can output a Lie algebra element $X$ (which lives in a vector space and is easy to parameterize), and exponentiation produces the operator (which lives in the nonlinear group). This is exactly how rotations work: output an angle (Lie algebra $\mathfrak{so}(2) = \mathbb{R}$), exponentiate to get a rotation matrix (Lie group $SO(2)$).
 
 ---
 
@@ -253,13 +253,13 @@ $$Q(s, a) = R(s, a) + \gamma \mathbb{E}[V(s')]$$
 
 which is the standard Bellman equation. GRL strictly generalizes classical RL.
 
-**The energy term** is what makes GRL distinct from just "continuous-action RL." The penalty $-\lambda E(\hat{O}_\theta)$ in the effective reward creates a *preference for simple operators*. Among operators that achieve the same reward, the agent prefers the one with minimal energy — the one that transforms the state as little as necessary. This is the RL analogue of the principle of least action in physics.
+**The energy term** is what makes GRL distinct from just "continuous-action RL." The penalty $-\lambda E(\hat{O}_\theta)$ in the effective reward creates a *preference for simple operators*. Among operators that achieve the same reward, the agent prefers the one with minimal energy, that is, the one that transforms the state as little as necessary. This is the RL analogue of the principle of least action in physics.
 
 ---
 
 ## 6. The Operator Generator Network: Implementation
 
-In practice, the policy doesn't directly output an operator (which is a function — infinite-dimensional). Instead, it outputs parameters $\theta$ that are fed to a generator. Two architectures have been implemented:
+In practice, the policy doesn't directly output an operator (which is an infinite-dimensional function). Instead, it outputs parameters $\theta$ that are fed to a generator. Two architectures have been implemented:
 
 ### 6.1 Parameter Prediction
 
@@ -287,13 +287,13 @@ The `HypernetworkGenerator` is more expressive. Instead of predicting parameters
 s → [Hypernetwork] → weights_of_F → [F with generated weights](s) → F(s) → s' = s + F(s)
 ```
 
-**Per-sample operators:** The hypernetwork naturally produces per-sample operators via batched matrix multiplication. Each state in a batch gets its own operator network — different states generate different transformations. This is a key advantage over the parameter prediction approach, which averages over the batch.
+**Per-sample operators:** The hypernetwork naturally produces per-sample operators via batched matrix multiplication. Each state in a batch gets its own operator network, so different states generate different transformations. This is a key advantage over the parameter prediction approach, which averages over the batch.
 
 ---
 
 ## 7. Connecting Back to GRL0
 
-The operator framework doesn't invalidate GRL0 — it completes it. Here's how the original concepts map to the new formalism:
+The operator framework doesn't invalidate GRL0; it completes it. Here's how the original concepts map to the new formalism:
 
 | GRL0 Concept | Operator Framework | Relationship |
 |--------------|-------------------|--------------|
@@ -305,7 +305,7 @@ The operator framework doesn't invalidate GRL0 — it completes it. Here's how t
 | Experience particles | Operator evaluations | Same sampling philosophy |
 | Discretized $\Theta$ | **Continuous** $\Theta$ via $\Phi$ | **Gap closed** |
 
-The key difference: in GRL0, $\theta$ parameterized the value landscape but not the dynamics. In the operator framework, $\theta$ parameterizes the transformation itself via the generator $\Phi$. The reinforcement field can still guide the search over $\theta$, but now executing $\theta$ is well-defined at every point — not just at discretized bins.
+The key difference: in GRL0, $\theta$ parameterized the value landscape but not the dynamics. In the operator framework, $\theta$ parameterizes the transformation itself via the generator $\Phi$. The reinforcement field can still guide the search over $\theta$, but now executing $\theta$ is well-defined at every point, not just at discretized bins.
 
 ---
 
@@ -313,13 +313,13 @@ The key difference: in GRL0, $\theta$ parameterized the value landscape but not 
 
 The action operator formalization provides three things that were missing from GRL0:
 
-1. **A formal answer to "what is an action?"** — It's a measurable function $\hat{O}: \mathcal{S} \to \mathcal{S}$, not a symbol or parameter.
+1. **A formal answer to "what is an action?"**: it's a measurable function $\hat{O}: \mathcal{S} \to \mathcal{S}$, not a symbol or parameter.
 
-2. **A formal bridge from parameters to transformations** — The operator generator $\Phi(\theta, s)$ converts continuous parameters into executable state transformations, eliminating the need for discretization.
+2. **A formal bridge from parameters to transformations**: the operator generator $\Phi(\theta, s)$ converts continuous parameters into executable state transformations, eliminating the need for discretization.
 
-3. **Rich algebraic structure** — Composition, invertibility, Lie group structure, and energy functionals provide a mathematical framework for reasoning about action sequences, hierarchical control, and regularization.
+3. **Rich algebraic structure**: composition, invertibility, Lie group structure, and energy functionals provide a mathematical framework for reasoning about action sequences, hierarchical control, and regularization.
 
-Together, these enable a fully continuous, differentiable pipeline from state observation to state transformation — the original promise of GRL0, now realized.
+Together, these enable a fully continuous, differentiable pipeline from state observation to state transformation, realizing the original promise of GRL0.
 
 ---
 

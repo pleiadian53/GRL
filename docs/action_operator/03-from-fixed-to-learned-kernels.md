@@ -11,14 +11,14 @@
 
 In GRL0, the kernel function $k(x, x')$ is the foundational object. It defines:
 
-- **The value function:** $Q^+(x) = \sum_i w_i k(x, x_i)$ — kernel superposition of particles
-- **The reinforcement field:** $\nabla_x Q^+(x) = \sum_i w_i \nabla_x k(x, x_i)$ — gradient of the superposition
+- **The value function:** $Q^+(x) = \sum_i w_i k(x, x_i)$, a kernel superposition of particles
+- **The reinforcement field:** $\nabla_x Q^+(x) = \sum_i w_i \nabla_x k(x, x_i)$ , the gradient of the superposition
 - **The similarity structure:** $k(x, x')$ determines which configurations are "neighbors" in augmented space
 - **The RKHS geometry:** The inner product $\langle k(x, \cdot), k(x', \cdot) \rangle_{\mathcal{H}_k} = k(x, x')$ defines the native workspace
 
 The kernel is simultaneously: a similarity measure, a basis function generator, and the definition of the agent's geometric universe. Everything flows from it.
 
-But in GRL0, the kernel was *chosen a priori* — typically RBF with manually set lengthscale — and never updated during learning. This section traces why that's limiting and how to move beyond it.
+But in GRL0, the kernel was *chosen a priori*, typically RBF with manually set lengthscale, and never updated during learning. This section traces why that's limiting and how to move beyond it.
 
 ---
 
@@ -30,7 +30,7 @@ $$k(x, x') = \langle \varphi(x), \varphi(x') \rangle_{\mathcal{F}}$$
 
 is Mercer's theorem: any positive-definite kernel factorizes through some feature map $\varphi: \mathcal{X} \to \mathcal{F}$ into a (potentially infinite-dimensional) feature space $\mathcal{F}$.
 
-For the RBF kernel, this feature map is infinite-dimensional — it maps inputs to a Hilbert space of Gaussian functions. For polynomial kernels, the feature map is finite and corresponds to all monomials up to a given degree.
+For the RBF kernel, this feature map is infinite-dimensional: it maps inputs to a Hilbert space of Gaussian functions. For polynomial kernels, the feature map is finite and corresponds to all monomials up to a given degree.
 
 The key insight is that **the kernel is doing implicit feature extraction**. When we compute $k(x, x')$, we are:
 
@@ -61,12 +61,12 @@ is small for similar inputs and large for dissimilar ones. The similarity $k_\ps
 
 ### 3.2 GRL0 as Frozen Metric Learning
 
-In GRL0, the kernel $k(x, x')$ defines exactly this kind of similarity — but the metric is **frozen** at initialization:
+In GRL0, the kernel $k(x, x')$ defines exactly this kind of similarity, but the metric is **frozen** at initialization:
 
 - Two augmented states $x = (s, \theta)$ and $x' = (s', \theta')$ are "similar" iff $k(x, x') \approx 1$
 - This similarity determines how evidence propagates: if $k(x, x') \approx 1$, then the value observed at $x'$ strongly influences the predicted value at $x$
 
-The Gram matrix $K_{ij} = k(x_i, x_j)$ over accumulated particles acts as a **neighborhood graph induced by the kernel**. If $k(x_i, x_j)$ is large, the two particles are neighbors — their values should be consistent. The GP optimization finds weights $w_i$ that respect this neighborhood structure: the posterior mean $Q^+(x) = \sum_i w_i k(x, x_i)$ is the smoothest function (in the RKHS norm sense) that fits the observed values.
+The Gram matrix $K_{ij} = k(x_i, x_j)$ over accumulated particles acts as a **neighborhood graph induced by the kernel**. If $k(x_i, x_j)$ is large, the two particles are neighbors, and their values should be consistent. The GP optimization finds weights $w_i$ that respect this neighborhood structure: the posterior mean $Q^+(x) = \sum_i w_i k(x, x_i)$ is the smoothest function (in the RKHS norm sense) that fits the observed values.
 
 **This is the core property:** if $k(x, x')$ indicates high similarity, then the values $Q^+(x)$ and $Q^+(x')$ will be close, because the RKHS norm penalizes functions that vary rapidly between similar inputs. The kernel defines what "rapidly varying" means.
 
@@ -88,7 +88,7 @@ this means: two configurations are similar iff they are *Euclidean-close* in aug
 
 - **High-dimensional states:** For pixel inputs, token embeddings, or graph features, Euclidean distance is nearly meaningless. All high-dimensional points are approximately equidistant (curse of dimensionality).
 
-ARD (Automatic Relevance Determination) kernels — where each dimension gets its own lengthscale — partially address the irrelevant-dimensions problem but not the others.
+ARD (Automatic Relevance Determination) kernels, where each dimension gets its own lengthscale, partially address the irrelevant-dimensions problem but not the others.
 
 ---
 
@@ -103,7 +103,7 @@ GRL0 had an elegant partial solution to the fixed-kernel problem: **spectral clu
 3. Eigendecompose: $K = U \Lambda U^T$
 4. Top eigenvectors $u_1, \ldots, u_p$ define **functional subspaces** in RKHS
 
-The Gram matrix is a weighted adjacency matrix of the particle graph. Its eigenvectors reveal clusters — groups of particles that are mutually similar under $k$ and dissimilar from other groups. These clusters correspond to *behavioral modes*: configurations where the agent should act similarly.
+The Gram matrix is a weighted adjacency matrix of the particle graph. Its eigenvectors reveal clusters: groups of particles that are mutually similar under $k$ and dissimilar from other groups. These clusters correspond to *behavioral modes*: configurations where the agent should act similarly.
 
 ### 4.2 Connection to Feature Maps
 
@@ -120,11 +120,11 @@ The top eigenvectors $u_k$ define the principal axes of variation in feature spa
 - Connects kernel methods to spectral graph theory
 
 **Doesn't achieve:**
-- The kernel $k$ is still fixed — eigendecomposition discovers structure *within* the geometry that $k$ defines, but can't discover structure that $k$ is blind to
+- The kernel $k$ is still fixed, so eigendecomposition discovers structure *within* the geometry that $k$ defines, but can't discover structure that $k$ is blind to
 - Post-hoc: features are discovered after learning, not during it
 - Computational cost: eigendecomposition is $O(N^3)$ in the number of particles
 
-This is *posterior-side* feature discovery: use a fixed prior (the kernel), fit the model, then analyze what the model learned. The alternative — *prior-side* feature discovery — is to learn the kernel itself.
+This is *posterior-side* feature discovery: use a fixed prior (the kernel), fit the model, then analyze what the model learned. The alternative, *prior-side* feature discovery, is to learn the kernel itself.
 
 ---
 
@@ -145,7 +145,7 @@ The inner-product form guarantees that $k_\psi$ is a valid positive-definite ker
 - **Reinforcement field survives:** $\nabla_x Q^+$ is still computable via the chain rule through $\varphi_\psi$
 - **Energy-landscape policy survives:** $\theta \leftarrow \theta + \eta \nabla_\theta Q^+(s, \theta)$ still works
 
-The particle-based, field-driven character of GRL is preserved. What changes is the *geometry* of the field — the learned kernel warps the space so that "similar" configurations are those that *should have similar values*, not those that happen to be Euclidean-close.
+The particle-based, field-driven character of GRL is preserved. What changes is the *geometry* of the field: the learned kernel warps the space so that "similar" configurations are those that *should have similar values*, not those that happen to be Euclidean-close.
 
 ### 5.2 What This Relaxes
 
@@ -163,7 +163,7 @@ Several approaches, each with different trade-offs:
 
 $$Q^+(x) \approx \mathbf{w}^T \varphi_\psi(x)$$
 
-This directly shapes the metric to be value-relevant. If two configurations have similar features, they *should* have similar values — by construction. Connection to successor features (Barreto 2017): $\varphi_\psi$ is learned to predict cumulative discounted features, making $Q^+$ linear in the reward weights.
+This directly shapes the metric to be value-relevant. If two configurations have similar features, they *should* have similar values by construction. Connection to successor features (Barreto 2017): $\varphi_\psi$ is learned to predict cumulative discounted features, making $Q^+$ linear in the reward weights.
 
 **Contrastive:** Treat transitions with similar returns as positive pairs:
 
@@ -175,9 +175,9 @@ This pushes configurations with similar values together and different values apa
 
 $$\mathcal{L}_\text{TD} = \left[Q^+_\psi(x_t) - (r_t + \gamma \max_{\theta'} Q^+_\psi(s_{t+1}, \theta'))\right]^2$$
 
-where $Q^+_\psi(x) = \sum_i w_i \langle \varphi_\psi(x), \varphi_\psi(x_i) \rangle$. Gradients flow through $\varphi_\psi$, shaping the metric to minimize TD error. This is closest to standard deep RL — the kernel adapts to make the value function easier to represent.
+where $Q^+_\psi(x) = \sum_i w_i \langle \varphi_\psi(x), \varphi_\psi(x_i) \rangle$. Gradients flow through $\varphi_\psi$, shaping the metric to minimize TD error. This is closest to standard deep RL: the kernel adapts to make the value function easier to represent.
 
-**Anti-collapse regularization:** All learned metric approaches risk representation collapse — $\varphi_\psi$ mapping everything to the same point minimizes many losses trivially. Regularizers: VICReg (variance + invariance + covariance), spectral normalization, or the observation that particles with opposite-sign weights provide a natural anti-collapse signal (if $w_i > 0$ and $w_j < 0$, mapping $x_i$ and $x_j$ to the same feature would make $Q^+$ trivially zero).
+**Anti-collapse regularization:** All learned metric approaches risk representation collapse: $\varphi_\psi$ mapping everything to the same point minimizes many losses trivially. Regularizers: VICReg (variance + invariance + covariance), spectral normalization, or the observation that particles with opposite-sign weights provide a natural anti-collapse signal (if $w_i > 0$ and $w_j < 0$, mapping $x_i$ and $x_j$ to the same feature would make $Q^+$ trivially zero).
 
 ---
 
@@ -187,7 +187,7 @@ The approach described above is a specific instance of **Deep Kernel Learning** 
 
 $$k_\psi(x, x') = k_\text{base}(\varphi_\psi(x), \varphi_\psi(x'))$$
 
-where $k_\text{base}$ is a standard kernel (e.g., RBF) applied in the learned feature space. This is slightly more general than the pure inner-product form — it allows a non-trivial base kernel on top of the features.
+where $k_\text{base}$ is a standard kernel (e.g., RBF) applied in the learned feature space. This is slightly more general than the pure inner-product form, since it allows a non-trivial base kernel on top of the features.
 
 In the GRL context:
 
@@ -225,7 +225,7 @@ We can add an equivariance loss to the training objective:
 
 $$\mathcal{L}_\text{equiv} = \|\varphi_\psi(\hat{O}_\theta(s)) - f_\theta(\varphi_\psi(s))\|^2$$
 
-This encourages the feature map to "linearize" the operator. The learned representation makes the nonlinear dynamics *appear* linear — a learned analogue of Koopman theory, where a nonlinear dynamical system is represented as a linear operator on a lifted function space.
+This encourages the feature map to "linearize" the operator. The learned representation makes the nonlinear dynamics *appear* linear. This is a learned analogue of Koopman theory, where a nonlinear dynamical system is represented as a linear operator on a lifted function space.
 
 ### 7.4 Connection to Koopman Theory
 
@@ -289,13 +289,13 @@ When $\varphi_\psi$ changes, the similarity between *all* particle pairs changes
 
 ### Uncertainty Under Learned Kernels
 
-Fixed RBF gives clean uncertainty: novel inputs are far from all particles in feature space, so the GP posterior variance is high. A learned kernel can map novel inputs to *any* location in feature space — potentially right next to existing particles — creating false confidence.
+Fixed RBF gives clean uncertainty: novel inputs are far from all particles in feature space, so the GP posterior variance is high. A learned kernel can map novel inputs to *any* location in feature space, potentially right next to existing particles, creating false confidence.
 
 Solutions: GP head on learned features (exactly Wilson 2016), deep ensembles of $\varphi_\psi$, density estimation in feature space.
 
 ### Spectral Clustering with Learned Kernels
 
-GRL0's spectral clustering on the Gram matrix $K$ can be applied to the *learned* Gram matrix $K_\psi$. The eigenstructure would then reflect learned similarity rather than Euclidean proximity. This could provide much richer behavioral modes — but the eigendecomposition would need to be recomputed as $\psi$ evolves.
+GRL0's spectral clustering on the Gram matrix $K$ can be applied to the *learned* Gram matrix $K_\psi$. The eigenstructure would then reflect learned similarity rather than Euclidean proximity. This could provide much richer behavioral modes, but the eigendecomposition would need to be recomputed as $\psi$ evolves.
 
 A natural bridge: use spectral eigenvectors from a fixed kernel as *initialization* for $\varphi_\psi$, then fine-tune. This starts with GRL0's prior and relaxes it.
 
@@ -315,9 +315,9 @@ The progression is:
 
 1. **GRL0:** Right philosophy (parametric actions, energy fields, particles), wrong execution mechanism (discretization)
 2. **Part 2 (operator framework):** Right execution mechanism (action operators), different value representation (neural, not particle-based)
-3. **Learned kernels:** Bridges the two — keeps GRL0's particle/field semantics while enabling the operator framework and adaptive representations
+3. **Learned kernels:** Bridges the two, keeping GRL0's particle/field semantics while enabling the operator framework and adaptive representations
 
-The full hybrid — operator-based actions with learned-kernel particle memory and equivariant feature maps — is the research frontier.
+The full hybrid, which combines operator-based actions with learned-kernel particle memory and equivariant feature maps, is the research frontier.
 
 That frontier is where [Part 4](./04-the-minimum-viable-experiment.md) picks up. The minimum viable experiment is running on real cell-perturbation data in the sibling ssl-lab project, where the operator's methodology is developed through special cases of this framework. It has produced the first working instance of §4.4's exponential map and sixteen rounds of results that constrain the theory rather than confirm it.
 
