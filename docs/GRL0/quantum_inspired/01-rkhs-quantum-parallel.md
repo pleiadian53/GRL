@@ -2,7 +2,7 @@
 
 ## Introduction
 
-GRL's reinforcement field framework exhibits a deep structural similarity to quantum mechanics—not as a loose analogy, but as a **mathematical identity**. Both frameworks are built on the same underlying structure:
+GRL's reinforcement field framework exhibits a deep structural similarity to quantum mechanics, not as a loose analogy, but as a **mathematical identity**. Both frameworks are built on the same underlying structure:
 
 **Hilbert space + inner product + superposition**
 
@@ -24,7 +24,7 @@ In quantum mechanics:
 
 > *Each eigenstate defines a basis vector in Hilbert space, and the wavefunction is expressed as a superposition of these states.*
 
-**This is not analogy—it is structural identity.**
+**This is not analogy; it is structural identity.**
 
 In both cases:
 
@@ -42,7 +42,7 @@ In both cases:
 
 **In GRL:**
 
-Each particle $z_i$ induces a function—a vector in RKHS:
+Each particle $z_i$ induces a function, which is a vector in RKHS:
 
 $$z_i \mapsto k(z_i, \cdot) \in \mathcal{H}_k$$
 
@@ -52,7 +52,7 @@ Each basis state is a vector in Hilbert space:
 
 $$|i\rangle \in \mathcal{H}$$
 
-Neither is a "thing in the world"—both are **representational primitives**.
+Neither is a "thing in the world"; both are **representational primitives**.
 
 ---
 
@@ -95,7 +95,7 @@ In both cases:
 - Large overlap = strong compatibility
 - Orthogonality = conceptual independence
 
-**Why spectral clustering works:** It decomposes the space by overlap structure—exactly what eigendecomposition does in quantum mechanics.
+**Why spectral clustering works:** It decomposes the space by overlap structure, which is exactly what eigendecomposition does in quantum mechanics.
 
 ---
 
@@ -171,7 +171,7 @@ Because the system state is a superposition in Hilbert space:
 - **Spectral clustering** groups by amplitude overlap
 - **Concepts emerge** as eigenmodes of the kernel matrix
 
-This is why Part II (Emergent Structure & Spectral Abstraction) uses spectral methods—they're the natural tool for analyzing Hilbert space structure.
+This is why Part II (Emergent Structure & Spectral Abstraction) uses spectral methods: they're the natural tool for analyzing Hilbert space structure.
 
 ### 3. Richer Dynamics
 
@@ -198,7 +198,7 @@ With complex-valued RKHS (see [Chapter 3](03-complex-rkhs.md)):
 - ❌ Requiring quantum computers
 - ❌ Just a metaphor or analogy
 
-The mathematics is literally the same—but applied to learning, not physics.
+The mathematics is literally the same, but applied to learning, not physics.
 
 ---
 

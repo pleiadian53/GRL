@@ -30,7 +30,7 @@ Each $|x\rangle$ is a basis vector representing "particle definitely at position
 
 $$\psi(x) = \langle x | \psi \rangle$$
 
-**Key insight:** Choosing a specific $x$ doesn't define the whole basis—it **selects one basis vector** from the continuum.
+**Key insight:** Choosing a specific $x$ doesn't define the whole basis; it **selects one basis vector** from the continuum.
 
 ---
 
@@ -75,7 +75,7 @@ $$Q^+(z) = \langle Q^+, k(z, \cdot) \rangle_{\mathcal{H}_k}$$
 
 ### So Is the Basis Determined by Choosing $z$?
 
-**Short answer:** Yes—but **locally**, not globally.
+**Short answer:** Yes, but **locally**, not globally.
 
 **Long answer:**
 
@@ -86,7 +86,7 @@ When you choose a specific $z$:
 - You're not "defining the basis"
 - You're **selecting which basis element** to project onto
 
-**Analogy:** Asking "What is $\psi(3.2)$?" doesn't define the position basis—it just asks for the amplitude along the $|3.2\rangle$ direction.
+**Analogy:** Asking "What is $\psi(3.2)$?" doesn't define the position basis. It just asks for the amplitude along the $|3.2\rangle$ direction.
 
 Same here: $Q^+(z_0)$ asks for the amplitude along the $k(z_0, \cdot)$ direction.
 
@@ -132,7 +132,7 @@ already looks like an **overlap amplitude**!
 
 $$p(z) = \frac{|Q^+(z)|^2}{\int_{\mathcal{Z}} |Q^+(z')|^2 dz'}$$
 
-This is mathematically valid—**and in fact, Born machines and quantum-inspired generative models do exactly this**.
+This is mathematically valid, **and in fact, Born machines and quantum-inspired generative models do exactly this**.
 
 ---
 
@@ -182,7 +182,7 @@ The partition function $Z$ cancels out!
 
 $$x^* = \arg\min_x E(x)$$
 
-No normalization needed—just find the minimum.
+No normalization needed: just find the minimum.
 
 **Control:**
 
@@ -204,7 +204,7 @@ $$E(z) = -Q^+(z)$$
 
 $$\pi(\theta | s) \propto \exp(\beta \, Q^+(s, \theta))$$
 
-No explicit normalization is computed—the policy is normalized implicitly when actions are sampled or probabilities are queried.
+No explicit normalization is computed; the policy is normalized implicitly when actions are sampled or probabilities are queried.
 
 **Optimization (greedy action):**
 
@@ -244,7 +244,7 @@ A vector in the RKHS, determined by particle memory:
 
 $$Q^+ = \sum_{i=1}^N w_i \, k(z_i, \cdot)$$
 
-**This is the abstract object**—basis-independent.
+**This is the abstract object**, and it is basis-independent.
 
 ---
 
@@ -254,7 +254,7 @@ $$Q^+(z) = \langle Q^+, k(z, \cdot) \rangle_{\mathcal{H}_k}$$
 
 The coordinate representation in the kernel-induced basis.
 
-**This gives the field value at each point**—the "wavefunction" of the field.
+**This gives the field value at each point**: the "wavefunction" of the field.
 
 ---
 
@@ -268,7 +268,7 @@ An unnormalized score used for inference and control.
 
 ---
 
-**Nothing is inconsistent here**—they're just different **readouts** of the same state, like:
+**Nothing is inconsistent here**: they're just different **readouts** of the same state, like:
 
 - Abstract vector $\mathbf{v}$
 - Cartesian coordinates $[v_x, v_y, v_z]$

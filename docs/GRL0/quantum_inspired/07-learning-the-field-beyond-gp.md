@@ -15,7 +15,7 @@ This chapter explores:
 3. **When to use which approach** (trade-offs in scalability, sparsity, adaptivity)
 4. **Amplitude-based learning** from quantum-inspired probability
 
-**Key insight:** The state-as-field formalism is **agnostic to the learning mechanism**—you can swap the inference engine while preserving GRL's structure.
+**Key insight:** The state-as-field formalism is **agnostic to the learning mechanism**: you can swap the inference engine while preserving GRL's structure.
 
 ---
 
@@ -175,7 +175,7 @@ $$w_i^{(t+1)} = w_i^{(t)} - \eta_t [Q^+_t(z_t) - y_t] k(z_i, z_t)$$
 - Real-time systems
 - When batch re-solving is too expensive
 
-**Example:** RL with millions of experiences—batch GP infeasible, online SGD works.
+**Example:** RL with millions of experiences: batch GP infeasible, online SGD works.
 
 ---
 
@@ -489,7 +489,7 @@ $$\pi(a|s) \propto |Q^+(s, a)|^2$$
 
 **What's underexplored:**
 
-Amplitude-based **reinforcement learning** — treating value/policy as amplitude fields with:
+Amplitude-based **reinforcement learning**, which treats value/policy as amplitude fields with:
 
 - Interference effects
 - Phase semantics

@@ -8,7 +8,7 @@ But $z$ has **two components**: state $s$ and action $a$.
 
 This raises a natural question:
 
-> **Can we slice $Q^+$ along just one dimension—fixing either state or action—to get different "views" of the same field?**
+> **Can we slice $Q^+$ along just one dimension, fixing either state or action, to get different "views" of the same field?**
 
 **Answer:** Yes! And this reveals a powerful structure that enables:
 
@@ -58,7 +58,7 @@ $$\phi_a(s) = Q^+(s, a) \quad \text{for fixed } a$$
 
 $$Q^+_{\text{concept}} = P_k Q^+$$
 
-**Key insight:** These are **not different states**—they're different **projections** of the same state $Q^+$.
+**Key insight:** These are **not different states** but different **projections** of the same state $Q^+$.
 
 ---
 
@@ -76,7 +76,7 @@ Before we proceed, let's be absolutely clear about what's what:
 
 > **Basis vectors are fixed questions; the state is the system's answer.**
 
-When you compute $Q^+(s, a)$, you're not creating a new state—you're asking: **"What does the current state look like from this point of view?"**
+When you compute $Q^+(s, a)$, you're not creating a new state. You're asking: **"What does the current state look like from this point of view?"**
 
 ---
 
@@ -158,7 +158,7 @@ If two actions have high kernel overlap, they appear as **neighboring peaks** in
 **This gives graded replaceability:**
 
 - Action $a_1$ unavailable? Use nearby $a_2$ with similar amplitude
-- No need for discrete "backup plans"—structure is inherent
+- No need for discrete "backup plans", because structure is inherent
 
 **Example:** Tool use
 - "Hammer" unavailable → "mallet" is nearby in action space
@@ -192,7 +192,7 @@ If two actions have high kernel overlap, they appear as **neighboring peaks** in
 2. Cluster peaks across states
 3. Each cluster = a discovered option
 
-**Why this works:** Options are actions that "make sense together" across states—exactly what amplitude clustering captures.
+**Why this works:** Options are actions that "make sense together" across states, which is exactly what amplitude clustering captures.
 
 ---
 
@@ -211,7 +211,7 @@ This gives you a **function over the state space** for a specific action.
 
 ### What It Represents
 
-$\phi_a(s)$ is an **applicability amplitude**—it answers:
+$\phi_a(s)$ is an **applicability amplitude**. It answers:
 
 > "Where in state space does this action **make sense**?"
 
@@ -242,9 +242,9 @@ State space:
 
 ### Why This Is Novel
 
-**Standard RL:** Actions are arbitrary choices—any action can be taken anywhere (modulo physical constraints).
+**Standard RL:** Actions are arbitrary choices: any action can be taken anywhere (modulo physical constraints).
 
-**GRL with state wavefunction:** Actions have **applicability regions**—some actions "belong" in certain states.
+**GRL with state wavefunction:** Actions have **applicability regions**: some actions "belong" in certain states.
 
 **This is closer to human reasoning:**
 
@@ -262,7 +262,7 @@ State space:
 - "Open door" action: $\phi_{\text{open}}(s)$ high when door is closed and reachable
 - "Pour liquid" action: $\phi_{\text{pour}}(s)$ high when container is held upright
 
-**No hand-coded logic—just learned structure!**
+**No hand-coded logic, just learned structure!**
 
 ---
 
@@ -318,7 +318,7 @@ In robotics, $\phi_a(s)$ **is literally an affordance map**.
 2. Find actions with localized high-amplitude regions
 3. Each compact region defines a skill
 
-**Why:** Skills are actions that work in specific contexts—exactly what state wavefunctions capture.
+**Why:** Skills are actions that work in specific contexts, and that is exactly what state wavefunctions capture.
 
 ---
 
@@ -411,7 +411,7 @@ Concept activation
 
 "Agent transitioned from concept C₁ to C₂ to C₃"
 
-**No symbolic labels needed—just geometric structure!**
+**No symbolic labels needed, just geometric structure!**
 
 ---
 
@@ -465,7 +465,7 @@ All three cases share the same mathematical structure:
 
 ### Why This Matters
 
-**Once you see this structure, the QM analogy stops being decorative and starts being **constraining**—in a good way.**
+**Once you see this structure, the QM analogy stops being decorative and starts being **constraining**, in a good way.**
 
 **It tells you:**
 
@@ -521,7 +521,7 @@ This suggests actions and states might be more symmetric than traditional RL ass
 
 ### The Next Level
 
-So far, we've discussed **projections**—static views of $Q^+$.
+So far, we've discussed **projections**: static views of $Q^+$.
 
 **Natural question:** What **transforms** $Q^+$?
 
@@ -533,7 +533,7 @@ So far, we've discussed **projections**—static views of $Q^+$.
 - **Action conditioning:** Operator that shifts field based on action
 - **Abstraction:** Operator that projects onto concept subspaces
 
-**This is where dynamics live—not in the state, but in the operators that transform it.**
+**This is where dynamics live: not in the state, but in the operators that transform it.**
 
 ---
 

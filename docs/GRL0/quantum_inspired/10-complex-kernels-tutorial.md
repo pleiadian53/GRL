@@ -6,7 +6,7 @@
 
 **Companion notebook:** _planned_ `notebooks/field_series/03_complex_fields.ipynb`.
 
-**Status:** 🔬 Tutorial draft — theory is established in Chapter 03; this document
+**Status:** 🔬 Tutorial draft. Theory is established in Chapter 03; this document
 focuses on how to actually use complex kernels in practice.
 
 ---
@@ -41,7 +41,7 @@ $z$ (analogue of $Q^+$) is the **Born rule**:
 
 $$V(z) \;=\; |\Psi(z)|^2 \;=\; \Psi^*(z)\,\Psi(z) \;\in\; \mathbb{R}_{\ge 0}$$
 
-Everything downstream — gradients, policy inference, memory update — generalizes
+Everything downstream, including gradients, policy inference and memory update, generalizes
 straightforwardly, but with a few subtleties that are worth making explicit.
 
 ### What you store, what you compute
@@ -70,20 +70,20 @@ $$k_{\mathbb{C}}(z, z_i) = e^{-(z - z_i)^2 / 2\ell^2} \cdot e^{i\phi_i}$$
 (Here we absorb each particle's phase into its own kernel evaluation for
 simplicity; equivalently one can set $\phi_i$ on the complex weight $c_i$.)
 
-**Case A — Aligned phases ($\phi_1 = \phi_2 = 0$).** Reduces to real GRL.
+**Case A: Aligned phases ($\phi_1 = \phi_2 = 0$).** Reduces to real GRL.
 $\Psi(z) = e^{-(z+1)^2/2} + e^{-(z-1)^2/2}$, giving a smooth landscape with a
 single bump-like region between the particles. Constructive interference
 throughout.
 
-**Case B — Opposite phases ($\phi_1 = 0$, $\phi_2 = \pi$).** Here
+**Case B: Opposite phases ($\phi_1 = 0$, $\phi_2 = \pi$).** Here
 $c_2 = -1$. At the midpoint $z = 0$, the two kernel contributions have equal
 magnitude and opposite sign, so $\Psi(0) = 0$ and hence $V(0) = 0$. A **node**
-forms between them — the value landscape has a valley at the midpoint even
+forms between them: the value landscape has a valley at the midpoint even
 though both particles have positive magnitude.
 
-**Case C — Quadrature ($\phi_1 = 0$, $\phi_2 = \pi/2$).** At the midpoint,
+**Case C: Quadrature ($\phi_1 = 0$, $\phi_2 = \pi/2$).** At the midpoint,
 $\Psi(0) = k(0, z_1) + i\, k(0, z_2)$. The magnitudes add in quadrature:
-$|\Psi(0)|^2 = k(0, z_1)^2 + k(0, z_2)^2$ — **no interference** at the
+$|\Psi(0)|^2 = k(0, z_1)^2 + k(0, z_2)^2$, with **no interference** at the
 midpoint, just magnitude addition.
 
 The same two particles produce three qualitatively different value landscapes
@@ -128,7 +128,7 @@ $$\nabla_z V(z) \;=\; \nabla_z \big(\Psi^*(z)\,\Psi(z)\big) \;=\; 2 \, \mathrm{R
 
 This is standard Wirtinger calculus. The **direction** of steepest ascent is
 not just "up the kernel," it is modulated by the complex conjugate of the
-current amplitude — the gradient rotates as the phase rotates.
+current amplitude, so the gradient rotates as the phase rotates.
 
 ### Explicit form for a complex Gaussian kernel
 
@@ -139,7 +139,7 @@ $$\nabla_z \Psi(z) \;=\; \sum_i c_i\, \nabla_z k_{\mathrm{RBF}}(z, z_i) \, e^{i\
 
 Plug into $\nabla_z V = 2\,\mathrm{Re}\{\Psi^* \nabla_z \Psi\}$ and you have a
 closed-form policy gradient. **This is the direct analogue of the real-valued
-`build_gradient` function in Notebook 2** — same structure, one extra complex
+`build_gradient` function in Notebook 2**: same structure, one extra complex
 multiplication per term.
 
 ```python
@@ -159,7 +159,7 @@ def grad_value(z, particles, ell=1.0):
 ```
 
 If you are working in PyTorch/JAX with complex dtypes, `autograd` handles all
-of this — you just need to call `.abs().pow(2)` on the field and let the
+of this: you just need to call `.abs().pow(2)` on the field and let the
 framework differentiate. In a reference NumPy implementation, the closed-form
 above is preferable because it's numerically stable and obvious to inspect.
 
@@ -253,7 +253,7 @@ valley), introduce two particles of equal magnitude and phase difference
 $\pi$ straddling $z_-$. The destructive interference zeros out the value
 on the line between them.
 
-**What you get:** A **node** — a region where $|\Psi|^2 = 0$ — which is
+**What you get:** A **node**, a region where $|\Psi|^2 = 0$, which is
 qualitatively different from a region of low value. Gradients vanish at a
 node, and the node is persistent under uniform scaling.
 
@@ -262,7 +262,7 @@ operator parameters) through the field itself rather than external masks.
 
 **Caveat:** Nodes are zero-measure structures. They are visible in
 $|\Psi|^2$ but fragile under smoothing or noise. Not appropriate for soft
-constraints — use negative weights for those.
+constraints; use negative weights for those.
 
 ---
 
@@ -308,9 +308,9 @@ def project_on_phase(z, particles, phi_target, ell=1.0):
 
 | Setup | Recommended readout |
 |---|---|
-| Single task, phase is a structural prior | Choice 1 — $\lvert\Psi\rvert^2$ |
-| Multi-task, phase encodes context | Choice 3 — phase-projected |
-| Stochastic exploration / path-integral view | Choice 2 — Boltzmann on $\lvert\Psi\rvert^2$ |
+| Single task, phase is a structural prior | Choice 1: $\lvert\Psi\rvert^2$ |
+| Multi-task, phase encodes context | Choice 3: phase-projected |
+| Stochastic exploration / path-integral view | Choice 2: Boltzmann on $\lvert\Psi\rvert^2$ |
 | Temporal credit assignment (Pattern 1) | Choice 1; phase decoheres automatically |
 
 ---
@@ -324,7 +324,7 @@ with complex weights, but the training signal is usually still real-valued
 
 ### Loss functions
 
-**Option A — Born-rule MSE (no phase supervision).** The phase of each
+**Option A: Born-rule MSE (no phase supervision).** The phase of each
 particle is a free parameter; the loss only sees magnitude.
 
 $$\mathcal{L}(\{c_i\}) = \sum_j \bigl(\, |\Psi(z_j)|^2 - y_j \,\bigr)^2, \qquad y_j \in \mathbb{R}$$
@@ -333,17 +333,17 @@ This is a non-convex objective (product $\Psi^* \Psi$ is bilinear in $c_i$),
 so initialization matters. Warm-starting phases with one of Patterns 1–3 is a
 good strategy.
 
-**Option B — Phase-aware loss (when you have a phase signal).** If the task
+**Option B: Phase-aware loss (when you have a phase signal).** If the task
 provides a phase target (e.g., time-of-experience, context ID), regularize:
 
 $$\mathcal{L} = \sum_j \bigl(\,|\Psi(z_j)|^2 - y_j\bigr)^2 + \lambda \sum_i \bigl(\phi_i - \phi_i^{\text{target}}\bigr)^2_\circ$$
 
 where $(\cdot)^2_\circ$ is the circular-squared-distance (handles wrap-around).
 
-**Option C — Complex-amplitude regression.** If you *can* produce complex
+**Option C: Complex-amplitude regression.** If you *can* produce complex
 targets (e.g., in simulation where amplitudes are meaningful), fit directly
 $\mathcal{L} = \sum_j |\Psi(z_j) - \psi_j^{\text{target}}|^2$. This is convex
-in $\{c_i\}$ and has a closed-form solution — the complex analogue of
+in $\{c_i\}$ and has a closed-form solution: the complex analogue of
 kernel ridge regression.
 
 ### Complex MemoryUpdate (sketch)
@@ -372,7 +372,7 @@ def memory_update_complex(memory, z_new, y_new, phi_new=0.0, ell=1.0, ridge=1e-3
 ```
 
 (A full implementation belongs in `src/grl/core/` alongside the planned
-reference RF-SARSA — deferred until the baseline is in place.)
+reference RF-SARSA, and is deferred until the baseline is in place.)
 
 ---
 
@@ -408,7 +408,7 @@ inference time. This is the concrete win.
 - Each `MemoryUpdate` call tags the new particle with the current context's
   phase.
 - Each query provides the context, which selects the readout projection.
-- No new learning algorithm, no new capacity — just phase bookkeeping.
+- No new learning algorithm, no new capacity, just phase bookkeeping.
 
 This is the kind of leverage complex kernels offer: **structural priors
 that compose through phase rather than through separate models.**
@@ -420,7 +420,7 @@ that compose through phase rather than through separate models.**
 ### Phase drift under online updates
 
 If phases are free parameters and you update them by gradient descent,
-they can rotate collectively without changing $|\Psi|^2$ — a gauge
+they can rotate collectively without changing $|\Psi|^2$, which is a gauge
 symmetry. This manifests as apparent non-convergence. Fix: either pin one
 particle's phase to 0 (break the gauge), or project gradients onto the
 phase-difference subspace.
@@ -429,7 +429,7 @@ phase-difference subspace.
 
 Real $Q^+$ is linear in particle weights, so adding a positive-weight
 particle monotonically increases value everywhere. $|\Psi|^2$ is
-**not** monotone in magnitudes — a new particle can *reduce* value through
+**not** monotone in magnitudes: a new particle can *reduce* value through
 destructive interference. Don't rely on monotone heuristics (e.g.,
 "more particles is always better") in tests.
 
@@ -444,7 +444,7 @@ supposed to encode.
 
 Unlike quantum mechanics, GRL does not require $\int |\Psi|^2 = 1$. The
 reinforcement field is an **energy/value**, not a probability density. You
-can scale $\Psi \to \alpha \Psi$ freely — it scales $V$ by $|\alpha|^2$
+can scale $\Psi \to \alpha \Psi$ freely; it scales $V$ by $|\alpha|^2$
 but preserves relative ordering. If you *choose* to normalize (e.g., for
 a Boltzmann policy), do it explicitly at the readout step, not in the
 field definition.
@@ -462,11 +462,11 @@ batched matmuls.
 
 Complex kernels are not free lunch. Reach for them only when:
 
-1. **Your task has a natural phase structure** — time, context, direction,
+1. **Your task has a natural phase structure**: time, context, direction,
    or a cycle. If you can't articulate what phase means, don't add it.
 2. **You want interference, not just separation.** If Pattern 2 (multi-task)
    is your use case, you could equally well use $C$ independent real-valued
-   memories — which is simpler and has the same expressive power as
+   memories, which is simpler and has the same expressive power as
    hard-projected complex GRL.
 3. **You have visualization discipline.** Debugging $|\Psi|^2$ landscapes
    without separately inspecting magnitude and phase is painful.
@@ -489,19 +489,19 @@ that phase addresses.
 | What's the extra knob? | — | Phase $\phi_i$ |
 
 **Cross-references:**
-- [Chapter 03](03-complex-rkhs.md) — theoretical foundations and Hermitian
+- [Chapter 03](03-complex-rkhs.md): theoretical foundations and Hermitian
   kernel math.
-- [Chapter 04](04-action-and-state-fields.md) — action/state projections
+- [Chapter 04](04-action-and-state-fields.md): action/state projections
   generalize to complex projections naturally; Pattern 2's phase projection
   is the action-field projection with $e^{i\phi}$ modulation.
-- [Chapter 07](07-learning-the-field-beyond-gp.md) — non-GP learning
+- [Chapter 07](07-learning-the-field-beyond-gp.md): non-GP learning
   mechanisms; §6 of this chapter sketches how they extend to complex
   amplitudes.
-- [Chapter 09](09-path-integrals-and-action-principles.md) — path-integral
+- [Chapter 09](09-path-integrals-and-action-principles.md): path-integral
   formulation and genuine quantum interference; the Boltzmann readout
   (Choice 2 in §5) is the link.
-- [Action Operators, Part 3](../../action_operator/03-from-fixed-to-learned-kernels.md)
-  — learned feature maps; Pattern 4 (learned phase) is the complex-valued
+- [Action Operators, Part 3](../../action_operator/03-from-fixed-to-learned-kernels.md):
+  learned feature maps; Pattern 4 (learned phase) is the complex-valued
   analogue. Scoping notes live in the private
   `dev/GRL_extensions/learned_kernels/`.
 
@@ -510,14 +510,14 @@ that phase addresses.
 ## 11. Next Steps
 
 - [ ] **Companion notebook**: `notebooks/field_series/03_complex_fields.ipynb`
-  — visualize the two-particle example from §2 across the three phase cases;
+  to visualize the two-particle example from §2 across the three phase cases;
   then implement the context-switching gridworld from §7.
 - [ ] **Complex kernel module**: scaffold `src/grl/kernels/complex.py` once
   `src/grl/core/` exists, with the RBF + phase kernel from §1 as the
   reference implementation.
 - [ ] **Spectral clustering on complex Gram matrices**: cross-promote this
   tutorial's Pattern 2 to Part II of the tutorial series (Emergent Structure
-  & Spectral Abstraction) — complex eigendecomposition naturally produces
+  & Spectral Abstraction), where complex eigendecomposition naturally produces
   phase-coherent concept subspaces.
 
 ---

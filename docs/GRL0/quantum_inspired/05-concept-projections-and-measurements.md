@@ -4,7 +4,7 @@
 
 In [Chapter 4](04-action-and-state-fields.md), we saw how one state $Q^+$ gives rise to multiple coordinate representations by projecting onto different subspaces (action slices, state slices).
 
-But all those projections were **pointwise**—we projected onto individual basis elements $k(z, \cdot)$.
+But all those projections were **pointwise**: we projected onto individual basis elements $k(z, \cdot)$.
 
 **Natural question:** Can we project onto **multi-dimensional subspaces** discovered by spectral analysis?
 
@@ -214,7 +214,7 @@ gives a probability-like distribution over concepts.
 
 **4. Continuity:**
 
-$A_k$ varies smoothly as $Q^+$ evolves—no discrete jumps!
+$A_k$ varies smoothly as $Q^+$ evolves, with no discrete jumps!
 
 ---
 
@@ -228,7 +228,7 @@ $A_k$ varies smoothly as $Q^+$ evolves—no discrete jumps!
 | Measurement outcome | Concept activation $A_k$ |
 | Born rule: $p = \|\langle \lambda \| \psi \rangle\|^2$ | Activation: $A_k = \|P_k Q^+\|^2$ |
 
-**This is not an analogy—it's the same mathematical structure!**
+**This is not an analogy; it's the same mathematical structure!**
 
 ---
 

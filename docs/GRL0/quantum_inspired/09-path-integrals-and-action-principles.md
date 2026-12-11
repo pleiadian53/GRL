@@ -120,7 +120,7 @@ $$-\frac{\partial \psi}{\partial \tau} = -\frac{\hbar}{2m}\nabla^2 \psi + V(x)\p
 | $\nu$ | $\hbar$ |
 | Diffusion term | Kinetic energy $-\frac{\hbar}{2m}\nabla^2$ |
 
-**This is not just an analogy—it's a mathematical equivalence!**
+**This is not just an analogy; it's a mathematical equivalence!**
 
 ---
 
@@ -532,7 +532,7 @@ def plot_interference(particles, s, theta_min, theta_max, n_points=200):
 **Quantum mechanical foundation**:
 
 - GRL's Boltzmann policy is the imaginary-time path integral solution
-- Not an analogy—a mathematical equivalence
+- Not an analogy but a mathematical equivalence
 - Connects RL to 70+ years of QM path integral techniques
 
 **Complex-valued extension**:

@@ -4,7 +4,7 @@
 
 The [previous document](01-rkhs-quantum-parallel.md) established that GRL's reinforcement field shares deep structural similarities with quantum mechanical wavefunctions. This document explores what happens when we extend GRL to **complex-valued reproducing kernel Hilbert spaces**.
 
-This is where the analogy becomes mathematically literal—and where entirely new learning dynamics become possible.
+This is where the analogy becomes mathematically literal, and where entirely new learning dynamics become possible.
 
 ---
 

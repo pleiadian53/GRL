@@ -305,7 +305,7 @@ As established in [Chapter 7 of the quantum-inspired series](../quantum_inspired
 | **Deep neural network** | $O(1)$ amortized | $O(1)$ | Replaces kernel with learned representation |
 | **Mixture of Experts** | $O(M \cdot N/M)$ | Per-expert | Multiple local fields with gating |
 
-With online SGD or neural field representations, GRL scales comparably to replay-buffer-based methods. The key insight from that chapter: *"The state-as-field formalism is agnostic to the learning mechanism — you can swap the inference engine while preserving GRL's structure."*
+With online SGD or neural field representations, GRL scales comparably to replay-buffer-based methods. The key insight from that chapter: *"The state-as-field formalism is agnostic to the learning mechanism: you can swap the inference engine while preserving GRL's structure."*
 
 That said, replay buffers still have a simplicity advantage: $O(1)$ insertion and $O(1)$ random access with no inference overhead at storage time. The cost is deferred to training time.
 

@@ -51,7 +51,7 @@ These extensions are **novel to mainstream machine learning** and represent pote
 - Why GRL doesn't need normalization (EBM perspective)
 - Three interpretations: Hilbert state, amplitude field, energy score
 
-**Key Insight:** GRL combines QM's amplitude geometry with EBM's unnormalized inference—no partition function needed!
+**Key Insight:** GRL combines QM's amplitude geometry with EBM's unnormalized inference: no partition function needed!
 
 **Clarifies:** Why $Q^+(z)$ acts like an amplitude but doesn't require Born rule normalization.
 
@@ -67,7 +67,7 @@ These extensions are **novel to mainstream machine learning** and represent pote
 - Action-state duality in augmented space
 - From projections to operators
 
-**Key Insight:** One state $Q^+$, multiple projections—action fields, state fields, and concept activations all emerge from the same underlying structure.
+**Key Insight:** One state $Q^+$, multiple projections: action fields, state fields, and concept activations all emerge from the same underlying structure.
 
 **Enables:** Continuous control, implicit precondition learning, affordance maps, hierarchical RL, and natural skill discovery.
 
@@ -84,7 +84,7 @@ These extensions are **novel to mainstream machine learning** and represent pote
 - Spectral discovery algorithms
 - Connection to quantum measurement theory
 
-**Key Insight:** Concepts are multi-dimensional subspaces with smooth, compositional activations—provides mathematical foundation for Part II (Section V).
+**Key Insight:** Concepts are multi-dimensional subspaces with smooth, compositional activations, which provides the mathematical foundation for Part II (Section V).
 
 **Enables:** Hierarchical RL, concept-conditioned policies, interpretable learning curves, transfer via concept basis.
 
@@ -103,7 +103,7 @@ These extensions are **novel to mainstream machine learning** and represent pote
 
 **Key Insight:** The agent's state is the entire field $Q^+ \in \mathcal{H}_k$, equivalently the particle memory $\Omega$. MemoryUpdate is a belief transition operator; queries are projections of a fixed state.
 
-**Clarifies:** What changes when the agent learns vs. what stays fixed during inference—critical for understanding GRL's structure.
+**Clarifies:** What changes when the agent learns vs. what stays fixed during inference, which is critical for understanding GRL's structure.
 
 ---
 
@@ -116,7 +116,7 @@ These extensions are **novel to mainstream machine learning** and represent pote
 - Amplitude-based learning from quantum-inspired probability
 - When to use which approach (trade-offs)
 
-**Key Insight:** The state-as-field formalism is agnostic to the learning mechanism—you can swap the inference engine while preserving GRL's structure.
+**Key Insight:** The state-as-field formalism is agnostic to the learning mechanism: you can swap the inference engine while preserving GRL's structure.
 
 **Key Findings:**
 
@@ -138,7 +138,7 @@ These extensions are **novel to mainstream machine learning** and represent pote
 - Replacing hard threshold $\tau$ with principled criteria
 - Preventing agent drift
 
-**Key Insight:** Memory dynamics are operators with learnable criteria—formation, consolidation, retrieval form a complete system.
+**Key Insight:** Memory dynamics are operators with learnable criteria: formation, consolidation, retrieval form a complete system.
 
 **Key Results:**
 
@@ -161,7 +161,7 @@ These extensions are **novel to mainstream machine learning** and represent pote
 - Connection to quantum measurement (Chapter 05)
 - Feynman diagrams and instanton calculus
 
-**Key Insight:** GRL's Boltzmann policy emerges from the principle of least action via path integrals—not an analogy, a mathematical equivalence. Complex extensions enable quantum interference effects.
+**Key Insight:** GRL's Boltzmann policy emerges from the principle of least action via path integrals. This is not an analogy but a mathematical equivalence. Complex extensions enable quantum interference effects.
 
 **Enables:** Physics-grounded policy optimization, complex-valued fields, tunneling-like exploration, principled action discovery.
 
@@ -193,9 +193,9 @@ These extensions are **novel to mainstream machine learning** and represent pote
 - Context-switching gridworld walkthrough showing when complex kernels actually pay off
 - Pitfalls: phase drift, loss of monotonicity, gauge symmetry, when NOT to use complex
 
-**Key Insight:** Complex kernels are a structural prior that composes through phase. They pay off when your task has a natural cyclic or contextual structure — not as a default upgrade.
+**Key Insight:** Complex kernels are a structural prior that composes through phase. They pay off when your task has a natural cyclic or contextual structure, not as a default upgrade.
 
-**Companion to:** Chapter 03 (theory) — this chapter focuses on practical application.
+**Companion to:** Chapter 03 (theory). This chapter focuses on practical application.
 
 ---
 
@@ -241,14 +241,14 @@ GRL (quantum-inspired) uses **probability amplitudes**: $\langle \psi | \phi \ra
 
 **Learning & Memory (Chapters 7-8):**
 
-7. **New:** Read [07-learning-the-field-beyond-gp.md](07-learning-the-field-beyond-gp.md) for learning mechanisms beyond GP—scalability, amplitude-based learning, mixture of experts
-8. **New:** Read [08-memory-dynamics-formation-consolidation-retrieval.md](08-memory-dynamics-formation-consolidation-retrieval.md) for principled memory dynamics—what to retain/forget, preventing agent drift
+7. **New:** Read [07-learning-the-field-beyond-gp.md](07-learning-the-field-beyond-gp.md) for learning mechanisms beyond GP: scalability, amplitude-based learning, mixture of experts
+8. **New:** Read [08-memory-dynamics-formation-consolidation-retrieval.md](08-memory-dynamics-formation-consolidation-retrieval.md) for principled memory dynamics: what to retain/forget, preventing agent drift
 
 **Advanced (Chapters 9-11):**
 
 9. **New:** Read [09-path-integrals-and-action-principles.md](09-path-integrals-and-action-principles.md) for Feynman path integrals, imaginary time QM, complex-valued GRL, and connection to Tutorial Chapter 03a
 10. Explore [03-complex-rkhs.md](03-complex-rkhs.md) for complex-valued extensions (interference, phase semantics)
-11. **New:** Work through [10-complex-kernels-tutorial.md](10-complex-kernels-tutorial.md) — the practical companion to Chapter 10 (theory). Five leverage patterns, policy readouts, loss options, and a context-switching gridworld walkthrough.
+11. **New:** Work through [10-complex-kernels-tutorial.md](10-complex-kernels-tutorial.md), the practical companion to Chapter 10 (theory). Five leverage patterns, policy readouts, loss options, and a context-switching gridworld walkthrough.
 
 ---
 

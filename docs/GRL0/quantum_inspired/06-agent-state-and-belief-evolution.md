@@ -4,7 +4,7 @@
 
 Throughout this series, we've discussed "the state" $Q^+$, projections like $Q^+(s, a)$, and operations like MemoryUpdate. But what exactly **is** the agent's state in GRL?
 
-This is not a philosophical question—it's a precise technical question with important implications:
+This is not a philosophical question but a precise technical question with important implications:
 
 - What object encodes the agent's knowledge?
 - What changes when the agent learns?
@@ -78,9 +78,9 @@ These are **two views of the same object:**
 | Wavefunction: $\psi(x) = \langle x \| \psi \rangle$ | Field value: $Q^+(s, a) = \langle Q^+, k((s,a), \cdot) \rangle$ |
 | Position representation | Augmented space representation |
 
-**The wavefunction $\psi(x)$ is not the state—it's a coordinate representation of the state.**
+**The wavefunction $\psi(x)$ is not the state but a coordinate representation of the state.**
 
-**Same in GRL:** $Q^+(s, a)$ is not the state—it's a coordinate representation (amplitude) of the state.
+**Same in GRL:** $Q^+(s, a)$ is not the state but a coordinate representation (amplitude) of the state.
 
 ---
 
@@ -150,7 +150,7 @@ $$Q^+_t = \sum_{i=1}^{N_t} w_i^{(t)} k(z_i^{(t)}, \cdot)$$
 
 **Meaning:** "Conditional on the current memory, the agent's knowledge is $Q^+_t$."
 
-**This is NOT learning—it's just stating what the current belief is.**
+**This is NOT learning; it's just stating what the current belief is.**
 
 ---
 
@@ -307,7 +307,7 @@ $$\mu(z) = \sum_{i=1}^N w_i k(z_i, z)$$
 
 where $\mathbf{w} = (\mathbf{K} + \sigma^2 \mathbf{I})^{-1} \mathbf{y}$.
 
-**The weights $w_i$ are not learned—they're computed from the data and kernel!**
+**The weights $w_i$ are not learned. They're computed from the data and kernel!**
 
 ---
 
@@ -351,7 +351,7 @@ $$f^* = \sum_{i=1}^N \alpha_i k(x_i, \cdot)$$
 - Coefficients = weights $w_i$
 - Function = reinforcement field $Q^+$
 
-**So the particle representation is not arbitrary—it's the optimal form given the RKHS structure!**
+**So the particle representation is not arbitrary; it's the optimal form given the RKHS structure!**
 
 ---
 
@@ -399,7 +399,7 @@ For particles with high association:
 
 $$w_i^{(t+1)} = w_i^{(t)} + \lambda \cdot a_i \cdot w_{new}$$
 
-**This is "experience association"—evidence spreads through kernel geometry!**
+**This is "experience association": evidence spreads through kernel geometry!**
 
 ---
 
@@ -455,7 +455,7 @@ $$Q^+_{t+1} = \sum_{j=1}^{N_{t+1}} w_j^{(t+1)} k(z_j^{(t+1)}, \cdot)$$
 
 ### The Original Paper's Description
 
-Section IV-A describes "experience association"—new experience affects nearby particles through kernel overlap.
+Section IV-A describes "experience association": new experience affects nearby particles through kernel overlap.
 
 **Formalizing experience association:**
 
@@ -563,7 +563,7 @@ $$Q^+(s, a) = \langle Q^+, k((s,a), \cdot) \rangle$$
 | **Measurement** | Observable $\hat{O}$ | Projection $P_k$ or query |
 | **Time scales** | Between measurements: fixed | Between updates: fixed |
 
-**This is not poetry—it's the same mathematical structure!**
+**This is not poetry. It's the same mathematical structure!**
 
 ---
 

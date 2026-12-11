@@ -28,7 +28,7 @@ Before the formal definition, let's build intuition with a familiar example.
 
 Consider a vector in 3D space, like a velocity: $\mathbf{v}$.
 
-**The vector itself** is a geometric object—an arrow with direction and magnitude. This exists independent of any coordinate system.
+**The vector itself** is a geometric object: an arrow with direction and magnitude. This exists independent of any coordinate system.
 
 But to work with it numerically, we express it in coordinates:
 
@@ -108,7 +108,7 @@ $$\psi_1 = \langle 1 | \psi \rangle = \begin{bmatrix} 0 & 1 \end{bmatrix} \cdot 
 
 **Now let's use a DIFFERENT coordinate system:**
 
-So far, we've been working in the **computational basis** $\{|0\rangle, |1\rangle\}$—think of this as our "Cartesian coordinates."
+So far, we've been working in the **computational basis** $\{|0\rangle, |1\rangle\}$. Think of this as our "Cartesian coordinates."
 
 Now let's define a **second coordinate system**, the **Hadamard basis**:
 
@@ -238,7 +238,7 @@ But they play different **roles**:
 
 **The key insight:**
 
-The **state** $|\psi\rangle$ is the same geometric object in both cases—it's the same quantum system!
+The **state** $|\psi\rangle$ is the same geometric object in both cases, because it's the same quantum system!
 
 But its **wavefunction** (coordinate representation) is different:
 
@@ -280,7 +280,7 @@ The symbol $|x\rangle$ is a **basis vector** representing "the state where the p
 
 **Critical distinction:** $|x\rangle$ is NOT a position vector like $\mathbf{r} = [x, y, z]$ in classical mechanics. It's a basis vector in Hilbert space that represents a particular position eigenstate.
 
-**Important:** $|\psi\rangle$ is **NOT** a basis vector—it's the **state** (the thing we're analyzing), expressed as a combination of basis vectors!
+**Important:** $|\psi\rangle$ is **NOT** a basis vector; it's the **state** (the thing we're analyzing), expressed as a combination of basis vectors!
 
 ---
 
@@ -442,12 +442,12 @@ where $\psi(x) = \langle x | \psi \rangle$ are the coordinates (wavefunction).
 
 **Classical mechanics (YES):** Position $\mathbf{r}$ is expressed as $\mathbf{r} = x\mathbf{e}_x + y\mathbf{e}_y + z\mathbf{e}_z$.
 
-**Quantum mechanics (DIFFERENT!):** We're not expressing positions—we're expressing **states**!
+**Quantum mechanics (DIFFERENT!):** We're not expressing positions; we're expressing **states**!
 
 The state $|\psi\rangle$ is expressed in the position basis as:
 $$|\psi\rangle = \int \psi(x) |x\rangle dx$$
 
-**The basis vectors $|x\rangle$ are NOT expressing positions—they ARE quantum states** (states of "definitely at position x").
+**The basis vectors $|x\rangle$ are NOT expressing positions. They ARE quantum states** (states of "definitely at position x").
 
 ---
 
@@ -457,7 +457,7 @@ The notation $|x\rangle$ looks like it should mean "position x", but it actually
 
 > **"The quantum state where the particle is definitely located at position x"**
 
-So $|x\rangle$ is not a point in space—it's a **vector in Hilbert space** representing a specific quantum state.
+So $|x\rangle$ is not a point in space but a **vector in Hilbert space** representing a specific quantum state.
 
 **Better notation (if we could redesign QM):**
 
@@ -485,7 +485,7 @@ But physicists use $|x\rangle$ as shorthand.
 - Classical: Position $\mathbf{r}$ **is expressed using** basis vectors $\mathbf{e}_x, \mathbf{e}_y, \mathbf{e}_z$
 - Quantum: Basis vector $|x\rangle$ **represents the state** "particle at position x"
 
-**This is why quantum mechanics feels weird!** We're not representing positions anymore—we're representing **states**, and the basis vectors themselves encode "where the particle is."
+**This is why quantum mechanics feels weird!** We're not representing positions anymore. We're representing **states**, and the basis vectors themselves encode "where the particle is."
 
 ---
 
@@ -506,7 +506,7 @@ But physicists use $|x\rangle$ as shorthand.
 
 **Why this matters for GRL:**
 
-In GRL, the reinforcement field $Q^+(z)$ is like a wavefunction—it's the **coordinate representation** of a state vector in RKHS, expressed in the kernel-induced basis $\{k(z_i, \cdot)\}$.
+In GRL, the reinforcement field $Q^+(z)$ is like a wavefunction: it's the **coordinate representation** of a state vector in RKHS, expressed in the kernel-induced basis $\{k(z_i, \cdot)\}$.
 
 This maps cleanly onto RKHS language, as we'll see in Section 5.
 
@@ -548,7 +548,7 @@ This alone justifies:
 - Interference-like effects
 - Superposition-based reasoning
 
-—without invoking physics mysticism.
+It does so without invoking physics mysticism.
 
 ---
 
@@ -579,7 +579,7 @@ $$\tilde{\psi}(p) = \langle p | \psi \rangle \quad \text{(momentum wavefunction)
 **Energy basis:**
 $$c_n = \langle E_n | \psi \rangle \quad \text{(energy amplitudes)}$$
 
-These are **not different physical states**—they are **different coordinate charts on the same object**, like Cartesian vs. polar coordinates for the same vector.
+These are **not different physical states** but **different coordinate charts on the same object**, like Cartesian vs. polar coordinates for the same vector.
 
 ### Connection to GRL
 
@@ -781,7 +781,7 @@ Nothing here requires claiming GRL *is* quantum mechanics.
 
 **Only that it lives in the same mathematical universe.**
 
-That's not mysticism—it's functional analysis doing what it always does.
+That's not mysticism; it's functional analysis doing what it always does.
 
 ---
 
@@ -835,7 +835,7 @@ Each of these operators acts on the reinforcement field state, producing either:
 - Dynamics = operators on the state
 - Structure = revealed by spectral decomposition
 
-This is not analogy—it is **mathematical identity**.
+This is not analogy. It is **mathematical identity**.
 
 ---
 

@@ -466,7 +466,7 @@ $$\mathcal{N}(z) = \{i : k(z_i, z) > \epsilon\}$$
 | **Concept** | Coarse | $P_{\mathcal{C}_m} Q^+$ |
 | **Global** | Abstract | $Q^+$ itself (full field) |
 
-**Key insight:** Different retrieval protocols serve different purposes — fine-grained control uses particles, abstract reasoning uses concepts.
+**Key insight:** Different retrieval protocols serve different purposes: fine-grained control uses particles, abstract reasoning uses concepts.
 
 ---
 
@@ -740,15 +740,15 @@ Replace hard threshold $\tau$ with adaptive criteria:
 
 **What to Retain:**
 
-- High surprise (large TD-error) — valuable for learning
-- High novelty (far from existing particles) — new information
-- Factual constraints (tagged) — critical knowledge
+- High surprise (large TD-error): valuable for learning
+- High novelty (far from existing particles): new information
+- Factual constraints (tagged): critical knowledge
 
 **What to Forget (merge/prune):**
 
-- Low surprise (predictable) — redundant information
-- Redundant (close to neighbors) — can be compressed
-- Working memory (after episode) — task-specific, temporary
+- Low surprise (predictable): redundant information
+- Redundant (close to neighbors): can be compressed
+- Working memory (after episode): task-specific, temporary
 
 **Implementation:** MDL consolidation or surprise-gated formation provide principled, data-driven criteria rather than fixed hyperparameters.
 
