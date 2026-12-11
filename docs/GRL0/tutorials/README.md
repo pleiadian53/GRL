@@ -142,7 +142,7 @@ Each chapter follows this structure:
 ## Key Equations
 
 ### Reinforcement Field
-$$Q^+(z) = \sum_{i=1}^N w_i \, k(z, z_i)$$
+$$Q^+(z) = \sum_{i=1}^N w_i  k(z, z_i)$$
 
 ### RKHS Inner Product
 $$\langle k(x_1, \cdot), k(x_2, \cdot) \rangle_{\mathcal{H}_k} = k(x_1, x_2)$$
@@ -151,10 +151,10 @@ $$\langle k(x_1, \cdot), k(x_2, \cdot) \rangle_{\mathcal{H}_k} = k(x_1, x_2)$$
 $$E(z) = -Q^+(z)$$
 
 ### Functional Gradient
-$$\nabla_z Q^+(z) = \sum_{i=1}^N w_i \, \nabla_z k(z, z_i)$$
+$$\nabla_z Q^+(z) = \sum_{i=1}^N w_i  \nabla_z k(z, z_i)$$
 
 ### Boltzmann Policy
-$$\pi(\theta | s) \propto \exp(\beta \, Q^+(s, \theta))$$
+$$\pi(\theta | s) \propto \exp(\beta  Q^+(s, \theta))$$
 
 ---
 

@@ -56,7 +56,7 @@ Discrete policies remain important even in "continuous" domains, because many re
 
 For continuous actions $a \in \mathbb{R}^d$, the most common choice is a **diagonal Gaussian**:
 
-$$\pi_\theta(a \mid s) = \mathcal{N}\big(a \;\big|\; \mu_\theta(s), \; \text{diag}(\sigma_\theta^2(s))\big)$$
+$$\pi_\theta(a \mid s) = \mathcal{N}\big(a  \big|  \mu_\theta(s),   \text{diag}(\sigma_\theta^2(s))\big)$$
 
 where:
 
@@ -157,7 +157,7 @@ Many control problems are inherently **multimodal**, meaning there are multiple 
 
 A single Gaussian cannot represent this. A **mixture of Gaussians** (MoG) can:
 
-$$\pi_\theta(a \mid s) = \sum_{k=1}^K w_k(s) \; \mathcal{N}\big(a \;\big|\; \mu_k(s), \Sigma_k(s)\big)$$
+$$\pi_\theta(a \mid s) = \sum_{k=1}^K w_k(s)   \mathcal{N}\big(a  \big|  \mu_k(s), \Sigma_k(s)\big)$$
 
 where:
 
@@ -166,7 +166,7 @@ where:
 
 **Log-probability** (log-sum-exp):
 
-$$\log \pi_\theta(a \mid s) = \log \sum_{k=1}^K w_k(s) \; \mathcal{N}(a \mid \mu_k(s), \Sigma_k(s))$$
+$$\log \pi_\theta(a \mid s) = \log \sum_{k=1}^K w_k(s)   \mathcal{N}(a \mid \mu_k(s), \Sigma_k(s))$$
 
 **Concrete example: manipulation with contact**
 

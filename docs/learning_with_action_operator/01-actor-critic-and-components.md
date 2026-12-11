@@ -46,7 +46,7 @@ Every environment step produces one **transition**, a single record of experienc
 A single step gives a scalar **reward** $r$. What the agent optimizes, though, is the **return**, the whole discounted stream of future rewards from a given time $t$ onward:
 
 $$
-G_t = r_t + \gamma\, r_{t+1} + \gamma^2 r_{t+2} + \cdots = \sum_{k \ge 0} \gamma^k\, r_{t+k}.
+G_t = r_t + \gamma r_{t+1} + \gamma^2 r_{t+2} + \cdots = \sum_{k \ge 0} \gamma^k r_{t+k}.
 $$
 
 | Symbol | Reads as | Meaning |
@@ -82,12 +82,12 @@ $V^\pi$ and $V^{*}$ coincide only at the end of learning, when the policy has be
 The critic is trained by **regression**: for each stored transition we build a target value and push the critic's estimate toward it. The target is the **Bellman target**:
 
 $$
-y = r + \gamma\,(1 - \texttt{done})\,V(s').
+y = r + \gamma(1 - \texttt{done})V(s').
 $$
 
 Read it as: *"the value of this move = the reward just received, plus the discounted value of where I ended up."*
 
-- If `done = 0` (episode continues): $y = r + \gamma\,V(s')$, the normal case.
+- If `done = 0` (episode continues): $y = r + \gammaV(s')$, the normal case.
 - If `done = 1` (episode ended): the $(1 - \texttt{done})$ factor zeroes the future term, so $y = r$. You do **not** look past the end of an episode, because a terminal state has no future.
 
 Using your own current estimate $V(s')$ inside the target is called **bootstrapping**. It lets value learning proceed step-by-step instead of waiting for whole episodes to finish. The mismatch $\delta = y - Q_\phi(s, \theta)$ is the **temporal-difference (TD) error**, which measures "how wrong the estimate was"; training shrinks it.
@@ -131,7 +131,7 @@ There is a subtlety in Section 5: the target $y$ contains a value $V(s')$ comput
 The fix is a **target network**: a slowly-updated copy of the critic, with weights $\bar\phi$, used only to compute targets and never differentiated through (held as a fixed constant during the update, which is called "stop-gradient"). It is kept close to the live critic by an **exponential moving average (EMA)**, also called a **Polyak average**:
 
 $$
-\bar\phi \leftarrow (1 - \tau)\,\bar\phi + \tau\,\phi, \qquad \tau \text{ small (e.g. } 0.005).
+\bar\phi \leftarrow (1 - \tau)\bar\phi + \tau\phi, \qquad \tau \text{ small (e.g. } 0.005).
 $$
 
 | Symbol | Reads as | Meaning |
@@ -148,7 +148,7 @@ Each step, the target weights move a tiny fraction $\tau$ toward the live weight
 With every term defined, the actor–critic loop reads cleanly:
 
 1. **Collect.** Run the policy in the environment; at each step apply the chosen operator (with exploration noise $\xi$) and store $(s, \theta, r, s', \texttt{done})$ in $\mathcal{D}$.
-2. **Evaluate (critic step).** Sample a minibatch from $\mathcal{D}$. Build targets $y = r + \gamma(1 - \texttt{done})\,V_{\bar\phi}(s')$ using the *target* network, then push the critic(s) toward $y$ by regression (twin-critic minimum). No gradient reaches the policy here.
+2. **Evaluate (critic step).** Sample a minibatch from $\mathcal{D}$. Build targets $y = r + \gamma(1 - \texttt{done})V_{\bar\phi}(s')$ using the *target* network, then push the critic(s) toward $y$ by regression (twin-critic minimum). No gradient reaches the policy here.
 3. **Improve (actor step).** Adjust the policy weights $\psi$ so the operators it picks lead to states the critic rates highly (the next part shows exactly how the gradient flows). Often plus a small "least-action" penalty preferring gentle operators.
 4. **Stabilize.** Nudge the target network: $\bar\phi \leftarrow (1 - \tau)\bar\phi + \tau\phi$.
 

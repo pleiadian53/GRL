@@ -232,7 +232,7 @@ Given particles $\Omega = \{(z_i, w_i)\}$ and kernel $k$, we can define a functi
 
 $$
 
-f(z) = \sum_{i=1}^{N} w_i \, k(z, z_i)
+f(z) = \sum_{i=1}^{N} w_i  k(z, z_i)
 $$
 
 This is the **reinforcement field**: a smooth function that assigns values to every point in augmented space based on the weighted contributions of all particles.
@@ -264,7 +264,7 @@ Using the kernel, the agent computes the reinforcement field value:
 
 $$
 
-Q^+(z) = \sum_{i} w_i \, k(z, z_i)
+Q^+(z) = \sum_{i} w_i  k(z, z_i)
 $$
 
 ### 4. Select Action

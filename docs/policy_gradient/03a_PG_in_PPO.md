@@ -10,13 +10,13 @@
 
 In [Chapter 01](01_PG.md), the policy gradient is written with an explicit gradient operator inside the expectation:
 
-$$\nabla_\theta J(\theta) = \mathbb{E}_{s_t, a_t \sim \pi_\theta} \left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t) \; \hat{A}_t \right]$$
+$$\nabla_\theta J(\theta) = \mathbb{E}_{s_t, a_t \sim \pi_\theta} \left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t)   \hat{A}_t \right]$$
 
 The gradient $\nabla_\theta$ is right there, loud and visible.
 
 But in [Chapter 03](03_PPO.md), PPO writes down an **objective function** with no gradient in sight:
 
-$$L(\theta) = \mathbb{E}_t \left[ r_t(\theta) \, \hat{A}_t \right], \quad r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)}$$
+$$L(\theta) = \mathbb{E}_t \left[ r_t(\theta)  \hat{A}_t \right], \quad r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)}$$
 
 Where did the gradient go? If we're doing gradient ascent, there must be a $\nabla_\theta$ somewhere. Is the ratio form hiding something?
 
@@ -32,7 +32,7 @@ The key insight is that there are two mathematically equivalent ways to describe
 
 Write the gradient formula directly:
 
-$$\nabla_\theta J(\theta) = \mathbb{E}\left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t) \; \hat{A}_t \right]$$
+$$\nabla_\theta J(\theta) = \mathbb{E}\left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t)   \hat{A}_t \right]$$
 
 You never define a scalar loss function. You just have a gradient expression, and you follow it.
 
@@ -42,11 +42,11 @@ This is common in theory papers and early RL (Williams, 1992; Sutton et al., 200
 
 Define a scalar objective first:
 
-$$L(\theta) = \mathbb{E}\left[ \log \pi_\theta(a_t \mid s_t) \; \hat{A}_t \right]$$
+$$L(\theta) = \mathbb{E}\left[ \log \pi_\theta(a_t \mid s_t)   \hat{A}_t \right]$$
 
 Then take its gradient:
 
-$$\nabla_\theta L(\theta) = \mathbb{E}\left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t) \; \hat{A}_t \right]$$
+$$\nabla_\theta L(\theta) = \mathbb{E}\left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t)   \hat{A}_t \right]$$
 
 **Same gradient. Different presentation.** In View B, you hand the scalar loss $L(\theta)$ to an optimizer (Adam, SGD), and autograd computes $\nabla_\theta L$ for you. You never write the gradient formula explicitly.
 
@@ -60,19 +60,19 @@ Now comes the subtle step that introduces the ratio.
 
 In View B, the on-policy loss is:
 
-$$L^{\text{on-policy}}(\theta) = \mathbb{E}_{a_t \sim \pi_\theta}\left[ \log \pi_\theta(a_t \mid s_t) \; \hat{A}_t \right]$$
+$$L^{\text{on-policy}}(\theta) = \mathbb{E}_{a_t \sim \pi_\theta}\left[ \log \pi_\theta(a_t \mid s_t)   \hat{A}_t \right]$$
 
 But there's a problem: **we collected data using the old policy** $\pi_{\theta_k}$, not the current policy $\pi_\theta$. The expectation is over the wrong distribution.
 
 **Importance sampling** fixes this mismatch. For any function $f$:
 
-$$\mathbb{E}_{a \sim \pi_\theta}[f(a)] = \mathbb{E}_{a \sim \pi_{\theta_k}}\left[ \frac{\pi_\theta(a \mid s)}{\pi_{\theta_k}(a \mid s)} \, f(a) \right]$$
+$$\mathbb{E}_{a \sim \pi_\theta}[f(a)] = \mathbb{E}_{a \sim \pi_{\theta_k}}\left[ \frac{\pi_\theta(a \mid s)}{\pi_{\theta_k}(a \mid s)}  f(a) \right]$$
 
 The fraction $\frac{\pi_\theta}{\pi_{\theta_k}}$ reweights samples from the old distribution to be valid under the new distribution. This fraction is exactly the **probability ratio** $r_t(\theta)$.
 
 Applying this to the policy objective gives the **surrogate objective**:
 
-$$L(\theta) = \mathbb{E}_{a_t \sim \pi_{\theta_k}}\left[ \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)} \; \hat{A}_t \right] = \mathbb{E}_t\left[ r_t(\theta) \; \hat{A}_t \right]$$
+$$L(\theta) = \mathbb{E}_{a_t \sim \pi_{\theta_k}}\left[ \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)}   \hat{A}_t \right] = \mathbb{E}_t\left[ r_t(\theta)   \hat{A}_t \right]$$
 
 This is the objective that TRPO and PPO optimize. It looks gradient-free, but it isn't: the gradient is hiding inside $r_t(\theta)$.
 
@@ -86,35 +86,35 @@ Let's take $\nabla_\theta$ of the surrogate objective step by step.
 
 Since the expectation is over data from $\pi_{\theta_k}$ (which is **fixed** and doesn't depend on $\theta$), we can move the gradient inside:
 
-$$\nabla_\theta L(\theta) = \nabla_\theta \, \mathbb{E}_t\left[ r_t(\theta) \, \hat{A}_t \right] = \mathbb{E}_t\left[ \nabla_\theta \, r_t(\theta) \; \hat{A}_t \right]$$
+$$\nabla_\theta L(\theta) = \nabla_\theta  \mathbb{E}_t\left[ r_t(\theta)  \hat{A}_t \right] = \mathbb{E}_t\left[ \nabla_\theta  r_t(\theta)   \hat{A}_t \right]$$
 
 Note: this step would **not** be valid if the expectation were over $\pi_\theta$ (because then the distribution itself depends on $\theta$). The importance sampling rewrite is what makes this legal.
 
 ### Step 2: Differentiate the ratio
 
-Now we need $\nabla_\theta \, r_t(\theta)$. Recall:
+Now we need $\nabla_\theta  r_t(\theta)$. Recall:
 
 $$r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)}$$
 
 The denominator $\pi_{\theta_k}(a_t \mid s_t)$ is a **constant** (it was computed using the old parameters $\theta_k$, which are frozen). So:
 
-$$\nabla_\theta \, r_t(\theta) = \frac{\nabla_\theta \, \pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)}$$
+$$\nabla_\theta  r_t(\theta) = \frac{\nabla_\theta  \pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)}$$
 
 ### Step 3: Apply the log-derivative trick
 
-The standard identity $\nabla_\theta \, \pi_\theta = \pi_\theta \, \nabla_\theta \log \pi_\theta$ (the same "log trick" used to derive the original policy gradient) gives:
+The standard identity $\nabla_\theta  \pi_\theta = \pi_\theta  \nabla_\theta \log \pi_\theta$ (the same "log trick" used to derive the original policy gradient) gives:
 
-$$\nabla_\theta \, \pi_\theta(a_t \mid s_t) = \pi_\theta(a_t \mid s_t) \; \nabla_\theta \log \pi_\theta(a_t \mid s_t)$$
+$$\nabla_\theta  \pi_\theta(a_t \mid s_t) = \pi_\theta(a_t \mid s_t)   \nabla_\theta \log \pi_\theta(a_t \mid s_t)$$
 
 Substituting:
 
-$$\nabla_\theta \, r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)} \; \nabla_\theta \log \pi_\theta(a_t \mid s_t) = r_t(\theta) \; \nabla_\theta \log \pi_\theta(a_t \mid s_t)$$
+$$\nabla_\theta  r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)}   \nabla_\theta \log \pi_\theta(a_t \mid s_t) = r_t(\theta)   \nabla_\theta \log \pi_\theta(a_t \mid s_t)$$
 
 ### Step 4: Assemble the full gradient
 
 Plugging back into the expectation:
 
-$$\boxed{\nabla_\theta L(\theta) = \mathbb{E}_t\left[ r_t(\theta) \; \nabla_\theta \log \pi_\theta(a_t \mid s_t) \; \hat{A}_t \right]}$$
+$$\boxed{\nabla_\theta L(\theta) = \mathbb{E}_t\left[ r_t(\theta)   \nabla_\theta \log \pi_\theta(a_t \mid s_t)   \hat{A}_t \right]}$$
 
 **There it is.** The score function $\nabla_\theta \log \pi_\theta$ was hiding inside the ratio all along.
 
@@ -126,7 +126,7 @@ $$r_t(\theta_k) = \frac{\pi_{\theta_k}(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_
 
 So the gradient reduces to:
 
-$$\nabla_\theta L(\theta)\Big|_{\theta = \theta_k} = \mathbb{E}_t\left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t) \; \hat{A}_t \right]$$
+$$\nabla_\theta L(\theta)\Big|_{\theta = \theta_k} = \mathbb{E}_t\left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t)   \hat{A}_t \right]$$
 
 This is **exactly the vanilla policy gradient**. The surrogate objective and the true objective have the same gradient at the current policy, which makes them first-order equivalent.
 
@@ -138,13 +138,13 @@ As $\theta$ moves away from $\theta_k$, the ratio $r_t(\theta)$ deviates from 1 
 
 In PPO-Clip, the objective is:
 
-$$L^{\text{CLIP}}(\theta) = \mathbb{E}_t\left[ \min\Big( r_t(\theta) \, \hat{A}_t, \;\; \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon) \, \hat{A}_t \Big) \right]$$
+$$L^{\text{CLIP}}(\theta) = \mathbb{E}_t\left[ \min\Big( r_t(\theta)  \hat{A}_t,    \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)  \hat{A}_t \Big) \right]$$
 
 What happens to the gradient?
 
 **Inside the trust region** ($1-\epsilon \leq r_t \leq 1+\epsilon$): the clip is inactive, so the gradient is exactly as derived above:
 
-$$\nabla_\theta L^{\text{CLIP}} = \mathbb{E}_t\left[ r_t(\theta) \; \nabla_\theta \log \pi_\theta(a_t \mid s_t) \; \hat{A}_t \right]$$
+$$\nabla_\theta L^{\text{CLIP}} = \mathbb{E}_t\left[ r_t(\theta)   \nabla_\theta \log \pi_\theta(a_t \mid s_t)   \hat{A}_t \right]$$
 
 **Outside the trust region** ($r_t > 1+\epsilon$ or $r_t < 1-\epsilon$): the clipped term becomes a constant times $\hat{A}_t$, so its gradient with respect to $\theta$ is **zero**. The $\min$ selects this zero-gradient term, effectively **killing the gradient** for that sample.
 
@@ -170,7 +170,7 @@ The programmer never writes $\nabla_\theta \log \pi_\theta$ explicitly. It emerg
 
 The policy gradient $\nabla_\theta \log \pi_\theta(a_t \mid s_t)$ is not missing from PPO. It is **inside the ratio** $r_t(\theta)$, extracted automatically by the chain rule when you differentiate:
 
-$$\nabla_\theta \, r_t(\theta) = r_t(\theta) \; \nabla_\theta \log \pi_\theta(a_t \mid s_t)$$
+$$\nabla_\theta  r_t(\theta) = r_t(\theta)   \nabla_\theta \log \pi_\theta(a_t \mid s_t)$$
 
 ### Why PPO is written as a loss, not a gradient
 
@@ -182,8 +182,8 @@ Modern deep learning works by defining scalar objectives and letting autograd ha
 
 | Algorithm | Objective | Gradient | Trust region |
 |-----------|-----------|----------|--------------|
-| **Vanilla PG** | $\mathbb{E}[\log \pi_\theta \, \hat{A}_t]$ | Explicit $\nabla_\theta \log \pi_\theta$ | None |
-| **TRPO** | $\mathbb{E}[r_t(\theta) \, \hat{A}_t]$ | Hidden in $r_t(\theta)$ | KL constraint |
+| **Vanilla PG** | $\mathbb{E}[\log \pi_\theta  \hat{A}_t]$ | Explicit $\nabla_\theta \log \pi_\theta$ | None |
+| **TRPO** | $\mathbb{E}[r_t(\theta)  \hat{A}_t]$ | Hidden in $r_t(\theta)$ | KL constraint |
 | **PPO** | $\mathbb{E}[\min(r_t \hat{A}_t, \text{clip}(\ldots))]$ | Hidden in $r_t(\theta)$, killed by clip | Soft (clipping) |
 
 In all three cases, the same score function $\nabla_\theta \log \pi_\theta$ drives the update. The difference is how aggressively the update is constrained.

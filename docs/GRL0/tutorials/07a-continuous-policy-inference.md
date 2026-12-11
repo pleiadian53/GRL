@@ -100,7 +100,7 @@ This assumes $a, a'$ are **indexable** (discrete) so you can store $Q(s, a)$ in 
 
 Recall from the least action principle that optimal actions follow gradient flow:
 
-$$\theta_{t+1} = \theta_t + \epsilon \nabla_\theta Q^+(s, \theta_t) + \sqrt{2\epsilon\lambda} \, \xi_t$$
+$$\theta_{t+1} = \theta_t + \epsilon \nabla_\theta Q^+(s, \theta_t) + \sqrt{2\epsilon\lambda}  \xi_t$$
 
 where:
 
@@ -196,7 +196,7 @@ Keep the particle representation $Q^+(z) = \sum_i w_i k(z, z_i)$ but eliminate p
    - Initialize $\theta_0$ randomly or from heuristic
    - For $k = 1, \ldots, K_{\text{sample}}$:
      $$\nabla_\theta Q^+(s_t, \theta_{k-1}) = \sum_{i=1}^N w_i \nabla_\theta k((s_t, \theta_{k-1}), z_i)$$
-     $$\theta_k \leftarrow \theta_{k-1} + \epsilon \nabla_\theta Q^+(s_t, \theta_{k-1}) + \sqrt{2\epsilon\lambda} \, \xi_k$$
+     $$\theta_k \leftarrow \theta_{k-1} + \epsilon \nabla_\theta Q^+(s_t, \theta_{k-1}) + \sqrt{2\epsilon\lambda}  \xi_k$$
    - Set $\theta_t \leftarrow \theta_{K_{\text{sample}}}$
 
 3. **Execute action**:

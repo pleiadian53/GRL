@@ -148,7 +148,7 @@ This is exactly what GRL's particle memory does, but through a completely differ
 
 In GRL, when the agent experiences a transition and RF-SARSA produces a TD update, the result is a particle $(z, q)$ added to memory $\Omega$. This particle then influences **every future field query** $Q^+(z')$ through the kernel:
 
-$$Q^+(z') = \sum_{i=1}^N \alpha_i \, k(z', z_i)$$
+$$Q^+(z') = \sum_{i=1}^N \alpha_i  k(z', z_i)$$
 
 Every past experience, encoded as a particle, contributes to every future prediction. The particle doesn't need to be "replayed" or "resampled" because it is **always active** as a basis function in the field representation.
 
@@ -234,7 +234,7 @@ GRL's particle memory has an analogous mechanism, but it operates through **kern
 
 When the agent queries $Q^+(z)$, each particle $i$ contributes:
 
-$$\text{contribution}_i = \alpha_i \, k(z, z_i)$$
+$$\text{contribution}_i = \alpha_i  k(z, z_i)$$
 
 Particles that are **close** to the query point (high $k(z, z_i)$) contribute more. Particles that are **far** contribute less. This is **automatic, implicit prioritization by relevance**.
 
@@ -315,7 +315,7 @@ In its original kernel-based form, particle memory is tied to a specific represe
 
 However, GRL's hybrid architectures (neural net + particle memory, as in [Chapter 7 of the quantum-inspired series](../quantum_inspired/07-learning-the-field-beyond-gp.md), Section 6) bridge this gap. A neural network provides the base value estimate $Q_\theta(z)$, while a small particle memory provides fast episodic adaptation:
 
-$$Q^+(z) = Q_\theta(z) + \beta \sum_{i \in \text{recent}} w_i \, k(z_i, z)$$
+$$Q^+(z) = Q_\theta(z) + \beta \sum_{i \in \text{recent}} w_i  k(z_i, z)$$
 
 This combines the scalability and representational power of neural networks with the principled, uncertainty-aware interpolation of kernel methods.
 

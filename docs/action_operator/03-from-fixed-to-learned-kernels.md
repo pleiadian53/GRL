@@ -191,7 +191,7 @@ where $k_\text{base}$ is a standard kernel (e.g., RBF) applied in the learned fe
 
 In the GRL context:
 
-$$Q^+(x) = \sum_i w_i \, k_\text{base}(\varphi_\psi(x), \varphi_\psi(x_i))$$
+$$Q^+(x) = \sum_i w_i  k_\text{base}(\varphi_\psi(x), \varphi_\psi(x_i))$$
 
 The neural network handles the representation learning (mapping raw state-action pairs to meaningful features), and the kernel handles the field construction (superposition, interpolation, uncertainty). Each component does what it's best at.
 

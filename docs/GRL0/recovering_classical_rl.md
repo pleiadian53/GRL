@@ -196,7 +196,7 @@ where $G_t = \sum_{t'=t}^T \gamma^{t'-t} r_{t'}$ (return from time $t$)
 
 - **Reinforcement field**: $Q^+(s, \theta)$
 - **Policy**: Boltzmann over field
-  $$\pi(a | s) = \frac{\exp(\beta \, Q^+(s, \theta_a))}{\int \exp(\beta \, Q^+(s, \theta')) d\theta'}$$
+  $$\pi(a | s) = \frac{\exp(\beta  Q^+(s, \theta_a))}{\int \exp(\beta  Q^+(s, \theta')) d\theta'}$$
 
 **Gradient of Expected Return**:
 
@@ -262,7 +262,7 @@ The score function gradient $\nabla_\phi \log \pi_\phi(a|s)$ in REINFORCE is equ
 
 - **Critic**: Reinforcement field $Q^+(s, \theta)$ (this is the "critic")
 - **Actor**: Policy inferred from field via Boltzmann
-  $$\pi(\theta | s) \propto \exp(\beta \, Q^+(s, \theta))$$
+  $$\pi(\theta | s) \propto \exp(\beta  Q^+(s, \theta))$$
 
 **Update**:
 
@@ -342,7 +342,7 @@ where:
 - $\theta_t \in \{1, \ldots, V\}$ (vocabulary size $V$)
 - Field: $Q^+(s_t, \theta_t)$ for each token
 - Policy: Softmax over field
-  $$\pi(\theta_t | s_t) = \frac{\exp(\beta \, Q^+(s_t, \theta_t))}{\sum_{\theta'} \exp(\beta \, Q^+(s_t, \theta'))}$$
+  $$\pi(\theta_t | s_t) = \frac{\exp(\beta  Q^+(s_t, \theta_t))}{\sum_{\theta'} \exp(\beta  Q^+(s_t, \theta'))}$$
 
 **Option 2: Continuous Parameterization** (GRL extension)
 - $\theta_t \in \mathbb{R}^d$ = token embedding or logit vector

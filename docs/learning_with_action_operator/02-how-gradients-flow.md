@@ -29,7 +29,7 @@ Because $\Phi$ is a neural network the agent controls, the sensitivity $\partial
 Train the policy by **maximizing the critic's value of the state the policy moves to**, minus a small penalty preferring gentle operators. Writing the produced next state as $s'_\psi = \Phi(\pi_\psi(s), s)$, the actor's objective averaged over states is:
 
 $$
-J(\psi) = \operatorname{mean}_{s}\Big[\, Q_\phi\big(s,\ s'_\psi\big) \;-\; \lambda\, E(\hat{O}_\theta) \,\Big].
+J(\psi) = \mathrm{mean}_{s}\Big[ Q_\phi\big(s,\ s'_\psi\big)  -  \lambda E(\hat{O}_\theta) \Big].
 $$
 
 | Symbol | Reads as | Meaning |
@@ -43,12 +43,12 @@ To improve the policy we ascend this objective: compute $\partial J / \partial \
 
 $$
 \frac{\partial J}{\partial \psi}
-= \operatorname{mean}_{s}\Big[\,
-\underbrace{J_\pi^{\top}}_{\partial \theta / \partial \psi}\;
-\underbrace{J_\Phi^{\top}}_{\partial s' / \partial \theta}\;
+= \mathrm{mean}_{s}\Big[
+\underbrace{J_\pi^{\top}}_{\partial \theta / \partial \psi} 
+\underbrace{J_\Phi^{\top}}_{\partial s' / \partial \theta} 
 \underbrace{\nabla_{s'} Q_\phi}_{\text{value gradient}}
-\;-\; \lambda\, J_\pi^{\top}\, \nabla_\theta E
-\,\Big].
+ -  \lambda J_\pi^{\top} \nabla_\theta E
+\Big].
 $$
 
 The three factors, each tied to one arrow of the pipeline:
@@ -75,7 +75,7 @@ $$
 
 So the move $\theta$ is pushed *in the direction that increases the critic's value*. Concretely: the agent is at position $s = 7$, goal at $10$; the critic has learned that higher positions (closer to the goal) are better, so $\nabla_{s'} Q > 0$ there. The gradient therefore increases $\theta$, so the policy learns to step rightward, toward the goal. The penalty term $-\lambda \nabla_\theta E$ pulls $\theta$ gently back toward $0$ (no movement), so the agent settles on the *smallest* step that still gains enough value.
 
-For a richer operator the Jacobian is no longer $1$. Take an affine operator $\hat{O}_\theta(s) = \theta_1 s + \theta_2$ with $\theta = (\theta_1, \theta_2)$. Now $\partial s'/\partial \theta = (s,\ 1)$, so the gradient becomes $(\,s \cdot \nabla_{s'}Q,\ \nabla_{s'}Q\,)$. The update to the *scaling* part $\theta_1$ is weighted by the current position $s$, while the *shift* part $\theta_2$ updates directly. That position-weighting is exactly $J_\Phi$ doing its job: routing the value gradient correctly to each parameter.
+For a richer operator the Jacobian is no longer $1$. Take an affine operator $\hat{O}_\theta(s) = \theta_1 s + \theta_2$ with $\theta = (\theta_1, \theta_2)$. Now $\partial s'/\partial \theta = (s,\ 1)$, so the gradient becomes $(s \cdot \nabla_{s'}Q,\ \nabla_{s'}Q)$. The update to the *scaling* part $\theta_1$ is weighted by the current position $s$, while the *shift* part $\theta_2$ updates directly. That position-weighting is exactly $J_\Phi$ doing its job: routing the value gradient correctly to each parameter.
 
 ---
 
@@ -84,12 +84,12 @@ For a richer operator the Jacobian is no longer $1$. Take an affine operator $\h
 The pathwise method needs a differentiable critic (it differentiates *through* $Q_\phi$). When you only have *samples* of return and cannot differentiate the reward, which is a more general but higher-variance situation, use the classic **score-function** estimator. For a stochastic policy $\pi_\psi(\theta \mid s)$ (one that outputs a distribution over $\theta$):
 
 $$
-\frac{\partial J}{\partial \psi} = \operatorname{mean}\Big[\, \nabla_\psi \log \pi_\psi(\theta \mid s)\,\big(G - b(s)\big) \,\Big],
+\frac{\partial J}{\partial \psi} = \mathrm{mean}\Big[ \nabla_\psi \log \pi_\psi(\theta \mid s)\big(G - b(s)\big) \Big],
 $$
 
 where $G$ is the observed return and $b(s)$ is a **baseline** (any state-dependent reference value subtracted to reduce variance without biasing the result). This needs only samples: no $\partial s'/\partial \theta$ and no differentiable reward. It is more broadly applicable but noisier; prefer the pathwise method when a differentiable critic is available (which, in actor–critic, it is).
 
-**A useful middle ground (for a stochastic policy with low variance).** Make the policy output a mean $\mu_\psi(s)$ and a spread $\sigma_\psi(s)$, and sample $\theta = \mu_\psi(s) + \sigma_\psi(s)\,\varepsilon$ with $\varepsilon$ a standard-normal random draw (zero mean, unit variance). Because $\theta$ is now a *differentiable function* of $\psi$ and a separate noise source $\varepsilon$, you can use the pathwise gradient of Section 2 *through* the sampled $\theta$, keeping exploration while enjoying low variance. (This "reparameterization" also handles the transition noise $\xi$: since $\xi$ is added on, $\partial s'/\partial \theta$ does not depend on it, so gradients pass straight through.)
+**A useful middle ground (for a stochastic policy with low variance).** Make the policy output a mean $\mu_\psi(s)$ and a spread $\sigma_\psi(s)$, and sample $\theta = \mu_\psi(s) + \sigma_\psi(s)\varepsilon$ with $\varepsilon$ a standard-normal random draw (zero mean, unit variance). Because $\theta$ is now a *differentiable function* of $\psi$ and a separate noise source $\varepsilon$, you can use the pathwise gradient of Section 2 *through* the sampled $\theta$, keeping exploration while enjoying low variance. (This "reparameterization" also handles the transition noise $\xi$: since $\xi$ is added on, $\partial s'/\partial \theta$ does not depend on it, so gradients pass straight through.)
 
 | Symbol | Reads as | Meaning |
 |---|---|---|

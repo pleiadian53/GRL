@@ -16,7 +16,7 @@ $$i\hbar \frac{\partial}{\partial t}|\psi(t)\rangle = \hat{H}|\psi(t)\rangle$$
 
 Feynman showed this is equivalent to **summing over all possible paths**:
 
-$$\langle x_f | e^{-i\hat{H}T/\hbar} | x_i \rangle = \int \mathcal{D}[x(t)] \, e^{iS[x(t)]/\hbar}$$
+$$\langle x_f | e^{-i\hat{H}T/\hbar} | x_i \rangle = \int \mathcal{D}[x(t)]  e^{iS[x(t)]/\hbar}$$
 
 where:
 
@@ -57,7 +57,7 @@ $$e^{-i\hat{H}t/\hbar} \to e^{-\hat{H}\tau/\hbar}$$
 
 **Path integral becomes**:
 
-$$\langle x_f | e^{-\hat{H}\tau/\hbar} | x_i \rangle = \int \mathcal{D}[x(\tau)] \, e^{-S_E[x(\tau)]/\hbar}$$
+$$\langle x_f | e^{-\hat{H}\tau/\hbar} | x_i \rangle = \int \mathcal{D}[x(\tau)]  e^{-S_E[x(\tau)]/\hbar}$$
 
 where $S_E$ is the **Euclidean action** (with sign flip).
 
@@ -88,7 +88,7 @@ This is a path integral over trajectories with cost functional $C$!
 
 **Explicitly**:
 
-$$e^{-V(s)/\nu} = \int \mathcal{D}[\tau] \, e^{-\frac{1}{\nu}\int_0^\infty C(s_t, u_t) dt}$$
+$$e^{-V(s)/\nu} = \int \mathcal{D}[\tau]  e^{-\frac{1}{\nu}\int_0^\infty C(s_t, u_t) dt}$$
 
 **Comparison to QM**:
 
@@ -139,7 +139,7 @@ where:
 
 **Path integral formulation**:
 
-$$\mathcal{Z}(z_i, z_f; T) = \int \mathcal{D}[\tau] \, e^{-S_{\text{GRL}}[\tau]/\lambda}$$
+$$\mathcal{Z}(z_i, z_f; T) = \int \mathcal{D}[\tau]  e^{-S_{\text{GRL}}[\tau]/\lambda}$$
 
 This is the **partition function** summing over all trajectories from $z_i$ to $z_f$ in time $T$.
 
@@ -173,7 +173,7 @@ In Chapter 01a (Wavefunction Interpretation), we noted that GRL induces **soft s
 
 **Formally**, the transition kernel is:
 
-$$P(s_{t+1}, \theta_{t+1} | s_t, \theta_t) = \frac{1}{\mathcal{Z}}\int \mathcal{D}[\text{paths}] \, e^{-S[\text{path}]/\lambda}$$
+$$P(s_{t+1}, \theta_{t+1} | s_t, \theta_t) = \frac{1}{\mathcal{Z}}\int \mathcal{D}[\text{paths}]  e^{-S[\text{path}]/\lambda}$$
 
 where paths connect $(s_t, \theta_t)$ to $(s_{t+1}, \theta_{t+1})$.
 
@@ -215,7 +215,7 @@ with complex kernel $k: \mathcal{Z} \times \mathcal{Z} \to \mathbb{C}$ (sesquili
 
 **Path integral with complex action**:
 
-$$\mathcal{Z}(z_i, z_f) = \int \mathcal{D}[\tau] \, e^{iS_{\text{complex}}[\tau]/\hbar_{\text{eff}}}$$
+$$\mathcal{Z}(z_i, z_f) = \int \mathcal{D}[\tau]  e^{iS_{\text{complex}}[\tau]/\hbar_{\text{eff}}}$$
 
 where $S_{\text{complex}}[\tau] = \int [Q^+(z_t) + \frac{i}{2\hbar_{\text{eff}}}\|\dot{z}_t\|^2] dt$.
 
@@ -270,7 +270,7 @@ The last term is the **interference term**! It can be positive (constructive) or
 
 3. **Weight trajectories**: $w_k = \frac{e^{-S_k/\lambda}}{\sum_{j=1}^K e^{-S_j/\lambda}}$
 
-4. **Update policy**: $\pi_{\text{new}}(u|s) = \sum_{k=1}^K w_k \, \delta(u - u_k)$
+4. **Update policy**: $\pi_{\text{new}}(u|s) = \sum_{k=1}^K w_k  \delta(u - u_k)$
 
 **This is empirical path integration!**
 
@@ -303,7 +303,7 @@ The last term is the **interference term**! It can be positive (constructive) or
 
 **For continuous action spaces**, sample actions via Langevin dynamics:
 
-$$\theta_{k+1} = \theta_k + \epsilon \nabla_\theta Q^+(s, \theta_k) + \sqrt{2\epsilon\lambda} \, \xi_k$$
+$$\theta_{k+1} = \theta_k + \epsilon \nabla_\theta Q^+(s, \theta_k) + \sqrt{2\epsilon\lambda}  \xi_k$$
 
 where $\xi_k \sim \mathcal{N}(0, I)$.
 
@@ -331,7 +331,7 @@ From **Chapter 05: Concept Projections and Measurements**, concepts are subspace
 
 **Formally**, after measuring $c$:
 
-$$\mathcal{Z}_c(z_i, z_f) = \int_{\tau \in \mathcal{H}_c} \mathcal{D}[\tau] \, e^{-S[\tau]/\lambda}$$
+$$\mathcal{Z}_c(z_i, z_f) = \int_{\tau \in \mathcal{H}_c} \mathcal{D}[\tau]  e^{-S[\tau]/\lambda}$$
 
 This is a **conditional path integral** over concept-consistent trajectories.
 

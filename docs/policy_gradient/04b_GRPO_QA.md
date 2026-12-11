@@ -41,7 +41,7 @@ Step by step:
 
 1. For prompt $q$, sample $G$ complete responses: $o_1, \ldots, o_G \sim \pi_{\theta_k}(\cdot \mid q)$
 2. Score each response with the reward model: $r_1, \ldots, r_G$
-3. Compute group statistics: $\mu = \frac{1}{G}\sum_i r_i$, $\;\sigma = \sqrt{\frac{1}{G}\sum_i (r_i - \mu)^2}$
+3. Compute group statistics: $\mu = \frac{1}{G}\sum_i r_i$, $ \sigma = \sqrt{\frac{1}{G}\sum_i (r_i - \mu)^2}$
 4. Normalize: $\hat{A}_i = \frac{r_i - \mu}{\sigma}$
 5. Apply $\hat{A}_i$ uniformly to all tokens in response $i$
 

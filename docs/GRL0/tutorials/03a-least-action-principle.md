@@ -18,7 +18,7 @@ In classical mechanics, a particle doesn't "choose" its trajectory arbitrarily. 
 
 **The action functional** $S[\gamma]$ assigns a real number to each possible trajectory $\gamma(t)$:
 
-$$S[\gamma] = \int_{t_0}^{t_f} L(q(t), \dot{q}(t), t) \, dt$$
+$$S[\gamma] = \int_{t_0}^{t_f} L(q(t), \dot{q}(t), t)  dt$$
 
 where:
 
@@ -36,7 +36,7 @@ $$L = \frac{1}{2}m\dot{q}^2$$
 
 The action is:
 
-$$S[\gamma] = \int_{t_0}^{t_f} \frac{1}{2}m\dot{q}^2 \, dt$$
+$$S[\gamma] = \int_{t_0}^{t_f} \frac{1}{2}m\dot{q}^2  dt$$
 
 **Result**: The trajectory that minimizes action is a straight line at constant velocity, so Newton's first law emerges from a variational principle!
 
@@ -221,13 +221,13 @@ The agent learns:
 
 From the Euler-Lagrange equations, the optimal trajectory satisfies:
 
-$$\lambda \ddot{\theta}_t = -\nabla_\theta E(s_t, \theta_t) + \sqrt{2\lambda} \, \xi_t$$
+$$\lambda \ddot{\theta}_t = -\nabla_\theta E(s_t, \theta_t) + \sqrt{2\lambda}  \xi_t$$
 
 where $\xi_t$ is Brownian noise (from stochasticity).
 
 **In the overdamped limit** (high friction), this becomes:
 
-$$\dot{\theta}_t = -\nabla_\theta E(s_t, \theta_t) + \sqrt{2\lambda} \, \xi_t = \nabla_\theta Q^+(s_t, \theta_t) + \sqrt{2\lambda} \, \xi_t$$
+$$\dot{\theta}_t = -\nabla_\theta E(s_t, \theta_t) + \sqrt{2\lambda}  \xi_t = \nabla_\theta Q^+(s_t, \theta_t) + \sqrt{2\lambda}  \xi_t$$
 
 **This is Langevin dynamics!**
 
@@ -248,7 +248,7 @@ $$\theta_t \sim \pi_\phi(\theta|s_t) = \frac{\exp(Q_\phi(s_t, \theta)/\lambda)}{
 **Sampling via gradient flow**:
 
 1. Initialize $\theta_0$ randomly or from heuristic
-2. Update: $\theta_{t+1} = \theta_t + \alpha \nabla_\theta Q_\phi(s_t, \theta_t) + \sqrt{2\alpha\lambda} \, \epsilon_t$
+2. Update: $\theta_{t+1} = \theta_t + \alpha \nabla_\theta Q_\phi(s_t, \theta_t) + \sqrt{2\alpha\lambda}  \epsilon_t$
 3. Repeat until convergence
 
 **This is Langevin Monte Carlo sampling from the Boltzmann distribution!**

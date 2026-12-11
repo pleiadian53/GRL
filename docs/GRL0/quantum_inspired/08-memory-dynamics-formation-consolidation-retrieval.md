@@ -272,7 +272,7 @@ Associate particles if $k(z_i, z_j) > \tau$
 
 **Replace hard threshold with soft weights:**
 
-$$\alpha_{ij} = \frac{\exp(\gamma \, k(z_i, z_j))}{\sum_{j'} \exp(\gamma \, k(z_i, z_{j'}))}$$
+$$\alpha_{ij} = \frac{\exp(\gamma  k(z_i, z_j))}{\sum_{j'} \exp(\gamma  k(z_i, z_{j'}))}$$
 
 **Properties:**
 
@@ -709,7 +709,7 @@ $$Q^+_{t+1} = \mathcal{C} \circ \mathcal{P} \circ \mathcal{E}(Q^+_t; \text{exper
 
 **Soft association:**
 
-$$\alpha_{ij} = \frac{\exp(\gamma \, k(z_i, z_j))}{\sum_{j'} \exp(\gamma \, k(z_i, z_{j'}))}$$
+$$\alpha_{ij} = \frac{\exp(\gamma  k(z_i, z_j))}{\sum_{j'} \exp(\gamma  k(z_i, z_{j'}))}$$
 
 **MDL consolidation:**
 

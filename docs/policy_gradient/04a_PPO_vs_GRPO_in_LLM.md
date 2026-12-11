@@ -30,7 +30,7 @@ $$V_\psi(s_t) = \mathbb{E}\left[ R \mid \text{tokens generated so far} = (o_1, \
 
 The advantage at each token is then computed via GAE:
 
-$$\hat{A}_t = \sum_{l=0}^{T-t} (\gamma \lambda)^l \, \delta_{t+l}, \quad \delta_t = r_t + \gamma V_\psi(s_{t+1}) - V_\psi(s_t)$$
+$$\hat{A}_t = \sum_{l=0}^{T-t} (\gamma \lambda)^l  \delta_{t+l}, \quad \delta_t = r_t + \gamma V_\psi(s_{t+1}) - V_\psi(s_t)$$
 
 In principle, this gives **token-level credit**: each token gets its own advantage. In practice, there are two problems:
 

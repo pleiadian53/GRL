@@ -29,7 +29,7 @@ The parametric action view opened up several innovations that were genuinely ahe
 **3. Reinforcement Field.** The negative gradient $-\nabla_x E(x)$ defined a vector field over augmented space, the *reinforcement field*, which acts as a force field. Policy improvement became gradient descent on energy: follow the field downhill toward lower-energy (higher-value) configurations. This collapsed value estimation, policy improvement, and exploration into a single geometric object.
 
 **4. Experience Particles.** Transitions were stored as particles $(x_i, w_i)$ in augmented space, with the value function reconstructed via kernel superposition:
-$$Q^+(x) = \sum_i w_i \, k(x, x_i)$$
+$$Q^+(x) = \sum_i w_i  k(x, x_i)$$
 
 **5. RKHS as Native Workspace.** Everything lived in a reproducing kernel Hilbert space. The GP posterior mean was guaranteed to be in RKHS. Functional gradients, inner products, and Riesz representers all applied rigorously.
 

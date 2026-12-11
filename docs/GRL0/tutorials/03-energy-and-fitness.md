@@ -29,7 +29,7 @@ In evolutionary biology and optimization, **fitness** measures how "good" a conf
 GRL uses the same intuition:
 
 $$
-F(s, \theta) \quad \text{high} \;\Rightarrow\; \text{good / compatible / desirable}
+F(s, \theta) \quad \text{high}  \Rightarrow  \text{good / compatible / desirable}
 $$
 
 The fitness function answers: *"How desirable is it to use action parameters $\theta$ in state $s$?"*
@@ -52,7 +52,7 @@ In physics and modern ML, **energy** measures how much a system "resists" a conf
 
 $$
 
-E(s, \theta) \quad \text{low} \;\Rightarrow\; \text{good / compatible / likely}
+E(s, \theta) \quad \text{low}  \Rightarrow  \text{good / compatible / likely}
 $$
 
 The energy function answers: *"How much does the system resist this configuration?"*
@@ -141,7 +141,7 @@ $$
 
 $$
 
-d\theta_t = -\nabla E(s, \theta_t) \, dt + \sqrt{2\beta^{-1}} \, dW_t
+d\theta_t = -\nabla E(s, \theta_t)  dt + \sqrt{2\beta^{-1}}  dW_t
 $$
 
 Writing these in fitness language works but feels unnatural to practitioners familiar with physics or diffusion models.
@@ -172,7 +172,7 @@ GRL's reinforcement field is essentially an energy-based model (EBM) over augmen
 
 $$
 
-E(z) = -Q^+(z) = -\sum_i w_i \, k(z, z_i)
+E(z) = -Q^+(z) = -\sum_i w_i  k(z, z_i)
 $$
 
 Each particle contributes to the energy landscape:

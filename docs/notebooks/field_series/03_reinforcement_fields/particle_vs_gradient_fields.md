@@ -49,7 +49,7 @@ This gradient field has a key property: **arrows at every point converge toward 
 
 GRL builds the reinforcement field from **experience particles**:
 
-$$Q^+(z) = \sum_{i=1}^{N} w_i \, k(z, z_i)$$
+$$Q^+(z) = \sum_{i=1}^{N} w_i  k(z, z_i)$$
 
 where $z = (x, y, v_x, v_y)$ is the augmented state-action and $k$ is the RBF kernel.
 

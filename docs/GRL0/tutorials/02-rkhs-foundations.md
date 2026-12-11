@@ -11,7 +11,7 @@
 In Chapter 1, we introduced kernel functions as a way to measure similarity between points in augmented space. We saw that the reinforcement field is a weighted sum of kernel evaluations:
 
 $$
-Q^+(z) = \sum_i w_i \, k(z, z_i)
+Q^+(z) = \sum_i w_i  k(z, z_i)
 $$
 
 But why does this representation have such nice properties? Why does it generalize smoothly? Why can we take gradients?
@@ -107,7 +107,7 @@ In GRL, the value function $Q^+$ is not just "some function." It is a **vector i
 
 $$
 
-Q^+(\cdot) = \sum_i w_i \, k(z_i, \cdot) \in \mathcal{H}_k
+Q^+(\cdot) = \sum_i w_i  k(z_i, \cdot) \in \mathcal{H}_k
 $$
 
 This function is a linear combination of "basis functions" $k(z_i, \cdot)$, exactly like a finite-dimensional vector is a linear combination of basis vectors.
@@ -269,7 +269,7 @@ GRL derives policy from field values:
 
 $$
 
-\pi(a|s) \propto \exp(\beta \, Q^+(s, a))
+\pi(a|s) \propto \exp(\beta  Q^+(s, a))
 $$
 
 In both cases, probability is a derived quantity, not a primitive input.

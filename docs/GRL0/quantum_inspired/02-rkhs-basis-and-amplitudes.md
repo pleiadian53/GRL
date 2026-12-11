@@ -144,7 +144,7 @@ Because GRL uses $Q^+(z)$ for **decision-making and control**, not for sampling 
 
 **Policy inference:**
 
-$$\pi(\theta | s) \propto \exp(\beta \, Q^+(s, \theta))$$
+$$\pi(\theta | s) \propto \exp(\beta  Q^+(s, \theta))$$
 
 **Action selection:**
 
@@ -202,7 +202,7 @@ $$E(z) = -Q^+(z)$$
 
 **Policy (Boltzmann distribution):**
 
-$$\pi(\theta | s) \propto \exp(\beta \, Q^+(s, \theta))$$
+$$\pi(\theta | s) \propto \exp(\beta  Q^+(s, \theta))$$
 
 No explicit normalization is computed; the policy is normalized implicitly when actions are sampled or probabilities are queried.
 
@@ -242,7 +242,7 @@ $$Q^+ \in \mathcal{H}_k$$
 
 A vector in the RKHS, determined by particle memory:
 
-$$Q^+ = \sum_{i=1}^N w_i \, k(z_i, \cdot)$$
+$$Q^+ = \sum_{i=1}^N w_i  k(z_i, \cdot)$$
 
 **This is the abstract object**, and it is basis-independent.
 
@@ -452,7 +452,7 @@ $$\{k(z, \cdot) : z \in \mathcal{Z}\} \subset \mathcal{H}_k$$
 
 **State in RKHS:**
 
-$$Q^+ = \sum_{i=1}^N w_i \, k(z_i, \cdot) \in \mathcal{H}_k$$
+$$Q^+ = \sum_{i=1}^N w_i  k(z_i, \cdot) \in \mathcal{H}_k$$
 
 **Coordinate representation (amplitude):**
 
@@ -464,7 +464,7 @@ $$E(z) = -Q^+(z)$$
 
 **Policy (Boltzmann):**
 
-$$\pi(\theta | s) \propto \exp(\beta \, Q^+(s, \theta))$$
+$$\pi(\theta | s) \propto \exp(\beta  Q^+(s, \theta))$$
 
 **Analogy to QM:**
 

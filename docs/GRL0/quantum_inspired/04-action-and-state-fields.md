@@ -124,7 +124,7 @@ Two peaks suggest two good actions at state $s$.
 
 To get a policy, apply the Boltzmann transformation:
 
-$$\pi(a | s) = \frac{\exp(\beta \, \psi_s(a))}{\int_{\Theta} \exp(\beta \, \psi_s(a')) da'}$$
+$$\pi(a | s) = \frac{\exp(\beta  \psi_s(a))}{\int_{\Theta} \exp(\beta  \psi_s(a')) da'}$$
 
 **Analogy to QM:**
 
@@ -601,7 +601,7 @@ $$P_k Q^+ = \sum_{j=1}^m \langle Q^+, \phi_j \rangle_{\mathcal{H}_k} \phi_j$$
 
 **Policy from action wavefunction:**
 
-$$\pi(a|s) = \frac{\exp(\beta \, \psi_s(a))}{\int_{\Theta} \exp(\beta \, \psi_s(a')) da'}$$
+$$\pi(a|s) = \frac{\exp(\beta  \psi_s(a))}{\int_{\Theta} \exp(\beta  \psi_s(a')) da'}$$
 
 ---
 

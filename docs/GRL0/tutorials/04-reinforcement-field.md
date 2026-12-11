@@ -122,7 +122,7 @@ With this clarification, the original definition becomes precise and powerful.
 The value function is represented as:
 
 $$
-Q^+(z) = \sum_{i=1}^N w_i \, k(z, z_i)
+Q^+(z) = \sum_{i=1}^N w_i  k(z, z_i)
 $$
 
 where $z_i$ are particle locations and $w_i$ are weights.
@@ -133,7 +133,7 @@ The gradient of $Q^+$ at any point $z$ is:
 
 $$
 
-\nabla_z Q^+(z) = \sum_{i=1}^N w_i \, \nabla_z k(z, z_i)
+\nabla_z Q^+(z) = \sum_{i=1}^N w_i  \nabla_z k(z, z_i)
 $$
 
 This gradient is:
@@ -160,7 +160,7 @@ The original paper presents two key equations for policy learning:
 **Discrete update (Equation 12)**:
 $$
 
-\theta_{t+1} = \theta_t + \eta \, \frac{\partial Q^+(s_t, \theta)}{\partial \theta} \Big|_{\theta=\theta_t}
+\theta_{t+1} = \theta_t + \eta  \frac{\partial Q^+(s_t, \theta)}{\partial \theta} \Big|_{\theta=\theta_t}
 $$
 
 This updates action parameters by moving toward higher value.
@@ -251,7 +251,7 @@ Adding stochasticity for exploration:
 
 $$
 
-d\theta_t = -\nabla_\theta E(s_t, \theta_t) \, dt + \sqrt{2\beta^{-1}} \, dW_t
+d\theta_t = -\nabla_\theta E(s_t, \theta_t)  dt + \sqrt{2\beta^{-1}}  dW_t
 $$
 
 This is **Langevin dynamics** in the augmented space, a principled way to add exploration while respecting the energy landscape.

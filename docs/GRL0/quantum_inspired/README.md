@@ -186,7 +186,7 @@ These extensions are **novel to mainstream machine learning** and represent pote
 **Topics:**
 
 - Minimum viable change from real to complex GRL (what's stored, what's computed)
-- Gradient derivation via Wirtinger calculus: $\nabla |\Psi|^2 = 2\,\mathrm{Re}\{\Psi^* \nabla \Psi\}$
+- Gradient derivation via Wirtinger calculus: $\nabla |\Psi|^2 = 2\mathrm{Re}\{\Psi^* \nabla \Psi\}$
 - Five leverage patterns: temporal phase, multi-task phase, directional phase, learned phase, nodes
 - Three policy readouts: ascend $|\Psi|^2$, Boltzmann, phase-projected
 - Complex MemoryUpdate loss options (Born-rule MSE, phase-aware, complex regression)

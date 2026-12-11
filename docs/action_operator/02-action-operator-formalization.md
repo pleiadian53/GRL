@@ -175,7 +175,7 @@ $$\hat{O}(s) = s + \sum_{i=1}^{M} w_i \exp\left(-\frac{\|s - c_i\|^2}{2\sigma^2}
 
 ### 3.5 Attention-Based Kernel Operators
 
-$$\hat{O}(s) = \sum_{i=1}^{M} \alpha_i(s) \, T_i(s)$$
+$$\hat{O}(s) = \sum_{i=1}^{M} \alpha_i(s)  T_i(s)$$
 
 where $\alpha_i(s) = \text{softmax}(f_\text{attn}(s))_i$ and $T_i$ are basis transformations.
 

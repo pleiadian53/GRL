@@ -20,7 +20,7 @@ TRPO is an **on-policy** algorithm that works with both discrete and continuous 
 
 The simplest policy gradient method (REINFORCE) updates parameters by ascending the gradient of expected return:
 
-$$\theta_{k+1} = \theta_k + \alpha \, \hat{g}_k$$
+$$\theta_{k+1} = \theta_k + \alpha  \hat{g}_k$$
 
 where $\hat{g}_k$ is an estimate of $\nabla_\theta J(\theta)$, the gradient of the expected cumulative reward with respect to the policy parameters, and $\alpha$ is a fixed learning rate.
 
@@ -83,11 +83,11 @@ The ratio $\frac{\pi_\theta(a \mid s)}{\pi_{\theta_k}(a \mid s)}$ is called the 
 
 The surrogate objective is only a good approximation to the true objective when $\pi_\theta$ is close to $\pi_{\theta_k}$. TRPO enforces this by adding a **constraint**:
 
-$$\max_\theta \; L(\theta) \quad \text{subject to} \quad \bar{D}_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_\theta) \leq \delta$$
+$$\max_\theta   L(\theta) \quad \text{subject to} \quad \bar{D}_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_\theta) \leq \delta$$
 
 where $\bar{D}_{\mathrm{KL}}$ is the **average KL divergence** over states visited under $\pi_{\theta_k}$:
 
-$$\bar{D}_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_\theta) = \mathbb{E}_{s \sim \pi_{\theta_k}} \left[ D_{\mathrm{KL}}\big(\pi_{\theta_k}(\cdot \mid s) \;\|\; \pi_\theta(\cdot \mid s)\big) \right]$$
+$$\bar{D}_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_\theta) = \mathbb{E}_{s \sim \pi_{\theta_k}} \left[ D_{\mathrm{KL}}\big(\pi_{\theta_k}(\cdot \mid s)  \|  \pi_\theta(\cdot \mid s)\big) \right]$$
 
 The hyperparameter $\delta$ controls the **radius of the trust region**: how far the new policy is allowed to deviate from the old one. Typical values are $\delta \in [0.001, 0.05]$.
 
@@ -162,7 +162,7 @@ The conjugate gradient algorithm computes this in roughly 10–20 iterations, ea
 
 > Set:
 >
-> $$\theta_{k+1} = \theta_k + \alpha^j \sqrt{\frac{2\delta}{\hat{x}_k^T \hat{H}_k \hat{x}_k}} \; \hat{x}_k$$
+> $$\theta_{k+1} = \theta_k + \alpha^j \sqrt{\frac{2\delta}{\hat{x}_k^T \hat{H}_k \hat{x}_k}}   \hat{x}_k$$
 >
 > where $j \in \{0, 1, 2, \ldots, K\}$ is the smallest value such that the update (a) improves the surrogate loss and (b) satisfies $\bar{D}_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_{\theta_{k+1}}) \leq \delta$.
 

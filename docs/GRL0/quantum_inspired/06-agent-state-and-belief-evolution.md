@@ -469,7 +469,7 @@ $$\mathcal{A}: (Q^+_t, z_{new}, w_{new}) \mapsto Q^+_t + \Delta Q^+$$
 
 where:
 
-$$\Delta Q^+ = \sum_{i: a_i > \varepsilon} (\lambda \cdot a_i \cdot w_{new}) \, k(z_i, \cdot)$$
+$$\Delta Q^+ = \sum_{i: a_i > \varepsilon} (\lambda \cdot a_i \cdot w_{new})  k(z_i, \cdot)$$
 
 **In words:**
 

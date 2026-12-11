@@ -18,7 +18,7 @@ PPO's core insight: replace TRPO's computationally expensive constrained optimiz
 
 Recall from [Chapter 02](02_TRPO.md) that TRPO solves:
 
-$$\max_\theta \; \mathbb{E}\left[ \frac{\pi_\theta(a \mid s)}{\pi_{\theta_k}(a \mid s)} \hat{A}_t \right] \quad \text{subject to} \quad \bar{D}_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_\theta) \leq \delta$$
+$$\max_\theta   \mathbb{E}\left[ \frac{\pi_\theta(a \mid s)}{\pi_{\theta_k}(a \mid s)} \hat{A}_t \right] \quad \text{subject to} \quad \bar{D}_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_\theta) \leq \delta$$
 
 This works well but has practical drawbacks:
 
@@ -45,7 +45,7 @@ This ratio measures how much the new policy $\pi_\theta$ differs from the old po
 
 The surrogate objective from TRPO can be written as:
 
-$$L^{\text{CPI}}(\theta) = \mathbb{E}_t \left[ r_t(\theta) \, \hat{A}_t \right]$$
+$$L^{\text{CPI}}(\theta) = \mathbb{E}_t \left[ r_t(\theta)  \hat{A}_t \right]$$
 
 (CPI = conservative policy iteration.) Without any constraint, maximizing $L^{\text{CPI}}$ would lead to excessively large policy updates, the same destructive update problem from [Chapter 01, Section 5](01_PG.md).
 
@@ -55,13 +55,13 @@ $$L^{\text{CPI}}(\theta) = \mathbb{E}_t \left[ r_t(\theta) \, \hat{A}_t \right]$
 
 PPO's key contribution is replacing the KL constraint with a **clipped objective**:
 
-$$L^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\Big( r_t(\theta) \, \hat{A}_t, \;\; \text{clip}\big(r_t(\theta),\; 1-\epsilon,\; 1+\epsilon\big) \, \hat{A}_t \Big) \right]$$
+$$L^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\Big( r_t(\theta)  \hat{A}_t,    \text{clip}\big(r_t(\theta),  1-\epsilon,  1+\epsilon\big)  \hat{A}_t \Big) \right]$$
 
 where $\epsilon$ is a hyperparameter (typically $\epsilon = 0.2$).
 
 ### 4.1 What does the clipping do?
 
-The clip function restricts the ratio to the interval $[1-\epsilon, \; 1+\epsilon]$:
+The clip function restricts the ratio to the interval $[1-\epsilon,   1+\epsilon]$:
 
 $$\text{clip}(r, 1-\epsilon, 1+\epsilon) = \begin{cases} 1-\epsilon & \text{if } r < 1-\epsilon \\ r & \text{if } 1-\epsilon \leq r \leq 1+\epsilon \\ 1+\epsilon & \text{if } r > 1+\epsilon \end{cases}$$
 
@@ -97,7 +97,7 @@ By taking the minimum of the clipped and unclipped objectives, PPO always uses t
 
 In practice, PPO optimizes a combined objective that includes three terms:
 
-$$L(\theta, \phi) = L^{\text{CLIP}}(\theta) - c_1 \, L^{\text{VF}}(\phi) + c_2 \, S[\pi_\theta]$$
+$$L(\theta, \phi) = L^{\text{CLIP}}(\theta) - c_1  L^{\text{VF}}(\phi) + c_2  S[\pi_\theta]$$
 
 where:
 
@@ -123,9 +123,9 @@ The entropy bonus prevents the policy from collapsing to a deterministic policy 
    - Shuffle $\mathcal{D}_k$ into minibatches of size $M$
    - For each minibatch, compute and ascend the gradient of $L(\theta, \phi)$:
 
-$$\theta \leftarrow \theta + \alpha \, \nabla_\theta L^{\text{CLIP}}(\theta)$$
+$$\theta \leftarrow \theta + \alpha  \nabla_\theta L^{\text{CLIP}}(\theta)$$
 
-$$\phi \leftarrow \phi - \alpha \, \nabla_\phi L^{\text{VF}}(\phi)$$
+$$\phi \leftarrow \phi - \alpha  \nabla_\phi L^{\text{VF}}(\phi)$$
 
 ### 5.3 Multiple epochs on the same data
 
@@ -139,11 +139,11 @@ The clipping mechanism makes this safe: even after several gradient steps, the r
 
 PPO also proposed a second variant that uses an adaptive KL penalty instead of clipping:
 
-$$L^{\text{KLPEN}}(\theta) = \mathbb{E}_t \left[ r_t(\theta) \, \hat{A}_t - \beta \, D_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_\theta) \right]$$
+$$L^{\text{KLPEN}}(\theta) = \mathbb{E}_t \left[ r_t(\theta)  \hat{A}_t - \beta  D_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_\theta) \right]$$
 
 where $\beta$ is adapted based on the observed KL divergence:
 
-- If $D_{\mathrm{KL}} > 1.5 \, d_{\text{targ}}$: increase $\beta$ (penalize more, because the policy moved too far)
+- If $D_{\mathrm{KL}} > 1.5  d_{\text{targ}}$: increase $\beta$ (penalize more, because the policy moved too far)
 - If $D_{\mathrm{KL}} < d_{\text{targ}} / 1.5$: decrease $\beta$ (penalize less, because the policy is too conservative)
 
 In practice, **PPO-Clip outperforms PPO-Penalty** on most benchmarks and is simpler to implement. PPO-Clip is what people mean when they say "PPO."
@@ -242,11 +242,11 @@ $$r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)}$$
 
 **PPO-Clip objective:**
 
-$$L^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\Big( r_t(\theta) \, \hat{A}_t, \;\; \text{clip}\big(r_t(\theta),\; 1-\epsilon,\; 1+\epsilon\big) \, \hat{A}_t \Big) \right]$$
+$$L^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\Big( r_t(\theta)  \hat{A}_t,    \text{clip}\big(r_t(\theta),  1-\epsilon,  1+\epsilon\big)  \hat{A}_t \Big) \right]$$
 
 **Combined loss:**
 
-$$L(\theta, \phi) = L^{\text{CLIP}}(\theta) - c_1 \, L^{\text{VF}}(\phi) + c_2 \, S[\pi_\theta]$$
+$$L(\theta, \phi) = L^{\text{CLIP}}(\theta) - c_1  L^{\text{VF}}(\phi) + c_2  S[\pi_\theta]$$
 
 ---
 

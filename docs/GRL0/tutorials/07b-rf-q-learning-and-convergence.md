@@ -240,7 +240,7 @@ This breaks the maximization bias because the action selected by $Q_A^+$ is eval
 
 **Idea**: Instead of using the GP posterior mean for the $\max$, use a **lower confidence bound**:
 
-$$\max_\theta \left[ Q^+(s', \theta) - \kappa \, \sigma(s', \theta) \right]$$
+$$\max_\theta \left[ Q^+(s', \theta) - \kappa  \sigma(s', \theta) \right]$$
 
 where $\sigma(s', \theta)$ is the GP posterior standard deviation and $\kappa > 0$ controls pessimism.
 
@@ -252,7 +252,7 @@ where $\sigma(s', \theta)$ is the GP posterior standard deviation and $\kappa > 
 
 **Idea**: Replace the hard $\max$ with a soft version:
 
-$$\text{softmax}_\beta Q^+(s', \theta) = \frac{1}{\beta} \log \mathbb{E}_{\theta \sim \text{Uniform}} \left[ \exp(\beta \, Q^+(s', \theta)) \right]$$
+$$\text{softmax}_\beta Q^+(s', \theta) = \frac{1}{\beta} \log \mathbb{E}_{\theta \sim \text{Uniform}} \left[ \exp(\beta  Q^+(s', \theta)) \right]$$
 
 For finite $\beta$, this averages over actions rather than selecting the single best one, reducing the maximization bias.
 

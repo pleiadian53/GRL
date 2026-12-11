@@ -30,16 +30,16 @@ pitfalls, and when *not* to reach for a complex kernel.
 The entire GRL machinery goes through with one substitution. The real-valued
 reinforcement field
 
-$$Q^+(z) = \sum_i w_i\, k(z, z_i), \qquad w_i \in \mathbb{R},\ k(z, z_i) \in \mathbb{R}$$
+$$Q^+(z) = \sum_i w_i k(z, z_i), \qquad w_i \in \mathbb{R},\ k(z, z_i) \in \mathbb{R}$$
 
 becomes the complex wavefunction
 
-$$\Psi(z) = \sum_i c_i\, k_{\mathbb{C}}(z, z_i), \qquad c_i \in \mathbb{C},\ k_{\mathbb{C}}(z, z_i) \in \mathbb{C}$$
+$$\Psi(z) = \sum_i c_i k_{\mathbb{C}}(z, z_i), \qquad c_i \in \mathbb{C},\ k_{\mathbb{C}}(z, z_i) \in \mathbb{C}$$
 
 with $c_i = w_i e^{i \phi_i}$ packing magnitude and phase. The field value at
 $z$ (analogue of $Q^+$) is the **Born rule**:
 
-$$V(z) \;=\; |\Psi(z)|^2 \;=\; \Psi^*(z)\,\Psi(z) \;\in\; \mathbb{R}_{\ge 0}$$
+$$V(z)  =  |\Psi(z)|^2  =  \Psi^*(z)\Psi(z)  \in  \mathbb{R}_{\ge 0}$$
 
 Everything downstream, including gradients, policy inference and memory update, generalizes
 straightforwardly, but with a few subtleties that are worth making explicit.
@@ -82,7 +82,7 @@ forms between them: the value landscape has a valley at the midpoint even
 though both particles have positive magnitude.
 
 **Case C: Quadrature ($\phi_1 = 0$, $\phi_2 = \pi/2$).** At the midpoint,
-$\Psi(0) = k(0, z_1) + i\, k(0, z_2)$. The magnitudes add in quadrature:
+$\Psi(0) = k(0, z_1) + i k(0, z_2)$. The magnitudes add in quadrature:
 $|\Psi(0)|^2 = k(0, z_1)^2 + k(0, z_2)^2$, with **no interference** at the
 midpoint, just magnitude addition.
 
@@ -124,7 +124,7 @@ the interference structure.
 The GRL policy ascends the value landscape:
 $a \leftarrow a + \eta \nabla_a V(s, a)$. With $V = |\Psi|^2$, the gradient is
 
-$$\nabla_z V(z) \;=\; \nabla_z \big(\Psi^*(z)\,\Psi(z)\big) \;=\; 2 \, \mathrm{Re}\!\left\{ \Psi^*(z)\, \nabla_z \Psi(z) \right\}$$
+$$\nabla_z V(z)  =  \nabla_z \big(\Psi^*(z)\Psi(z)\big)  =  2  \mathrm{Re}\left\{ \Psi^*(z) \nabla_z \Psi(z) \right\}$$
 
 This is standard Wirtinger calculus. The **direction** of steepest ascent is
 not just "up the kernel," it is modulated by the complex conjugate of the
@@ -135,9 +135,9 @@ current amplitude, so the gradient rotates as the phase rotates.
 With $k_{\mathbb{C}}(z, z_i) = k_{\mathrm{RBF}}(z, z_i) \cdot e^{i\phi_i(z)}$
 and the simplest case of constant per-particle phase $\phi_i$:
 
-$$\nabla_z \Psi(z) \;=\; \sum_i c_i\, \nabla_z k_{\mathrm{RBF}}(z, z_i) \, e^{i\phi_i} \;=\; -\sum_i c_i \, e^{i\phi_i} \frac{z - z_i}{\ell^2}\, k_{\mathrm{RBF}}(z, z_i)$$
+$$\nabla_z \Psi(z)  =  \sum_i c_i \nabla_z k_{\mathrm{RBF}}(z, z_i)  e^{i\phi_i}  =  -\sum_i c_i  e^{i\phi_i} \frac{z - z_i}{\ell^2} k_{\mathrm{RBF}}(z, z_i)$$
 
-Plug into $\nabla_z V = 2\,\mathrm{Re}\{\Psi^* \nabla_z \Psi\}$ and you have a
+Plug into $\nabla_z V = 2\mathrm{Re}\{\Psi^* \nabla_z \Psi\}$ and you have a
 closed-form policy gradient. **This is the direct analogue of the real-valued
 `build_gradient` function in Notebook 2**: same structure, one extra complex
 multiplication per term.
@@ -173,7 +173,7 @@ Five concrete patterns, each with a one-line recipe and a caveat.
 ### Pattern 1 — Temporal credit assignment via rotating phase
 
 **Recipe:** At experience time $t_i$, store particle with phase
-$\phi_i = \omega\, t_i$ for some angular frequency $\omega$.
+$\phi_i = \omega t_i$ for some angular frequency $\omega$.
 
 **What you get:** Experiences close in time interfere constructively; those
 separated by half a period cancel. The value landscape naturally emphasizes
@@ -191,7 +191,7 @@ horizon of interest.
 ### Pattern 2 — Multi-task / multi-context separation via discrete phase
 
 **Recipe:** For context $c \in \{0, 1, \dots, C-1\}$, set
-$\phi_i = 2\pi\, c_i / C$. Same-context particles align; different-context
+$\phi_i = 2\pi c_i / C$. Same-context particles align; different-context
 particles separate around the phase circle.
 
 **What you get:** Task-separated value landscapes in a single shared memory.
@@ -210,7 +210,7 @@ hard separation, use a phase-mask projection at query time (see §7).
 
 **Recipe:** For navigation-style problems where the relevant structure is a
 direction in state-action space, define
-$k_{\mathbb{C}}(z, z') = k_{\mathrm{RBF}}(z, z') \exp\!\bigl(i\, \mathbf{n} \cdot (z - z')\bigr)$
+$k_{\mathbb{C}}(z, z') = k_{\mathrm{RBF}}(z, z') \exp\bigl(i \mathbf{n} \cdot (z - z')\bigr)$
 for a chosen direction vector $\mathbf{n}$.
 
 **What you get:** Particles "in front of" the agent (aligned with $\mathbf{n}$)
@@ -230,12 +230,12 @@ random-walk policy).
 **Recipe:** Train a small network $\phi_\psi: \mathcal{Z} \to [0, 2\pi)$ that
 predicts phase from (possibly auxiliary) features. The forward model looks
 like
-$k_{\mathbb{C}}(z, z') = k_{\mathrm{RBF}}(z, z') \exp\!\bigl(i[\phi_\psi(z) - \phi_\psi(z')]\bigr)$.
+$k_{\mathbb{C}}(z, z') = k_{\mathrm{RBF}}(z, z') \exp\bigl(i[\phi_\psi(z) - \phi_\psi(z')]\bigr)$.
 
 **What you get:** A data-adaptive phase structure that discovers whatever
 interference pattern actually helps on your task. Combines with the
-learned-kernel direction from
-`dev/GRL_extensions/learned_kernels/00-scope.md` (private development notes, not part of the published docs).
+learned-kernel direction of
+[Action Operators, Part 3](../../action_operator/03-from-fixed-to-learned-kernels.md).
 
 **When it helps:** When none of Patterns 1–3 obviously applies but the task
 seems to have latent temporal or contextual structure.
@@ -274,14 +274,14 @@ choices, and which one you pick matters.
 
 ### Choice 1 — Ascend $|\Psi|^2$ directly (recommended default)
 
-$$a \leftarrow a + \eta\, \nabla_a |\Psi(s, a)|^2 = a + 2\eta\, \mathrm{Re}\!\left\{\Psi^*(s, a)\, \nabla_a \Psi(s, a)\right\}$$
+$$a \leftarrow a + \eta \nabla_a |\Psi(s, a)|^2 = a + 2\eta \mathrm{Re}\left\{\Psi^*(s, a) \nabla_a \Psi(s, a)\right\}$$
 
 This is the natural generalization and preserves the Born-rule interpretation.
 **Default unless you have a specific reason otherwise.**
 
 ### Choice 2 — Boltzmann policy on $|\Psi|^2$
 
-$$\pi(a \mid s) \propto \exp\!\bigl(\beta\, |\Psi(s, a)|^2\bigr)$$
+$$\pi(a \mid s) \propto \exp\bigl(\beta |\Psi(s, a)|^2\bigr)$$
 
 Useful for stochastic policies and for the path-integral connection in
 Chapter 09. Samples are drawn from the squared-amplitude distribution, which
@@ -327,7 +327,7 @@ with complex weights, but the training signal is usually still real-valued
 **Option A: Born-rule MSE (no phase supervision).** The phase of each
 particle is a free parameter; the loss only sees magnitude.
 
-$$\mathcal{L}(\{c_i\}) = \sum_j \bigl(\, |\Psi(z_j)|^2 - y_j \,\bigr)^2, \qquad y_j \in \mathbb{R}$$
+$$\mathcal{L}(\{c_i\}) = \sum_j \bigl( |\Psi(z_j)|^2 - y_j \bigr)^2, \qquad y_j \in \mathbb{R}$$
 
 This is a non-convex objective (product $\Psi^* \Psi$ is bilinear in $c_i$),
 so initialization matters. Warm-starting phases with one of Patterns 1–3 is a
@@ -336,7 +336,7 @@ good strategy.
 **Option B: Phase-aware loss (when you have a phase signal).** If the task
 provides a phase target (e.g., time-of-experience, context ID), regularize:
 
-$$\mathcal{L} = \sum_j \bigl(\,|\Psi(z_j)|^2 - y_j\bigr)^2 + \lambda \sum_i \bigl(\phi_i - \phi_i^{\text{target}}\bigr)^2_\circ$$
+$$\mathcal{L} = \sum_j \bigl(|\Psi(z_j)|^2 - y_j\bigr)^2 + \lambda \sum_i \bigl(\phi_i - \phi_i^{\text{target}}\bigr)^2_\circ$$
 
 where $(\cdot)^2_\circ$ is the circular-squared-distance (handles wrap-around).
 
@@ -502,8 +502,7 @@ that phase addresses.
   (Choice 2 in §5) is the link.
 - [Action Operators, Part 3](../../action_operator/03-from-fixed-to-learned-kernels.md):
   learned feature maps; Pattern 4 (learned phase) is the complex-valued
-  analogue. Scoping notes live in the private
-  `dev/GRL_extensions/learned_kernels/`.
+  analogue.
 
 ---
 

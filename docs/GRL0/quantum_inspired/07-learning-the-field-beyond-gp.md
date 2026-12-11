@@ -331,7 +331,7 @@ where:
 
 Gate based on kernel similarity to expert centers:
 
-$$g_m(z) \propto \exp(\gamma \, k(z, c_m))$$
+$$g_m(z) \propto \exp(\gamma  k(z, c_m))$$
 
 where $c_m$ is the center of expert $m$.
 

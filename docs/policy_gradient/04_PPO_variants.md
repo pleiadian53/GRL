@@ -65,7 +65,7 @@ This is a simple z-score within the group. No value function needed.
 
 GRPO uses a PPO-style clipped objective, but with the group-normalized advantage:
 
-$$L^{\text{GRPO}}(\theta) = \mathbb{E}_{q \sim \mathcal{D}} \; \frac{1}{G} \sum_{i=1}^G \frac{1}{|o_i|} \sum_{t=1}^{|o_i|} \left[ \min\Big( r_{i,t}(\theta) \, \hat{A}_i, \;\; \text{clip}\big(r_{i,t}(\theta), 1-\epsilon, 1+\epsilon\big) \, \hat{A}_i \Big) \right] - \beta \, D_{\mathrm{KL}}(\pi_\theta \| \pi_{\text{ref}})$$
+$$L^{\text{GRPO}}(\theta) = \mathbb{E}_{q \sim \mathcal{D}}   \frac{1}{G} \sum_{i=1}^G \frac{1}{|o_i|} \sum_{t=1}^{|o_i|} \left[ \min\Big( r_{i,t}(\theta)  \hat{A}_i,    \text{clip}\big(r_{i,t}(\theta), 1-\epsilon, 1+\epsilon\big)  \hat{A}_i \Big) \right] - \beta  D_{\mathrm{KL}}(\pi_\theta \| \pi_{\text{ref}})$$
 
 where:
 
@@ -129,11 +129,11 @@ The key mathematical insight: the optimal policy under a KL-constrained reward m
 
 The RLHF objective is:
 
-$$\max_{\pi_\theta} \; \mathbb{E}_{q \sim \mathcal{D}, \, o \sim \pi_\theta(\cdot|q)} \big[ r(q, o) \big] - \beta \, D_{\mathrm{KL}}\big(\pi_\theta(\cdot|q) \| \pi_{\text{ref}}(\cdot|q)\big)$$
+$$\max_{\pi_\theta}   \mathbb{E}_{q \sim \mathcal{D},  o \sim \pi_\theta(\cdot|q)} \big[ r(q, o) \big] - \beta  D_{\mathrm{KL}}\big(\pi_\theta(\cdot|q) \| \pi_{\text{ref}}(\cdot|q)\big)$$
 
 The optimal policy for this objective is (derivable via calculus of variations):
 
-$$\pi^*(o \mid q) = \frac{1}{Z(q)} \pi_{\text{ref}}(o \mid q) \exp\!\left(\frac{r(q, o)}{\beta}\right)$$
+$$\pi^*(o \mid q) = \frac{1}{Z(q)} \pi_{\text{ref}}(o \mid q) \exp\left(\frac{r(q, o)}{\beta}\right)$$
 
 where $Z(q)$ is a normalizing constant. Rearranging for the reward:
 
@@ -141,13 +141,13 @@ $$r(q, o) = \beta \log \frac{\pi^*(o \mid q)}{\pi_{\text{ref}}(o \mid q)} + \bet
 
 Now substitute this into the **Bradley-Terry preference model** $p(o_w \succ o_l \mid q) = \sigma(r(q, o_w) - r(q, o_l))$, where $\sigma$ is the sigmoid. The $Z(q)$ terms cancel:
 
-$$p(o_w \succ o_l \mid q) = \sigma\!\left( \beta \log \frac{\pi^*(o_w \mid q)}{\pi_{\text{ref}}(o_w \mid q)} - \beta \log \frac{\pi^*(o_l \mid q)}{\pi_{\text{ref}}(o_l \mid q)} \right)$$
+$$p(o_w \succ o_l \mid q) = \sigma\left( \beta \log \frac{\pi^*(o_w \mid q)}{\pi_{\text{ref}}(o_w \mid q)} - \beta \log \frac{\pi^*(o_l \mid q)}{\pi_{\text{ref}}(o_l \mid q)} \right)$$
 
 ### 3.3 The DPO Loss
 
 Replace $\pi^*$ with the learnable policy $\pi_\theta$ and maximize the log-likelihood of observed preferences:
 
-$$L^{\text{DPO}}(\theta) = -\mathbb{E}_{(q, o_w, o_l) \sim \mathcal{D}} \left[ \log \sigma\!\left( \beta \log \frac{\pi_\theta(o_w \mid q)}{\pi_{\text{ref}}(o_w \mid q)} - \beta \log \frac{\pi_\theta(o_l \mid q)}{\pi_{\text{ref}}(o_l \mid q)} \right) \right]$$
+$$L^{\text{DPO}}(\theta) = -\mathbb{E}_{(q, o_w, o_l) \sim \mathcal{D}} \left[ \log \sigma\left( \beta \log \frac{\pi_\theta(o_w \mid q)}{\pi_{\text{ref}}(o_w \mid q)} - \beta \log \frac{\pi_\theta(o_l \mid q)}{\pi_{\text{ref}}(o_l \mid q)} \right) \right]$$
 
 This is a **supervised learning loss**: no RL loop, no sampling, no reward model, no value function.
 
@@ -166,7 +166,7 @@ This is a **supervised learning loss**: no RL loop, no sampling, no reward model
 
 Despite looking like supervised learning, DPO is implicitly performing policy optimization. The gradient of the DPO loss is:
 
-$$\nabla_\theta L^{\text{DPO}} = -\beta \, \mathbb{E} \Big[ \underbrace{\sigma(\hat{r}_l - \hat{r}_w)}_{\text{weight}} \Big( \nabla_\theta \log \pi_\theta(o_w \mid q) - \nabla_\theta \log \pi_\theta(o_l \mid q) \Big) \Big]$$
+$$\nabla_\theta L^{\text{DPO}} = -\beta  \mathbb{E} \Big[ \underbrace{\sigma(\hat{r}_l - \hat{r}_w)}_{\text{weight}} \Big( \nabla_\theta \log \pi_\theta(o_w \mid q) - \nabla_\theta \log \pi_\theta(o_l \mid q) \Big) \Big]$$
 
 where $\hat{r}_i = \beta \log \frac{\pi_\theta(o_i \mid q)}{\pi_{\text{ref}}(o_i \mid q)}$ is the implicit reward.
 
@@ -263,7 +263,7 @@ For frontier LLM training (GPT-4, Claude, Gemini, DeepSeek), the trend is toward
 
 A unifying observation across all these variants (except pure DPO/KTO): the **probability ratio** $r_t(\theta) = \pi_\theta / \pi_{\theta_k}$ remains the core mechanism. As shown in [Chapter 03a](03a_PG_in_PPO.md), differentiating this ratio recovers the score function:
 
-$$\nabla_\theta \, r_t(\theta) = r_t(\theta) \; \nabla_\theta \log \pi_\theta(a_t \mid s_t)$$
+$$\nabla_\theta  r_t(\theta) = r_t(\theta)   \nabla_\theta \log \pi_\theta(a_t \mid s_t)$$
 
 GRPO, ReMax, and RLOO all use this same ratio and differ only in how they estimate the advantage $\hat{A}_t$. The gradient machinery is identical to PPO's.
 

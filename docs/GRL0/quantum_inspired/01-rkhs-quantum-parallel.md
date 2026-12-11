@@ -60,11 +60,11 @@ Neither is a "thing in the world"; both are **representational primitives**.
 
 **In GRL:**
 
-$$Q^+(\cdot) = \sum_i w_i \, k(z_i, \cdot)$$
+$$Q^+(\cdot) = \sum_i w_i  k(z_i, \cdot)$$
 
 **In Quantum Mechanics:**
 
-$$|\psi\rangle = \sum_i c_i \, |i\rangle$$
+$$|\psi\rangle = \sum_i c_i  |i\rangle$$
 
 The parallel is exact:
 
@@ -112,7 +112,7 @@ In both cases:
 Similarly:
 
 - The reinforcement field $Q^+(z)$ is not a probability
-- Policy $\pi(a|s) \propto \exp(\beta \, Q^+(s, a))$ is derived from the field
+- Policy $\pi(a|s) \propto \exp(\beta  Q^+(s, a))$ is derived from the field
 - Inner products $k(z_i, z_j)$ measure compatibility (amplitude overlap)
 
 ### Why This Matters
@@ -142,7 +142,7 @@ $$\langle O \rangle = \langle \psi | \hat{O} | \psi \rangle$$
 
 The expected value at a configuration:
 
-$$V(z) = \sum_i w_i \, k(z_i, z) = \langle Q^+, k(z, \cdot) \rangle$$
+$$V(z) = \sum_i w_i  k(z_i, z) = \langle Q^+, k(z, \cdot) \rangle$$
 
 The value function is an expectation over the particle distribution, weighted by kernel overlap.
 

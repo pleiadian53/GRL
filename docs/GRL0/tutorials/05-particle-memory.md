@@ -84,7 +84,7 @@ Both store information about past experiences. But the similarities end there.
 Recall the reinforcement field from Chapter 4:
 
 $$
-Q^+(z) = \sum_{i=1}^N w_i \, k(z, z_i)
+Q^+(z) = \sum_{i=1}^N w_i  k(z, z_i)
 $$
 
 Each particle $(z_i, w_i)$ contributes a "bump" to this landscape:

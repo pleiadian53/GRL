@@ -42,11 +42,11 @@ This gives the **directional derivative** of $f$ in direction $v$.
 
 Now suppose you have a **functional**: a function that takes functions as input and returns a scalar:
 
-$$L[f] = \int_0^1 f(x)^2 \, dx$$
+$$L[f] = \int_0^1 f(x)^2  dx$$
 
 **Example:** If $f(x) = x$, then:
 
-$$L[f] = \int_0^1 x^2 \, dx = \frac{1}{3}$$
+$$L[f] = \int_0^1 x^2  dx = \frac{1}{3}$$
 
 **Question:** What is the "gradient" of $L$ at $f$?
 
@@ -130,7 +130,7 @@ Let's compute an actual derivative.
 
 Consider:
 
-$$L[f] = \int_0^1 f(x)^2 \, dx$$
+$$L[f] = \int_0^1 f(x)^2  dx$$
 
 We want the derivative at $f_0(x) = x$.
 
@@ -138,19 +138,19 @@ We want the derivative at $f_0(x) = x$.
 
 For any test function $h$:
 
-$$\frac{d}{d\epsilon} L[f_0 + \epsilon h] \bigg|_{\epsilon=0} = \frac{d}{d\epsilon} \int_0^1 (f_0 + \epsilon h)^2 \, dx \bigg|_{\epsilon=0}$$
+$$\frac{d}{d\epsilon} L[f_0 + \epsilon h] \bigg|_{\epsilon=0} = \frac{d}{d\epsilon} \int_0^1 (f_0 + \epsilon h)^2  dx \bigg|_{\epsilon=0}$$
 
-$$= \int_0^1 2 f_0(x) h(x) \, dx = 2 \int_0^1 x \cdot h(x) \, dx$$
+$$= \int_0^1 2 f_0(x) h(x)  dx = 2 \int_0^1 x \cdot h(x)  dx$$
 
 ### The Riesz Representer
 
 We need $g$ such that:
 
-$$\int_0^1 x \cdot h(x) \, dx = \langle g, h \rangle_{L^2}$$
+$$\int_0^1 x \cdot h(x)  dx = \langle g, h \rangle_{L^2}$$
 
 In $L^2[0,1]$ with the standard inner product:
 
-$$\langle g, h \rangle = \int_0^1 g(x) h(x) \, dx$$
+$$\langle g, h \rangle = \int_0^1 g(x) h(x)  dx$$
 
 **Answer:** $g(x) = 2x$
 

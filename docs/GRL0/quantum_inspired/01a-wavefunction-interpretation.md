@@ -118,7 +118,7 @@ $$|-\rangle = \frac{1}{\sqrt{2}}(|0\rangle - |1\rangle) = \frac{1}{\sqrt{2}} \be
 
 **Important:** These coordinates $[1/\sqrt{2}, 1/\sqrt{2}]$ are expressed **in the computational basis**. We're defining new basis vectors by specifying their coordinates in the old basis.
 
-**Analogy:** Like defining polar coordinates by saying: $\hat{r} = \cos\theta \, \mathbf{e}_x + \sin\theta \, \mathbf{e}_y$ (new basis vectors in terms of old).
+**Analogy:** Like defining polar coordinates by saying: $\hat{r} = \cos\theta  \mathbf{e}_x + \sin\theta  \mathbf{e}_y$ (new basis vectors in terms of old).
 
 ---
 
@@ -360,7 +360,7 @@ The wavefunction $\psi(x)$ tells you how much of $|\psi\rangle$ "points in the d
 
 **$|\psi\rangle$ is expressed AS A COMBINATION of basis vectors $|x\rangle$:**
 
-$$|\psi\rangle = \int_{-\infty}^{\infty} \psi(x) \, |x\rangle \, dx$$
+$$|\psi\rangle = \int_{-\infty}^{\infty} \psi(x)  |x\rangle  dx$$
 
 This is like writing: $\mathbf{v} = 3\mathbf{e}_x + 4\mathbf{e}_y$
 
@@ -428,7 +428,7 @@ $$|\psi\rangle = \frac{1}{\sqrt{2}}|0\rangle + \frac{1}{\sqrt{2}}|1\rangle = \fr
 - $|x\rangle$ for every $x \in \mathbb{R}$
 
 **State (the thing we're analyzing):**
-$$|\psi\rangle = \int_{-\infty}^{\infty} \psi(x) \, |x\rangle \, dx$$
+$$|\psi\rangle = \int_{-\infty}^{\infty} \psi(x)  |x\rangle  dx$$
 
 where $\psi(x) = \langle x | \psi \rangle$ are the coordinates (wavefunction).
 
@@ -632,7 +632,7 @@ Let's translate each component with discipline.
 
 In GRL, the reinforcement field is:
 
-$$Q^+(\cdot) = \sum_i w_i \, k(z_i, \cdot)$$
+$$Q^+(\cdot) = \sum_i w_i  k(z_i, \cdot)$$
 
 This is best interpreted as:
 

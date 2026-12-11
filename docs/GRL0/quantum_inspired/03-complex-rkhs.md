@@ -45,12 +45,12 @@ A **complex RKHS** is a Hilbert space $\mathcal{H}$ over the complex field $\mat
 
 1. **Hermitian symmetry**: $k(x, y) = \overline{k(y, x)}$ (complex conjugate)
 2. **Positive semi-definiteness**: For any $\{x_i\}$ and $\{c_i \in \mathbb{C}\}$:
-   $$\sum_{i,j} \bar{c}_i \, c_j \, k(x_i, x_j) \geq 0$$
+   $$\sum_{i,j} \bar{c}_i  c_j  k(x_i, x_j) \geq 0$$
 3. **Reproducing property**: $f(x) = \langle f, k(x, \cdot) \rangle_{\mathcal{H}}$
 
 The inner product is now sesquilinear (conjugate-linear in first argument):
 
-$$\langle f, g \rangle = \int \overline{f(x)} \, g(x) \, dx$$
+$$\langle f, g \rangle = \int \overline{f(x)}  g(x)  dx$$
 
 ### Example: Complex Gaussian Kernel
 
@@ -88,7 +88,7 @@ $$c_i = w_i \cdot e^{i\phi_i}$$
 
 The reinforcement field becomes complex-valued:
 
-$$\Psi(z) = \sum_i c_i \, k(z_i, z) \in \mathbb{C}$$
+$$\Psi(z) = \sum_i c_i  k(z_i, z) \in \mathbb{C}$$
 
 This is now **literally a wavefunction** over augmented state-action space.
 
@@ -128,7 +128,7 @@ The particles partially or fully cancel each other.
 
 For general phase difference $\Delta\phi = \phi_2 - \phi_1$:
 
-$$|\Psi(z)|^2 = |c_1|^2 + |c_2|^2 + 2|c_1||c_2| \cos(\Delta\phi) \, k(z_1, z) k(z_2, z)$$
+$$|\Psi(z)|^2 = |c_1|^2 + |c_2|^2 + 2|c_1||c_2| \cos(\Delta\phi)  k(z_1, z) k(z_2, z)$$
 
 The interference term $\cos(\Delta\phi)$ modulates the interaction:
 - $\Delta\phi = 0$: Constructive ($\cos = +1$)

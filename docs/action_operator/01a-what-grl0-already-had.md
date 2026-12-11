@@ -14,7 +14,7 @@ The paper's running example is a 2D navigation domain (Fig 1). Each action is a 
 
 The state-update mapping is written out explicitly: from position $(u, v)$, an action moves the agent to
 
-$$(u + \Delta r \cos\Delta\theta,\; v + \Delta r \sin\Delta\theta).$$
+$$(u + \Delta r \cos\Delta\theta,  v + \Delta r \sin\Delta\theta).$$
 
 This is a concrete action operator. The same domain carries the rest of the paper's intuition: Fig 3 illustrates policy inference where the local control policies are known a priori (query points A/B/C favor the 2-, 10-, and 6-o'clock moves), and Fig 4 is the navigation path-finding task (start → flag) used in the empirical study.
 

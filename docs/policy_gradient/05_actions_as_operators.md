@@ -63,7 +63,7 @@ The action $\tau$ has meaning only in the context of the dynamics. A policy that
 
 What if, instead of treating actions as flat vectors, we treat them as **parameterized operators** that act on the environment state?
 
-$$\theta_a \;\longrightarrow\; \hat{O}(\theta_a)$$
+$$\theta_a  \longrightarrow  \hat{O}(\theta_a)$$
 
 where:
 
@@ -163,7 +163,7 @@ With actions as operators, there are two complementary ways to find good actions
 
 Learn an explicit policy $\pi_\theta(\theta_a \mid s)$ and optimize it via PPO/GRPO:
 
-$$\nabla_\theta J = \mathbb{E}\left[ \nabla_\theta \log \pi_\theta(\theta_a \mid s) \; \hat{A}_t \right]$$
+$$\nabla_\theta J = \mathbb{E}\left[ \nabla_\theta \log \pi_\theta(\theta_a \mid s)   \hat{A}_t \right]$$
 
 The policy is a neural network that maps states to distributions over operator parameters. Standard PG machinery applies unchanged.
 
@@ -171,7 +171,7 @@ The policy is a neural network that maps states to distributions over operator p
 
 Learn the value landscape $Q^+(s, \theta_a)$ and derive the policy implicitly:
 
-$$\theta_a^* = \arg\max_{\theta_a} Q^+(s, \theta_a) \quad \text{or} \quad \theta_a \sim \exp\!\left(\frac{Q^+(s, \theta_a)}{\lambda}\right)$$
+$$\theta_a^* = \arg\max_{\theta_a} Q^+(s, \theta_a) \quad \text{or} \quad \theta_a \sim \exp\left(\frac{Q^+(s, \theta_a)}{\lambda}\right)$$
 
 No explicit policy network. The "policy" is the act of navigating the reinforcement field: following the gradient $\nabla_{\theta_a} Q^+(s, \theta_a)$ toward high-value regions.
 
@@ -188,7 +188,7 @@ Yes, and this is a natural research direction. Consider an **actor-critic archit
 
 The actor provides efficient sampling (single forward pass), while the critic provides a smooth, non-parametric value landscape with kernel-induced generalization. The policy gradient update becomes:
 
-$$\phi \leftarrow \phi + \beta \, \nabla_\phi \log \pi_\phi(\theta_a \mid s) \; \hat{A}_t$$
+$$\phi \leftarrow \phi + \beta  \nabla_\phi \log \pi_\phi(\theta_a \mid s)   \hat{A}_t$$
 
 where the advantage $\hat{A}_t$ is computed from the reinforcement field:
 

@@ -71,7 +71,7 @@ This series of notebooks builds intuition for GRL's **reinforcement field** by s
 
 - **Augmented space**: $z = (s, \theta)$, state-action pairs
 - **Particle memory**: $\{(z_i, w_i)\}$, weighted experience points
-- **Reinforcement field**: $Q^+(z) = \sum_i w_i \, k(z, z_i)$
+- **Reinforcement field**: $Q^+(z) = \sum_i w_i  k(z, z_i)$
 - **Policy inference**: Reading the field to choose actions
 
 ---
