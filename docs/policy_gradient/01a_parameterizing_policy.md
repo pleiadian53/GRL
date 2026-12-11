@@ -1,6 +1,6 @@
 # Parameterizing the Policy: From Gaussians to Real-World Control
 
-**How $\pi_\theta(a \mid s)$ is actually implemented — and why it matters**
+**How $\pi_\theta(a \mid s)$ is actually implemented, and why it matters**
 
 > *Prerequisites: [Policy Gradient Fundamentals](01_PG.md)*
 
@@ -8,7 +8,7 @@
 
 ## 1. What Does "Parameterizing a Policy" Mean?
 
-Every policy gradient method — REINFORCE, TRPO, PPO — optimizes a parameterized policy $\pi_\theta(a \mid s)$. But the theory is silent on *what form* this distribution takes. That choice is left to the practitioner, and it determines whether the algorithm stays on a whiteboard or controls a real robot.
+Every policy gradient method, whether REINFORCE, TRPO or PPO, optimizes a parameterized policy $\pi_\theta(a \mid s)$. But the theory is silent on *what form* this distribution takes. That choice is left to the practitioner, and it determines whether the algorithm stays on a whiteboard or controls a real robot.
 
 Parameterizing a policy means answering three questions:
 
@@ -32,7 +32,7 @@ $$\pi_\theta(a = i \mid s) = \frac{\exp(f_\theta(s)_i)}{\sum_{j=1}^K \exp(f_\the
 
 $$\log \pi_\theta(a = i \mid s) = f_\theta(s)_i - \log \sum_{j=1}^K \exp(f_\theta(s)_j)$$
 
-**Concrete example — lane selection in highway driving:**
+**Concrete example: lane selection in highway driving**
 
 | Action $a$ | Meaning |
 |------------|---------|
@@ -48,7 +48,7 @@ The network takes as input the ego vehicle state (position, velocity, surroundin
 - High-level decision layers in autonomous driving (lane change, intersection behavior)
 - Discrete planning and scheduling
 
-Discrete policies remain important even in "continuous" domains — many real systems have a discrete strategic layer on top of continuous low-level control.
+Discrete policies remain important even in "continuous" domains, because many real systems have a discrete strategic layer on top of continuous low-level control.
 
 ---
 
@@ -71,17 +71,17 @@ $$a = \mu_\theta(s) + \sigma_\theta(s) \odot \epsilon, \quad \epsilon \sim \math
 
 $$\log \pi_\theta(a \mid s) = -\frac{1}{2} \sum_{i=1}^d \left[ \frac{(a_i - \mu_i)^2}{\sigma_i^2} + 2 \log \sigma_i + \log 2\pi \right]$$
 
-**KL divergence** between two diagonal Gaussians (closed-form — important for TRPO):
+**KL divergence** between two diagonal Gaussians (closed-form, which matters for TRPO):
 
 $$D_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_\theta) = \frac{1}{2} \sum_{i=1}^d \left[ \frac{\sigma_{k,i}^2}{\sigma_i^2} + \frac{(\mu_i - \mu_{k,i})^2}{\sigma_i^2} - 1 + 2\log\frac{\sigma_i}{\sigma_{k,i}} \right]$$
 
-**Concrete example — 7-DOF robotic arm (Franka Panda):**
+**Concrete example: 7-DOF robotic arm (Franka Panda)**
 
 The action is a vector of 7 joint torques: $a = (\tau_1, \tau_2, \ldots, \tau_7) \in \mathbb{R}^7$. The state includes joint angles, joint velocities, and end-effector pose. The network outputs 7 means and 7 log-standard-deviations.
 
 **Strengths:**
 
-- Closed-form log-prob, KL, and entropy — fast and numerically stable
+- Closed-form log-prob, KL, and entropy: fast and numerically stable
 - Well-understood gradient behavior
 - Default choice in MuJoCo benchmarks, locomotion (quadrupeds, bipeds), and manipulation
 
@@ -109,7 +109,7 @@ $$\log \pi_\theta(a \mid s) = \log \mathcal{N}(u \mid \mu, \sigma^2) - \sum_{i=1
 
 The second term accounts for the Jacobian of the $\tanh$ transformation. Omitting it is a common implementation bug that causes silent training instability.
 
-**Concrete example — differential-drive mobile robot:**
+**Concrete example: differential-drive mobile robot**
 
 - Action: $(v, \omega) \in [-1, 1]^2$ (linear velocity, angular velocity)
 - Rescaled to physical limits: $v \in [-0.5, 0.5]$ m/s, $\omega \in [-1.0, 1.0]$ rad/s
@@ -121,9 +121,9 @@ This is the standard parameterization for **production robotics** and **sim-to-r
 
 ## 5. Factorized Policies: Hybrid and Structured Action Spaces
 
-Real-world systems often have **mixed** action spaces — some dimensions continuous, some discrete.
+Real-world systems often have **mixed** action spaces, with some dimensions continuous and others discrete.
 
-**Concrete example — autonomous vehicle:**
+**Concrete example: autonomous vehicle**
 
 | Component | Type | Distribution |
 |-----------|------|-------------|
@@ -141,7 +141,7 @@ $$\pi_\theta(a \mid s) = \pi_{\text{steer}}(\alpha \mid s) \cdot \pi_{\text{acce
 - Gradients flow independently through each head
 - The probability ratio $r_t(\theta)$ decomposes cleanly in log-space
 
-**Implementation**: a single neural network backbone with multiple output heads — one per action component. Each head has its own distribution type.
+**Implementation**: a single neural network backbone with multiple output heads, one per action component. Each head has its own distribution type.
 
 This factorized design is standard in **production autonomy stacks** and **multi-actuator robotics**.
 
@@ -149,7 +149,7 @@ This factorized design is standard in **production autonomy stacks** and **multi
 
 ## 6. Mixture of Gaussians: Multimodal Decisions
 
-Many control problems are inherently **multimodal** — there are multiple qualitatively different good actions:
+Many control problems are inherently **multimodal**, meaning there are multiple qualitatively different good actions:
 
 - Overtake the car ahead **or** slow down and follow
 - Grasp the mug from the left **or** from the right
@@ -168,7 +168,7 @@ where:
 
 $$\log \pi_\theta(a \mid s) = \log \sum_{k=1}^K w_k(s) \; \mathcal{N}(a \mid \mu_k(s), \Sigma_k(s))$$
 
-**Concrete example — manipulation with contact:**
+**Concrete example: manipulation with contact**
 
 A robot hand reaching for an object on a cluttered table. With $K = 3$ mixture components:
 
@@ -180,7 +180,7 @@ Each component represents a distinct strategy. The mixture weights $w_k(s)$ lear
 
 **Challenges for PPO:**
 
-- KL divergence between mixtures has **no closed form** — must be estimated
+- KL divergence between mixtures has **no closed form** and must be estimated
 - Gradient variance is higher (the mixture assignment adds stochasticity)
 - PPO still works, but requires more careful tuning of the clip range and learning rate
 
@@ -188,7 +188,7 @@ Each component represents a distinct strategy. The mixture weights $w_k(s)$ lear
 
 ## 7. Normalizing Flow Policies: Expressive Modern Control
 
-For the most demanding control tasks — dexterous manipulation, contact-rich locomotion, agile flight — even mixtures may not be expressive enough. **Normalizing flows** define arbitrarily complex distributions through a sequence of invertible transformations:
+For the most demanding control tasks, such as dexterous manipulation, contact-rich locomotion and agile flight, even mixtures may not be expressive enough. **Normalizing flows** define arbitrarily complex distributions through a sequence of invertible transformations:
 
 $$z \sim \mathcal{N}(0, I), \quad a = f_\theta(z; s)$$
 
@@ -210,13 +210,13 @@ $$\log \pi_\theta(a \mid s) = \log \mathcal{N}(f_\theta^{-1}(a; s)) - \log \left
 - Contact-rich locomotion on uneven terrain
 - Agile quadrotor flight
 
-PPO still applies — you compute $\log \pi_\theta(a \mid s)$, form the ratio, clip, and optimize. The flow is just a more powerful function inside the same algorithmic shell.
+PPO still applies: you compute $\log \pi_\theta(a \mid s)$, form the ratio, clip, and optimize. The flow is just a more powerful function inside the same algorithmic shell.
 
 ---
 
 ## 8. Trajectory-Level Policies: Actions as Plans
 
-In autonomous driving and long-horizon robotics, the "action" is not an instantaneous torque — it is an **entire trajectory** or motion plan.
+In autonomous driving and long-horizon robotics, the "action" is not an instantaneous torque but an **entire trajectory** or motion plan.
 
 $$\pi_\theta(\tau \mid s)$$
 
@@ -226,13 +226,13 @@ where $\tau$ might be:
 - Coefficients of a spline or polynomial path
 - Latent codes decoded into a motion plan
 
-**Concrete example — trajectory prediction in autonomous driving:**
+**Concrete example: trajectory prediction in autonomous driving**
 
 The policy outputs a distribution over 5-second future trajectories (50 waypoints at 10 Hz). Each waypoint is $(x, y)$ in the vehicle frame. The distribution might be:
 
 - A Gaussian over spline coefficients (compact, smooth)
 - A mixture of trajectories (multimodal: turn left vs. go straight)
-- A diffusion model (emerging approach — iteratively denoises a trajectory)
+- A diffusion model (an emerging approach that iteratively denoises a trajectory)
 
 PPO operates at the **trajectory level**: the reward evaluates the full plan (safety, comfort, progress), and policy gradients push the distribution toward better plans.
 
@@ -240,13 +240,13 @@ PPO operates at the **trajectory level**: the reward evaluates the full plan (sa
 
 ## 9. The Unifying Requirement
 
-Across all these parameterizations — categorical, Gaussian, squashed, factorized, mixture, flow, trajectory — policy gradient methods need exactly **three things**:
+Across all these parameterizations (categorical, Gaussian, squashed, factorized, mixture, flow, trajectory), policy gradient methods need exactly **three things**:
 
 1. **Evaluable log-probability**: $\log \pi_\theta(a \mid s)$ must be computable
 2. **Differentiable parameters**: $\nabla_\theta \log \pi_\theta(a \mid s)$ must exist (for autograd)
 3. **Smooth KL behavior**: small changes in $\theta$ should produce small changes in the policy distribution
 
-If these three conditions hold, PPO (and TRPO, REINFORCE, etc.) work unchanged. The algorithm doesn't care what's inside the policy — it only interacts with it through log-probabilities and their gradients.
+If these three conditions hold, PPO (and TRPO, REINFORCE, etc.) work unchanged. The algorithm doesn't care what's inside the policy. It only interacts with it through log-probabilities and their gradients.
 
 | Parameterization | Log-prob | KL (closed-form?) | Expressiveness |
 |-----------------|----------|-------------------|----------------|
@@ -268,7 +268,7 @@ As policies become more expressive, new problems emerge that stress-test the pol
 - **Multimodal policies**: the KL divergence between mixtures is hard to estimate, making trust regions unreliable.
 - **Sharp, brittle distributions**: a near-deterministic policy (small $\sigma$) makes the ratio $r_t(\theta)$ extremely sensitive to small parameter changes.
 
-These are not hypothetical — they are the practical reasons why PPO struggles on the hardest control tasks and why newer methods like GRPO exist. We return to this in [Chapter 04](04_PPO_variants.md).
+These are not hypothetical. They are the practical reasons why PPO struggles on the hardest control tasks and why newer methods like GRPO exist. We return to this in [Chapter 04](04_PPO_variants.md).
 
 ---
 
@@ -278,7 +278,7 @@ The policy parameterization problem has a deep connection to GRL's concept of **
 
 In standard policy gradient, we parameterize the *distribution over actions*: $\pi_\theta(a \mid s)$.
 
-In GRL, we go further — we parameterize the *actions themselves* as operators:
+In GRL, we go further and parameterize the *actions themselves* as operators:
 
 $$\theta_a \to \hat{O}(\theta_a)$$
 

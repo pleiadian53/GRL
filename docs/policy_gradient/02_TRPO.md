@@ -10,7 +10,7 @@
 
 Trust Region Policy Optimization (TRPO) was introduced by [Schulman et al. (2015)][trpo-paper] as a principled approach to a long-standing problem in policy gradient methods: **how do you take the largest possible improvement step without accidentally destroying a good policy?**
 
-TRPO is an **on-policy** algorithm that works with both discrete and continuous action spaces. It serves as the direct predecessor to [Proximal Policy Optimization (PPO)](03_PPO.md), which simplifies TRPO's constrained optimization into a clipped objective — but understanding TRPO first makes PPO's design choices much clearer.
+TRPO is an **on-policy** algorithm that works with both discrete and continuous action spaces. It serves as the direct predecessor to [Proximal Policy Optimization (PPO)](03_PPO.md), which simplifies TRPO's constrained optimization into a clipped objective, but understanding TRPO first makes PPO's design choices much clearer.
 
 ---
 
@@ -28,14 +28,14 @@ where $\hat{g}_k$ is an estimate of $\nabla_\theta J(\theta)$, the gradient of t
 
 This looks straightforward, but in practice it is **extremely fragile**:
 
-- **Too large a step** — the policy changes drastically, performance collapses, and the agent may never recover. In deep RL this is especially dangerous because the policy is a neural network: a small change in $\theta$ can produce a very different distribution over actions.
-- **Too small a step** — learning is painfully slow, and the agent wastes millions of environment interactions making negligible progress.
+- **Too large a step**: the policy changes drastically, performance collapses, and the agent may never recover. In deep RL this is especially dangerous because the policy is a neural network: a small change in $\theta$ can produce a very different distribution over actions.
+- **Too small a step**: learning is painfully slow, and the agent wastes millions of environment interactions making negligible progress.
 
 Unlike supervised learning, where a bad gradient step just increases the loss temporarily, a bad policy gradient step **changes the data distribution itself** (because the policy determines which states the agent visits). This creates a vicious cycle: a bad update leads to bad data, which leads to worse updates.
 
 ### The core insight
 
-What we really want is not to limit the step size in **parameter space** ($\|\Delta\theta\|$), but in **policy space** — i.e., we want to ensure the new policy $\pi_{\theta_{k+1}}$ behaves similarly to the old policy $\pi_{\theta_k}$ in terms of the actions it actually produces. Two parameter vectors that are close in Euclidean distance can produce wildly different policies, and vice versa.
+What we really want is not to limit the step size in **parameter space** ($\|\Delta\theta\|$), but in **policy space**. That is, we want to ensure the new policy $\pi_{\theta_{k+1}}$ behaves similarly to the old policy $\pi_{\theta_k}$ in terms of the actions it actually produces. Two parameter vectors that are close in Euclidean distance can produce wildly different policies, and vice versa.
 
 > **Key idea:** TRPO replaces the fixed learning rate with a *constraint on how much the policy is allowed to change*, measured by KL divergence in the space of action distributions.
 
@@ -77,7 +77,7 @@ $$L(\theta) = \mathbb{E}_{s, a \sim \pi_{\theta_k}} \left[ \frac{\pi_\theta(a \m
 
 The ratio $\frac{\pi_\theta(a \mid s)}{\pi_{\theta_k}(a \mid s)}$ is called the **importance sampling ratio**. It reweights the old data to account for the fact that we are evaluating a *different* policy $\pi_\theta$ than the one that collected the data $\pi_{\theta_k}$.
 
-**Intuition:** If the new policy assigns *higher* probability to actions that had *positive* advantage (i.e., were better than average), the surrogate objective increases — which is exactly what we want.
+**Intuition:** If the new policy assigns *higher* probability to actions that had *positive* advantage (i.e., were better than average), the surrogate objective increases, which is exactly what we want.
 
 ### 4.2 The trust region constraint
 
@@ -89,19 +89,19 @@ where $\bar{D}_{\mathrm{KL}}$ is the **average KL divergence** over states visit
 
 $$\bar{D}_{\mathrm{KL}}(\pi_{\theta_k} \| \pi_\theta) = \mathbb{E}_{s \sim \pi_{\theta_k}} \left[ D_{\mathrm{KL}}\big(\pi_{\theta_k}(\cdot \mid s) \;\|\; \pi_\theta(\cdot \mid s)\big) \right]$$
 
-The hyperparameter $\delta$ controls the **radius of the trust region** — how far the new policy is allowed to deviate from the old one. Typical values are $\delta \in [0.001, 0.05]$.
+The hyperparameter $\delta$ controls the **radius of the trust region**: how far the new policy is allowed to deviate from the old one. Typical values are $\delta \in [0.001, 0.05]$.
 
 **Why KL divergence?** KL divergence measures how different two probability distributions are. Unlike Euclidean distance in parameter space, it directly captures how differently the two policies *behave*. A small KL divergence guarantees that the surrogate objective remains a faithful approximation.
 
 ### 4.3 Solving the constrained problem efficiently
 
-Directly solving the constrained optimization above would require computing and inverting the Hessian matrix $\hat{H}_k$ of the KL divergence — an $n \times n$ matrix where $n$ is the number of policy parameters. For neural network policies with millions of parameters, this is infeasible.
+Directly solving the constrained optimization above would require computing and inverting the Hessian matrix $\hat{H}_k$ of the KL divergence, an $n \times n$ matrix where $n$ is the number of policy parameters. For neural network policies with millions of parameters, this is infeasible.
 
 TRPO's practical contribution is a two-part trick:
 
-1. **Conjugate gradient (CG) method** — computes $\hat{H}_k^{-1} \hat{g}_k$ *without ever forming or storing* $\hat{H}_k$. CG only needs **Hessian-vector products** $\hat{H}_k v$, which can be computed efficiently via automatic differentiation.
+1. **Conjugate gradient (CG) method**: computes $\hat{H}_k^{-1} \hat{g}_k$ *without ever forming or storing* $\hat{H}_k$. CG only needs **Hessian-vector products** $\hat{H}_k v$, which can be computed efficiently via automatic differentiation.
 
-2. **Backtracking line search** — after computing the search direction, TRPO tries progressively smaller steps until it finds one that (a) actually improves the surrogate objective and (b) satisfies the KL constraint.
+2. **Backtracking line search**: after computing the search direction, TRPO tries progressively smaller steps until it finds one that (a) actually improves the surrogate objective and (b) satisfies the KL constraint.
 
 ---
 
@@ -154,7 +154,7 @@ This is the standard policy gradient (the "score function" estimator). Each term
 >
 > where $\hat{H}_k$ is the Hessian of the sample average KL divergence with respect to $\theta$.
 
-This is the **natural gradient** direction. While the ordinary gradient $\hat{g}_k$ gives the steepest ascent direction in parameter space, the natural gradient $\hat{H}_k^{-1} \hat{g}_k$ gives the steepest ascent direction in **policy distribution space** — accounting for the geometry of the probability manifold.
+This is the **natural gradient** direction. While the ordinary gradient $\hat{g}_k$ gives the steepest ascent direction in parameter space, the natural gradient $\hat{H}_k^{-1} \hat{g}_k$ gives the steepest ascent direction in **policy distribution space**, because it accounts for the geometry of the probability manifold.
 
 The conjugate gradient algorithm computes this in roughly 10–20 iterations, each requiring one Hessian-vector product (computed via automatic differentiation), without ever forming the full Hessian matrix.
 
@@ -199,7 +199,7 @@ The value function is used to compute advantage estimates in the next iteration.
 
 1. **Monotonic improvement guarantee.** The theoretical foundation of TRPO ([Kakade & Langford, 2002][kakade-langford]; [Schulman et al., 2015][trpo-paper]) shows that constraining the KL divergence provides a **lower bound** on the true policy improvement. Each update is guaranteed (in the exact case) to not make the policy worse.
 
-2. **Invariance to parameterization.** The natural gradient is invariant to how the policy is parameterized. If you reparameterize the same policy (e.g., change the network architecture in a way that represents the same function), the natural gradient direction stays the same — whereas the vanilla gradient can change dramatically.
+2. **Invariance to parameterization.** The natural gradient is invariant to how the policy is parameterized. If you reparameterize the same policy (e.g., change the network architecture in a way that represents the same function), the natural gradient direction stays the same, whereas the vanilla gradient can change dramatically.
 
 3. **Adaptive effective step size.** In regions where the policy is sensitive (small changes in $\theta$ cause large changes in behavior), TRPO automatically takes smaller steps. In flat regions, it takes larger steps. This is exactly the behavior we want.
 
@@ -214,7 +214,7 @@ Despite its theoretical elegance, TRPO has practical drawbacks that motivated th
 - **Incompatibility with shared architectures.** When the policy and value function share parameters (common in practice), the KL constraint applies only to the policy head, making the optimization awkward.
 - **Sample efficiency.** As an on-policy method, TRPO discards all collected data after each update. Off-policy methods (like SAC) can reuse old data.
 
-These limitations are precisely what PPO addresses — see the [PPO tutorial](03_PPO.md) for details.
+These limitations are precisely what PPO addresses. See the [PPO tutorial](03_PPO.md) for details.
 
 ---
 
@@ -240,16 +240,16 @@ TRPO's contribution is a **principled framework for stable policy optimization**
 3. It provides **theoretical monotonic improvement guarantees** under the KL constraint.
 4. It introduces the **surrogate objective** with importance sampling, which PPO later simplifies.
 
-The key takeaway: **don't limit how far you move in parameter space — limit how much the policy's behavior changes.** This single insight underlies both TRPO and PPO, and is one of the most important ideas in modern deep RL.
+The key takeaway: **don't limit how far you move in parameter space; limit how much the policy's behavior changes.** This single insight underlies both TRPO and PPO, and is one of the most important ideas in modern deep RL.
 
 ---
 
 ## References
 
-- **[Schulman et al., 2015]** — *Trust Region Policy Optimization.* ICML 2015. [arXiv:1502.05477](https://arxiv.org/abs/1502.05477)
-- **[Kakade & Langford, 2002]** — *Approximately Optimal Approximate Reinforcement Learning.* ICML 2002.
-- **[Schulman et al., 2016]** — *High-Dimensional Continuous Control Using Generalized Advantage Estimation.* ICLR 2016. [arXiv:1506.02438](https://arxiv.org/abs/1506.02438)
-- **[OpenAI Spinning Up: TRPO]** — [spinningup.openai.com/en/latest/algorithms/trpo.html](https://spinningup.openai.com/en/latest/algorithms/trpo.html)
+- **[Schulman et al., 2015]**: *Trust Region Policy Optimization.* ICML 2015. [arXiv:1502.05477](https://arxiv.org/abs/1502.05477)
+- **[Kakade & Langford, 2002]**: *Approximately Optimal Approximate Reinforcement Learning.* ICML 2002.
+- **[Schulman et al., 2016]**: *High-Dimensional Continuous Control Using Generalized Advantage Estimation.* ICLR 2016. [arXiv:1506.02438](https://arxiv.org/abs/1506.02438)
+- **[OpenAI Spinning Up: TRPO]**: [spinningup.openai.com/en/latest/algorithms/trpo.html](https://spinningup.openai.com/en/latest/algorithms/trpo.html)
 
 ---
 

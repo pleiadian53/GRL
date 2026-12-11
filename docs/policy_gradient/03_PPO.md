@@ -10,7 +10,7 @@
 
 Proximal Policy Optimization (PPO) was introduced by [Schulman et al. (2017)][ppo-paper] as a simpler alternative to TRPO that achieves comparable or better performance. It has since become the **default policy gradient algorithm** in deep RL, powering everything from game-playing agents to RLHF for large language models.
 
-PPO's core insight: replace TRPO's computationally expensive constrained optimization (conjugate gradient + line search) with a **clipped surrogate objective** that can be optimized with standard first-order methods (SGD, Adam). The clipping acts as a soft trust region — it doesn't guarantee the KL constraint is satisfied, but in practice it provides similar stability.
+PPO's core insight: replace TRPO's computationally expensive constrained optimization (conjugate gradient + line search) with a **clipped surrogate objective** that can be optimized with standard first-order methods (SGD, Adam). The clipping acts as a soft trust region: it doesn't guarantee the KL constraint is satisfied, but in practice it provides similar stability.
 
 ---
 
@@ -47,7 +47,7 @@ The surrogate objective from TRPO can be written as:
 
 $$L^{\text{CPI}}(\theta) = \mathbb{E}_t \left[ r_t(\theta) \, \hat{A}_t \right]$$
 
-(CPI = conservative policy iteration.) Without any constraint, maximizing $L^{\text{CPI}}$ would lead to excessively large policy updates — the same destructive update problem from [Chapter 01, Section 5](01_PG.md).
+(CPI = conservative policy iteration.) Without any constraint, maximizing $L^{\text{CPI}}$ would lead to excessively large policy updates, the same destructive update problem from [Chapter 01, Section 5](01_PG.md).
 
 ---
 
@@ -71,13 +71,13 @@ With $\epsilon = 0.2$, the ratio is clamped to $[0.8, 1.2]$. The new policy cann
 
 The $\min$ is the subtle and important part. It creates different behavior depending on the sign of the advantage:
 
-**Case 1: $\hat{A}_t > 0$ (good action — we want to increase its probability)**
+**Case 1: $\hat{A}_t > 0$ (good action, so we want to increase its probability)**
 
 - The unclipped term $r_t \hat{A}_t$ rewards increasing $r_t$ (making the action more likely)
 - The clipped term caps the reward at $(1+\epsilon) \hat{A}_t$
 - The $\min$ ensures that once $r_t > 1+\epsilon$, there is **no further incentive** to increase the ratio
 
-**Case 2: $\hat{A}_t < 0$ (bad action — we want to decrease its probability)**
+**Case 2: $\hat{A}_t < 0$ (bad action, so we want to decrease its probability)**
 
 - The unclipped term $r_t \hat{A}_t$ rewards decreasing $r_t$ (making the action less likely)
 - The clipped term caps the reward at $(1-\epsilon) \hat{A}_t$
@@ -87,7 +87,7 @@ In both cases, the clipping creates a **flat region** in the objective beyond th
 
 ### 4.3 The pessimistic bound
 
-By taking the minimum of the clipped and unclipped objectives, PPO always uses the **more conservative** estimate. This creates a **lower bound** on the true policy improvement — the agent never gets credit for policy changes beyond the trust region. This is the same conservatism principle that underlies TRPO, implemented through a different mechanism.
+By taking the minimum of the clipped and unclipped objectives, PPO always uses the **more conservative** estimate. This creates a **lower bound** on the true policy improvement: the agent never gets credit for policy changes beyond the trust region. This is the same conservatism principle that underlies TRPO, implemented through a different mechanism.
 
 ---
 
@@ -131,7 +131,7 @@ $$\phi \leftarrow \phi - \alpha \, \nabla_\phi L^{\text{VF}}(\phi)$$
 
 A key practical feature of PPO: it performs **multiple gradient steps** (epochs) on the same batch of collected data. This is more sample-efficient than vanilla policy gradient or TRPO, which use each batch for a single update.
 
-The clipping mechanism makes this safe — even after several gradient steps, the ratio $r_t(\theta)$ is prevented from drifting too far from 1, so the surrogate objective remains a reasonable approximation.
+The clipping mechanism makes this safe: even after several gradient steps, the ratio $r_t(\theta)$ is prevented from drifting too far from 1, so the surrogate objective remains a reasonable approximation.
 
 ---
 
@@ -143,8 +143,8 @@ $$L^{\text{KLPEN}}(\theta) = \mathbb{E}_t \left[ r_t(\theta) \, \hat{A}_t - \bet
 
 where $\beta$ is adapted based on the observed KL divergence:
 
-- If $D_{\mathrm{KL}} > 1.5 \, d_{\text{targ}}$: increase $\beta$ (penalize more — policy moved too far)
-- If $D_{\mathrm{KL}} < d_{\text{targ}} / 1.5$: decrease $\beta$ (penalize less — policy is too conservative)
+- If $D_{\mathrm{KL}} > 1.5 \, d_{\text{targ}}$: increase $\beta$ (penalize more, because the policy moved too far)
+- If $D_{\mathrm{KL}} < d_{\text{targ}} / 1.5$: decrease $\beta$ (penalize less, because the policy is too conservative)
 
 In practice, **PPO-Clip outperforms PPO-Penalty** on most benchmarks and is simpler to implement. PPO-Clip is what people mean when they say "PPO."
 
@@ -165,7 +165,7 @@ In practice, **PPO-Clip outperforms PPO-Penalty** on most benchmarks and is simp
 
 ### Why PPO won
 
-PPO's dominance is not because it is theoretically superior — TRPO has stronger guarantees. PPO won because:
+PPO's dominance is not because it is theoretically superior. TRPO has stronger guarantees. PPO won because:
 
 1. **Simplicity**: easy to implement, debug, and modify
 2. **Compatibility**: works naturally with shared architectures, recurrent policies, and multi-task setups
@@ -189,7 +189,7 @@ In this setting:
 - The **reward** comes from the reward model
 - The **KL penalty** (PPO-Penalty variant) is often added to prevent the LM from drifting too far from the pre-trained model
 
-PPO's stability is critical here — a destructive update to a language model can cause it to produce gibberish, and recovery is expensive.
+PPO's stability is critical here, because a destructive update to a language model can cause it to produce gibberish, and recovery is expensive.
 
 ### Challenges of PPO for LLMs
 
@@ -252,11 +252,11 @@ $$L(\theta, \phi) = L^{\text{CLIP}}(\theta) - c_1 \, L^{\text{VF}}(\phi) + c_2 \
 
 ## References
 
-- **[Schulman et al., 2017]** — *Proximal Policy Optimization Algorithms.* [arXiv:1707.06347](https://arxiv.org/abs/1707.06347) (PPO)
-- **[Schulman et al., 2015]** — *Trust Region Policy Optimization.* ICML 2015. [arXiv:1502.05477](https://arxiv.org/abs/1502.05477) (TRPO)
-- **[Schulman et al., 2016]** — *High-Dimensional Continuous Control Using Generalized Advantage Estimation.* ICLR 2016. [arXiv:1506.02438](https://arxiv.org/abs/1506.02438) (GAE)
-- **[Zheng et al., 2023]** — *Secrets of RLHF in Large Language Models Part I: PPO.* [arXiv:2307.04964](https://arxiv.org/abs/2307.04964)
-- **[OpenAI Spinning Up: PPO]** — [spinningup.openai.com/en/latest/algorithms/ppo.html](https://spinningup.openai.com/en/latest/algorithms/ppo.html)
+- **[Schulman et al., 2017]**: *Proximal Policy Optimization Algorithms.* [arXiv:1707.06347](https://arxiv.org/abs/1707.06347) (PPO)
+- **[Schulman et al., 2015]**: *Trust Region Policy Optimization.* ICML 2015. [arXiv:1502.05477](https://arxiv.org/abs/1502.05477) (TRPO)
+- **[Schulman et al., 2016]**: *High-Dimensional Continuous Control Using Generalized Advantage Estimation.* ICLR 2016. [arXiv:1506.02438](https://arxiv.org/abs/1506.02438) (GAE)
+- **[Zheng et al., 2023]**: *Secrets of RLHF in Large Language Models Part I: PPO.* [arXiv:2307.04964](https://arxiv.org/abs/2307.04964)
+- **[OpenAI Spinning Up: PPO]**: [spinningup.openai.com/en/latest/algorithms/ppo.html](https://spinningup.openai.com/en/latest/algorithms/ppo.html)
 
 ---
 

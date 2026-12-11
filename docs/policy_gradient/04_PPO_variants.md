@@ -8,18 +8,18 @@
 
 ## 1. Why PPO Needed Successors
 
-PPO ([Chapter 03](03_PPO.md)) is remarkably robust for a first-order method. But as it was applied to increasingly demanding problems — large language models, high-dimensional robotics, multi-agent systems — several failure modes became clear.
+PPO ([Chapter 03](03_PPO.md)) is remarkably robust for a first-order method. But as it was applied to increasingly demanding problems, such as large language models, high-dimensional robotics and multi-agent systems, several failure modes became clear.
 
 ### 1.1 The Four-Model Burden (RLHF)
 
 In the RLHF pipeline for LLM alignment, PPO requires **four models in memory simultaneously**:
 
-1. **Policy** $\pi_\theta$ — the language model being fine-tuned
-2. **Reference policy** $\pi_{\text{ref}}$ — the pre-trained model (frozen, for KL penalty)
-3. **Reward model** $r_\phi$ — trained from human preferences
-4. **Value function** $V_\psi$ — the critic, needed for advantage estimation
+1. **Policy** $\pi_\theta$: the language model being fine-tuned
+2. **Reference policy** $\pi_{\text{ref}}$: the pre-trained model (frozen, for KL penalty)
+3. **Reward model** $r_\phi$: trained from human preferences
+4. **Value function** $V_\psi$: the critic, needed for advantage estimation
 
-For a 70B-parameter LLM, this means ~280B parameters in GPU memory. The computational cost is enormous, and the value function $V_\psi$ is notoriously hard to train well in the LLM setting (the "state" is a variable-length token sequence, and the reward is sparse — given only at the end of a full response).
+For a 70B-parameter LLM, this means ~280B parameters in GPU memory. The computational cost is enormous, and the value function $V_\psi$ is notoriously hard to train well in the LLM setting (the "state" is a variable-length token sequence, and the reward is sparse, given only at the end of a full response).
 
 ### 1.2 Ratio Variance in High Dimensions
 
@@ -88,7 +88,7 @@ Removing the value function saves ~25% of GPU memory and eliminates the hardest 
 
 ### 2.4 Why Group Normalization Works
 
-The group-normalized advantage $\hat{A}_i$ is a **relative** ranking within the group. It doesn't estimate absolute value — it only says "response $i$ is better/worse than the group average for this prompt."
+The group-normalized advantage $\hat{A}_i$ is a **relative** ranking within the group. It doesn't estimate absolute value. It only says "response $i$ is better/worse than the group average for this prompt."
 
 This works because:
 
@@ -149,7 +149,7 @@ Replace $\pi^*$ with the learnable policy $\pi_\theta$ and maximize the log-like
 
 $$L^{\text{DPO}}(\theta) = -\mathbb{E}_{(q, o_w, o_l) \sim \mathcal{D}} \left[ \log \sigma\!\left( \beta \log \frac{\pi_\theta(o_w \mid q)}{\pi_{\text{ref}}(o_w \mid q)} - \beta \log \frac{\pi_\theta(o_l \mid q)}{\pi_{\text{ref}}(o_l \mid q)} \right) \right]$$
 
-This is a **supervised learning loss** — no RL loop, no sampling, no reward model, no value function.
+This is a **supervised learning loss**: no RL loop, no sampling, no reward model, no value function.
 
 ### 3.4 What DPO Eliminates
 
@@ -174,11 +174,11 @@ The structure is recognizable: **score functions** $\nabla_\theta \log \pi_\thet
 
 ### 3.6 Limitations of DPO
 
-- **Offline only**: DPO trains on a fixed dataset of preferences. It cannot explore — if the preference data doesn't cover a behavior, DPO cannot learn it.
+- **Offline only**: DPO trains on a fixed dataset of preferences. It cannot explore: if the preference data doesn't cover a behavior, DPO cannot learn it.
 - **Distribution shift**: as $\pi_\theta$ moves away from the policy that generated the preference data, the implicit reward becomes unreliable.
 - **No iterative improvement**: PPO and GRPO can generate new data and improve iteratively. DPO is a single-pass optimization.
 
-These limitations have led to **online DPO variants** (OAIF, online DPO) that alternate between generating new responses and optimizing preferences — effectively re-introducing the RL loop that DPO was designed to eliminate.
+These limitations have led to **online DPO variants** (OAIF, online DPO) that alternate between generating new responses and optimizing preferences, effectively re-introducing the RL loop that DPO was designed to eliminate.
 
 ---
 
@@ -228,7 +228,7 @@ Several practical modifications to PPO have emerged from the RLHF community:
 
 ### 5.1 What Each Method Optimizes
 
-All these methods ultimately optimize the same underlying objective — maximize reward while staying close to a reference policy — but they differ in *how* they decompose the problem:
+All these methods ultimately optimize the same underlying objective, which is to maximize reward while staying close to a reference policy, but they differ in *how* they decompose the problem:
 
 | Method | Reward Signal | Baseline / Advantage | Trust Region | Training Loop |
 |--------|--------------|---------------------|--------------|---------------|
@@ -253,9 +253,9 @@ PPO ← GRPO ← RLOO ← ReMax ← Online DPO ← DPO ← KTO
  │                    But offline, no exploration      │
 ```
 
-Methods on the left (PPO, GRPO) can **explore** — they generate new responses, evaluate them, and improve. Methods on the right (DPO, KTO) are **offline** — they optimize a fixed dataset.
+Methods on the left (PPO, GRPO) can **explore**: they generate new responses, evaluate them, and improve. Methods on the right (DPO, KTO) are **offline**: they optimize a fixed dataset.
 
-For frontier LLM training (GPT-4, Claude, Gemini, DeepSeek), the trend is toward **online methods with cheap baselines** (GRPO, RLOO) — they retain the exploration benefits of RL while eliminating the value function bottleneck.
+For frontier LLM training (GPT-4, Claude, Gemini, DeepSeek), the trend is toward **online methods with cheap baselines** (GRPO, RLOO), which retain the exploration benefits of RL while eliminating the value function bottleneck.
 
 ---
 
@@ -265,9 +265,9 @@ A unifying observation across all these variants (except pure DPO/KTO): the **pr
 
 $$\nabla_\theta \, r_t(\theta) = r_t(\theta) \; \nabla_\theta \log \pi_\theta(a_t \mid s_t)$$
 
-GRPO, ReMax, and RLOO all use this same ratio — they differ only in how they estimate the advantage $\hat{A}_t$. The gradient machinery is identical to PPO's.
+GRPO, ReMax, and RLOO all use this same ratio and differ only in how they estimate the advantage $\hat{A}_t$. The gradient machinery is identical to PPO's.
 
-DPO is the exception: it replaces the ratio with a **log-ratio difference** between preferred and dispreferred responses. But even there, the gradient contains $\nabla_\theta \log \pi_\theta$ — the same score function that drives all policy gradient methods.
+DPO is the exception: it replaces the ratio with a **log-ratio difference** between preferred and dispreferred responses. But even there, the gradient contains $\nabla_\theta \log \pi_\theta$, the same score function that drives all policy gradient methods.
 
 **The score function $\nabla_\theta \log \pi_\theta$ is the universal engine.** What varies across methods is the signal (advantage, preference, binary feedback) that multiplies it.
 
@@ -277,7 +277,7 @@ DPO is the exception: it replaces the ratio with a **log-ratio difference** betw
 
 ### 7.1 Beyond Scalar Rewards
 
-All current methods assume a scalar reward. But human preferences are multidimensional (helpfulness, harmlessness, honesty, style, ...). **Multi-objective RLHF** is an active research area — how to balance competing objectives without collapsing them into a single number.
+All current methods assume a scalar reward. But human preferences are multidimensional (helpfulness, harmlessness, honesty, style, ...). **Multi-objective RLHF** is an active research area that asks how to balance competing objectives without collapsing them into a single number.
 
 ### 7.2 Process Supervision vs. Outcome Supervision
 
@@ -323,13 +323,13 @@ Across all variants, the fundamental mechanism is the same: **compute a score fu
 
 ## References
 
-- **[Schulman et al., 2017]** — *Proximal Policy Optimization Algorithms.* [arXiv:1707.06347](https://arxiv.org/abs/1707.06347) (PPO)
-- **[Rafailov et al., 2023]** — *Direct Preference Optimization: Your Language Model Is Secretly a Reward Model.* NeurIPS 2023. [arXiv:2305.18290](https://arxiv.org/abs/2305.18290) (DPO)
-- **[Shao et al., 2024]** — *DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.* [arXiv:2402.03300](https://arxiv.org/abs/2402.03300) (GRPO)
-- **[Ahmadian et al., 2024]** — *Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs.* [arXiv:2402.14740](https://arxiv.org/abs/2402.14740) (RLOO)
-- **[Li et al., 2023]** — *ReMax: A Simple, Effective, and Efficient Reinforcement Learning Method for Aligning Large Language Models.* [arXiv:2310.10505](https://arxiv.org/abs/2310.10505) (ReMax)
-- **[Ethayarajh et al., 2024]** — *KTO: Model Alignment as Prospect Theoretic Optimization.* [arXiv:2402.01306](https://arxiv.org/abs/2402.01306) (KTO)
-- **[Zheng et al., 2023]** — *Secrets of RLHF in Large Language Models Part I: PPO.* [arXiv:2307.04964](https://arxiv.org/abs/2307.04964)
+- **[Schulman et al., 2017]**: *Proximal Policy Optimization Algorithms.* [arXiv:1707.06347](https://arxiv.org/abs/1707.06347) (PPO)
+- **[Rafailov et al., 2023]**: *Direct Preference Optimization: Your Language Model Is Secretly a Reward Model.* NeurIPS 2023. [arXiv:2305.18290](https://arxiv.org/abs/2305.18290) (DPO)
+- **[Shao et al., 2024]**: *DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.* [arXiv:2402.03300](https://arxiv.org/abs/2402.03300) (GRPO)
+- **[Ahmadian et al., 2024]**: *Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs.* [arXiv:2402.14740](https://arxiv.org/abs/2402.14740) (RLOO)
+- **[Li et al., 2023]**: *ReMax: A Simple, Effective, and Efficient Reinforcement Learning Method for Aligning Large Language Models.* [arXiv:2310.10505](https://arxiv.org/abs/2310.10505) (ReMax)
+- **[Ethayarajh et al., 2024]**: *KTO: Model Alignment as Prospect Theoretic Optimization.* [arXiv:2402.01306](https://arxiv.org/abs/2402.01306) (KTO)
+- **[Zheng et al., 2023]**: *Secrets of RLHF in Large Language Models Part I: PPO.* [arXiv:2307.04964](https://arxiv.org/abs/2307.04964)
 
 ---
 

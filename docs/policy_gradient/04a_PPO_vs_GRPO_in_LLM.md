@@ -12,7 +12,7 @@ When fine-tuning a language model with RL, the fundamental challenge is **credit
 
 Consider a model generating a 200-token math solution. The reward is binary: 1 if the final answer is correct, 0 otherwise. The model needs to learn that token 47 (where it chose the right algebraic step) mattered far more than token 150 (where it wrote "therefore"). But the reward signal says nothing about individual tokens.
 
-This is the **temporal credit assignment problem** — familiar from RL in general, but especially acute in LLMs because:
+This is the **temporal credit assignment problem**, familiar from RL in general but especially acute in LLMs because:
 
 - Sequences are long (hundreds to thousands of tokens)
 - Rewards are sparse (typically given only at the end)
@@ -32,11 +32,11 @@ The advantage at each token is then computed via GAE:
 
 $$\hat{A}_t = \sum_{l=0}^{T-t} (\gamma \lambda)^l \, \delta_{t+l}, \quad \delta_t = r_t + \gamma V_\psi(s_{t+1}) - V_\psi(s_t)$$
 
-In principle, this gives **token-level credit** — each token gets its own advantage. In practice, there are two problems:
+In principle, this gives **token-level credit**: each token gets its own advantage. In practice, there are two problems:
 
-**Problem 1 — The value function is hard to train.** The "state" $s_t$ is the entire token sequence so far. The value network must generalize across all possible prefixes of all possible responses to all possible prompts. This is a harder learning problem than the policy itself.
+**Problem 1: The value function is hard to train.** The "state" $s_t$ is the entire token sequence so far. The value network must generalize across all possible prefixes of all possible responses to all possible prompts. This is a harder learning problem than the policy itself.
 
-**Problem 2 — Sparse rewards degrade the signal.** When the reward is given only at the final token, the TD errors $\delta_t$ for intermediate tokens depend entirely on the value function's predictions. If $V_\psi$ is inaccurate (and it usually is early in training), the per-token advantages are noisy. Many implementations fall back to **response-level advantages** — assigning the same advantage to every token in the sequence:
+**Problem 2: Sparse rewards degrade the signal.** When the reward is given only at the final token, the TD errors $\delta_t$ for intermediate tokens depend entirely on the value function's predictions. If $V_\psi$ is inaccurate (and it usually is early in training), the per-token advantages are noisy. Many implementations fall back to **response-level advantages**, assigning the same advantage to every token in the sequence:
 
 $$\hat{A}_t \approx R - b \quad \text{for all } t$$
 
@@ -56,11 +56,11 @@ This advantage $\hat{A}_i$ is the **same for all tokens** in response $i$. GRPO 
 
 There is a widespread misconception that "GRPO uses token-level credit assignment." This confusion arises from two different meanings of "value model":
 
-**Meaning A — A learned critic network $V_\psi(s_t)$:**
+**Meaning A: A learned critic network $V_\psi(s_t)$**
 
 A separate neural network trained to predict values at each token position. This is what PPO uses. GRPO does **not** have this. This is what papers mean when they say "GRPO requires no value model."
 
-**Meaning B — Any mechanism that produces per-token advantage signals:**
+**Meaning B: Any mechanism that produces per-token advantage signals**
 
 All RL algorithms need *some* way to weight the policy gradient at each token. GRPO applies the same response-level advantage $\hat{A}_i$ to every token in the response, but the PPO-style clipped ratio $r_{i,t}(\theta)$ is still computed **per token**:
 
@@ -121,7 +121,7 @@ Token-level credit (PPO with a good critic, or process reward models) becomes im
 - Intermediate steps have independent quality (each step in a proof can be right or wrong)
 - The task requires fine-grained behavioral shaping (tone, style, safety at specific points)
 
-This is why **process reward models** (PRMs) — which score intermediate reasoning steps, not just the final answer — are an active research direction. They provide dense reward signals that can be used with either PPO or GRPO.
+This is why **process reward models** (PRMs), which score intermediate reasoning steps and not just the final answer, are an active research direction. They provide dense reward signals that can be used with either PPO or GRPO.
 
 ---
 
@@ -157,9 +157,9 @@ Both methods use the same PPO-style clipped objective and the same score functio
 
 ## References
 
-- **[Shao et al., 2024]** — *DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.* [arXiv:2402.03300](https://arxiv.org/abs/2402.03300) (GRPO)
-- **[Zheng et al., 2023]** — *Secrets of RLHF in Large Language Models Part I: PPO.* [arXiv:2307.04964](https://arxiv.org/abs/2307.04964)
-- **[Lightman et al., 2023]** — *Let's Verify Step by Step.* [arXiv:2305.20050](https://arxiv.org/abs/2305.20050) (Process reward models)
+- **[Shao et al., 2024]**: *DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.* [arXiv:2402.03300](https://arxiv.org/abs/2402.03300) (GRPO)
+- **[Zheng et al., 2023]**: *Secrets of RLHF in Large Language Models Part I: PPO.* [arXiv:2307.04964](https://arxiv.org/abs/2307.04964)
+- **[Lightman et al., 2023]**: *Let's Verify Step by Step.* [arXiv:2305.20050](https://arxiv.org/abs/2305.20050) (Process reward models)
 
 ---
 

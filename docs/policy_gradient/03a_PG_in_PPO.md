@@ -12,7 +12,7 @@ In [Chapter 01](01_PG.md), the policy gradient is written with an explicit gradi
 
 $$\nabla_\theta J(\theta) = \mathbb{E}_{s_t, a_t \sim \pi_\theta} \left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t) \; \hat{A}_t \right]$$
 
-The gradient $\nabla_\theta$ is right there — loud and visible.
+The gradient $\nabla_\theta$ is right there, loud and visible.
 
 But in [Chapter 03](03_PPO.md), PPO writes down an **objective function** with no gradient in sight:
 
@@ -20,7 +20,7 @@ $$L(\theta) = \mathbb{E}_t \left[ r_t(\theta) \, \hat{A}_t \right], \quad r_t(\t
 
 Where did the gradient go? If we're doing gradient ascent, there must be a $\nabla_\theta$ somewhere. Is the ratio form hiding something?
 
-**Yes — and this chapter shows exactly what it's hiding and why.**
+**Yes, and this chapter shows exactly what it's hiding and why.**
 
 ---
 
@@ -50,7 +50,7 @@ $$\nabla_\theta L(\theta) = \mathbb{E}\left[ \nabla_\theta \log \pi_\theta(a_t \
 
 **Same gradient. Different presentation.** In View B, you hand the scalar loss $L(\theta)$ to an optimizer (Adam, SGD), and autograd computes $\nabla_\theta L$ for you. You never write the gradient formula explicitly.
 
-PPO and TRPO live entirely in **View B**. That's why the gradient seems to disappear — it's handled by the autodiff framework, not written in the math.
+PPO and TRPO live entirely in **View B**. That's why the gradient seems to disappear: it's handled by the autodiff framework, not written in the math.
 
 ---
 
@@ -74,7 +74,7 @@ Applying this to the policy objective gives the **surrogate objective**:
 
 $$L(\theta) = \mathbb{E}_{a_t \sim \pi_{\theta_k}}\left[ \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_k}(a_t \mid s_t)} \; \hat{A}_t \right] = \mathbb{E}_t\left[ r_t(\theta) \; \hat{A}_t \right]$$
 
-This is the objective that TRPO and PPO optimize. It looks gradient-free, but it isn't — the gradient is hiding inside $r_t(\theta)$.
+This is the objective that TRPO and PPO optimize. It looks gradient-free, but it isn't: the gradient is hiding inside $r_t(\theta)$.
 
 ---
 
@@ -84,7 +84,7 @@ Let's take $\nabla_\theta$ of the surrogate objective step by step.
 
 ### Step 1: Move the gradient inside the expectation
 
-Since the expectation is over data from $\pi_{\theta_k}$ (which is **fixed** — it doesn't depend on $\theta$), we can move the gradient inside:
+Since the expectation is over data from $\pi_{\theta_k}$ (which is **fixed** and doesn't depend on $\theta$), we can move the gradient inside:
 
 $$\nabla_\theta L(\theta) = \nabla_\theta \, \mathbb{E}_t\left[ r_t(\theta) \, \hat{A}_t \right] = \mathbb{E}_t\left[ \nabla_\theta \, r_t(\theta) \; \hat{A}_t \right]$$
 
@@ -128,7 +128,7 @@ So the gradient reduces to:
 
 $$\nabla_\theta L(\theta)\Big|_{\theta = \theta_k} = \mathbb{E}_t\left[ \nabla_\theta \log \pi_\theta(a_t \mid s_t) \; \hat{A}_t \right]$$
 
-This is **exactly the vanilla policy gradient**. The surrogate objective and the true objective have the same gradient at the current policy — they are first-order equivalent.
+This is **exactly the vanilla policy gradient**. The surrogate objective and the true objective have the same gradient at the current policy, which makes them first-order equivalent.
 
 As $\theta$ moves away from $\theta_k$, the ratio $r_t(\theta)$ deviates from 1 and **reweights** the gradient: actions that became more likely under the new policy get amplified, and actions that became less likely get dampened. This is the importance sampling correction at work.
 
@@ -148,7 +148,7 @@ $$\nabla_\theta L^{\text{CLIP}} = \mathbb{E}_t\left[ r_t(\theta) \; \nabla_\thet
 
 **Outside the trust region** ($r_t > 1+\epsilon$ or $r_t < 1-\epsilon$): the clipped term becomes a constant times $\hat{A}_t$, so its gradient with respect to $\theta$ is **zero**. The $\min$ selects this zero-gradient term, effectively **killing the gradient** for that sample.
 
-This is how clipping enforces the trust region: it doesn't add a penalty — it simply **turns off the learning signal** for actions where the policy has already changed too much. The optimizer receives zero gradient and stops moving in that direction.
+This is how clipping enforces the trust region: it doesn't add a penalty but simply **turns off the learning signal** for actions where the policy has already changed too much. The optimizer receives zero gradient and stops moving in that direction.
 
 ---
 
@@ -160,7 +160,7 @@ In a modern deep learning framework (PyTorch, JAX), the entire process is:
 2. **Backward pass**: autograd computes $\nabla_\theta L^{\text{CLIP}}$ automatically via the chain rule through $r_t(\theta)$, through $\pi_\theta(a_t \mid s_t)$, through the neural network
 3. **Optimizer step**: Adam updates $\theta$
 
-The programmer never writes $\nabla_\theta \log \pi_\theta$ explicitly. It emerges from autodiff applied to the ratio. This is why PPO code looks like a standard supervised learning loop — define a loss, call `loss.backward()`, call `optimizer.step()`.
+The programmer never writes $\nabla_\theta \log \pi_\theta$ explicitly. It emerges from autodiff applied to the ratio. This is why PPO code looks like a standard supervised learning loop: define a loss, call `loss.backward()`, call `optimizer.step()`.
 
 ---
 
@@ -168,7 +168,7 @@ The programmer never writes $\nabla_\theta \log \pi_\theta$ explicitly. It emerg
 
 ### The answer to the puzzle
 
-The policy gradient $\nabla_\theta \log \pi_\theta(a_t \mid s_t)$ is not missing from PPO — it is **inside the ratio** $r_t(\theta)$, extracted automatically by the chain rule when you differentiate:
+The policy gradient $\nabla_\theta \log \pi_\theta(a_t \mid s_t)$ is not missing from PPO. It is **inside the ratio** $r_t(\theta)$, extracted automatically by the chain rule when you differentiate:
 
 $$\nabla_\theta \, r_t(\theta) = r_t(\theta) \; \nabla_\theta \log \pi_\theta(a_t \mid s_t)$$
 
@@ -176,7 +176,7 @@ $$\nabla_\theta \, r_t(\theta) = r_t(\theta) \; \nabla_\theta \log \pi_\theta(a_
 
 Modern deep learning works by defining scalar objectives and letting autograd handle differentiation. PPO embraces this paradigm: define $L^{\text{CLIP}}(\theta)$, let the framework compute $\nabla_\theta L^{\text{CLIP}}$, and update with Adam.
 
-> **Policy gradient algorithms are not defined by their gradient formulas — they are defined by the objective whose gradient they follow.**
+> **Policy gradient algorithms are not defined by their gradient formulas but by the objective whose gradient they follow.**
 
 ### The progression
 

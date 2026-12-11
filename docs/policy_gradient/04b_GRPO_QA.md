@@ -27,7 +27,7 @@ Step by step:
 3. Compute TD errors: $\delta_t = r_t + \gamma V_\psi(s_{t+1}) - V_\psi(s_t)$
 4. Compute GAE: $\hat{A}_t = \sum_{l=0}^{T-t} (\gamma\lambda)^l \delta_{t+l}$
 
-This requires a trained $V_\psi$ — a neural network as large as the policy itself in the LLM setting.
+This requires a trained $V_\psi$, a neural network as large as the policy itself in the LLM setting.
 
 ---
 
@@ -45,7 +45,7 @@ Step by step:
 4. Normalize: $\hat{A}_i = \frac{r_i - \mu}{\sigma}$
 5. Apply $\hat{A}_i$ uniformly to all tokens in response $i$
 
-No neural network is trained. No backpropagation through a critic. The baseline $\mu$ is the group mean — a simple statistic.
+No neural network is trained. No backpropagation through a critic. The baseline $\mu$ is the group mean, a simple statistic.
 
 ### 3.1 Why Z-Scoring?
 
@@ -89,7 +89,7 @@ For a model with $P$ parameters generating responses of average length $L$ token
 | Reward model calls | $1$ per response | $G$ per prompt |
 | Models in GPU memory | $4P$ (policy + ref + critic + reward) | $3P$ (policy + ref + reward) |
 
-GRPO trades **more inference** (sampling $G$ responses) for **no critic training**. Since inference is parallelizable and critic training is sequential, this is often a favorable trade — especially at scale where the critic's memory footprint is the binding constraint.
+GRPO trades **more inference** (sampling $G$ responses) for **no critic training**. Since inference is parallelizable and critic training is sequential, this is often a favorable trade, especially at scale where the critic's memory footprint is the binding constraint.
 
 ---
 
@@ -137,10 +137,10 @@ The tradeoff is clear: GRPO sacrifices fine-grained temporal credit assignment f
 
 ## References
 
-- **[Shao et al., 2024]** — *DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.* [arXiv:2402.03300](https://arxiv.org/abs/2402.03300) (GRPO)
-- **[Ahmadian et al., 2024]** — *Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs.* [arXiv:2402.14740](https://arxiv.org/abs/2402.14740) (RLOO)
-- **[Li et al., 2023]** — *ReMax: A Simple, Effective, and Efficient Reinforcement Learning Method for Aligning Large Language Models.* [arXiv:2310.10505](https://arxiv.org/abs/2310.10505) (ReMax)
-- **[Lightman et al., 2023]** — *Let's Verify Step by Step.* [arXiv:2305.20050](https://arxiv.org/abs/2305.20050) (Process reward models)
+- **[Shao et al., 2024]**: *DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.* [arXiv:2402.03300](https://arxiv.org/abs/2402.03300) (GRPO)
+- **[Ahmadian et al., 2024]**: *Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs.* [arXiv:2402.14740](https://arxiv.org/abs/2402.14740) (RLOO)
+- **[Li et al., 2023]**: *ReMax: A Simple, Effective, and Efficient Reinforcement Learning Method for Aligning Large Language Models.* [arXiv:2310.10505](https://arxiv.org/abs/2310.10505) (ReMax)
+- **[Lightman et al., 2023]**: *Let's Verify Step by Step.* [arXiv:2305.20050](https://arxiv.org/abs/2305.20050) (Process reward models)
 
 ---
 
