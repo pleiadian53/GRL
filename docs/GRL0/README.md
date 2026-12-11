@@ -43,7 +43,7 @@
 - **Superposition of particle states**: Multi-modal distributions as weighted sums
 - **Emergent probabilities**: Policy derived from field values, not optimized directly
 
-This formulation—common in quantum mechanics but rare in ML—opens new directions for:
+This formulation, common in quantum mechanics but rare in ML, opens new directions for:
 
 - Interference-based learning dynamics
 - Phase-encoded contextual information
@@ -242,11 +242,11 @@ docs/GRL0/
 
 When adding content:
 
-1. **Follow the tutorial narrative style** — Build intuition, then formalism
-2. **Make chapters self-contained** — Readers may skip around
-3. **Use consistent notation** — See Ch. 0 for conventions
-4. **Connect to implementation** — Theory serves practice
-5. **Distinguish Part I vs II** — Part I = particle dynamics, Part II = emergent structure
+1. **Follow the tutorial narrative style**: Build intuition, then formalism
+2. **Make chapters self-contained**: Readers may skip around
+3. **Use consistent notation**: See Ch. 0 for conventions
+4. **Connect to implementation**: Theory serves practice
+5. **Distinguish Part I vs II**: Part I = particle dynamics, Part II = emergent structure
 
 ---
 

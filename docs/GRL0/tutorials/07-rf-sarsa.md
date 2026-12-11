@@ -25,7 +25,7 @@ This chapter introduces **RF-SARSA** (Reinforcement Field SARSA), the core learn
 | **Policy** | $\arg\max_a Q(s,a)$ | Field-based inference via energy minimization |
 | **Generalization** | Via function approximation | Geometric propagation through kernels |
 
-**Core insight**: RF-SARSA doesn't learn Q-values—it **reshapes the energy landscape** from which actions are inferred.
+**Core insight**: RF-SARSA doesn't learn Q-values. It **reshapes the energy landscape** from which actions are inferred.
 
 ---
 
@@ -58,7 +58,7 @@ RF-SARSA maintains the TD learning principle but applies it to **basis functions
 3. **Belief representation**: The field $Q^+$ (equivalently, particle memory $\Omega$) is the agent's state
 4. **Action inference**: Policy emerges from field queries, not direct optimization
 
-**Critical point**: RF-SARSA is **not** learning a policy—it's reshaping a landscape from which policy is inferred.
+**Critical point**: RF-SARSA is **not** learning a policy; it's reshaping a landscape from which policy is inferred.
 
 ---
 
@@ -318,7 +318,7 @@ RF-SARSA succeeds by balancing three forces:
 - Bootstrapping from $Q(s', a')$ propagates future returns backward
 - On-policy learning ensures values reflect the behavior policy
 
-**Why this matters**: Without temporal grounding, the field would have no connection to true returns—it would generalize nonsense.
+**Why this matters**: Without temporal grounding, the field would have no connection to true returns, and it would generalize nonsense.
 
 ---
 
@@ -332,7 +332,7 @@ RF-SARSA succeeds by balancing three forces:
 - GP regression interpolates smoothly between particles
 - Predictions come with uncertainty estimates ($\sigma^2(z)$)
 
-**Why this matters**: The agent visits a tiny fraction of augmented space—generalization is essential for learning.
+**Why this matters**: The agent visits a tiny fraction of augmented space, so generalization is essential for learning.
 
 ---
 
@@ -345,9 +345,9 @@ RF-SARSA succeeds by balancing three forces:
 - Large lengthscale → dimension is irrelevant → smooth over it
 - Small lengthscale → dimension is critical → pay attention to variations
 
-**Example**: In a reaching task, gripper orientation might be irrelevant initially but critical when grasping—ARD adapts.
+**Example**: In a reaching task, gripper orientation might be irrelevant initially but critical when grasping. ARD adapts.
 
-**Why this matters**: The agent doesn't know a priori which action parameters are important—ARD discovers this from data.
+**Why this matters**: The agent doesn't know a priori which action parameters are important; ARD discovers this from data.
 
 ---
 
@@ -365,7 +365,7 @@ These three forces create a virtuous cycle:
 → Loop back to step 1
 ```
 
-**Key insight**: The field $Q^+$ is **not optimized**—it **emerges** from the interaction of these forces.
+**Key insight**: The field $Q^+$ is **not optimized**. It **emerges** from the interaction of these forces.
 
 ---
 
@@ -394,7 +394,7 @@ $$S[\tau] = \int_0^T \left[E(z_t) + \frac{1}{2\lambda}\|\dot{z}_t\|^2\right] dt$
    - Temperature $\lambda$ controls exploration
    - Sampling via Langevin dynamics (gradient flow on $Q^+$)
 
-**The deep connection**: RF-SARSA is not an ad-hoc algorithm—it's **learning the energy landscape** from which the least-action principle determines optimal trajectories!
+**The deep connection**: RF-SARSA is not an ad-hoc algorithm: it's **learning the energy landscape** from which the least-action principle determines optimal trajectories!
 
 ---
 
@@ -539,7 +539,7 @@ $$\pi(\text{right} \mid 2) = \frac{e^{Q^+(2, \text{right}, 0.5)}}{e^{Q^+(2, \tex
 - Smooth, deterministic path from any start state to goal
 - Naturally avoids obstacle (low $Q^+$ region)
 
-**This is emergence**: The agent never explicitly computed an optimal path—it emerged from RF-SARSA's three forces!
+**This is emergence**: The agent never explicitly computed an optimal path. It emerged from RF-SARSA's three forces!
 
 ---
 

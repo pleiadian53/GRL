@@ -676,7 +676,7 @@ This positions GRL not as "another RL algorithm" but as a **unifying framework**
 1. **Infrastructure**: Requires reward model training, human feedback data, preference datasets
 2. **Computational cost**: LLM fine-tuning is expensive (even GPT-2)
 3. **Comparison difficulty**: Matching PPO requires careful hyperparameter tuning
-4. **Integration**: Modern RLHF uses TRL, transformers, accelerate — non-trivial to integrate
+4. **Integration**: Modern RLHF uses TRL, transformers, accelerate, so integration is non-trivial
 5. **Validation**: Showing clear advantages requires extensive controlled experiments
 
 **Estimated Effort**: 6-12 months of focused work with GPU resources

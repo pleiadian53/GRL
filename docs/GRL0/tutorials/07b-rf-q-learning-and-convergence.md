@@ -10,12 +10,12 @@
 
 Chapter 7 introduced RF-SARSA as GRL's core learning algorithm. A natural question arises: **why SARSA and not Q-learning?**
 
-In classical RL, Q-learning is often preferred over SARSA because it is off-policy — it can learn the optimal policy while following an exploratory behavior policy, and it can reuse experience from replay buffers. However, Q-learning with function approximation is notoriously unstable, a problem known as the **deadly triad**.
+In classical RL, Q-learning is often preferred over SARSA because it is off-policy: it can learn the optimal policy while following an exploratory behavior policy, and it can reuse experience from replay buffers. However, Q-learning with function approximation is notoriously unstable, a problem known as the **deadly triad**.
 
 This chapter asks two questions:
 
 1. **Does GRL's reinforcement field have any special protection against the deadly triad?**
-2. **Is RF-Q-learning viable — and if so, under what conditions?**
+2. **Is RF-Q-learning viable, and if so, under what conditions?**
 
 The answers turn out to be nuanced: GRL's RKHS structure provides several structural safeguards that standard neural network approximators lack, but these safeguards mitigate rather than eliminate the fundamental instability. Understanding *why* reveals deep connections between kernel geometry, belief dynamics, and the nature of off-policy learning.
 
@@ -27,11 +27,11 @@ The answers turn out to be nuanced: GRL's RKHS structure provides several struct
 
 Sutton & Barto (2018, Ch. 11) identified three conditions that, when combined, can cause value estimates to diverge:
 
-1. **Function approximation** — the value function is represented by a parameterized model (neural network, linear features, etc.) rather than a lookup table
-2. **Bootstrapping** — the update target includes a value estimate (as in TD learning), rather than waiting for the full Monte Carlo return
-3. **Off-policy learning** — the agent learns about a policy (the *target* policy) different from the one generating the data (the *behavior* policy)
+1. **Function approximation**: the value function is represented by a parameterized model (neural network, linear features, etc.) rather than a lookup table
+2. **Bootstrapping**: the update target includes a value estimate (as in TD learning), rather than waiting for the full Monte Carlo return
+3. **Off-policy learning**: the agent learns about a policy (the *target* policy) different from the one generating the data (the *behavior* policy)
 
-Any two of these three are safe. All three together can cause unbounded growth of value estimates — even in simple MDPs.
+Any two of these three are safe. All three together can cause unbounded growth of value estimates, even in simple MDPs.
 
 ### 1.2 Why the combination is dangerous
 
@@ -41,7 +41,7 @@ The intuition is:
 - **Bootstrapping** means the update target depends on the current value estimates (self-referential)
 - **Off-policy learning** means the distribution of updates doesn't match the distribution the target policy would visit
 
-When all three combine, a positive error at one state can propagate to neighbors (via function approximation), inflate the bootstrap target (via bootstrapping), and never get corrected (because the behavior policy doesn't visit the states where the error is worst — off-policy). The result is a self-reinforcing feedback loop that drives values to infinity.
+When all three combine, a positive error at one state can propagate to neighbors (via function approximation), inflate the bootstrap target (via bootstrapping), and never get corrected (because, being off-policy, the behavior policy doesn't visit the states where the error is worst). The result is a self-reinforcing feedback loop that drives values to infinity.
 
 ### 1.3 Where RF-SARSA sits
 
@@ -78,11 +78,11 @@ which can be approximated via gradient ascent or Langevin sampling on the field.
 
 The rest of the RF-SARSA pipeline would remain identical:
 
-1. **Field queries** for action selection — unchanged
-2. **Environment interaction** — unchanged
-3. **Primitive update** — changed from SARSA to Q-learning (the $\max$)
-4. **Particle reinforcement** via MemoryUpdate — unchanged (but now receives off-policy TD signals)
-5. **ARD** — unchanged
+1. **Field queries** for action selection: unchanged
+2. **Environment interaction**: unchanged
+3. **Primitive update**: changed from SARSA to Q-learning (the $\max$)
+4. **Particle reinforcement** via MemoryUpdate: unchanged (but now receives off-policy TD signals)
+5. **ARD**: unchanged
 
 The critical difference: the TD error $\delta$ now reflects the *optimal* policy's value, not the behavior policy's value. This $\delta$ is then propagated through MemoryUpdate into the particle memory, reshaping the field $Q^+$ toward the optimal value landscape rather than the behavior policy's landscape.
 
@@ -108,9 +108,9 @@ The regularized GP objective is:
 
 $$\min_\alpha \|q - K\alpha\|^2 + \sigma_n^2 \|\alpha\|_{K}^2$$
 
-This penalizes functions with large RKHS norm — effectively bounding how "wild" the value function can become.
+This penalizes functions with large RKHS norm, effectively bounding how "wild" the value function can become.
 
-**Does this help?** **Partially.** RKHS regularization prevents the value function from developing arbitrarily sharp peaks or oscillations. In the deadly triad, divergence often manifests as unbounded growth of value estimates. The RKHS norm penalty resists this by penalizing large $\alpha$ coefficients. However, if the particle values $q_i$ themselves grow unboundedly (driven by bootstrapping), the GP will faithfully interpolate those growing values — the regularization controls the *shape* of $Q^+$, not the *scale* of the particle values feeding into it.
+**Does this help?** **Partially.** RKHS regularization prevents the value function from developing arbitrarily sharp peaks or oscillations. In the deadly triad, divergence often manifests as unbounded growth of value estimates. The RKHS norm penalty resists this by penalizing large $\alpha$ coefficients. However, if the particle values $q_i$ themselves grow unboundedly (driven by bootstrapping), the GP will faithfully interpolate those growing values: the regularization controls the *shape* of $Q^+$, not the *scale* of the particle values feeding into it.
 
 **Verdict**: Mitigates but does not eliminate divergence risk.
 
@@ -126,7 +126,7 @@ This penalizes functions with large RKHS norm — effectively bounding how "wild
 - The influence of any single particle decays smoothly with distance
 - No single update can cause a discontinuous jump in the field
 
-This is analogous to the stability advantage of **local** function approximators (tile coding, RBFs) over **global** ones (neural networks) — and it is well-known that the deadly triad is less severe with local approximators.
+This is analogous to the stability advantage of **local** function approximators (tile coding, RBFs) over **global** ones (neural networks), and it is well-known that the deadly triad is less severe with local approximators.
 
 **Verdict**: Provides meaningful protection against the *propagation* mechanism of divergence.
 
@@ -134,7 +134,7 @@ This is analogous to the stability advantage of **local** function approximators
 
 ### 3.3 MemoryUpdate as a controlled belief transition
 
-**Property**: MemoryUpdate (Algorithm 1) doesn't simply overwrite values — it performs a kernel-weighted association and update:
+**Property**: MemoryUpdate (Algorithm 1) doesn't simply overwrite values. Instead, it performs a kernel-weighted association and update:
 
 - New particles are associated with existing particles via kernel similarity
 - Weight updates are modulated by the association strength
@@ -146,7 +146,7 @@ This is analogous to the stability advantage of **local** function approximators
 2. If associated: blends the new value with existing particle values (weighted average)
 3. If not associated: creates a new particle (no interference with existing field)
 
-This means a single large TD error cannot arbitrarily distort the entire field — it is absorbed and smoothed by the particle ensemble. This is structurally similar to **experience averaging**, which is known to stabilize off-policy learning.
+This means a single large TD error cannot arbitrarily distort the entire field, because it is absorbed and smoothed by the particle ensemble. This is structurally similar to **experience averaging**, which is known to stabilize off-policy learning.
 
 **Verdict**: Provides significant damping against error amplification.
 
@@ -154,7 +154,7 @@ This means a single large TD error cannot arbitrarily distort the entire field �
 
 ### 3.4 Non-parametric representation avoids catastrophic interference
 
-**Property**: GRL's particle memory is non-parametric — adding a new particle doesn't modify existing particles (unlike updating weights in a neural network, which changes predictions everywhere).
+**Property**: GRL's particle memory is non-parametric: adding a new particle doesn't modify existing particles (unlike updating weights in a neural network, which changes predictions everywhere).
 
 **Does this help?** **Yes, strongly.** One of the most pernicious aspects of the deadly triad with neural networks is **catastrophic interference**: updating the network to correct one state-action pair can silently corrupt estimates at other state-action pairs. This creates a "whack-a-mole" dynamic where fixing one error creates others.
 
@@ -182,13 +182,13 @@ we are selecting the action parameter that maximizes the *estimated* field value
 
 In RF-Q-learning, this bias enters the particle values:
 
-1. Compute $\delta = r + \gamma \max_\theta Q^+(s', \theta) - Q^+(s, \theta)$ — biased high
-2. Update particle value $q \leftarrow Q(s,a) + \alpha \delta$ — biased high
+1. Compute $\delta = r + \gamma \max_\theta Q^+(s', \theta) - Q^+(s, \theta)$, which is biased high
+2. Update particle value $q \leftarrow Q(s,a) + \alpha \delta$, which is biased high
 3. GP interpolates biased particle values → field $Q^+$ is biased high everywhere
 4. Next $\max$ query on biased field → even more biased
 5. Feedback loop
 
-The RKHS regularization controls the *shape* but not the *level* of $Q^+$. If all particle values drift upward uniformly, the GP will faithfully represent this uniform inflation — the RKHS norm doesn't penalize constant offsets.
+The RKHS regularization controls the *shape* but not the *level* of $Q^+$. If all particle values drift upward uniformly, the GP will faithfully represent this uniform inflation, since the RKHS norm doesn't penalize constant offsets.
 
 **Verdict**: This is the primary remaining vulnerability. GRL's structure slows the feedback loop (via damping and smoothness) but does not break it.
 
@@ -210,7 +210,7 @@ The RKHS regularization controls the *shape* but not the *level* of $Q^+$. If al
 
 **RF-Q-learning is more viable than standard neural-network-based Q-learning, but less reliable than RF-SARSA.**
 
-GRL's RKHS structure provides genuine structural protection that neural networks lack. The kernel smoothness, MemoryUpdate damping, and non-parametric representation collectively address three of the four mechanisms by which the deadly triad causes divergence. The remaining vulnerability — maximization bias amplification — is the same fundamental issue that affects all forms of Q-learning with function approximation, and GRL's structure slows it but doesn't eliminate it.
+GRL's RKHS structure provides genuine structural protection that neural networks lack. The kernel smoothness, MemoryUpdate damping, and non-parametric representation collectively address three of the four mechanisms by which the deadly triad causes divergence. The remaining vulnerability, maximization bias amplification, is the same fundamental issue that affects all forms of Q-learning with function approximation, and GRL's structure slows it but doesn't eliminate it.
 
 **Practical expectation**: RF-Q-learning would likely work in many problems where neural-network Q-learning diverges, but would still be less stable than RF-SARSA in problems with:
 
@@ -234,7 +234,7 @@ This breaks the maximization bias because the action selected by $Q_A^+$ is eval
 
 **In GRL**: This requires maintaining two separate particle memories and alternating which one is updated. The computational cost roughly doubles, but the stability improvement is substantial.
 
-**GRL advantage**: Unlike neural network Double DQN (which requires two separate networks), GRL's two particle memories are naturally independent — they share the kernel but have separate particles. This makes the independence assumption more credible.
+**GRL advantage**: Unlike neural network Double DQN (which requires two separate networks), GRL's two particle memories are naturally independent: they share the kernel but have separate particles. This makes the independence assumption more credible.
 
 ### 5.2 Pessimistic value estimation (conservative Q-learning)
 
@@ -246,7 +246,7 @@ where $\sigma(s', \theta)$ is the GP posterior standard deviation and $\kappa > 
 
 **Why this helps**: In under-explored regions, $\sigma$ is large, so the lower confidence bound is low. The $\max$ will avoid selecting actions in uncertain regions, reducing the optimistic bias.
 
-**GRL advantage**: GP regression provides uncertainty estimates $\sigma(z)$ for free — this is a natural capability of the reinforcement field that neural networks lack (or require expensive ensembles to approximate). This makes pessimistic RF-Q-learning particularly natural in GRL.
+**GRL advantage**: GP regression provides uncertainty estimates $\sigma(z)$ for free. This is a natural capability of the reinforcement field that neural networks lack (or require expensive ensembles to approximate). This makes pessimistic RF-Q-learning particularly natural in GRL.
 
 ### 5.3 Soft maximization (mellowmax or Boltzmann)
 
@@ -260,7 +260,7 @@ For finite $\beta$, this averages over actions rather than selecting the single 
 
 $$\delta = r + \gamma \mathbb{E}_{\theta' \sim \pi(\cdot | s')} [Q^+(s', \theta')] - Q^+(s, \theta)$$
 
-This is essentially **Expected SARSA** — an algorithm that interpolates between SARSA ($\beta \to 0$) and Q-learning ($\beta \to \infty$). In GRL, this is particularly natural because the Boltzmann policy is already the default action selection mechanism.
+This is essentially **Expected SARSA**, an algorithm that interpolates between SARSA ($\beta \to 0$) and Q-learning ($\beta \to \infty$). In GRL, this is particularly natural because the Boltzmann policy is already the default action selection mechanism.
 
 ### 5.4 Experience replay with kernel-weighted prioritization
 
@@ -294,7 +294,7 @@ This focuses replay on transitions that are both surprising (large $|\delta_i|$)
 2. The action space is well-explored (reducing maximization bias risk)
 3. You implement at least one safeguard (Double Q, pessimism, or soft max)
 
-The **Expected SARSA** variant (Section 5.3) is a particularly attractive middle ground — it provides some off-policy benefit while retaining most of SARSA's stability.
+The **Expected SARSA** variant (Section 5.3) is a particularly attractive middle ground: it provides some off-policy benefit while retaining most of SARSA's stability.
 
 ---
 
@@ -314,13 +314,13 @@ GRL's architecture addresses each channel differently than standard RL:
 
 **Temporal propagation** is mediated by MemoryUpdate. Rather than directly modifying a parameter vector, TD errors are absorbed into the particle ensemble through a controlled association process. This acts as a low-pass filter on the temporal error signal.
 
-**Distributional mismatch** remains the primary vulnerability. GRL's non-parametric representation helps (no catastrophic forgetting), but the maximization bias is a statistical phenomenon that no representation can fully eliminate — it requires algorithmic solutions (Double Q, pessimism, etc.).
+**Distributional mismatch** remains the primary vulnerability. GRL's non-parametric representation helps (no catastrophic forgetting), but the maximization bias is a statistical phenomenon that no representation can fully eliminate. It requires algorithmic solutions (Double Q, pessimism, etc.).
 
 ### 7.2 The particle memory as a stabilizing mechanism
 
 There is a deeper reason why GRL's particle-based representation is more stable than parametric approximators for off-policy learning.
 
-In parametric Q-learning (e.g., DQN), the value function is $Q_w(s, a)$ where $w$ is a weight vector. An update at $(s, a)$ changes $w$, which changes $Q_w$ *everywhere*. The mapping from update to global effect is mediated by the network architecture — complex, nonlinear, and hard to predict.
+In parametric Q-learning (e.g., DQN), the value function is $Q_w(s, a)$ where $w$ is a weight vector. An update at $(s, a)$ changes $w$, which changes $Q_w$ *everywhere*. The mapping from update to global effect is mediated by the network architecture, which makes it complex, nonlinear, and hard to predict.
 
 In GRL, the value function is $Q^+(z) = \sum_i \alpha_i k(z, z_i)$. An update at $z$ either:
 
@@ -331,7 +331,7 @@ This is a fundamentally more controlled update mechanism. The particle memory ac
 
 ### 7.3 Connection to kernel TD convergence theory
 
-Engel et al. (2005) showed that kernel-based TD learning converges under milder conditions than linear TD. The key insight is that the RKHS provides a **fixed feature space** (the kernel sections $k(z_i, \cdot)$) that doesn't change during learning — unlike neural network features, which co-adapt with the value function.
+Engel et al. (2005) showed that kernel-based TD learning converges under milder conditions than linear TD. The key insight is that the RKHS provides a **fixed feature space** (the kernel sections $k(z_i, \cdot)$) that doesn't change during learning. Neural network features, by contrast, co-adapt with the value function.
 
 This fixed-feature property means that kernel TD is equivalent to **linear TD in a (potentially infinite-dimensional) feature space**, and linear TD has well-understood convergence guarantees (Tsitsiklis & Van Roy, 1997). Off-policy linear TD can still diverge, but the conditions for divergence are more restrictive and better characterized.
 
@@ -351,10 +351,10 @@ For RF-Q-learning, this suggests that convergence is more likely when:
 
 **An RF-Q-learning variant would introduce the third condition** (off-policy learning), but GRL's RKHS structure provides four layers of protection that standard neural network approximators lack:
 
-1. **RKHS norm regularization** — bounds function complexity
-2. **Kernel smoothness** — prevents catastrophic error propagation
-3. **MemoryUpdate damping** — absorbs and smooths TD errors
-4. **Non-parametric representation** — eliminates catastrophic interference
+1. **RKHS norm regularization**: bounds function complexity
+2. **Kernel smoothness**: prevents catastrophic error propagation
+3. **MemoryUpdate damping**: absorbs and smooths TD errors
+4. **Non-parametric representation**: eliminates catastrophic interference
 
 These safeguards make RF-Q-learning **more viable than neural-network Q-learning**, but they do not eliminate the fundamental **maximization bias** that is intrinsic to the $\max$ operator.
 

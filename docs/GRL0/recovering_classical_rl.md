@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-**Key Claim**: Generalized Reinforcement Learning (GRL) is not a replacement for classical RL—it's a **unifying framework** that recovers existing methods as special cases while enabling new capabilities.
+**Key Claim**: Generalized Reinforcement Learning (GRL) is not a replacement for classical RL. It's a **unifying framework** that recovers existing methods as special cases while enabling new capabilities.
 
 **Why This Matters**:
 

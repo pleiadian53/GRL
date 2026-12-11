@@ -61,7 +61,7 @@ The mapping $f_{A^+}: a \mapsto x_a$ must be designed by hand:
 - Robotic reaching: discrete waypoints → joint angles
 - Continuous control: requires discretizing continuous action space
 
-**This defeats the purpose** of parametric actions—you still need domain expertise!
+**This defeats the purpose** of parametric actions, because you still need domain expertise!
 
 **Problem 2: Curse of Dimensionality**
 
@@ -94,7 +94,7 @@ This assumes $a, a'$ are **indexable** (discrete) so you can store $Q(s, a)$ in 
 
 ## 2. Solution 1: Continuous SARSA via Langevin Sampling
 
-**Key insight**: We don't need primitive actions—we can sample directly from the continuous field $Q^+(s, \theta)$ using **gradient-based sampling**.
+**Key insight**: We don't need primitive actions. We can sample directly from the continuous field $Q^+(s, \theta)$ using **gradient-based sampling**.
 
 ### 2.1 Langevin Dynamics Refresher (from Chapter 03a)
 
@@ -150,7 +150,7 @@ $$Q_w(s, \theta)$$
 Update via gradient descent:
 $$w \leftarrow w - \alpha \nabla_w [Q_w(s, \theta) - (r + \gamma Q_w(s', \theta'))]^2$$
 
-**But wait—this is just deep RL!** We've abandoned the particle-based field representation.
+**But wait, this is just deep RL!** We've abandoned the particle-based field representation.
 
 **Solution 2: Particle-Based Continuous SARSA** (GRL Way)
 
@@ -405,7 +405,7 @@ where $a^+$ is a positive pair (similar action), $a^-$ are negatives.
 5. **Embedding update**: Contrastive loss based on $(a, a')$ pairs with similar outcomes
 6. **Repeat**
 
-**Key insight**: Embedding evolves to make TD learning easier—actions with similar values cluster in embedding space!
+**Key insight**: Embedding evolves to make TD learning easier, so actions with similar values cluster in embedding space!
 
 ---
 
@@ -525,7 +525,7 @@ where $R_t = \sum_{t'=t}^T r_{t'}$ is the return from time $t$.
 
 ### 6.2 Challenges
 
-**Problem 1**: Computing $\nabla_\Omega \log \pi_\Omega(\theta | s)$ is non-trivial—policy is implicit (via GPR + Langevin).
+**Problem 1**: Computing $\nabla_\Omega \log \pi_\Omega(\theta | s)$ is non-trivial because the policy is implicit (via GPR + Langevin).
 
 **Problem 2**: High variance (standard policy gradient issue).
 
@@ -812,15 +812,15 @@ Alternative learning mechanisms:
 
 1. **Original RF-SARSA has a discrete action bottleneck** requiring manual mapping $f_{A^+}$
 
-2. **Continuous SARSA via Langevin** eliminates discrete actions entirely—sample directly from field
+2. **Continuous SARSA via Langevin** eliminates discrete actions entirely: sample directly from field
 
 3. **Actor-Critic in RKHS** combines efficiency (neural network policy) with non-parametric critic (particles)
 
-4. **Learned embeddings** remove manual design—discover action structure from data
+4. **Learned embeddings** remove manual design and discover action structure from data
 
 5. **Hierarchical discovery** via clustering enables data-driven action spaces
 
-6. **SARSA is not the only way**—Q-learning, model-based, policy gradients all viable
+6. **SARSA is not the only way**: Q-learning, model-based, policy gradients all viable
 
 7. **The least action principle** (Chapter 03a) provides theoretical foundation for Langevin-based continuous RL
 
