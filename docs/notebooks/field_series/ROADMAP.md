@@ -63,8 +63,8 @@ This document tracks the progression from foundational concepts to complete GRL 
 
 **Supplementary**:
 
-- `03a_particle_coverage_effects.ipynb` — Visual proof of particle coverage effects
-- `particle_vs_gradient_fields.md` — Theory comparison
+- `03a_particle_coverage_effects.ipynb`: Visual proof of particle coverage effects
+- `particle_vs_gradient_fields.md`: Theory comparison
 
 ---
 
@@ -179,7 +179,7 @@ def compute_field_difference(X, Y, particles_before, particles_after):
 
 2. **RF-SARSA Adaptation**
 
-   - No explicit Q-table — field represents Q-function
+   - No explicit Q-table: field represents Q-function
    - TD error in RKHS: $\delta = r + \gamma Q^+(s', a') - Q^+(s, a)$
    - Particle weight from TD error: $w_{new} = \alpha \delta$
 
@@ -339,7 +339,7 @@ def rf_sarsa_episode(env, particles, alpha, gamma, beta):
 
 **External Projects**:
 
-- [genai-lab](https://github.com/pleiadian53/genai-lab) — Flow matching, diffusion models
+- [genai-lab](https://github.com/pleiadian53/genai-lab): Flow matching, diffusion models
 - Original GRL paper: [arXiv:2208.04822](https://arxiv.org/abs/2208.04822)
 
 ---

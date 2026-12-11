@@ -19,7 +19,7 @@ pip install -e .
 
 ## Basic Concepts
 
-In GRL, agents don't output action vectors—they output **operators** that transform states:
+In GRL, agents don't output action vectors. They output **operators** that transform states:
 
 ```python
 import torch

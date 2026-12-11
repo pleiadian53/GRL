@@ -7,7 +7,7 @@
 
 ## Current Focus: GRL v0 (Baseline)
 
-**Status:** 🔄 In Progress — Documentation & Formalization  
+**Status:** 🔄 In Progress: Documentation & Formalization  
 **Goal:** Complete tutorial paper and reference implementation of the original GRL framework
 
 ### Part I: Particle-Based Learning
@@ -67,7 +67,7 @@
 
 ## Quantum-Inspired Extensions
 
-**Status:** 🔬 Advanced topics — 11 chapters complete  
+**Status:** 🔬 Advanced topics, 11 chapters complete  
 **Goal:** Explore mathematical connections to QM and novel probability formulations
 
 ### Completed Chapters
@@ -179,7 +179,7 @@
 ### Paper A: Theoretical Foundations (Operator Framework)
 
 **Status:** 🟢 Draft Complete (~6,500 words), Figures in Progress  
-**Progress:** 70% — Theory done, figures 43%, proofs 40%, experiments underway in ssl-lab
+**Progress:** 70%, with theory done, figures 43%, proofs 40%, and experiments underway in ssl-lab
 
 **Core Contribution:**
 
@@ -197,7 +197,7 @@
 - Proof outlines
 - Figure generation framework
 
-🔬 **Validation experiments — in progress, in the sibling project:**
+🔬 **Validation experiments, in progress in the sibling project:**
 
 The action operator's methodology is developed in **[ssl-lab](https://github.com/pleiadian53/ssl-lab)** through special cases of the framework, and written up as [Part 4: The Minimum Viable Experiment](action_operator/04-the-minimum-viable-experiment.md). The first special case is cell-perturbation response on the Norman 2019 dataset, sixteen rounds as of 2026-12-11. The domain was chosen because activating a gene genuinely transforms a cell's whole expression state, because held-out two-gene combinations test operator *composition* directly, and because biology independently measures the departure from additivity (genetic interaction), giving the commutator an external referent. The second, pending, is digital phenotyping, where interventions arrive in sequence.
 
@@ -433,16 +433,16 @@ src/grl/envs/
 
 **Tutorial Papers:**
 
-- `docs/GRL0/tutorials/` — Part I: Particle-Based Learning
-- `docs/GRL0/quantum_inspired/` — Advanced topics (QM connections)
-- `docs/GRL0/paper/` — Suggested edits for original paper
-- `docs/GRL0/implementation/` — Implementation notes
+- `docs/GRL0/tutorials/`: Part I, Particle-Based Learning
+- `docs/GRL0/quantum_inspired/`: Advanced topics (QM connections)
+- `docs/GRL0/paper/`: Suggested edits for original paper
+- `docs/GRL0/implementation/`: Implementation notes
 
 **Future:**
 
-- `docs/theory/` — Operator formalism theory (from Paper A)
-- `docs/algorithms/` — Training algorithms (from Paper B)
-- `docs/tutorials/` — Quick start guides
+- `docs/theory/`: Operator formalism theory (from Paper A)
+- `docs/algorithms/`: Training algorithms (from Paper B)
+- `docs/tutorials/`: Quick start guides
 
 ---
 
@@ -450,10 +450,10 @@ src/grl/envs/
 
 **Current Work:**
 
-- `dev/GRL0/` — Private notes for GRL v0 development
-- `dev/papers/` — Paper drafts (A, B, C)
-- `dev/GRL_extensions/` — Extension ideas
-- `dev/references/` — Original paper, related papers
+- `dev/GRL0/`: Private notes for GRL v0 development
+- `dev/papers/`: Paper drafts (A, B, C)
+- `dev/GRL_extensions/`: Extension ideas
+- `dev/references/`: Original paper, related papers
 
 ---
 
@@ -588,7 +588,7 @@ src/grl/envs/
 
 **Documentation:**
 
-- [Recovering Classical RL from GRL](GRL0/recovering_classical_rl.md) — Section 6 covers RLHF
+- [Recovering Classical RL from GRL](GRL0/recovering_classical_rl.md), whose Section 6 covers RLHF
 
 **Potential Advantages** (Theoretical):
 
@@ -710,7 +710,7 @@ src/grl/envs/
 - **Novelty:** Application of functional RL to most commercially important RL problem
 - **Venue:** ICLR/NeurIPS (if pursued)
 - **Readiness:** 20% (theoretical connection clear, implementation requires major resources)
-- **Status:** Exploratory — pursue only if collaborators/funding available
+- **Status:** Exploratory; pursue only if collaborators/funding available
 - **Alternative:** Write theoretical articles + toy proof-of-concept
 
 **9. Other Strategic Applications**

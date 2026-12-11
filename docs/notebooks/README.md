@@ -26,9 +26,9 @@ A progressive notebook series building intuition from classical vector fields to
 
 **Learn More:**
 
-- 📖 **[Field Series Roadmap](field_series/ROADMAP.md)** — Planned future notebooks (Policy Inference, Memory Update, RF-SARSA)
-- 🎯 **[Learning Paths](https://github.com/pleiadian53/GRL/blob/main/notebooks/README.md)** — How to use these notebooks
-- 🔗 **[genai-lab Connection](https://github.com/pleiadian53/genai-lab)** — Flow Matching & Diffusion Models
+- 📖 **[Field Series Roadmap](field_series/ROADMAP.md)**: Planned future notebooks (Policy Inference, Memory Update, RF-SARSA)
+- 🎯 **[Learning Paths](https://github.com/pleiadian53/GRL/blob/main/notebooks/README.md)**: How to use these notebooks
+- 🔗 **[genai-lab Connection](https://github.com/pleiadian53/genai-lab)**: Flow Matching & Diffusion Models
 
 ---
 
@@ -51,9 +51,9 @@ jupyter notebook
 
 ## 📖 Related Resources
 
-- **[Tutorial Series](../GRL0/tutorials/README.md)** — Mathematical depth
-- **[Implementation Guide](../GRL0/implementation/README.md)** — Technical specs
-- **[Quantum-Inspired Extensions](../GRL0/quantum_inspired/README.md)** — Advanced topics
+- **[Tutorial Series](../GRL0/tutorials/README.md)**: Mathematical depth
+- **[Implementation Guide](../GRL0/implementation/README.md)**: Technical specs
+- **[Quantum-Inspired Extensions](../GRL0/quantum_inspired/README.md)**: Advanced topics
 
 ---
 
@@ -69,5 +69,5 @@ These notebooks are **rendered copies** from `/notebooks/` in the repository.
 
 **Why two locations?**
 
-- `/notebooks/` — Source of truth, easy to find
-- `/docs/notebooks/` — Rendered for reliable display
+- `/notebooks/`: Source of truth, easy to find
+- `/docs/notebooks/`: Rendered for reliable display

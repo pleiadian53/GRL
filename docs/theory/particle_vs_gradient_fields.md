@@ -41,7 +41,7 @@ This gradient field has a key property: **arrows at every point converge toward 
 
 - Requires explicit knowledge of goal location
 - Cannot encode constraints (obstacles) naturally
-- No learning — purely geometric
+- No learning, purely geometric
 
 ---
 
@@ -80,7 +80,7 @@ The gradient of $Q^+$ with respect to action direction:
 
 $$\nabla_\theta Q^+(s, \theta) = \sum_{i=1}^{N} w_i \nabla_\theta k((s, \theta), z_i)$$
 
-If particles are clustered with similar action components, this gradient points in roughly the same direction everywhere — hence parallel arrows.
+If particles are clustered with similar action components, this gradient points in roughly the same direction everywhere, hence parallel arrows.
 
 ### Discrete Action Search Limitation
 
@@ -134,7 +134,7 @@ This is actually desirable because:
 
 1. **No goal knowledge required**: The agent learns from experience, not from knowing where the goal is.
 
-2. **Constraint encoding**: Negative particles naturally encode obstacles — something a pure gradient field cannot do.
+2. **Constraint encoding**: Negative particles naturally encode obstacles, which a pure gradient field cannot do.
 
 3. **Generalization**: With enough diverse experience, the field generalizes to unseen states.
 

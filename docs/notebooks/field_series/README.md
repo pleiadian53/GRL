@@ -42,9 +42,9 @@ This series of notebooks builds intuition for GRL's **reinforcement field** by s
 
 **Note**: Notebook 3 is in a subdirectory with supplementary materials:
 
-- `03_reinforcement_fields/03_reinforcement_fields.ipynb` — Main notebook
-- `03_reinforcement_fields/03a_particle_coverage_effects.ipynb` — Visual proof of particle coverage effects
-- `03_reinforcement_fields/particle_vs_gradient_fields.md` — Theory note
+- `03_reinforcement_fields/03_reinforcement_fields.ipynb`: Main notebook
+- `03_reinforcement_fields/03a_particle_coverage_effects.ipynb`: Visual proof of particle coverage effects
+- `03_reinforcement_fields/particle_vs_gradient_fields.md`: Theory note
 
 > 📋 **See [ROADMAP.md](ROADMAP.md)** for planned future notebooks (Policy Inference, Memory Update, RF-SARSA)
 
@@ -69,8 +69,8 @@ This series of notebooks builds intuition for GRL's **reinforcement field** by s
 
 ### Notebook 3: Reinforcement Fields
 
-- **Augmented space**: $z = (s, \theta)$ — state-action pairs
-- **Particle memory**: $\{(z_i, w_i)\}$ — weighted experience points
+- **Augmented space**: $z = (s, \theta)$, state-action pairs
+- **Particle memory**: $\{(z_i, w_i)\}$, weighted experience points
 - **Reinforcement field**: $Q^+(z) = \sum_i w_i \, k(z, z_i)$
 - **Policy inference**: Reading the field to choose actions
 
@@ -80,7 +80,7 @@ This series of notebooks builds intuition for GRL's **reinforcement field** by s
 
 ### 🔗 genai-lab — Generative AI & Diffusion Models
 
-Notebook 1a bridges to the [genai-lab](https://github.com/pleiadian53/genai-lab) project, which covers **flow matching** and **diffusion models** — both built on the same vector field / ODE foundations:
+Notebook 1a bridges to the [genai-lab](https://github.com/pleiadian53/genai-lab) project, which covers **flow matching** and **diffusion models**, both built on the same vector field / ODE foundations:
 
 | Topic | genai-lab Document |
 |-------|-------------------|

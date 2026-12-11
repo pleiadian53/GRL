@@ -48,7 +48,7 @@ flowchart TB
     linkStyle 4 stroke:#666,stroke-width:2px
 ```
 
-This formulation, inspired by the **least-action principle** in physics, leads to policies that are not only optimal but also physically grounded—preferring smooth, efficient transformations over abrupt changes.
+This formulation, inspired by the **least-action principle** in physics, leads to policies that are not only optimal but also physically grounded, preferring smooth, efficient transformations over abrupt changes.
 
 ---
 
@@ -56,7 +56,7 @@ This formulation, inspired by the **least-action principle** in physics, leads t
 
 ### Part I: Reinforcement Fields — Particle-Based Learning
 
-**Status:** 🔄 In progress — see the [Research Roadmap](ROADMAP.md) for current chapter status
+**Status:** 🔄 In progress (see the [Research Roadmap](ROADMAP.md) for current chapter status)
 
 Particle-based belief representation, energy landscapes, and functional learning over augmented state-action space.
 
@@ -91,7 +91,7 @@ Spectral discovery of hierarchical concepts through functional clustering in RKH
 
 ### Quantum-Inspired Extensions
 
-**Status:** 🔬 Advanced topics — see the [Research Roadmap](ROADMAP.md)
+**Status:** 🔬 Advanced topics (see the [Research Roadmap](ROADMAP.md))
 
 Mathematical connections to quantum mechanics and novel probability formulations for ML.
 
@@ -210,18 +210,18 @@ GRL/
 
 **Part I: Particle-Based Learning**
 
-- **[Start Here](GRL0/tutorials/00-overview.md)** — Overview
-- **[Tutorials](GRL0/tutorials/README.md)** — Chapter-by-chapter learning
-- **[Implementation](GRL0/implementation/README.md)** — Technical specifications
+- **[Start Here](GRL0/tutorials/00-overview.md)**: Overview
+- **[Tutorials](GRL0/tutorials/README.md)**: Chapter-by-chapter learning
+- **[Implementation](GRL0/implementation/README.md)**: Technical specifications
 
 **Part II: Emergent Structure & Spectral Abstraction** (Planned)
 
 ### Additional Resources
 
-- **[Installation Guide](https://github.com/pleiadian53/GRL/blob/main/INSTALL.md)** — Detailed setup instructions
-- **[Implementation Guide](GRL0/implementation/README.md)** — Technical specifications
-- **[Research Roadmap](ROADMAP.md)** — Future directions. **The single source of truth for status**
-- **[Interactive Notebooks](notebooks/README.md)** — Jupyter demos with visualizations
+- **[Installation Guide](https://github.com/pleiadian53/GRL/blob/main/INSTALL.md)**: Detailed setup instructions
+- **[Implementation Guide](GRL0/implementation/README.md)**: Technical specifications
+- **[Research Roadmap](ROADMAP.md)**: Future directions. **The single source of truth for status**
+- **[Interactive Notebooks](notebooks/README.md)**: Jupyter demos with visualizations
 
 ---
 
@@ -232,7 +232,7 @@ GRL/
 **[Generalized Reinforcement Learning: Experience Particles, Action Operator, Reinforcement Field, Memory Association, and Decision Concepts](https://arxiv.org/abs/2208.04822)**
 
 *Po-Hsiang Chiu, Manfred Huber*  
-arXiv:2208.04822 (2022) — 37 pages, 15 figures
+arXiv:2208.04822 (2022), 37 pages, 15 figures
 
 The foundational work introducing particle-based belief states, reinforcement fields, and concept-driven learning.
 
@@ -240,7 +240,7 @@ The foundational work introducing particle-based belief states, reinforcement fi
 
 ### Tutorial Papers (This Repository)
 
-**Reinforcement Fields Framework** — Enhanced exposition with modern formalization
+**Reinforcement Fields Framework**: Enhanced exposition with modern formalization
 
 **Part I: Particle-Based Learning**
 
@@ -249,7 +249,7 @@ The foundational work introducing particle-based belief states, reinforcement fi
 - MemoryUpdate and RF-SARSA algorithms
 - Emergent soft state transitions, POMDP interpretation
 
-**Status:** 🔄 Tutorial in progress — see the [Research Roadmap](ROADMAP.md)
+**Status:** 🔄 Tutorial in progress (see the [Research Roadmap](ROADMAP.md))
 
 **Part II: Emergent Structure & Spectral Abstraction**
 
@@ -452,23 +452,23 @@ Parts 1-3 are theory. [Part 4](action_operator/04-the-minimum-viable-experiment.
 
 **Core Framework:**
 
-- Formulated in **Reproducing Kernel Hilbert Spaces (RKHS)** — the functional framework for particle-based belief states
+- Formulated in **Reproducing Kernel Hilbert Spaces (RKHS)**, the functional framework for particle-based belief states
 - **Kernel methods** define the geometry and similarity structure of augmented state-action space
 - Inspired by the **least-action principle** in classical mechanics
 
 **Quantum-Inspired Probability:**
 
-- **Probability amplitudes** instead of direct probabilities — RKHS inner products as amplitude overlaps
+- **Probability amplitudes** instead of direct probabilities, with RKHS inner products as amplitude overlaps
 - **Complex-valued RKHS** enabling interference effects and phase semantics for temporal/contextual dynamics
-- **Wave function analogy** — The reinforcement field as a superposition of particle basis states
+- **Wave function analogy**: the reinforcement field as a superposition of particle basis states
 - This formulation is **novel to mainstream ML** and opens new directions for probabilistic reasoning
 
 See: [Quantum-Inspired Extensions](GRL0/quantum_inspired/README.md) for technical details.
 
 ### Conceptual Connections
-- **Energy-based models** (EBMs) — Control as energy landscape navigation
-- **POMDPs** and **belief-based control** — Particle ensembles as implicit belief states
-- **Score-based methods** — Energy gradients guide policy inference
+- **Energy-based models** (EBMs): control as energy landscape navigation
+- **POMDPs** and **belief-based control**: particle ensembles as implicit belief states
+- **Score-based methods**: energy gradients guide policy inference
 
 ### Implementation Tools
 - **Gaussian process regression** can model scalar energy fields (but is not essential to the framework)
