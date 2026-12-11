@@ -26,7 +26,7 @@ The first `examples/<topic>/` to be created should be a **sequential-action** to
 
 The reason is in [Action Operators, Part 4](../docs/action_operator/04-the-minimum-viable-experiment.md): the operator formalism is being validated in the sibling [ssl-lab](https://github.com/pleiadian53/ssl-lab) project, on a domain where interventions are simultaneous. That setting can observe only the swap-even half of the bracket algebra, which reads as epistasis. The swap-odd half, which reads as path-dependence and is GRL's own claim, becomes observable only when actions are sequenced. ssl-lab structurally cannot reach it. GRL can.
 
-**Trigger:** create that topic directory when the first generator / exponential-map abstraction lands in `src/grl/operators/`. Until then the plan lives in `dev/planning/action_operator/`.
+**Trigger:** create that topic directory when the first generator / exponential-map abstraction lands in `src/grl/operators/`. Until then no topic directory is created; a plan with no code to exercise does not belong under `examples/`.
 
 ## Existing runnable code
 

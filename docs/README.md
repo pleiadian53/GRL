@@ -23,4 +23,4 @@ Start at **[index.md](index.md)** for the project overview, or **[ROADMAP.md](RO
 
 **Status claims live in [ROADMAP.md](ROADMAP.md) and nowhere else.** This page and `index.md` deliberately carry no chapter counts or completion percentages. They previously drifted into four different counts for a single series, so the numbers now have exactly one home.
 
-**This directory is public.** Private development notes, paper drafts, and planning live in `dev/`, which is gitignored. Do not link from `docs/` into `dev/`; those links cannot resolve on the published site.
+**This directory is public.** Private development notes, paper drafts and planning are kept outside it and are never published, so pages here link only to other pages in `docs/`, to code in the repository, or to absolute URLs.

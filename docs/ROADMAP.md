@@ -229,8 +229,6 @@ What it has established:
 
 **Timeline note (2026-07-16, updated 2026-12-11):** the dates above have slipped and are retained as the original plan of record. The experimental track moved to ssl-lab, which is where the operator work has actually progressed; sixteen rounds of perturbation experiments have since run there. A re-plan is due.
 
-**Location:** `dev/papers/paper-a-theory/` · refactor plan: `dev/planning/action_operator/grl-4-ssl-lab-refactor-plan.md`
-
 ---
 
 ### Paper B: Algorithms & Implementation
@@ -443,17 +441,6 @@ src/grl/envs/
 - `docs/theory/`: Operator formalism theory (from Paper A)
 - `docs/algorithms/`: Training algorithms (from Paper B)
 - `docs/tutorials/`: Quick start guides
-
----
-
-### Private Development (`dev/`)
-
-**Current Work:**
-
-- `dev/GRL0/`: Private notes for GRL v0 development
-- `dev/papers/`: Paper drafts (A, B, C)
-- `dev/GRL_extensions/`: Extension ideas
-- `dev/references/`: Original paper, related papers
 
 ---
 
@@ -878,7 +865,6 @@ src/grl/envs/
 
 **Documentation:** [docs/](docs/)  
 **Code:** [src/grl/](src/grl/)  
-**Papers:** [dev/papers/](dev/papers/)  
 **Issues:** GitHub Issues (coming soon)
 
 ---
