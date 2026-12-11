@@ -2,7 +2,7 @@
 
 **Series:** Action Operators in Generalized Reinforcement Learning  
 **Part:** 2 of 4  
-**Audience:** Self-reference and interview prep  
+**Audience:** Readers who want the operator framework stated precisely  
 **Prerequisites:** Part 1 (The GRL0 Gap)
 
 ---

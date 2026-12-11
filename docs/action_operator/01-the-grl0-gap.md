@@ -2,7 +2,7 @@
 
 **Series:** Action Operators in Generalized Reinforcement Learning  
 **Part:** 1 of 4  
-**Audience:** Self-reference and interview prep  
+**Audience:** Readers who know GRL0 and want the case for actions as operators  
 **Prerequisites:** Familiarity with standard RL (MDP, Q-learning), basic functional analysis
 
 ---

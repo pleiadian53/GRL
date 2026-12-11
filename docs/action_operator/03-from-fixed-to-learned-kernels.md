@@ -2,7 +2,7 @@
 
 **Series:** Action Operators in Generalized Reinforcement Learning  
 **Part:** 3 of 4  
-**Audience:** Self-reference and interview prep  
+**Audience:** Readers who want to connect GRL0's kernel machinery to learned representations  
 **Prerequisites:** Parts 1-2, basic kernel methods, familiarity with deep metric learning
 
 ---
@@ -319,7 +319,7 @@ The progression is:
 
 The full hybrid — operator-based actions with learned-kernel particle memory and equivariant feature maps — is the research frontier.
 
-That frontier is where [Part 4](./04-the-minimum-viable-experiment.md) picks up. The minimum viable experiment is now running, on real cell-perturbation data in the sibling ssl-lab project, and it has produced the first working instance of §4.4's exponential map along with a result that constrains the theory rather than confirming it.
+That frontier is where [Part 4](./04-the-minimum-viable-experiment.md) picks up. The minimum viable experiment is running on real cell-perturbation data in the sibling ssl-lab project, where the operator's methodology is developed through special cases of this framework. It has produced the first working instance of §4.4's exponential map and sixteen rounds of results that constrain the theory rather than confirm it.
 
 ---
 
