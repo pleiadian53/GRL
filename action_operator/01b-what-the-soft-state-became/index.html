@@ -289,17 +289,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../../ROADMAP/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="../../research/" class="md-tabs__link">
+          
   
-  Research Roadmap
+  
+  Research
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -1728,6 +1729,62 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../04a-does-the-bracket-predict-interaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4a: Does the Bracket Predict Interaction?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04b-where-the-score-comes-from/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4b: Where the Score Comes From
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -1747,10 +1804,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_7" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_9" >
         
           
-          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_9" id="__nav_3_9_label" tabindex="">
             
   
   
@@ -1768,8 +1825,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1884,6 +1941,144 @@
   
   
   
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Research
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research/01-how-the-formalism-evolves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the Formalism Evolves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research/02-learning-through-special-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Through Special Cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../ROADMAP/" class="md-nav__link">
         
@@ -1901,6 +2096,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2676,7 +2879,7 @@
 <h2 id="2-similarity-becomes-learned-representations">2. Similarity becomes learned: representations<a class="headerlink" href="#2-similarity-becomes-learned-representations" title="Permanent link">&para;</a></h2>
 <p>The soft state's boundary is drawn by the kernel, so the soft state is only as good as the notion of similarity the kernel encodes. A fixed kernel on raw coordinates calls two states similar when their coordinates are close, which may have little to do with whether the same policy suits both.</p>
 <p>The modern answer is to learn the coordinates. An encoder <span class="arithmatex">\(E\)</span> maps an observation <span class="arithmatex">\(s\)</span> to a latent vector <span class="arithmatex">\(z = E(s)\)</span>, and similarity is measured there, for example as <span class="arithmatex">\(k_\psi(s, s') = \langle E(s), E(s') \rangle\)</span>, where <span class="arithmatex">\(\psi\)</span> denotes the encoder's weights. <a href="../03-from-fixed-to-learned-kernels/">Part 3</a> develops this as the move from fixed to learned kernels. A soft state becomes a neighborhood in latent space, and its shape is whatever the encoder's training made it.</p>
-<p>The training objective decides what "similar" means. A JEPA encoder is trained to predict the latent of a hidden part of an observation from the visible part; an autoencoder is trained to reconstruct the observation; a foundation model is pretrained on a large corpus and reused. The sibling project ssl-lab has used all three as the state space for action operators on cell-perturbation data, and found that the choice of representation moved its results far more than anything about the operator did (<a href="../04-the-minimum-viable-experiment/">Part 4</a>, §5.5). For a soft state this is the central point: the region is a property of the representation before it is a property of the dynamics.</p>
+<p>The training objective decides what "similar" means. A JEPA encoder is trained to predict the latent of a hidden part of an observation from the visible part; an autoencoder is trained to reconstruct the observation; a foundation model is pretrained on a large corpus and reused. The sibling project ssl-lab has used all three as the state space for action operators on cell-perturbation data, and found that the choice of representation moved its results far more than anything about the operator did (<a href="../04b-where-the-score-comes-from/">Part 4b</a>, §3). For a soft state this is the central point: the region is a property of the representation before it is a property of the dynamics.</p>
 <hr />
 <h2 id="3-the-region-becomes-a-distribution">3. The region becomes a distribution<a class="headerlink" href="#3-the-region-becomes-a-distribution" title="Permanent link">&para;</a></h2>
 <p>A region with volume is naturally read as a probability distribution: a measure <span class="arithmatex">\(\mu\)</span> over micro-states that says how the soft state's mass is spread. Once the soft state is a distribution, an action operator <span class="arithmatex">\(\hat{O}\)</span> acts on it by moving every point, which is the <strong>pushforward</strong> <span class="arithmatex">\(\hat{O}_\# \mu\)</span>: the distribution of <span class="arithmatex">\(\hat{O}(s)\)</span> when <span class="arithmatex">\(s\)</span> is drawn from <span class="arithmatex">\(\mu\)</span>.</p>
@@ -2694,7 +2897,7 @@
 <h2 id="5-weak-and-strong-bonds-become-similarity-and-reachability">5. Weak and strong bonds become similarity and reachability<a class="headerlink" href="#5-weak-and-strong-bonds-become-similarity-and-reachability" title="Permanent link">&para;</a></h2>
 <p>GRL0's distinction between weak bonds, correlated under the kernel, and strong bonds, mutually reachable through actions, separates two things that a single kernel conflates: looking alike and being connected by the dynamics.</p>
 <p>Reinforcement learning has since given the strong-bond notion a precise form. <strong>Bisimulation metrics</strong> (Ferns, Panangaden and Precup, 2004) define the distance between two states by how differently they behave: how different their rewards are, and how far apart the distributions of states they lead to are, measured recursively. Two states at distance zero are interchangeable for every policy. Representation-learning methods such as deep bisimulation for control (<a href="https://arxiv.org/abs/2006.10742">arXiv:2006.10742</a>) train encoders so that latent distance approximates this behavioral distance. In such a representation a kernel neighborhood is a strong-bond soft state by construction.</p>
-<p>The gap between the two notions is not academic. An encoder trained without any reference to dynamics provides only weak bonds: it can place states that the dynamics connect easily far apart, because nothing in its objective asked otherwise. <a href="../04-the-minimum-viable-experiment/">Part 4</a> §5.3 records how this surfaced in ssl-lab, where an operator that should have stayed close to the identity in the latent space did not, because a small effect in the measured coordinates became a large rotation in the learned ones. Training the representation on the dynamics is the modern route to strong bonds, and it needs data with a clock.</p>
+<p>The gap between the two notions is not academic. An encoder trained without any reference to dynamics provides only weak bonds: it can place states that the dynamics connect easily far apart, because nothing in its objective asked otherwise. <a href="../04a-does-the-bracket-predict-interaction/">Part 4a</a> §4 records how this surfaced in ssl-lab, where an operator that should have stayed close to the identity in the latent space did not, because a small effect in the measured coordinates became a large rotation in the learned ones. Training the representation on the dynamics is the modern route to strong bonds, and it needs data with a clock.</p>
 <hr />
 <h2 id="6-clusters-of-soft-states-become-metastable-sets-of-a-transfer-operator">6. Clusters of soft states become metastable sets of a transfer operator<a class="headerlink" href="#6-clusters-of-soft-states-become-metastable-sets-of-a-transfer-operator" title="Permanent link">&para;</a></h2>
 <p>GRL0 grouped soft states into concepts by clustering particles, and its Part II treats this spectrally. Dynamical systems theory offers a version of the same move in which the clusters come from the dynamics.</p>
