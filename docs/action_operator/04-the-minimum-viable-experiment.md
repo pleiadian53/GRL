@@ -35,7 +35,7 @@ The first special case is **cell-perturbation response**. Activating one gene, o
 
 - **The operator learns, and the parts around it matter most.** The correlation between predicted and measured change climbed from $0.645$ to $0.917$ with the same family of operator. The gains came from a better encoder and decoder.
 - **Simple models are strong opponents.** The operator draws level with a transport flow, which learns to carry control cells to their outcome. Adding the two single-gene effects together, with no training at all, still predicts better than any model learned so far.
-- **The bracket has not yet found its measurement.** It did not track the genetic interactions biology measured, and §5.3 traces why: matching one population to another leaves the generators too free for their bracket to mean much.
+- **The bracket has not yet found its measurement.** It did not track the genetic interactions biology measured, and [Part 4a](./04a-does-the-bracket-predict-interaction.md) traces why: matching one population to another leaves the generators too free for their bracket to mean much.
 - **One step is too short to show what an operator adds.** Applied once, the exponential map predicts as well as a plain affine map and no better, and nonlinearity and time dependence add nothing measurable either. What sets an operator apart is how it composes, and that calls for actions that follow one another.
 
 The last answer sets the direction. Cells showed how to build an operator, train it and check its work; sequences of actions are where its algebra can be put to the test. The rest of the chapter tells that story, beginning with why a reinforcement learning project went looking for its first experiment inside a cell.
@@ -72,7 +72,7 @@ The parameterization ssl-lab built is Part 2 §4.4's, with a policy that constru
 
 $$c = e(p), \qquad \alpha = \pi(c), \qquad M_p = \sum_{i=1}^{16} \alpha_i B_i, \qquad A_p = \exp(M_p), \qquad z' = A_p z + b_p.$$
 
-Here $p$ is the perturbation, meaning the gene or pair of genes activated. $e(p)$ is a learned embedding of $p$; for a pair it is built from the two genes' embeddings by addition, so that a pair never seen in training still has one. $\pi$ is a small network, the policy, which emits 16 coefficients $\alpha_1, \ldots, \alpha_{16}$. The $B_i$ are 16 learned $256 \times 256$ basis generators shared by every perturbation. $M_p$ is the Lie-algebra element and $A_p$ the group element. $b_p$ is a shift computed from $c$ by a second small network; the first operator rounds had no shift, and round 16 added it. The policy's last layer starts at zero, so at the start of training $M_p = 0$, $A_p = \exp(0) = I$, and every operator begins as "this perturbation does nothing." A least-action penalty on $\lVert M_p \rVert_F^2$, the squared Frobenius norm defined in §4, pulls the generator back toward zero. Round 4 replaced the basis and policy with one dense generator per gene, $M_g$, and composed a pair in the group rather than in the embedding; §5.3 reports that round.
+Here $p$ is the perturbation, meaning the gene or pair of genes activated. $e(p)$ is a learned embedding of $p$; for a pair it is built from the two genes' embeddings by addition, so that a pair never seen in training still has one. $\pi$ is a small network, the policy, which emits 16 coefficients $\alpha_1, \ldots, \alpha_{16}$. The $B_i$ are 16 learned $256 \times 256$ basis generators shared by every perturbation. $M_p$ is the Lie-algebra element and $A_p$ the group element. $b_p$ is a shift computed from $c$ by a second small network; the first operator rounds had no shift, and round 16 added it. The policy's last layer starts at zero, so at the start of training $M_p = 0$, $A_p = \exp(0) = I$, and every operator begins as "this perturbation does nothing." A least-action penalty on $\lVert M_p \rVert_F^2$, the squared Frobenius norm defined in §4, pulls the generator back toward zero. Round 4 replaced the basis and policy with one dense generator per gene, $M_g$, and composed a pair in the group rather than in the embedding; [Part 4a](./04a-does-the-bracket-predict-interaction.md) tells that story.
 
 Here is how that setup compares with the general framework:
 
@@ -160,7 +160,7 @@ If the actions are *sequential*, the order is a real, observable fact. The time-
 
 Read the table as a division of labour. ssl-lab takes the even half of the bracket algebra to a measurement biology already trusts. GRL inherits the same generators and tests the odd half against trajectories. Nothing about "two genes" is doing the simplifying work here. **The simultaneity is.** Lift that one restriction and the same mathematical object starts answering a question about plans instead of a question about cells.
 
-The even half has already had its first test. ssl-lab asked whether pairs of genes with larger learned brackets are also the pairs with larger interactions in the lab, and in that experiment they were not. §5.3 tells how the test was done, and §5.4 works out what the answer means for other problems. The split in the table is unaffected, because it follows from the mathematics: simultaneous actions can show only the even half, and sequential actions can show both. What both settings still need is a way to learn generators whose brackets carry real information, and the cell experiments give some good clues about what that takes.
+The even half has already had its first test. ssl-lab asked whether pairs of genes with larger learned brackets are also the pairs with larger interactions in the lab, and in that experiment they were not. [Part 4a](./04a-does-the-bracket-predict-interaction.md) tells how the test was done and works out what the answer means for other problems. The split in the table is unaffected, because it follows from the mathematics: simultaneous actions can show only the even half, and sequential actions can show both. What both settings still need is a way to learn generators whose brackets carry real information, and the cell experiments give some good clues about what that takes.
 
 This also supplies a concrete instruction for this repository: `ComposedOperator` should be rebuilt as the time-ordered product. Writing $c_k$ for the action taken at step $k$, and $M_{c_k}$ for the generator that action configures, a plan of $T$ actions carries the latent from $z_0$ to $z_T$ by
 
@@ -174,145 +174,43 @@ Any sum-inside-the-exponential form, $\exp(\sum_k M_{c_k})$, should be kept only
 
 ## 5. What Has Come Back So Far
 
-The status below is current as of 2026-12-11, after sixteen rounds. ssl-lab keeps an append-only [results ledger](https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/docs/results/index.md) with one page per round, and that ledger, not this chapter, is authoritative.
+This section tells the story of sixteen rounds of experiments, as of 2026-12-11. Each round asks one question, and its answer usually decides what the next round should ask. The full record, with every setting and number, is ssl-lab's [results ledger](https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/docs/results/index.md), which has one page per round. If the ledger and this chapter ever disagree, trust the ledger.
 
-Every round scores the same benchmark: the twenty two-gene combinations held out from Norman's data, three training seeds per model, and simultaneous 95% intervals from a joint bootstrap, so that several contrasts can be read together without inflating the chance of a false positive. The primary endpoint is the **$\Delta$-correlation**, $\Delta r$. For each held-out pair it takes the 20 genes whose mean expression the perturbation changes most, computes the change from control cells that the model predicts and the change that was measured, and reports their Pearson correlation, averaged over pairs. A score of 1 means the predicted change points exactly along the measured one. Because a correlation ignores size, later rounds added the **relative error** of the predicted change, $e_p$: the length of the difference between predicted and measured change, divided by the length of the measured change, on the same 20 genes. An $e_p$ of $0.3$ means the prediction misses by 30% of the effect.
+**The test.** Norman's data includes many pairs of genes that were activated together. Twenty of those pairs are set aside, and no model sees them during training. A model learns from single genes and from other pairs, and is then asked what cells will look like when two particular genes are activated together for the first time.
 
-### 5.1 The first comparison: the operator ties the flow, and both lose to the baseline
+**The score.** For each of the twenty pairs, pick the 20 genes that respond most clearly, meaning the ones a standard statistical test separates best from unperturbed cells. Write down how much each of those genes changed in the real cells, and next to it how much the model said it would change. The main score, written $\Delta r$ and called the **$\Delta$-correlation**, is the Pearson correlation between those two lists, averaged over the twenty pairs. A score of 1 means the model got the pattern right: which genes go up, which go down, and in what proportion.
 
-Round 3 was the first time the operator met the data. On the frozen JEPA encoder, under the conventions of the time:
+Correlation has a blind spot. A model that predicts every change at half its real strength still scores 1. So later rounds added a second number, the **relative error** $e_p$, where $p$ stands for the pair. It is the distance between the predicted and the measured changes, divided by the size of the measured change. An $e_p$ of $0.3$ means the prediction misses by 30% of the effect, so lower is better.
 
-| Configuration | $\Delta r$ |
-|---|---|
-| Transport flow (control to outcome) | 0.648 |
-| **Action operator** (deterministic) | 0.645 |
-| Conditional NB-VAE (the baseline) | **0.766** |
+**When is a difference real?** Every trained model is trained three times from different random starting points. When this section says that one model beats another, or that two tie, it relies on a 95% interval for the difference between them. The intervals are widened when several comparisons are read together, so that none of them looks like a win by luck.
 
-Operator minus transport flow is $-0.003$, interval $[-0.030, +0.024]$: a dead tie. Operator minus baseline is $-0.121$, interval $[-0.228, -0.014]$: the baseline wins, significantly. A from-scratch conditional variational autoencoder with a negative-binomial count model, the NB-VAE, beat the operator framework by about $0.12$ on the task both were built for.
+### 5.1 The operator learned, and its neighbors did the heavy lifting
 
-### 5.2 Why the tie was not evidence for anything
+The operator works in the middle of a relay. An encoder turns a cell into a list of 256 numbers, the operator moves those numbers from "before" to "after", and a decoder turns the result back into gene expression. In round 3, its first try, the operator scored a $\Delta r$ of $0.645$. By round 16 the same family of operator scored $0.917$.
 
-The temptation is to read "linear operator ties expressive nonlinear flow" as support for the Koopman premise. ssl-lab refused that reading, and the refusal is the most transferable methodological result of the project.
+What changed was the rest of the relay. ssl-lab measured how much of the score each stage was giving up, and found that even a perfect operator would have reached only $0.679$ in round 3, because the decoder was losing the signal. Fixing the decoder, and then training it together with the encoder, brought the rise. A transport flow, which learns a velocity for every point and lets cells drift along it, rose by the same route and scores $0.921$, level with the operator.
 
-A ceiling analysis decomposed the pipeline into an oracle ladder, replacing each stage in turn with a perfect one and measuring what the metric could reach:
+The habit to take from this is simple. **Before giving an operator credit or blame for a score, check that a better operator could have changed it.**
 
-| Step | From | To | Lost |
-|---|---|---|---|
-| Encoder, under a linear readout | 1.000 | 0.852 | 0.148 |
-| Decoder | 0.852 | 0.679 | 0.173 |
-| Transition | 0.679 | 0.648 | 0.031 |
+### 5.2 The model to beat is a sum
 
-**The transition stage was saturated.** It scored $0.648$ against a ceiling of $0.679$. There was at most $0.031$ of headroom in the stage where the operator lives, no matter how that stage was modelled. A metric with three points of room cannot distinguish a linear transition from a nonlinear one. The tie was preordained by the measurement instrument, and reporting it as evidence would have been reporting the instrument's noise floor.
+Suppose you know what gene $A$ does alone and what gene $B$ does alone, and someone asks about the two together. The natural guess is to add the two effects. That guess needs no training, and it scores $0.961$, higher than any model the project has trained. It is also closer on size, with a relative error of $0.29$ against $0.44$ for the best operator.
 
-The bottleneck was the decoder, at $0.173$, and the representation was not the problem: a plain linear readout of the frozen latent scored $0.852$, well above the baseline's $0.766$. The information was in the latent. The readout was losing it. §5.5 follows that lead to its end.
+Genes do interact, and the same data show it. But most of what a pair does, its two genes already do on their own, and what remains is hard to learn from 91 training pairs. Learning how actions combine will pay off where there is more to learn from.
 
-For this repository the lesson generalizes past the biology. **Before attributing a result to your operator, prove the stage the operator occupies has room to move the metric.** That is a discipline Parts 1-3 do not currently impose on themselves.
+### 5.3 The bracket did not follow genetic interaction
 
-### 5.3 The bracket-equals-epistasis test: refuted
+Biologists measure how far a pair's effect departs from the sum of its two single effects. The bracket measures how far two operators depart from simply adding up. Round 4 asked whether the two go together, and they did not, in the 91 training pairs or in the 20 held-out ones.
 
-This is the round that would most directly justify Part 2 §4's algebra section. It ran, and **the claim did not survive.**
+The likely reason is that the training left the generators too free. It asked each one to move a cloud of control cells onto a cloud of perturbed cells, and many different matrices can do that equally well, so nothing settled what their brackets should be. [Part 4a](./04a-does-the-bracket-predict-interaction.md) tells the whole story, including a first test that almost fooled us, and works out which of these difficulties would go away when a person is followed over time.
 
-Round 4 gave each single gene its own dense generator $M_g$ and composed a pair in the group, through the symmetric product $\exp(\tfrac{1}{2}M_A)\exp(M_B)\exp(\tfrac{1}{2}M_A)$, which is symmetric because both genes arrive at once. The pre-committed claim was
+### 5.4 One action is too short to show what an operator can do
 
-$$\mathrm{corr}\big(\lVert [M_A, M_B] \rVert_F, \mathrm{GI}(A,B)\big) > 0.$$
+Round 16 trained four versions of the transition, from a plain affine map to a nonlinear field that changes with time, on four different encoders. All four scored the same, between $0.882$ and $0.884$, and the comparison was precise enough to rule out any difference that would matter.
 
-In words: across gene pairs, the bigger the model's bracket, the bigger the interaction biology actually measured. The left argument is the model's quantity, the size of the commutator from §4. The right argument, $\mathrm{GI}(A,B)$, is the measured **genetic interaction**, i.e. how far the real pair's effect departs from the sum of the two single effects. If the theory is right, these two should rise together.
+For the exponential map this makes sense. What it offers is a way to undo operators, to chain them, and to ask whether their order matters, and a single action uses none of that. The reasons to prefer it all begin with the second action.
 
-Two statistics report it. **Spearman $\rho$** is a rank correlation: it asks whether the pairs with the largest brackets are the same pairs with the largest measured interaction, without assuming the relationship is a straight line. It runs from $-1$ (perfectly opposed) through $0$ (no relation) to $+1$ (perfectly aligned). The **permutation $p$** is how often you would see a correlation at least this strong by luck alone: shuffle the labels thousands of times, recompute $\rho$ each time, and count what fraction of the shuffles beat the real one. A small $p$ means chance rarely does this well.
-
-| Test | In-sample ($n = 91$) | Held-out ($n = 20$) |
-|---|---|---|
-| **Raw bracket vs measured interaction** (*the endpoint*) | $-0.070$ ($p = 0.75$) | $-0.262$ ($p = 0.87$) |
-| Raw vs directional part (*post-hoc*) | $+0.114$ | $+0.042$ |
-| Normalized bracket vs interaction (*post-hoc*) | $-0.141$ | $-0.344$ |
-| Normalized vs directional (*post-hoc*) | $-0.023$ | $-0.120$ |
-
-Four tests, both splits, all 111 pairs: nothing. The two post-hoc rescues also failed, which makes the negative **stronger, not weaker**, since a claim that cannot be saved by retrofitting is a claim that was simply wrong. The pre-registered kill rule fired on the in-sample null and the round stopped there.
-
-Two things about how this was measured are worth more to GRL than the result.
-
-**The near-identity trap, which nearly produced a fake refutation.** The first run returned the same null, but it was *uninformative*, and only a diagnostic caught it. The learned generators had median $\lVert M_g \rVert_F = 12.4$, giving $\lVert A - I \rVert \approx 11$. That is nowhere near the identity. Recall from §4 that the bracket-equals-non-additivity theorem holds *for near-identity operators*; far from the identity, large generic matrices fail to commute simply because they are large, and indeed the bracket correlated at $\rho = 0.916$ with $\lVert M_A \rVert \cdot \lVert M_B \rVert$. It had become a pure magnitude readout. It was measuring how strong each perturbation is, not how the two interact. Sweeping the least-action weight until $\lVert M_g \rVert_F = 1.10$ brought the model back inside the regime where the math applies; the endpoint did not move. **The refutation is credible precisely because it was re-measured where the theorem is valid.** The trainer now gates itself on this premise rather than trusting it.
-
-**The requirements conflict, which is the finding worth more than the refutation.**
-
-| Least-action weight | $\lVert M_g \rVert_F$ | Near-identity gate | $\Delta r$ |
-|---|---|---|---|
-| $10^{-4}$ | $12.40$ | **failed** | **0.629** |
-| $10^{-1}$ | $1.10$ | passed | **0.497** |
-
-Fitting the response demands a **large** generator. An interpretable bracket demands a **small** one. The operator cannot do both, and it pays $0.13$ of $\Delta r$ to buy a valid bracket. That is not a tuning problem. It indicts the premise the whole design rested on: *"effects are small shifts on a large baseline."* That premise is true of **expression**, where a few genes move among thousands. It does **not** survive the encoder into **latent** coordinates, where the same response is a large rotation. **The near-identity prior was imported from the wrong space.** Part 2 §4.4's exponential map and Part 2 §4.2's least-action energy both quietly assume the operator lives near the identity. This is the first evidence about *which space* that assumption is a statement about, and the answer is that it does not transfer across an encoder for free.
-
-The diagnosed cause of the null itself is **identifiability**. Each $M_g$ carries $256 \times 256 = 65{,}536$ parameters, and the loss only ever asks it to push one cloud of control cells onto one target marginal. The bracket lives in directions that loss never constrains, so it is free to be arbitrary. Even at near-identity it still correlated at $\rho = 0.63$ with the norm product. A shared basis would confine brackets to $\mathrm{span}([B_i, B_j])$. The basis model of §3 has one, but it composes a pair in the embedding rather than in the group, so its brackets have never been tested against interaction; doing so would be a new experiment, pre-registered as such rather than bolted on as a rescue.
-
-For contrast: the algebra itself is fine. On synthetic generators the bracket tracks non-additivity at Spearman $0.89$. And the biology has real signal, with the pairs' interaction coefficient $\lambda$, the factor by which the measured pair effect departs from the sum of the singles, spanning $[0.655, 1.266]$ (9 super-additive, 7 sub-additive, 4 neither). The mathematics works and the biology varies. **What failed is the attempt to connect them through generators this under-determined.**
-
-### 5.4 What the refutation does and does not license
-
-A negative result is only useful if its scope is stated precisely, so here is the scope.
-
-**The mathematics is untouched, and cannot be otherwise.** That $[A,B] = 0$ if and only if $\exp(A)\exp(B) = \exp(A+B)$ near the identity is a theorem. Data does not get a vote. It was confirmed numerically on synthetic generators at Spearman $0.89$, and if it had failed there the bug would have been in the code, not the world. So nothing here says the bracket is the wrong object for compositional structure.
-
-**What was refuted is an empirical bridge**, and a narrow one: that *these* generators, dense and per-gene, fit *this way*, by matching marginals of unpaired populations under a single simultaneous intervention, produce brackets that track measured epistasis. Every qualifier in that sentence is load-bearing.
-
-The useful question is therefore not "is the theory dead" but **which of the diagnosed causes travel to another domain.** Take digital phenotyping as the concrete comparison, meaning passive sensor streams from a phone or wearable encoded into a latent state, with interventions such as a medication change, a therapy session, or a behavioral nudge.
-
-| Diagnosed cause here | Does it follow to a sequential domain? |
-|---|---|
-| **Identifiability.** Each $M_g$ is $65{,}536$ parameters constrained only to push one cloud onto one marginal, so the bracket is free in every direction the loss ignores | **Much weaker.** A trajectory constrains the operator at every step. Constraints scale with subjects times timesteps, not one marginal per condition |
-| **Unpaired observations.** Sequencing destroys the cell, so $\mathcal{L}_{\text{equiv}}$ cannot be computed and only marginal matching is available | **Gone.** The same subject is observed at $t$ and $t+1$. The paired equivariance loss of Part 3 §8 is simply available |
-| **The Koopman form without the Koopman training.** The encoder was trained by masked prediction, never for dynamics, then frozen | **Fixable, and only there.** A domain with a clock permits training the encoder on the dynamics. Cell perturbation structurally cannot, having no trajectory to train on |
-| **The near-identity prior imported from the wrong space** | **This one follows you.** It is a statement about encoders, not about biology |
-
-That last row deserves the emphasis rather than the first three. "Effects are small shifts on a large baseline" was true in expression coordinates and false in latent coordinates. Any encoder whose objective never mentioned dynamics can do the same thing in any domain, placing states that are semantically adjacent far apart because nothing asked it not to. The gain is not that the problem disappears elsewhere. It is that it is now **checkable**: measure $\lVert M \rVert_F$ and $\lVert A - I \rVert$ before trusting a bracket, and gate on them. That diagnostic is the most portable artifact this round produced.
-
-**A sequential domain is not a retry of this experiment.** It is a different test. Cell perturbation is simultaneous, so as §4 established, only the swap-even half of the bracket was ever observable, and that half reads as epistasis. Sequencing the actions exposes the swap-odd half, which reads as path-dependence, and that is GRL's own claim. It has never been tested, here or anywhere. So the honest position is that the even half has been tried once, in the domain least able to support it, and failed for reasons that are largely diagnosable and largely local; while the odd half remains untested and lives in domains where three of the four failure modes are structurally weaker.
-
-**The caution against reading that too warmly.** By round 4, three levers had failed in a row, and a fourth should inherit a lower prior, not a fresh one. The mechanism that killed this round, a high-capacity operator fit to a thin training signal, recurs anywhere supervision is weak, and digital phenotyping supplies its own thin signals: missing sensor data, noisy labels, non-stationarity, and heterogeneity between subjects. The correct move is not to assume the next domain rescues the idea. It is to carry the diagnostic forward and let it fail fast again if it is going to.
-
-### 5.5 The stages around the operator carried the gains
-
-The ceiling analysis of §5.2 said the transition had at most $0.03$ to give and the decoder was losing $0.173$. Later rounds followed that lead, and it held.
-
-Round 10 found that the decoder's loss was not lost information but an offset: decoded expression sat below the measured profile by the same amount for every condition, and that offset was inside every predicted change. Round 11 traced it to the decoder's likelihood, which multiplied its predicted expression profile by a library size, the cell's total count, taken over all measured genes, about $3.2$ times the total over the 5,000 genes the decoder actually models. Counting it over the modeled genes, a one-line change, removed the offset and raised every decoder-based model. Round 12 then trained the encoder and the decoder together by reconstruction, which raised the readout ceiling, the score the pipeline would reach with a perfect transition, from $0.865$ to $0.936$. Round 13 found that the same joint training from randomly initialized weights reaches $0.948$ and $0.961$, so the gain is accounted for by joint training rather than by the JEPA pretraining.
-
-The operator rode that rise with no change to its family. On round 13's encoder, under round 16's protocol:
-
-| Model | $\Delta r$ | $e_p$ |
-|---|---|---|
-| Readout ceiling (the real perturbed latents, decoded) | 0.961 | |
-| Transport flow | 0.921 | 0.461 |
-| Nonlinear field $dz/dt = v(z, c)$ | 0.921 | 0.430 |
-| **Affine operator** $(I + M_p)z + b_p$ | **0.917** | 0.441 |
-| Exponential operator $\exp(M_p)z + b_p$ | 0.916 | 0.441 |
-
-Round 3's operator scored $0.645$; the same basis-and-policy operator now scores $0.917$, and none of that came from the operator. It came from the encoder and the decoder, exactly where the ceiling analysis had pointed. Two outside references frame the table. The conditional NB-VAE, with an encoder that also reads the perturbation and the corrected library size, scores $0.939$ in $\Delta r$ and $0.455$ in $e_p$, from round 11; it was not tested against these operators in one round. The additive reference of §5.6 scores $0.961$ and $0.289$.
-
-### 5.6 No learned model beats adding the singles
-
-The sharpest result for GRL's compositional claim did not come from the bracket. Round 7 scored a reference that needs no training: predict a pair's change as the sum of its two genes' measured single-gene changes, in log-normalized expression ($\log(1 + x)$ of counts per 10,000). It assumes the two genes do not interact. It scores $\Delta r$ $0.961$, above every learned model the project has built. Round 8's relative error widened the gap: $0.29$ for the sum, against $0.455$ for the conditional NB-VAE and $0.44$ for the best operator. Round 7b gave the gene-set embedding the freedom to depart from a sum, and it did not help.
-
-The scope matters as much as the number. The result holds on twenty held-out pairs, on each pair's top 20 genes, with additivity taken in log-normalized expression. It does not say the genes do not interact: round 4 measured real interactions on these same pairs. It says that a model which learns composition from 105 singles and 91 training pairs, all delivered simultaneously, has not learned the departure from additivity well enough to beat ignoring it. For GRL this is a statement about how thin a signal simultaneous pairs provide, not about whether composition has structure.
-
-### 5.7 The response is close to affine, and the exponential adds nothing at $T = 1$
-
-Part 2 motivates a linear operator through Koopman theory: in the right coordinates, nonlinear dynamics act linearly. Round 5 asked whether the frozen JEPA latents already respond that way. A probe fit the best affine map from control to perturbed cells and a nonlinear map, and compared how much of the held-out response each explains, using a calibrated energy distance. The nonlinear map explains about $1.5\%$ more. Round 4's large generators were large, not curved: what failed there was the near-identity assumption, not linearity.
-
-Round 16 then asked which assumption in the transition does any measurable work. It trained four transitions by the same objective, each changing one assumption from its neighbor:
-
-1. an affine map, $z' = (I + M_p) z + b_p$;
-2. the same map written through the exponential, $z' = \exp(M_p) z + b_p$;
-3. a nonlinear velocity field that does not depend on time, $dz/dt = v(z, c)$, integrated from $t = 0$ to $t = 1$;
-4. a nonlinear field that does, $dz/dt = v(z, t, c)$.
-
-All four were trained by the energy distance plus a least-action penalty, $\lVert M_p \rVert_F^2$ for the operators and the kinetic energy of the path for the fields, on four encoders: the frozen JEPA encoder, both jointly trained encoders, and projected Geneformer. Pooled over encoders they score $0.882$, $0.882$, $0.884$ and $0.883$ in $\Delta r$. Every adjacent contrast's simultaneous interval lies inside $\pm 0.02$, the margin fixed in advance as too small to matter: the exponential within about $0.001$ of the affine map, nonlinearity within $0.013$, time dependence within $0.002$. The probe, rerun on all four encoders, finds each encoder's response affine to within about $1.5\%$, and the fitted fields move cells along paths only 1% to 2% longer than a straight line.
-
-**What this means for GRL.** Part 2 §4.4 chooses the exponential map for what it guarantees: invertibility, a group to compose in, and an algebra whose bracket measures non-commutativity. None of those guarantees is exercised by a single application. At $T = 1$, $\exp(M)$ and $I + M$ are two parameterizations of the same family of affine maps, and on these data they predict identically. The case for the exponential therefore rests on composition in time, which is exactly what cell perturbation cannot reach. This sharpens §5.4: the claims that distinguish an operator from a learned displacement all live at $T > 1$.
-
-One observation bears on the near-identity finding, though it was not tested. With the shift $b_p$ alongside the matrix, round 16's operators stayed close to the identity at the weak penalty of $10^{-4}$: the median of $\lVert A_p - I \rVert_F$ over perturbations is $1.4$ to $2.1$ across encoders, against about $6$ for round 3's shift-free operator and about $11$ for round 4's per-gene generators. A separate shift may let the matrix leave the mean displacement to $b_p$ and stay near the identity, which would ease the conflict of §5.3. Whether it does is a question for a pre-registered comparison, not this cross-round reading.
-
-### 5.8 A finding this repository should adopt
-
-Four separate times in ssl-lab, a change that improved the training objective did not improve, or worsened, the model on the endpoint: an optimal-transport coupling, a dispersion anchor, and a stochastic operator arm whose energy distance fell while its downstream score dropped; and in round 16, nonlinear fields whose transported latent clouds matched the real held-out ones better than the operators did on every encoder (energy distance $0.519$ against $0.445$ on one of the jointly trained encoders), with no gain once decoded into expression. **A better training loss is not a better model.** Part 2 §4.2 offers a subadditive composition-energy bound as though the energy functional were self-evidently the right thing to minimize. Four instances of that inference failing on real data is worth more than the bound.
+[Part 4b](./04b-where-the-score-comes-from.md) follows the score through all of these rounds: the first tie and why it told us so little, the repairs to the decoder, the sum that is so hard to beat, and the four transitions side by side.
 
 ---
 
@@ -357,6 +255,8 @@ Put together, these findings point somewhere specific. An action operator can be
 **Related documents:**
 
 - Part 1: [The GRL0 Gap](./01-the-grl0-gap.md). What the first version of the formalism left open, and how Part 2 closes it.
+- Part 4a: [Does the Bracket Predict How Genes Interact?](./04a-does-the-bracket-predict-interaction.md) The experiment behind §5.3, and what it means for other problems.
+- Part 4b: [Where the Score Comes From](./04b-where-the-score-comes-from.md) The experiments behind §§5.1, 5.2 and 5.4.
 - Part 2: [Action Operator Formalization](./02-action-operator-formalization.md). Sections 3.6 and 4.4 are what ssl-lab built.
 - Part 3: [From Fixed Kernels to Learned Kernels](./03-from-fixed-to-learned-kernels.md). Section 10's frontier is this chapter's subject.
 
