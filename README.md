@@ -10,7 +10,7 @@
 
 ---
 
-## Reinforcement learning in one minute
+## Standard reinforcement learning
 
 Reinforcement learning (RL) is learning by doing. An **agent** looks at the situation it is in, called the **state**, and takes an **action**. The world responds with a new state and a **reward**, a number that says how well things are going. Over many tries, the agent learns a **policy**, a rule for choosing the actions that bring the most reward over time.
 
