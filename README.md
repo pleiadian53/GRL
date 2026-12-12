@@ -24,7 +24,7 @@ An operator can say more than a label can:
 
 - **What an action does over time.** An operator may stand for a single move, or for a change that unfolds gradually, the way a medicine takes effect over hours.
 - **Which actions are alike.** To most agents, "left" and "right" are only two different names. Operators can be compared by what they do to the state. Two actions that lead to nearly the same place are similar, so what the agent learns about one also tells it something about the other.
-- **What to do when an action is missing.** Suppose the robot can no longer turn left. Because it knows what turning left *did*, it can look for something else with the same effect, such as three right turns.
+- **What to do when an action is missing.** Suppose a mechanical fault leaves the robot unable to turn left. Because it knows what turning left *did*, it can look for something else with the same effect, such as three right turns.
 - **What comes next.** Each predicted state can be the starting point for the next action. The agent can try out a whole sequence in its head before taking the first step, much as it would when planning with a world model.
 
 [Part 2](https://pleiadian53.github.io/GRL/action_operator/02-action-operator-formalization/) develops the mathematics of building and combining operators, and [Part 3](https://pleiadian53.github.io/GRL/action_operator/03-from-fixed-to-learned-kernels/) looks at how an agent can learn what counts as similar.
