@@ -32,7 +32,7 @@ def visualize_operator(
     """
     import matplotlib.pyplot as plt
     
-    device = get_device()
+    device = get_device("cpu")  # plotting builds its grid on the CPU, and the operator is small
     output_path = Path(output_dir)
     output_path.mkdir(parents=True, exist_ok=True)
     

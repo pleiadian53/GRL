@@ -125,6 +125,7 @@ def main():
     parser.add_argument("checkpoint", help="Path to checkpoint file")
     parser.add_argument("--env", default="field_navigation", help="Environment name")
     parser.add_argument("--episodes", type=int, default=100, help="Number of episodes")
+    parser.add_argument("--device", default=None, help="cpu, cuda or mps (default: pick automatically)")
     parser.add_argument("--render", action="store_true", help="Render episodes")
     
     args = parser.parse_args()
@@ -133,6 +134,7 @@ def main():
         checkpoint_path=args.checkpoint,
         env_name=args.env,
         num_episodes=args.episodes,
+        device=args.device,
         render=args.render,
     )
 

@@ -81,15 +81,19 @@ class TestFieldOperator:
         op_small = FieldOperator(state_dim=4, field_scale=0.01)
         op_large = FieldOperator(state_dim=4, field_scale=10.0)
         
+        # A new field operator starts as the identity (zero output layer), so give
+        # both the same nonzero field before comparing scales.
+        op_large.field_network.load_state_dict(op_small.field_network.state_dict())
+        for op in (op_small, op_large):
+            torch.nn.init.ones_(op.field_network[-1].bias)
+        
         state = torch.randn(1, 4)
         
         # Smaller scale should produce smaller changes
         delta_small = (op_small(state) - state).norm()
         delta_large = (op_large(state) - state).norm()
         
-        # Not guaranteed due to random init, but generally true
-        # Just check they're different
-        assert delta_small != delta_large
+        assert torch.allclose(delta_large, 1000 * delta_small, rtol=1e-3)
     
     def test_energy(self):
         """Test energy computation."""

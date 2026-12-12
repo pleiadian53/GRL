@@ -151,6 +151,7 @@ def main():
     parser.add_argument("--episodes", type=int, default=1000, help="Number of episodes")
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
     parser.add_argument("--save-dir", default="checkpoints", help="Save directory")
+    parser.add_argument("--device", default=None, help="cpu, cuda or mps (default: pick automatically)")
     
     args = parser.parse_args()
     
@@ -158,6 +159,7 @@ def main():
         env_name=args.env,
         num_episodes=args.episodes,
         seed=args.seed,
+        device=args.device,
         save_dir=args.save_dir,
     )
 

@@ -135,7 +135,9 @@ class FieldNavigationEnv(gym.Env):
         self.step_count += 1
         
         # Compute reward
-        distance = np.linalg.norm(self.position - self.goal)
+        # Plain Python types, as the Gymnasium API specifies; they also keep checkpoints
+        # that store these values loadable with torch.load's safe default.
+        distance = float(np.linalg.norm(self.position - self.goal))
         reward = -distance * 0.01  # Shaping reward
         
         # Check termination
