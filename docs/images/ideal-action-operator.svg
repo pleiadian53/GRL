@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-labelledby="t d">
 <title id="t">A GRL agent planning with ideal action operators</title>
-<desc id="d">A small robot stands in a night landscape of hills. From everywhere around it, glowing lines flow around the hills and gather in a golden basin, the goal. The robot's own path, drawn brighter, is a sequence of steps, each labelled as one operator.</desc>
+<desc id="d">A small robot stands in a night landscape of hills. From everywhere around it, glowing lines, the reinforcement field, flow around the hills and gather in a golden basin, the goal. The robot's own path, drawn brighter, is a sequence of steps, each labelled as one operator.</desc>
 <style>
   text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
   .lights { stroke-dasharray: 0.1 78; animation: run 5s linear infinite; }
@@ -2351,6 +2351,7 @@
 <text x="318.0" y="290.3" font-size="24" font-weight="600" text-anchor="middle" fill="#ffe08a" stroke="#0a0d20" stroke-width="5" stroke-opacity="0.75" stroke-linejoin="round" paint-order="stroke">Ô₂</text>
 <text x="440.4" y="279.6" font-size="24" font-weight="600" text-anchor="middle" fill="#ffe08a" stroke="#0a0d20" stroke-width="5" stroke-opacity="0.75" stroke-linejoin="round" paint-order="stroke">Ô₃</text>
 <text x="1009.9" y="349.2" font-size="20" font-weight="600" text-anchor="middle" fill="#f1f4ff" stroke="#0a0d20" stroke-width="5" stroke-opacity="0.75" stroke-linejoin="round" paint-order="stroke">the goal</text>
+<text x="60.0" y="66.0" font-size="20" font-weight="600" text-anchor="start" fill="#b9a6ff" stroke="#0a0d20" stroke-width="5" stroke-opacity="0.75" stroke-linejoin="round" paint-order="stroke">the reinforcement field</text>
 <text x="451.5" y="51.4" font-size="17" font-weight="500" text-anchor="middle" fill="#d9c8f2" stroke="#0a0d20" stroke-width="5" stroke-opacity="0.75" stroke-linejoin="round" paint-order="stroke">costly to cross</text>
 <text x="1160.0" y="478.0" font-size="24" font-weight="700" text-anchor="end" fill="#f1f4ff" stroke="#0a0d20" stroke-width="5" stroke-opacity="0.75" stroke-linejoin="round" paint-order="stroke">Action operators, one after another</text>
 <text x="1160.0" y="506.0" font-size="18" font-weight="450" text-anchor="end" fill="#c3cdf7" stroke="#0a0d20" stroke-width="5" stroke-opacity="0.75" stroke-linejoin="round" paint-order="stroke">each transforms the state, and together they make a plan</text>

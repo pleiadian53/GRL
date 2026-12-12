@@ -5,9 +5,10 @@ the right is the goal. An action is an operator that carries the state along a v
 a fixed time, and the agent's path is a sequence of such actions, s1 = O1(s0), s2 = O2(s1), ...
 The field points at the goal and is bent around each hill (a standard modulation that cancels the
 part of the motion that runs into a round obstacle). It does not change with time here, so every
-step uses the same operator; in general each step may use its own. The glowing lines carry other
-states through the same sequence, and a faint line across them joins states that have been moved
-the same number of times. The field is a formula, to show the aim; it is not learned.
+step uses the same operator; in general each step may use its own. The glowing lines picture the
+reinforcement field, the guide that the agent's actions follow, by tracing the velocity field from
+many starting states. A faint line across them joins states that have travelled for the
+same time. The field is a formula, to show the aim; it is not learned.
 
 Moving lights are a CSS animation, which stops for readers who prefer reduced motion.
 
@@ -166,7 +167,7 @@ def main() -> None:
 
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">',
          '<title id="t">A GRL agent planning with ideal action operators</title>',
-         '<desc id="d">A small robot stands in a night landscape of hills. From everywhere around it, glowing lines flow around the '
+         '<desc id="d">A small robot stands in a night landscape of hills. From everywhere around it, glowing lines, the reinforcement field, flow around the '
          'hills and gather in a golden basin, the goal. The robot\'s own path, drawn brighter, is a sequence of steps, each labelled as one operator.</desc>',
          """<style>
   text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
@@ -207,6 +208,7 @@ def main() -> None:
           *[label((a + b) / 2, (c + e) / 2 - 15, f"Ô{n}", 24, color="#ffe08a")
             for n, a, b, c, e in zip("₁₂₃", [ax + 26, *sx], sx, [ay, *sy], sy)],
           label(gx + 6, gy + 58, "the goal"),
+          label(60, 66, "the reinforcement field", 20, "start", color="#b9a6ff"),
           label(hx, hy - 16, "costly to cross", 17, weight=500, color="#d9c8f2"),
           label(W - 40, H - 62, "Action operators, one after another", 24, "end", 700), label(W - 40, H - 34, "each transforms the state, and together they make a plan", 18, "end", 450, "#c3cdf7"), "</g>", "</svg>\n"]
     OUT.parent.mkdir(parents=True, exist_ok=True)
