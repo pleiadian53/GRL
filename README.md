@@ -10,7 +10,17 @@
 
 **Generalized Reinforcement Learning (GRL)** is a framework for reinforcement learning that rethinks what an action is. In most systems, the agent picks an action from a list, or sends out a few numbers, and the environment works out what happens next. In GRL, the action is itself a transformation, called an **operator**: it takes the current state and returns the next one. The agent learns to build the right operator for the situation, and familiar methods such as Q-learning and Actor-Critic come back as special cases.
 
-This repository develops the theory in illustrated tutorials, along with a PyTorch library of operators, policies and environments to try it with. The introduction below starts from standard reinforcement learning and works its way up to the idea.
+This repository develops the theory in illustrated tutorials, along with a PyTorch library of operators, policies and environments to try it with.
+
+**The theory is being developed as we go.** Many questions about GRL are still open: what is the best way to build an operator, how should an agent learn one, and when does the order of actions matter? We work on them one at a time, in smaller special cases where real data can give an answer. That happens in the sibling project **[ssl-lab](https://github.com/pleiadian53/ssl-lab)**. The first case is predicting how cells respond when some of their genes are switched on. What we learn there comes back here and shapes the next version of the theory. [Research](https://pleiadian53.github.io/GRL/research/) tells that story.
+
+Here is the picture we are working toward:
+
+![A small robot stands in a night landscape of hills. From everywhere around it, glowing lines flow around the hills and gather in a golden basin, the goal. The robot's own path, drawn brighter, follows the same flow in even steps.](docs/images/ideal-action-operator.svg)
+
+*A GRL agent with an ideal action operator. The whole glowing flow is a single action. It tells every state where to go next, bends around the places that are costly to cross, and leads to the goal. The agent applies it to its own state s, then again to the result, and so on. The flow here is drawn from a formula, to show the aim. Learning such an operator from experience is what this project is about.*
+
+The introduction below starts from standard reinforcement learning and works its way up to this idea.
 
 ---
 
