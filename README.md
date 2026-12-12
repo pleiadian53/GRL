@@ -10,26 +10,19 @@
 
 **Generalized Reinforcement Learning (GRL)** is a framework for reinforcement learning that rethinks what an action is. In most systems, the agent picks an action from a list, or sends out a few numbers, and the environment works out what happens next. In GRL, the action is itself a transformation, called an **operator**: it takes the current state and returns the next one. The agent learns to build the right operator for the situation, and familiar methods such as Q-learning and Actor-Critic come back as special cases.
 
-This repository develops the theory in illustrated tutorials, along with a PyTorch library of operators, policies and environments to try it with.
-
-**The theory is being developed as we go.** Many questions about GRL are still open: what is the best way to build an operator, how should an agent learn one, and when does the order of actions matter? We work on them one at a time, in smaller special cases where real data can give an answer. That happens in the sibling project **[ssl-lab](https://github.com/pleiadian53/ssl-lab)**. The first case is predicting how cells respond when some of their genes are switched on. What we learn there comes back here and shapes the next version of the theory. [Research](https://pleiadian53.github.io/GRL/research/) tells that story.
-
 Here is the picture we are working toward:
 
 ![A small robot stands in a night landscape of hills. From everywhere around it, glowing lines flow around the hills and gather in a golden basin, the goal. The robot's own path, drawn brighter, is a sequence of steps, each labelled as one operator.](docs/images/ideal-action-operator.svg)
 
 *A GRL agent planning with ideal action operators. The glowing lines picture the **reinforcement field**, a guide that covers the whole landscape and shows, from any state, which way leads toward the goal and around the places that are costly to cross. The agent follows it by acting. Each step along the white path is one action, an operator Ô that transforms the current state into the next, and the steps together form a plan. This scene is drawn from a formula, to show the aim. In GRL, the field grows out of the agent's own experience, as [this chapter](https://pleiadian53.github.io/GRL/GRL0/tutorials/04-reinforcement-field/) explains.*
 
-An operator can say more than a label can:
+An operator can say more than a label can. It can describe a change that unfolds over time, show which actions are alike, suggest a stand-in when an action is missing, and let the agent plan ahead. We come back to each of these [further down](#what-do-we-gain), once the pieces are in place.
 
-- **What an action does over time.** An operator may stand for a single move, or for a change that unfolds gradually, the way a medicine takes effect over hours.
-- **Which actions are alike.** To most agents, "left" and "right" are only two different names. Operators can be compared by what they do to the state. Two actions that lead to nearly the same place are similar, so what the agent learns about one also tells it something about the other.
-- **What to do when an action is missing.** Suppose a mechanical fault leaves the robot unable to turn left. Because it knows what turning left *did*, it can look for something else with the same effect, such as three right turns.
-- **What comes next.** Each predicted state can be the starting point for the next action. The agent can try out a whole sequence in its head before taking the first step, much as it would when planning with a world model.
+This repository develops the theory in illustrated tutorials, along with a PyTorch library of operators, policies and environments to try it with.
 
-[Part 2](https://pleiadian53.github.io/GRL/action_operator/02-action-operator-formalization/) develops the mathematics of building and combining operators, and [Part 3](https://pleiadian53.github.io/GRL/action_operator/03-from-fixed-to-learned-kernels/) looks at how an agent can learn what counts as similar.
+**The theory is being developed as we go.** Many questions about GRL are still open: what is the best way to build an operator, how should an agent learn one, and when does the order of actions matter? We work on them one at a time, in smaller special cases where real data can give an answer. That happens in the sibling project **[ssl-lab](https://github.com/pleiadian53/ssl-lab)**. The first case is predicting how cells respond when some of their genes are switched on. What we learn there comes back here and shapes the next version of the theory. The [Research](#research) section below says where that stands.
 
-The introduction below starts from standard reinforcement learning and works its way up to this idea.
+We begin with standard reinforcement learning and work our way up to the picture above.
 
 ---
 
@@ -59,9 +52,9 @@ The methods have become very powerful, but the idea of an action has stayed much
 
 ---
 
-## What is GRL?
+## What GRL changes
 
-**Generalized Reinforcement Learning (GRL)** starts by asking what an action really is. When a robot turns, or a patient takes a medicine, something happens to the whole state. So GRL lets the action *be* that change. The agent no longer picks a label for a move. It builds the move itself, as an **operator**: a transformation that takes one state and returns the next.
+GRL starts by asking what an action really is. When a robot turns, or a patient takes a medicine, something happens to the whole state. So GRL lets the action *be* that change. The agent no longer picks a label for a move. It builds the move itself, as an **operator**: a transformation that takes one state and returns the next.
 
 ```mermaid
 flowchart TB
@@ -100,17 +93,22 @@ flowchart TB
     linkStyle 4 stroke:#666,stroke-width:2px
 ```
 
-In the second row, the policy chooses a few parameters, written θ, and they define the operator Ô. The environment still has its say: it gives the reward, and it adds whatever the agent cannot control. Here is what that looks like for a robot on a plane:
+In the second row, the policy chooses a few parameters, written θ, and they define the operator Ô. The environment still has its say: it gives the reward, and it adds whatever the agent cannot control. Here are three ways to describe an action, for a robot on a plane:
 
 ![Three panels. Standard RL picks one arrow from four and moves one state. GRL0 sets a distance and an angle and moves one state by them. An action operator turns, stretches and shifts a whole grid, so every state moves at once.](docs/action_operator/images/action-operator-concept.svg)
 
-On the left, the robot picks one of four directions. In the middle, it sets a distance and an angle, which is how the [original GRL paper](https://arxiv.org/abs/2208.04822) described an action. On the right, it builds a transformation that says where *every* position would go, its own included.
+On the left, the robot picks one of four directions. In the middle, it sets a distance and an angle, which is how the [original GRL paper](https://arxiv.org/abs/2208.04822) described an action (GRL0, for short). On the right, it builds a transformation that says where *every* position would go, its own included.
 
-**What do we gain?**
+### What do we gain?
 
-- **Actions can be combined.** Two transformations, one after the other, make a third, so larger moves can be built from smaller ones.
-- **Actions can be compared.** Some change the state a little and some a lot. GRL prefers the ones that get the job done without more change than needed, an idea borrowed from the **least-action principle** in physics.
+- **Actions can unfold over time.** An operator may stand for a single move, or for a change that happens gradually, the way a medicine takes effect over hours.
+- **Similar actions are recognized as similar.** To an agent that picks from a list, "walk" and "jog" are only two different names. Operators can be compared by what they do to the state, so what the agent learns about one also tells it something about the other.
+- **A missing action can be replaced.** Suppose a mechanical fault leaves the robot unable to turn left. Because it knows what turning left *did*, it can look for something else with the same effect, such as three right turns.
+- **Actions can be chained into a plan.** Two operators, one after the other, make a third. Each predicted state is the starting point for the next action, so the agent can try out a whole sequence in its head before taking the first step, much as it would when planning with a world model.
+- **Gentle actions can be preferred.** Some operators change the state a little and some a lot. GRL favors the ones that get the job done without more change than needed, an idea borrowed from the **least-action principle** in physics.
 - **Familiar methods are still there.** Q-learning, DQN, REINFORCE and Actor-Critic all appear as special cases. See [Recovering Classical RL](https://pleiadian53.github.io/GRL/GRL0/recovering_classical_rl/).
+
+[Part 2](https://pleiadian53.github.io/GRL/action_operator/02-action-operator-formalization/) develops the mathematics of building and combining operators, and [Part 3](https://pleiadian53.github.io/GRL/action_operator/03-from-fixed-to-learned-kernels/) looks at how an agent can learn what counts as similar.
 
 ---
 
@@ -155,7 +153,7 @@ The theory of action operators is written here. Learning to use them happens in 
 
 ![On the left GRL holds the idea and the theory. On the right ssl-lab learns to use it on real problems: cells, where one action is applied, and next a person followed over time, where many actions arrive in order. Questions go from GRL to ssl-lab and answers come back.](docs/research/images/theory-and-practice.svg)
 
-- **Now: one action on a cell.** Operators learned to predict how cells respond when two genes are activated together, for pairs they had never seen. They match a transport flow, and a simple sum of the two single-gene effects is still the one to beat. [Read the story →](https://pleiadian53.github.io/GRL/action_operator/04-the-minimum-viable-experiment/)
+- **Now: one action on a cell.** Operators learned to predict how cells respond when two genes are activated together, for pairs they had never seen. They do as well as a flow model, which is a common way to learn how cells move from one state to another. Simply adding up the effects of the two genes is still the prediction to beat. [Read the story →](https://pleiadian53.github.io/GRL/action_operator/04-the-minimum-viable-experiment/)
 - **Next: many actions on a person.** When meals, medication and exercise follow one another, their order may matter, and that is what GRL's algebra is built to describe. [See where this is going →](https://pleiadian53.github.io/GRL/research/02-learning-through-special-cases/)
 
 The idea began with the [original paper](https://arxiv.org/abs/2208.04822) (Chiu & Huber, 2022) and has been growing since. [How the formalism evolves →](https://pleiadian53.github.io/GRL/research/01-how-the-formalism-evolves/)
