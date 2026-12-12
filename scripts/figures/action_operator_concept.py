@@ -24,8 +24,8 @@ B = np.array([0.50, 0.29])
 
 
 def expm(m: np.ndarray, terms: int = 20) -> np.ndarray:
-    """Matrix exponential by its power series; ample for a small 2 x 2 matrix."""
-    out, term = np.eye(2), np.eye(2)
+    """Matrix exponential by its power series; ample for a small matrix."""
+    out, term = np.eye(len(m)), np.eye(len(m))
     for k in range(1, terms):
         term = term @ m / k
         out = out + term

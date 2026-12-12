@@ -70,41 +70,70 @@ That last point is what makes the domain a minimum viable experiment rather than
 
 ---
 
-## 3. What Is Being Restricted: the $T = 1$ Corner
+## 3. The Model, and What It Leaves Out
 
-Cell perturbation is a *special case* of the framework in Parts 1-3: it uses some parts in full, simplifies others, and leaves a few out. This section goes through them one by one, so that when a result comes in later you can tell whether it speaks about operators in general or only about this simpler setting.
+Before the results, it helps to see what was actually built. This section opens up the model, then goes through the ways it is simpler than the framework of Parts 1-3. Keep those in mind when the results arrive, because they tell you which results speak about operators in general and which only about this setting.
 
-The latent operator is the object being learned. An encoder $E$ maps the expression profile to $z = E(s) \in \mathbb{R}^{256}$, and the operator acts there. In the first rounds $E$ was a JEPA encoder, pretrained by masked prediction and then frozen. Later rounds added encoders trained jointly with the decoder that turns latents back into expression, and a frozen single-cell foundation model, Geneformer, projected to 256 dimensions, so that a result about the operator could be checked across more than one representation.
+### 3.1 A relay with an operator in the middle
 
-The parameterization ssl-lab built is Part 2 §4.4's, with a policy that constructs the operator from a shared basis:
+A cell's state is a long list of gene activities, thousands of numbers that rise and fall together in complicated ways. An operator acting on that list directly would be enormous. So the work is passed along a relay, shown in the top half of the figure.
 
-$$c = e(p), \qquad \alpha = \pi(c), \qquad M_p = \sum_{i=1}^{16} \alpha_i B_i, \qquad A_p = \exp(M_p), \qquad z' = A_p z + b_p.$$
+![Top: a control cell passes through an encoder and becomes 256 numbers, the operator moves those numbers, and a decoder turns them into a perturbed cell. Bottom: inside the operator, a policy reads which genes to activate and sets sixteen sliders that mix sixteen shared matrices into one generator, the exponential turns the generator into a matrix, and a second network supplies a shift.](./images/operator-model.svg)
 
-Here $p$ is the perturbation, meaning the gene or pair of genes activated. $e(p)$ is a learned embedding of $p$; for a pair it is built from the two genes' embeddings by addition, so that a pair never seen in training still has one. $\pi$ is a small network, the policy, which emits 16 coefficients $\alpha_1, \ldots, \alpha_{16}$. The $B_i$ are 16 learned $256 \times 256$ basis generators shared by every perturbation. $M_p$ is the Lie-algebra element and $A_p$ the group element. $b_p$ is a shift computed from $c$ by a second small network; the first operator rounds had no shift, and round 16 added it. The policy's last layer starts at zero, so at the start of training $M_p = 0$, $A_p = \exp(0) = I$, and every operator begins as "this perturbation does nothing." A least-action penalty on $\lVert M_p \rVert_F^2$, the squared Frobenius norm defined in §4, pulls the generator back toward zero. Round 4 replaced the basis and policy with one dense generator per gene, $M_g$, and composed a pair in the group rather than in the embedding; [Part 4a](./04a-does-the-bracket-predict-interaction.md) tells that story.
+*The model from end to end, and a look inside the operator. Sliders and shades are made up to show the idea.*
 
-Here is how that setup compares with the general framework:
+First, an **encoder** $E$ condenses the cell's state $s$ into 256 numbers, $z = E(s)$, called its **latent state**. Then the **operator** moves $z$ to a new latent state $z'$. Last, a **decoder** turns $z'$ back into gene activities, and we have a predicted cell.
 
-| Part of the framework | In general | In the cell experiments |
+The operator is the piece this chapter cares about, but it can only be as good as its neighbors allow. That is why the experiments tried several encoders. The first was a JEPA, which learns by predicting hidden parts of a cell's profile from the parts it can see, and was then frozen. Later ones were trained together with the decoder. One more was Geneformer, a large model that others had already trained on millions of cells, with its output condensed to the same 256 numbers. A finding about the operator that holds for all of them is worth more than one that holds for a single encoder.
+
+### 3.2 How an operator is built for each perturbation
+
+There are hundreds of perturbations, and learning a separate $256 \times 256$ matrix for each would leave nothing to say about a pair of genes the model has never seen. So the model learns a small shared vocabulary of moves and describes every perturbation as a mix of them. The bottom half of the figure shows how.
+
+Think of a mixing desk with sixteen sliders. Each slider controls one **basis matrix**, a $256 \times 256$ matrix that stands for one way of moving the latent state. The sixteen matrices $B_1, \ldots, B_{16}$ are learned during training and shared by every perturbation. What changes is the position of the sliders. A small network called the **policy** looks at which genes are being activated and sets them. This is GRL's central idea at work: the policy does not pick an action from a list, it builds one.
+
+In symbols, for a perturbation $p$, meaning the gene or pair of genes to activate:
+
+$$c = e(p), \qquad \alpha = \pi(c), \qquad M_p = \sum_{i=1}^{16} \alpha_i B_i,$$
+
+$$A_p = \exp(M_p), \qquad z' = A_p z + b_p.$$
+
+Piece by piece:
+
+- $e(p)$ turns the perturbation into a list of numbers $c$ that the networks can read. For a pair, it adds together what it has learned about each of the two genes, and that is how the model can describe a pair it has never seen.
+- $\pi$ is the policy. Its output $\alpha$ holds the sixteen slider positions $\alpha_1, \ldots, \alpha_{16}$.
+- $M_p$ is the resulting mix, called the **generator**. It says which way to push.
+- $A_p = \exp(M_p)$ is the **matrix exponential** of the generator, which turns that push into a finished move.
+- $b_p$ is a **shift** that moves every cell by the same amount. A second small network computes it from $c$. The first rounds did without it, and round 16 added it.
+
+Training starts with every slider at zero. Then $M_p = 0$ and $A_p$ is the identity matrix $I$, so each perturbation begins as "nothing happens" and has to earn every move away from that. A gentle penalty on the size of the generator, the **least-action penalty** $\lVert M_p \rVert_F^2$, keeps pulling it back toward zero. It is the sum of the squares of all the entries of $M_p$.
+
+Round 4 used a different design for one particular question: every gene got a generator of its own, and a pair was built by multiplying the two operators. [Part 4a](./04a-does-the-bracket-predict-interaction.md) tells that story.
+
+### 3.3 What is simpler here than in the general framework
+
+| Question | In the general framework | In the cell experiments |
 |---|---|---|
-| Number of applications $T$ | A trajectory $z_0 \to z_1 \to \cdots$ | $1$: control population to perturbed population |
-| Actions per application | Any | One gene, or two genes delivered at once |
-| Operator family | Affine, field, potential, kernel, attention | Affine, $A_p z + b_p$; round 16 also nonlinear velocity fields |
-| Policy $\pi: \mathcal{S} \to \Delta(\Theta)$ | State chooses the parameters | The perturbation chooses the coefficients and the state does not, so one operator serves every cell of a perturbation |
-| Reward | Drives the Bellman recursion | None. No environment, no return |
-| Composition rule | Ordered, a time-ordered product | Unordered: both genes are applied at once, composed in the embedding (basis model) or in the group (round 4) |
-| Training signal | TD / actor-critic | Distribution matching between two unpaired populations |
+| How many actions follow one another? | As many as the task needs | One. Control cells become perturbed cells, and the story ends there ($T = 1$, where $T$ counts the actions) |
+| What is an action? | Anything that transforms the state | Activating one gene, or two genes at the same moment |
+| What shapes can an operator take? | Affine, field, potential, kernel, attention | Affine, $A_p z + b_p$. Round 16 also tried nonlinear fields |
+| What does the policy look at? | The current state | The perturbation. Every cell that receives it is moved by the same operator |
+| How do two actions combine? | In order, one after the other | With no order, since both genes are activated at once |
+| What drives the learning? | Reward, gathered over time | How closely the predicted cells match the real ones. There is no reward and no environment |
 
-Two of those restrictions are worth dwelling on, because they are not arbitrary simplifications. They are what the domain forces.
+### 3.4 What the cells will and will not tell us
 
-**There is no clock.** The Koopman framing that licenses the linear operator is a statement about *dynamics*, and this setting has no trajectory. A control population and a perturbed population are observed, and that is all. The operator models the time-1 map of a response that has already settled; the "1" is bookkeeping, not a measurement.
+Three of these differences come from the nature of the data, and they shape everything that follows.
 
-**The pairs are unpaired.** Reading a cell's transcriptome by sequencing destroys the cell. So for any given cell, $s$ and $s'$ never both exist. The equivariance loss that Part 3 §8 leans on,
+**There is no film, only two photographs.** We see cells that were left alone and cells that were perturbed, and nothing in between. The model is free to describe how a cell travels from one to the other, but no measurement can confirm the route. Only the destination can be checked.
 
-$$\mathcal{L}_{\text{equiv}} = \lVert E(\hat{O}_\theta(s)) - f_\theta(E(s)) \rVert^2,$$
+**No cell appears in both photographs.** Measuring a cell's gene activity destroys it, so we never see the same cell before and after. Part 3 §8 trains an operator by comparing its prediction with what really happened to the same state:
 
-**cannot be computed at all** in this domain. There is no pair to take the difference of. ssl-lab replaces it with marginal matching between the two clouds via the energy distance, and observes that the per-pair squared error is the special case where the coupling happens to be given. That is a genuine contribution flowing back: it says the equivariance loss is not the general form, but the lucky corner of one.
+$$\mathcal{L}_{\text{equiv}} = \lVert E(\hat{O}_\theta(s)) - f_\theta(E(s)) \rVert^2.$$
 
-**A consequence that should be recorded as a limit, not a detail:** $A = \exp(M)$ is always invertible, hence a diffeomorphism, hence it cannot split a connected cloud into two. Where a perturbation drives cells to a bimodal fate, this operator family cannot express the outcome. Invertibility is sold in Part 2 §4.3 as a feature. Here it bites, and round 16 measured how often. For each perturbation it asked how much better two Gaussian clusters describe the perturbed cells than one does, minus the same gain on a control sample of equal size. For 63% to 75% of perturbations, depending on the encoder, the perturbed cells carry structure of that kind, such as a responding and a non-responding subpopulation, that no invertible image of the control cloud can produce. On the mean-effect endpoint this cost nothing measurable, because a mean does not see the split. It is the reason a transition with randomness in it, judged on how well its generated populations match the real ones, remains an open follow-up.
+Here $\hat{O}_\theta$ is the action on the real state, $f_\theta$ is its counterpart on the latent state, and $\theta$ stands for their parameters. For cells, this loss cannot be computed, because the two halves of the comparison never exist together. ssl-lab compares crowds instead. It moves a whole cloud of control cells, sets it beside the cloud of perturbed cells, and measures how far apart the two clouds are with a quantity called the **energy distance**. This idea is useful beyond cells. Whenever before and after cannot be matched one to one, crowds can still be compared, and when they can be matched, Part 3's loss is there to use.
+
+**An operator can reshape a crowd but not split it.** Because $A_p = \exp(M_p)$ can always be undone, it can stretch, turn and shift a cloud of cells, but it can never tear one cloud into two. Real cells sometimes do split: some respond to the perturbation and others hardly notice. Round 16 looked for signs of this by asking whether two clusters describe the perturbed cells better than one does, beyond what the same check finds in control cells. Depending on the encoder, 63% to 75% of perturbations showed such signs. The main score in this chapter is an average over cells, so it does not notice the split. An operator with some randomness in it could send similar cells to different places, and that is one of the ideas waiting to be tried.
 
 ---
 
