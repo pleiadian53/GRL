@@ -12,47 +12,13 @@
 
 ## What is GRL?
 
-**Generalized Reinforcement Learning (GRL)** redefines the concept of "action" in reinforcement learning. Instead of treating actions as discrete indices or fixed-dimensional vectors, GRL models actions as **parametric operators** that transform the state space.
+In most of reinforcement learning, an action is a choice from a list or a few numbers sent to a motor. **Generalized Reinforcement Learning (GRL)** starts from a different idea: an action is an **operator**, a transformation that the agent builds and that carries the whole state to a new one.
 
-```mermaid
-flowchart TB
-    subgraph TRL["🔵 Traditional RL"]
-        direction LR
-        S1["<b>State</b><br/>s"] --> P1["<b>Policy</b><br/>π"]
-        P1 --> A1["<b>Action Symbol</b><br/>a ∈ A"]
-        A1 --> NS1["<b>Next State</b><br/>s'"]
-    end
+![Three panels. Standard RL picks one arrow from four and moves one state. GRL0 sets a distance and an angle and moves one state by them. An action operator turns, stretches and shifts a whole grid, so every state moves at once.](docs/action_operator/images/action-operator-concept.svg)
 
-    TRL --> GRL
+Seen this way, actions can be combined, compared and sometimes undone, and a good action is one that gets the job done without more change than it needs. That last idea comes from the **least-action principle** in physics.
 
-    subgraph GRL["✨ Generalized RL"]
-        direction LR
-        S2["<b>State</b><br/>s"] --> P2["<b>Policy</b><br/>π"]
-        P2 --> AP["<b>Operator Params</b><br/>θ"]
-        AP --> OP["<b>Operator</b><br/>Ô<sub>θ</sub>"]
-        OP --> ST["<b>State Transform</b><br/>s' = Ô<sub>θ</sub>(s)"]
-    end
-
-    style S1 fill:#e3f2fd,stroke:#1976d2,stroke-width:3px,color:#000
-    style NS1 fill:#e3f2fd,stroke:#1976d2,stroke-width:3px,color:#000
-    style A1 fill:#fff9c4,stroke:#f57c00,stroke-width:3px,color:#000
-    style P1 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px,color:#000
-
-    style S2 fill:#e3f2fd,stroke:#1976d2,stroke-width:3px,color:#000
-    style ST fill:#c8e6c9,stroke:#388e3c,stroke-width:3px,color:#000
-    style AP fill:#fff59d,stroke:#fbc02d,stroke-width:3px,color:#000
-    style OP fill:#ffcc80,stroke:#f57c00,stroke-width:3px,color:#000
-    style P2 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px,color:#000
-
-    style TRL fill:#fafafa,stroke:#666,stroke-width:2px
-    style GRL fill:#fafafa,stroke:#666,stroke-width:2px
-
-    linkStyle 4 stroke:#666,stroke-width:2px
-```
-
-This formulation, inspired by the **least-action principle** in physics, leads to policies that are not only optimal but also physically grounded, preferring smooth, efficient transformations over abrupt changes.
-
-The consequence is that classical RL becomes a special case. Discretize the operators and GRL recovers Q-learning; use neural networks and it recovers DQN; apply Boltzmann policies and it recovers REINFORCE and Actor-Critic. See [Recovering Classical RL](https://pleiadian53.github.io/GRL/GRL0/recovering_classical_rl/).
+Classical methods appear as special cases. Make the operators discrete and GRL recovers Q-learning; add neural networks and it recovers DQN; use Boltzmann policies and it recovers REINFORCE and Actor-Critic. See [Recovering Classical RL](https://pleiadian53.github.io/GRL/GRL0/recovering_classical_rl/).
 
 ---
 
@@ -62,13 +28,13 @@ Everything lives at **[pleiadian53.github.io/GRL](https://pleiadian53.github.io/
 
 | Track | What it covers |
 |---|---|
-| **[Reinforcement Fields](https://pleiadian53.github.io/GRL/GRL0/tutorials/00-overview/)** | The tutorial paper. Particle-based belief representation, energy landscapes, RKHS foundations, functional learning over augmented state-action space |
-| **[Quantum-Inspired Extensions](https://pleiadian53.github.io/GRL/GRL0/quantum_inspired/)** | Complex-valued RKHS, probability amplitudes, concept subspaces, path integrals |
-| **[Action Operators](https://pleiadian53.github.io/GRL/action_operator/01-the-grl0-gap/)** | Actions as operators, Parts 1-4: the formalism, operator families and Lie group structure, learned kernels, and the first experiment |
-| **[Policy Gradient](https://pleiadian53.github.io/GRL/policy_gradient/01_PG/)** | Background series: PG, TRPO, PPO and variants, GRPO, and the bridge to operators |
-| **[Research Roadmap](https://pleiadian53.github.io/GRL/ROADMAP/)** | What is written, what is next, what is planned. **The single source of truth for status** |
+| **[Action Operators](https://pleiadian53.github.io/GRL/action_operator/01-the-grl0-gap/)** | What an action operator is, how to build one, and what happened when operators met real data. Four parts with companion notes |
+| **[Learning with Action Operators](https://pleiadian53.github.io/GRL/learning_with_action_operator/00-overview/)** | How a policy that builds operators actually learns |
+| **[Reinforcement Fields](https://pleiadian53.github.io/GRL/GRL0/tutorials/00-overview/)** | The tutorial version of the original paper: experience as particles, energy landscapes, and learning over states and actions together |
+| **[Quantum-Inspired Extensions](https://pleiadian53.github.io/GRL/GRL0/quantum_inspired/)** | Amplitudes, interference and concept subspaces as tools for reinforcement learning |
+| **[Research](https://pleiadian53.github.io/GRL/research/)** | How the theory is evolving, the work with ssl-lab, and the [roadmap](https://pleiadian53.github.io/GRL/ROADMAP/) |
 
-Browsing the source instead? [`docs/README.md`](docs/README.md) maps the directory.
+New to policy gradients? There is a [background series](https://pleiadian53.github.io/GRL/policy_gradient/01_PG/) from the basics to PPO and GRPO. Browsing the source instead? [`docs/README.md`](docs/README.md) maps the directory.
 
 ---
 
@@ -93,16 +59,14 @@ Then start with [Chapter 0: Overview](https://pleiadian53.github.io/GRL/GRL0/tut
 
 ## Research
 
-**Original paper:** [arXiv:2208.04822](https://arxiv.org/abs/2208.04822) (Chiu & Huber, 2022). *Generalized Reinforcement Learning: Experience Particles, Action Operator, Reinforcement Field, Memory Association, and Decision Concepts.* 37 pages, 15 figures.
+The theory of action operators is written here. Learning to use them happens in the sibling project **[ssl-lab](https://github.com/pleiadian53/ssl-lab)**, on one real problem at a time.
 
-This repository develops the framework in two directions. **Reinforcement Fields** is the tutorial-paper track, reworking the original with enhanced exposition and modern formalization. **Actions as Operators** is the extension track, where operator manifolds replace fixed action spaces and operator algebra supplies compositional structure.
+![On the left GRL holds the idea and the theory. On the right ssl-lab learns to use it on real problems: cells, where one action is applied, and next a person followed over time, where many actions arrive in order. Questions go from GRL to ssl-lab and answers come back.](docs/research/images/theory-and-practice.svg)
 
-**The formalism is evolving, in versions.** The 2022 paper is the first version: it introduced the action operator, but an action was still a parameter vector, each domain supplied its own rule for how a parameter changes the state, and learning ran over a discretized parameter space. The [action-operator series](https://pleiadian53.github.io/GRL/action_operator/01-the-grl0-gap/) is the second: actions become operators the agent constructs, with a general generator, an algebra to compose them in, and learned kernels. The third version is being shaped by experiment, and each revision states what held up and what changed.
+- **Now: one action on a cell.** Operators learned to predict how cells respond when two genes are activated together, for pairs they had never seen. They match a transport flow, and a simple sum of the two single-gene effects is still the one to beat. [Read the story →](https://pleiadian53.github.io/GRL/action_operator/04-the-minimum-viable-experiment/)
+- **Next: many actions on a person.** When meals, medication and exercise follow one another, their order may matter, and that is what GRL's algebra is built to describe. [See where this is going →](https://pleiadian53.github.io/GRL/research/02-learning-through-special-cases/)
 
-**The action operator is developed through special cases.** The idea originated here, and this repository is where its theory is written down. How to set up an operator so that it can be trained, how to train it, and how to tell whether it did any work are being worked out in the sibling project **[ssl-lab](https://github.com/pleiadian53/ssl-lab)**, on real problems that each need only part of the framework:
-
-- **Cell-perturbation response** (sixteen rounds so far). Activating one gene, or two at once, carries a population of cells to a new state, so the operator is applied a single time. The operator learned to predict gene pairs it had never seen together, and it performs as well as a transport flow, a model that learns to carry cells from one state to the other. Adding up the two single-gene effects, with no training, still predicts better than any learned model, and the operator's bracket did not follow the gene interactions measured in the lab. With only one action to apply, the exponential map also predicts no better than a plain affine map. These results show where to look next, which is at actions that follow one another, and they left behind useful habits: check how much the operator could improve the score before crediting it, check how far it has moved from doing nothing before reading its bracket, and change one assumption at a time. [Part 4: The Minimum Viable Experiment](https://pleiadian53.github.io/GRL/action_operator/04-the-minimum-viable-experiment/) tells the whole story.
-- **Digital phenotyping** (pending). A person's state is followed through sensor data, such as continuous glucose monitoring, and interventions arrive in sequence. Here operators compose in time, which is where GRL's own compositional claim, that the order of actions matters and the bracket measures by how much, can finally be tested.
+The idea began with the [original paper](https://arxiv.org/abs/2208.04822) (Chiu & Huber, 2022) and has been growing since. [How the formalism evolves →](https://pleiadian53.github.io/GRL/research/01-how-the-formalism-evolves/)
 
 ---
 
