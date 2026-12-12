@@ -174,7 +174,11 @@ nav:
           - 'Overview': learning_with_action_operator/00-overview.md
           - '01: Actor-Critic and Components': learning_with_action_operator/01-actor-critic-and-components.md
           - '02: How Gradients Flow': learning_with_action_operator/02-how-gradients-flow.md
-  - 'Research Roadmap': ROADMAP.md
+  - 'Research':
+      - 'Overview': research/README.md
+      - 'How the Formalism Evolves': research/01-how-the-formalism-evolves.md
+      - 'Learning Through Special Cases': research/02-learning-through-special-cases.md
+      - 'Research Roadmap': ROADMAP.md
   - 'Notebooks':
       - 'Overview': notebooks/README.md
       - 'Field Series':
