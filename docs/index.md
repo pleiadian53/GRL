@@ -8,47 +8,84 @@
 
 ---
 
+## 🔁 Standard reinforcement learning
+
+Reinforcement learning (RL) is learning by doing. An **agent** looks at the situation it is in, called the **state**, and takes an **action**. The world responds with a new state and a **reward**, a number that says how well things are going. Over many tries, the agent learns a **policy**, a rule for choosing the actions that bring the most reward over time.
+
+```mermaid
+flowchart LR
+    A["🤖 <b>Agent</b><br/>follows a policy"] -- "action" --> E["🌍 <b>Environment</b><br/>works out what happens"]
+    E -- "new state + reward" --> A
+
+    style A fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px,color:#000
+    style E fill:#e3f2fd,stroke:#1976d2,stroke-width:3px,color:#000
+```
+
+This simple loop is behind some remarkable systems. What changes from one to the next is what counts as an action:
+
+| Where | What the agent sees | What an action is | Typical methods |
+|---|---|---|---|
+| 🧭 A robot finding its way | Its position on a map | A direction: up, down, left or right | Q-learning |
+| 🎮 A video game | The screen | A button to press | DQN |
+| 🦾 A robot arm | Joint angles and speeds | A handful of numbers, one per motor | PPO, SAC |
+| 💬 A language model | The text so far | The next token, picked from a large vocabulary | PPO (RLHF), GRPO |
+
+The methods have become very powerful, but the idea of an action has stayed much the same. It is **an item picked from a list, or a few numbers**. The action itself says nothing about what it does. Working that out is left to the environment.
+
+---
+
 ## 🎯 What is GRL?
 
-**Generalized Reinforcement Learning (GRL)** redefines the concept of "action" in reinforcement learning. Instead of treating actions as discrete indices or fixed-dimensional vectors, GRL models actions as **parametric operators** that transform the state space.
+**Generalized Reinforcement Learning (GRL)** starts by asking what an action really is. When a robot turns, or a patient takes a medicine, something happens to the whole state. So GRL lets the action *be* that change. The agent no longer picks a label for a move. It builds the move itself, as an **operator**: a transformation that takes one state and returns the next.
 
 ```mermaid
 flowchart TB
-    subgraph TRL["🔵 Traditional RL"]
+    subgraph TRL["🔵 Standard RL: pick an action"]
         direction LR
         S1["<b>State</b><br/>s"] --> P1["<b>Policy</b><br/>π"]
-        P1 --> A1["<b>Action Symbol</b><br/>a ∈ A"]
-        A1 --> NS1["<b>Next State</b><br/>s'"]
+        P1 --> A1["<b>Action</b><br/>a label or a few numbers"]
+        A1 --> E1["<b>Environment</b><br/>decides what it does"]
+        E1 --> N1["<b>Next state</b><br/>s'"]
     end
-    
+
     TRL --> GRL
-    
-    subgraph GRL["✨ Generalized RL"]
+
+    subgraph GRL["✨ Generalized RL: build an action"]
         direction LR
         S2["<b>State</b><br/>s"] --> P2["<b>Policy</b><br/>π"]
-        P2 --> AP["<b>Operator Params</b><br/>θ"]
-        AP --> OP["<b>Operator</b><br/>Ô<sub>θ</sub>"]
-        OP --> ST["<b>State Transform</b><br/>s' = Ô<sub>θ</sub>(s)"]
+        P2 --> T2["<b>Parameters</b><br/>θ"]
+        T2 --> O2["<b>Operator</b><br/>Ô<sub>θ</sub>, the action itself"]
+        O2 --> N2["<b>Next state</b><br/>s' = Ô<sub>θ</sub>(s)"]
     end
-    
+
     style S1 fill:#e3f2fd,stroke:#1976d2,stroke-width:3px,color:#000
-    style NS1 fill:#e3f2fd,stroke:#1976d2,stroke-width:3px,color:#000
-    style A1 fill:#fff9c4,stroke:#f57c00,stroke-width:3px,color:#000
     style P1 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px,color:#000
-    
+    style A1 fill:#fff9c4,stroke:#f57c00,stroke-width:3px,color:#000
+    style E1 fill:#eeeeee,stroke:#666666,stroke-width:3px,color:#000
+    style N1 fill:#c8e6c9,stroke:#388e3c,stroke-width:3px,color:#000
+
     style S2 fill:#e3f2fd,stroke:#1976d2,stroke-width:3px,color:#000
-    style ST fill:#c8e6c9,stroke:#388e3c,stroke-width:3px,color:#000
-    style AP fill:#fff59d,stroke:#fbc02d,stroke-width:3px,color:#000
-    style OP fill:#ffcc80,stroke:#f57c00,stroke-width:3px,color:#000
     style P2 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px,color:#000
-    
-    style TRL fill:#fafafa,stroke:#666,stroke-width:2px
-    style GRL fill:#fafafa,stroke:#666,stroke-width:2px
-    
+    style T2 fill:#fff59d,stroke:#fbc02d,stroke-width:3px,color:#000
+    style O2 fill:#ffcc80,stroke:#f57c00,stroke-width:3px,color:#000
+    style N2 fill:#c8e6c9,stroke:#388e3c,stroke-width:3px,color:#000
+
+    style TRL fill:#fafafa,stroke:#666,stroke-width:2px,color:#000
+    style GRL fill:#fafafa,stroke:#666,stroke-width:2px,color:#000
     linkStyle 4 stroke:#666,stroke-width:2px
 ```
 
-This formulation, inspired by the **least-action principle** in physics, leads to policies that are not only optimal but also physically grounded, preferring smooth, efficient transformations over abrupt changes.
+In the second row, the policy chooses a few parameters, written θ, and they define the operator Ô. The environment still has its say: it gives the reward, and it adds whatever the agent cannot control. Here is what that looks like for a robot on a plane:
+
+![Three panels. Standard RL picks one arrow from four and moves one state. GRL0 sets a distance and an angle and moves one state by them. An action operator turns, stretches and shifts a whole grid, so every state moves at once.](action_operator/images/action-operator-concept.svg)
+
+On the left, the robot picks one of four directions. In the middle, it sets a distance and an angle, which is how the [original GRL paper](https://arxiv.org/abs/2208.04822) described an action. On the right, it builds a transformation that says where *every* position would go, its own included.
+
+**What do we gain?**
+
+- **Actions can be combined.** Two transformations, one after the other, make a third, so larger moves can be built from smaller ones.
+- **Actions can be compared.** Some change the state a little and some a lot. GRL prefers the ones that get the job done without more change than needed, an idea borrowed from the **least-action principle** in physics.
+- **Familiar methods are still there.** Q-learning, DQN, REINFORCE and Actor-Critic all appear as special cases. See [Recovering Classical RL](GRL0/recovering_classical_rl.md).
 
 ---
 
@@ -437,8 +474,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 **Core Idea**: Actions as parametric operators that transform state space, with operator algebra providing compositional structure.
 
 **Key Innovation**: Operator manifolds replace fixed action spaces, enabling compositional behaviors and physical interpretability.
-
-![Three panels. Standard RL picks one arrow from four and moves one state. GRL0 sets a distance and an angle and moves one state by them. An action operator turns, stretches and shifts a whole grid, so every state moves at once.](action_operator/images/action-operator-concept.svg)
 
 **The series:** [Part 1](action_operator/01-the-grl0-gap.md) (the GRL0 gap) · [Part 2](action_operator/02-action-operator-formalization.md) (the formalism) · [Part 3](action_operator/03-from-fixed-to-learned-kernels.md) (learned kernels) · [Part 4](action_operator/04-the-minimum-viable-experiment.md) (the first experiment), with companion notes [4a](action_operator/04a-does-the-bracket-predict-interaction.md) and [4b](action_operator/04b-where-the-score-comes-from.md)
 
