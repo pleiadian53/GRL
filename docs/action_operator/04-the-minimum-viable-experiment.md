@@ -132,6 +132,16 @@ $$AB = \begin{pmatrix} 0 & -1 \\ 0 & 0 \end{pmatrix}, \qquad BA = \begin{pmatrix
 
 so $[A,B] = AB - BA = \begin{pmatrix} 0 & -2 \\ 0 & 0 \end{pmatrix}$, while $[B,A] = \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix}$. Same size, opposite sign. That is the oddness, in one calculation: **the magnitude of the bracket does not care which gene you call $A$, but its sign is nothing but a statement about which one you applied first.**
 
+It helps to see this happen to a shape. Take a square of states, mark one corner, and apply half a step of each move, $\exp(tA)$ and $\exp(tB)$ with $t = \tfrac{1}{2}$, in both orders:
+
+![The same two moves in two orders. Top: a square is sheared, then stretched. Bottom: the same square is stretched, then sheared. Right: laid over each other, the two results share a base and a height but lean by different amounts, and an arrow marks the gap between the two places where the marked corner ends.](./images/bracket-order-matters.svg)
+
+*The same two moves, in two orders. Every shape is computed from the matrices $A$ and $B$ above.*
+
+The shear $A$ slides the top of the square sideways, and the scaling $B$ stretches it wide and presses it flat. Now follow the marked corner. Shear first, and the stretch that comes after pulls the lean wider. Stretch first, and the square is already flat when the shear arrives, so it leans less. Both routes end with the same width and the same height, yet the corner lands in two different places, $0.52$ of a side apart.
+
+The bracket sees that gap coming. For small steps the two results differ by $\exp(tA)\exp(tB) - \exp(tB)\exp(tA) \approx t^2 [A,B]$. Applied to the marked corner, $t^2 [A,B]$ is a move of $0.50$ to the left, which is nearly the arrow in the figure. Swap the roles of $A$ and $B$ and the arrow keeps its length and turns around. So the bracket carries two pieces of news: its size says how far apart the two orders land, and its sign says which order you took.
+
 The consequence is the whole point. If two interventions land *simultaneously*, there is no "first," so there is no fact of the matter for the sign to encode. The odd part cancels by construction, and only the swap-**even** part of the algebra survives into anything you could measure. Its leading term is a double commutator, whose size is governed by $\lVert [M_A, M_B] \rVert_F^2$, where $\lVert \cdot \rVert_F$ is the **Frobenius norm**, the square root of the sum of the squares of all a matrix's entries. It is just "how big is this matrix," collapsing the whole thing to one non-negative number and discarding the sign along with everything else. In the worked case above, $\lVert [A,B] \rVert_F = \lVert [B,A] \rVert_F = 2$: identical, as the symmetry demands.
 
 So a simultaneous perturbation can see the *magnitude* of non-commutativity and never its *sign*.
