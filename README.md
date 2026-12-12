@@ -8,6 +8,10 @@
 
 **📚 [Read the documentation →](https://pleiadian53.github.io/GRL/)**
 
+**Generalized Reinforcement Learning (GRL)** is a framework for reinforcement learning that rethinks what an action is. In most systems, the agent picks an action from a list, or sends out a few numbers, and the environment works out what happens next. In GRL, the action is itself a transformation, called an **operator**: it takes the current state and returns the next one. The agent learns to build the right operator for the situation, and familiar methods such as Q-learning and Actor-Critic come back as special cases.
+
+This repository develops the theory in illustrated tutorials, along with a PyTorch library of operators, policies and environments to try it with. The introduction below starts from standard reinforcement learning and works its way up to the idea.
+
 ---
 
 ## Standard reinforcement learning
