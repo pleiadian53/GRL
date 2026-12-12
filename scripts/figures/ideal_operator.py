@@ -1,11 +1,13 @@
-"""Draw the opening picture of the README: a GRL agent with an ideal action operator.
+"""Draw the opening picture of the README: a GRL agent planning with ideal action operators.
 
 The scene is a landscape of states. Hills are places that are costly to cross, and the basin on
-the right is the goal. The flow is one operator, O(s) = s + F(s), where F points at the goal and
-is bent around each hill (a standard modulation that cancels the part of the motion that runs
-into a round obstacle). Every bright line is that operator applied again and again, and every
-faint line across the flow joins states that have been moved the same number of times. The
-operator is written down from a formula, to show the aim; it is not learned.
+the right is the goal. An action is an operator that carries the state along a velocity field for
+a fixed time, and the agent's path is a sequence of such actions, s1 = O1(s0), s2 = O2(s1), ...
+The field points at the goal and is bent around each hill (a standard modulation that cancels the
+part of the motion that runs into a round obstacle). It does not change with time here, so every
+step uses the same operator; in general each step may use its own. The glowing lines carry other
+states through the same sequence, and a faint line across them joins states that have been moved
+the same number of times. The field is a formula, to show the aim; it is not learned.
 
 Moving lights are a CSS animation, which stops for readers who prefer reduced motion.
 
@@ -163,9 +165,9 @@ def main() -> None:
     own_runs = " ".join(d(r) for r in runs(own[::3], 0.04))
 
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">',
-         '<title id="t">A GRL agent with an ideal action operator</title>',
+         '<title id="t">A GRL agent planning with ideal action operators</title>',
          '<desc id="d">A small robot stands in a night landscape of hills. From everywhere around it, glowing lines flow around the '
-         'hills and gather in a golden basin, the goal. The robot\'s own path, drawn brighter, follows the same flow in even steps.</desc>',
+         'hills and gather in a golden basin, the goal. The robot\'s own path, drawn brighter, is a sequence of steps, each labelled as one operator.</desc>',
          """<style>
   text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
   .lights { stroke-dasharray: 0.1 78; animation: run 5s linear infinite; }
@@ -200,10 +202,13 @@ def main() -> None:
     for r in (34, 56, 80):
         o.append(f'<ellipse cx="{ax:.1f}" cy="{ay:.1f}" rx="{r}" ry="{r * 0.42:.1f}" fill="none" stroke="#ffffff" stroke-opacity="{0.55 - r / 200:.2f}" stroke-width="1.6"/>')
     o += [robot(ax, ay, 1.12),
-          label(ax, ay + 40, "the agent, in state s"), label(sx[0] + 4, sy[0] + 32, "Ô(s)"), label(sx[1] + 4, sy[1] + 32, "Ô(Ô(s))"),
+          label(18, ay + 42, "the agent, in state s₀", anchor="start"),
+          *[label(sx[k], sy[k] + 32, f"s{'₁₂₃'[k]}") for k in range(3)],
+          *[label((a + b) / 2, (c + e) / 2 - 15, f"Ô{n}", 24, color="#ffe08a")
+            for n, a, b, c, e in zip("₁₂₃", [ax + 26, *sx], sx, [ay, *sy], sy)],
           label(gx + 6, gy + 58, "the goal"),
           label(hx, hy - 16, "costly to cross", 17, weight=500, color="#d9c8f2"),
-          label(40, 62, "The operator", 24, "start", 700), label(40, 88, "one action that moves every state at once", 18, "start", 450, "#c3cdf7"), "</g>", "</svg>\n"]
+          label(W - 40, H - 62, "Action operators, one after another", 24, "end", 700), label(W - 40, H - 34, "each transforms the state, and together they make a plan", 18, "end", 450, "#c3cdf7"), "</g>", "</svg>\n"]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(o))
     print(OUT, f"{OUT.stat().st_size / 1024:.0f} KB; the agent takes {len(stops)} steps")

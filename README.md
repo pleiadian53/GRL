@@ -16,9 +16,11 @@ This repository develops the theory in illustrated tutorials, along with a PyTor
 
 Here is the picture we are working toward:
 
-![A small robot stands in a night landscape of hills. From everywhere around it, glowing lines flow around the hills and gather in a golden basin, the goal. The robot's own path, drawn brighter, follows the same flow in even steps.](docs/images/ideal-action-operator.svg)
+![A small robot stands in a night landscape of hills. From everywhere around it, glowing lines flow around the hills and gather in a golden basin, the goal. The robot's own path, drawn brighter, is a sequence of steps, each labelled as one operator.](docs/images/ideal-action-operator.svg)
 
-*A GRL agent with an ideal action operator. The whole glowing flow is a single action. It tells every state where to go next, bends around the places that are costly to cross, and leads to the goal. The agent applies it to its own state s, then again to the result, and so on. The flow here is drawn from a formula, to show the aim. Learning such an operator from experience is what this project is about.*
+*A GRL agent planning with ideal action operators. Each step along the white path is one action, an operator Ô that transforms the state the agent is in into the next one. One after another, the operators carry the agent around the places that are costly to cross and on to the goal. The glowing lines show where the same steps would take other states, because an operator is defined for all of them. The flow here is drawn from a formula, to show the aim, and every step follows it. In general, the agent can build a different operator at each step.*
+
+An operator can say more than a label can. It may stand for a single move, or for a change that unfolds over time. And because it says what state comes next, operators can be chained: each predicted state becomes the starting point for the next action. An agent can then try out a whole sequence of actions in its head before taking the first step, much as it would when planning with a world model. [Part 2](https://pleiadian53.github.io/GRL/action_operator/02-action-operator-formalization/) develops this idea.
 
 The introduction below starts from standard reinforcement learning and works its way up to this idea.
 
