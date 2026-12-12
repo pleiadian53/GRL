@@ -50,23 +50,19 @@ The last answer sets the direction. Cells showed how to build an operator, train
 
 ---
 
-## 2. Why Cell Perturbation
+## 2. Why Start Inside a Cell?
 
-The choice looks eccentric for a reinforcement learning project. It is not, and the reason is the point of the chapter.
+Most reinforcement learning projects start with something like a cart balancing a pole. There, the action really is a choice between two buttons, push left or push right, and calling it an operator would add a word and no insight. The idea of an operator shows its worth where an action transforms the whole state at once. We wanted a place where that is plainly true, and where measurements could tell us if we were wrong. A cell turned out to be both.
 
-The GRL thesis is that an action is not a symbol you select but a function you construct: $s' = \hat{O}(s)$. Most RL benchmarks resist this framing. In CartPole the action really is a symbol, and dressing it as an operator adds machinery without adding truth. The framing earns its keep only where the action genuinely *is* a transformation of the whole state.
+**One switch changes everything.** The technique behind the data is called CRISPR activation, and it turns a chosen gene up inside a living cell. A cell's state $s$ is how active each of its roughly 20,000 genes is. Genes regulate one another, so turning one up sends a ripple through many others, and the whole list changes. The action is a map from one full state to another, which is exactly what Definition 1 of Part 2 calls an action operator.
 
-Gene perturbation is such a domain, on four counts.
+**There is plenty to learn from.** In 2019, Norman and colleagues published measurements of human blood cancer cells under 237 conditions: 105 genes activated one at a time, 131 pairs activated together, and cells that were left alone for comparison.
 
-**The action is natively an operator.** The intervention is CRISPRa activation of a target gene in a cell. The state $s$ is the cell's expression profile across roughly 20,000 genes. Activating one gene does not add a displacement to the state; it propagates through the regulatory network and transforms the entire profile. There is no sense in which "activate gene X" is a menu item. It is a map $\mathcal{S} \to \mathcal{S}$, exactly Definition 1 of Part 2.
+**Pairs put composition to the test.** Part 2 §4 claims that operators can be combined, and that how they combine has structure. Here that claim turns into a question with an answer. Teach a model the single genes and some of the pairs, then ask it about a pair it has never seen. To answer, it has to combine two actions, and the real cells are there to compare with.
 
-**Real data exists at scale.** Norman et al. 2019 measured K562 cells under 237 perturbation classes: 105 single-gene activations, 131 two-gene pairs, and one non-targeting control.
+**Biology keeps its own score.** When two genes together do something other than the sum of what each does alone, biologists call it a **genetic interaction**, or epistasis, and they can measure it. GRL has a quantity of its own for how far two actions depart from simply adding up: the bracket, which §4 introduces. So a piece of GRL's algebra could be set beside a number from the laboratory, one that had been measured with no thought of GRL at all.
 
-**The combinatorial structure tests the algebra directly.** This is the decisive reason. Part 2 §4 claims that operator composition carries structure, and Part 3 never tests it. Norman's design holds out two-gene combinations, so a model trained on singles and some pairs must predict unseen pairs. Predicting a pair *is* composing two operators. The dataset is a test of $\hat{O}_B \circ \hat{O}_A$ against measurement.
-
-**There is ground truth for the interaction itself.** Biology has a name and a measurement for what happens when two perturbations fail to compose additively: **genetic interaction**, or epistasis. So the commutator is not merely a quantity the model can compute. It is a quantity that can be correlated against a number the wet lab measured independently.
-
-That last point is what makes the domain a minimum viable experiment rather than a demonstration. The claim under test has an external referent.
+That last point is why we call this a minimum viable experiment. It is small, and it can prove us wrong.
 
 ---
 
@@ -251,39 +247,46 @@ For the exponential map this makes sense. What it offers is a way to undo operat
 
 ---
 
-## 6. What Comes Home, and When
+## 6. What Comes Back to GRL
 
-The intended flow is that ssl-lab develops the constructs against a real domain, and once they hold, the abstractions refactor into `src/grl/`. The candidates, ranked by what actually survived:
+The plan from the beginning was to work things out on a real problem and then bring home what holds up. Here is what is ready to travel.
 
-- **The near-identity diagnostic.** Measure $\lVert M \rVert_F$ and $\lVert A - I \rVert$, and gate on them, because a bracket read outside the near-identity regime is a magnitude readout wearing a theorem's clothes. It nearly produced a fake refutation in round 4. Any GRL code that exponentiates a generator should carry this check from the first commit.
-- **Ceiling before attribution, and one assumption per arm.** Before crediting an operator, measure how much the stage it occupies can move the metric. When comparing operator forms, change one assumption per arm and fix an equivalence margin in advance, so that "this assumption does no measurable work" is a reading the experiment can return rather than a failure to reject. Round 16 is the template.
-- **The basis-and-policy parameterization.** A policy maps the condition to coefficients on a shared basis of generators, zero-initialized so every operator starts at the identity, with a least-action penalty on $\lVert M \rVert_F^2$ and a separate shift. This is GRL's "the policy constructs the operator" at the $T = 1$ corner, and it is stable and cheap to train.
-- **The exponential map, with its scope stated.** $A = \exp(M)$ is buildable and stable, and at $T = 1$ indistinguishable from $I + M$. It earns its place only where operators compose in time. One implementation detail travels with it: apply the operator as its departure from the identity, $z + (A - I)z$. On GPUs, PyTorch's default matrix multiplication rounds its inputs to TF32, a reduced-precision format, so $Az$ moves a vector slightly even when $A$ is exactly $I$; the departure form keeps an identity operator exact.
-- **The group composition rule**, generalized from the symmetric product ssl-lab used for simultaneous pairs to the time-ordered product GRL needs for sequences. Untouched by the refutation, which tested the even half; the time-ordered product is how the odd half becomes visible at all.
-- **The bracket as a first-class computable.** $[M_A, M_B]$ and its Frobenius norm, **demoted to a diagnostic, not a training signal.** As a quantity to inspect it is fine. As a thing to fit, it failed, and the diagnosed cause was identifiability rather than anything about biology.
-- **Marginal matching via energy distance**, for the regime where paired transitions do not exist, with per-pair error kept as the given-coupling special case. Lower priority for GRL, which usually has the pair, but conceptually clarifying.
+**Ways to build an operator**
 
-The trigger for the `examples/` convention is worth stating plainly, because it governs when this repository grows a topic directory. `examples/<topic>` exists to put code into real use *while* the reusable abstraction is built under `src/`, so the examples test whether the abstraction is correct rather than demonstrating it after the fact. That means a topic directory earns its place the moment there is a generator or exponential map in `src/grl/operators/` for it to exercise. Creating one before then would produce a plan filed in a directory reserved for software.
+- **The mixing desk.** A policy sets a few sliders, the sliders mix a small set of shared matrices, and a separate shift moves everything together. Every operator starts out as "do nothing", and a gentle penalty keeps it from growing without reason. This is GRL's idea of a policy that builds its action, and it trains quickly and reliably.
+- **The exponential map, for sequences.** It can be built and trained, and its promises start to count once there is a second action. One practical tip comes with it: compute the move as $z + (A - I)z$ instead of $Az$. The two are equal on paper, but graphics cards round their numbers, and the first form guarantees that an operator set to "do nothing" really does nothing.
+- **A rule for chaining.** The cell experiments multiplied operators symmetrically, because the two genes arrive together. In GRL, actions arrive in order, and the time-ordered product of §4 is the version to build.
 
-**The next special case is sequential.** ssl-lab's next application, still pending, is digital phenotyping: passive sensor streams from a phone or wearable, such as continuous glucose monitoring in diabetes, encoded into a latent state, with interventions such as a medication change, a meal or a behavioral nudge. It lifts three of the restrictions in §3 at once. There is a clock. The same person is observed before and after an intervention, so transitions are paired and the equivariance loss of Part 3 §8 becomes available. And interventions arrive in sequence, so the order of two actions is observable and the swap-odd half of the bracket, GRL's own claim, can finally be tested. ssl-lab's [worked diabetes example](https://github.com/pleiadian53/ssl-lab/blob/main/docs/operator_world_models/05-worked-example-diabetes.md) sets out what that model would look like.
+**Checks that tell you what to believe**
 
-So the work that comes back to GRL brings practical experience with it: a way to set up an operator and train it, checks that show when its bracket can be trusted and when its score means something, and a habit of changing one assumption at a time. It also brings back a better question. The cell experiments showed that matching one population to another leaves a generator too free for its bracket to mean much. How much more would the bracket tell us if we could watch the same subject move step by step, through one action after another? The next special case is a chance to find out.
+- **How much room is there?** Before crediting an operator for a score, or blaming it, find out the best score that a perfect operator could have reached.
+- **How far has it moved?** Before reading anything into a bracket, measure the size of the generators and how far $A$ is from the identity. Round 4 nearly drew a conclusion from a bracket that only reflected size.
+- **What changed?** When comparing two kinds of operator, change one thing at a time, and decide in advance how small a difference is too small to matter. Then a tie is an answer too.
+
+**Ideas to keep close**
+
+- **The bracket is for looking, not yet for training.** It is a fine thing to inspect. Before a model can be asked to match it, the data have to settle what the generators are.
+- **Crowds can be compared when individuals cannot.** The energy distance trains an operator even when no one is ever seen both before and after. GRL will often have the matched pairs, but it is good to know what to do without them.
+
+The code will follow the same path. The operators in `src/grl/operators/` gain generators and the exponential map first, and worked examples appear next to them, so that each new piece is used as soon as it is written.
+
+**The next special case is a person.** ssl-lab's next application is digital phenotyping, which follows someone through the sensors they carry. Continuous glucose monitoring in diabetes is a good example: the state is encoded from the readings, and the actions are a meal, a change of medication or a walk. Three things that the cells could not offer come together here. There is a clock. The same person is seen before and after each action, so the paired loss of Part 3 §8 can be used. And actions arrive one after another, so their order can be observed. ssl-lab's [worked diabetes example](https://github.com/pleiadian53/ssl-lab/blob/main/docs/operator_world_models/05-worked-example-diabetes.md) shows what such a model could look like.
+
+It also takes up the question the cells left us with. Matching one population to another left the generators too free for their bracket to mean much. How much more would the bracket tell us if we could watch the same person move step by step, through one action after another?
 
 ---
 
-## 7. Where This Leaves the Series
+## 7. How to Read Parts 1-3 Now
 
-Parts 1-3 argued that actions should be operators, showed how to construct them from parameters, and extended the kernel machinery to learned feature maps. Every step was formal. The series ended with a frontier and no experiment.
+Parts 1 to 3 argued that actions should be operators, showed how to build them, and let the kernels learn. The ideas stand. What the cells add is experience, and it is worth having at hand when you go back to those pages.
 
-Part 4's contribution is that the experiment now exists and has produced findings that constrain the theory rather than decorate it:
-
-1. **The exponential map works and is buildable, and at $T = 1$ it does no measurable work.** Part 2 §4.4 is not aspirational; it runs. On a single application it predicts exactly as the plain affine map does, so its value is a claim about sequences.
-2. **The bracket remains the right object mathematically, and the one attempt to tie it to a measurement failed.** The theorem is a theorem, and confirmed synthetically. The empirical bridge, from a learned generator's bracket to a measured interaction, broke on identifiability, in the domain least able to support it. The even half has one negative result attached; the odd half, which is GRL's own claim, is untested.
-3. **The operator did not beat simpler models.** It ties a transport flow on every encoder tried, and every learned model, operator included, trails the training-free sum of the single-gene effects.
-4. **Ceiling analysis before attribution works.** It said the transition had nothing to give and the decoder was losing the signal. The pipeline then rose from $0.645$ to $0.917$ through the encoder and the decoder, with the operator family unchanged.
-5. **A near-identity claim is a claim about a coordinate system**, and it does not cross an encoder for free. Part 2 §4.4's exponential map and §4.2's least-action energy both assume the operator lives near the identity without asking near the identity *of what space*. Measure it; do not assume it.
-6. **In these latent coordinates the response is close to affine, but the populations are not single clouds.** A nonlinear map adds about $1.5\%$, and nonlinear or time-dependent fields predict no better. Yet most perturbations split cells into groups that no invertible map of the control cloud can produce, which points to transitions with randomness in them rather than to more expressive deterministic ones.
-7. **Sequential actions remain the frontier**, and are now the *only* place the compositional claim can still be tested as intended. Digital phenotyping is where ssl-lab will meet them next.
+| In the theory | What the cell experiments add |
+|---|---|
+| A policy can emit a generator, and the exponential map turns it into an operator (Part 2 §4.4) | It can be built and trained on real data. With a single action it predicts exactly as well as a plain affine map, so its advantages are something to look for in sequences |
+| Good operators do little: prefer the ones with small energy (Part 2 §4.2) | "Little" depends on where you measure. A small change in a cell's genes was a large move in the encoder's numbers |
+| The bracket says whether the order of two actions matters (Part 2 §4) | The mathematics holds. A bracket that has been *learned* needs richer data behind it before it can be read as a measurement |
+| Representations can be learned instead of fixed (Part 3) | They matter a great deal. Improving the encoder and the decoder raised the score from $0.645$ to $0.917$, while changing the form of the operator made no measurable difference |
+| Operators can be undone (Part 2 §4.3) | Useful for composing them, and a limit too: many cell populations split into groups, and an operator that can be undone cannot split anything. Some randomness may be needed |
 
 Put together, these findings point somewhere specific. An action operator can be built, trained on real data, and brought level with a transport flow. For a single action, adding up the individual effects is still the prediction to beat. What an operator offers beyond that should show when actions follow one another, because that is where their order begins to matter. Testing it takes three things that cells could not give us: a clock, so that actions have an order; the same subject observed before and after each action; and an encoder trained on the changes the operator is meant to describe. Following a person through time supplies the first two and makes the third possible. That is where this story picks up next, and where GRL's own claim about the order of actions gets its first test.
 
@@ -291,10 +294,11 @@ Put together, these findings point somewhere specific. An action operator can be
 
 **Related documents:**
 
+- [Research](../research/README.md): how the theory here and the experiments in ssl-lab feed each other.
 - Part 1: [The GRL0 Gap](./01-the-grl0-gap.md). What the first version of the formalism left open, and how Part 2 closes it.
 - Part 4a: [Does the Bracket Predict How Genes Interact?](./04a-does-the-bracket-predict-interaction.md) The experiment behind §5.3, and what it means for other problems.
 - Part 4b: [Where the Score Comes From](./04b-where-the-score-comes-from.md) The experiments behind §§5.1, 5.2 and 5.4.
-- Part 2: [Action Operator Formalization](./02-action-operator-formalization.md). Sections 3.6 and 4.4 are what ssl-lab built.
+- Part 2: [Action Operator Formalization](./02-action-operator-formalization.md). Section 4.4 describes the operator that ssl-lab built.
 - Part 3: [From Fixed Kernels to Learned Kernels](./03-from-fixed-to-learned-kernels.md). Section 10's frontier is this chapter's subject.
 
 **In ssl-lab** ([github.com/pleiadian53/ssl-lab](https://github.com/pleiadian53/ssl-lab)):
