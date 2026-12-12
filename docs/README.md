@@ -99,7 +99,7 @@ This is where most of the new work is happening. The series explains the idea wi
 | **[policy_gradient/](policy_gradient/)** | Background: policy gradients, TRPO, PPO and its variants, GRPO, and the bridge to operators |
 | **[notebooks/](notebooks/)** | Hands-on notebooks, from vector fields to reinforcement fields |
 | **[theory/](theory/)** | A short overview of the theory, and a note on particle and gradient fields |
-| **[tutorials/](tutorials/)** | Quickstart |
+| **[tutorials/](tutorials/quickstart.md)** | Quickstart: train your first operator in a few seconds, then put one inside an agent |
 | **[runpods/](runpods/)** | Setting up a GPU pod |
 | **[ROADMAP.md](ROADMAP.md)** | What is written, what is next, and what is planned |
 | **[index.md](index.md)** | The home page of the documentation site |

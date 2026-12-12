@@ -126,7 +126,7 @@ python scripts/verify_installation.py   # auto-detects CPU/GPU/MPS
 
 See **[INSTALL.md](INSTALL.md)** for detailed setup, troubleshooting, and GPU notes.
 
-Then start with [Chapter 0: Overview](https://pleiadian53.github.io/GRL/GRL0/tutorials/00-overview/).
+Then try the **[Quickstart](https://pleiadian53.github.io/GRL/tutorials/quickstart/)**: train an operator that guides a robot to a goal, watch it walk, and put the same kind of operator inside an agent. The first part takes a few seconds on a laptop. If you would rather read first, start with [Chapter 0: Overview](https://pleiadian53.github.io/GRL/GRL0/tutorials/00-overview/).
 
 ---
 

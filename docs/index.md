@@ -204,7 +204,9 @@ tensor([[ 1.,  1.],
         [-1.,  2.]])
 ```
 
-In GRL, a policy learns to choose the numbers in `A` and `b`. See [INSTALL.md](https://github.com/pleiadian53/GRL/blob/main/INSTALL.md) for detailed setup, and the [implementation guide](GRL0/implementation/README.md) for the design behind the library.
+In GRL, a policy learns to choose the numbers in `A` and `b`. The **[Quickstart](tutorials/quickstart.md)** picks up from here: you train an operator to guide a robot to a goal, then put one inside an agent.
+
+See [INSTALL.md](https://github.com/pleiadian53/GRL/blob/main/INSTALL.md) for detailed setup, and the [implementation guide](GRL0/implementation/README.md) for the design behind the library.
 
 ---
 

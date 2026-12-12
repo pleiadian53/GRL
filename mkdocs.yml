@@ -131,6 +131,7 @@ plugins:
 # Navigation structure
 nav:
   - Home: index.md
+  - Quickstart: tutorials/quickstart.md
   - 'GRL v0 (Tutorial Paper)':
       - Overview: GRL0/README.md
       - 'Part I: Tutorials':
