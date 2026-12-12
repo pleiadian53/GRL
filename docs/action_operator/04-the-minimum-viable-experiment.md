@@ -19,9 +19,9 @@ The action operator is this repository's idea, and its formalism is a living one
 
 ![Three panels. Standard RL picks one arrow from four and moves one state. GRL0 sets a distance and an angle and moves one state by them. An action operator turns, stretches and shifts a whole grid, so every state moves at once.](./images/action-operator-concept.svg)
 
-*Three ways to say "act". The operator on the right is computed rather than sketched: it is an affine map of the kind this chapter puts to the test.*
+***Figure 1.** Three ways to say "act". The operator on the right is computed rather than sketched: it is an affine map of the kind this chapter puts to the test.*
 
-Read the figure from left to right and watch what the word "action" comes to mean. In standard RL the agent picks an item from a menu, "right", and the environment decides what that does to the state $s$. In GRL0's navigation example the agent sets two dials, a distance $\Delta r$ and an angle $\Delta\theta$, and a rule written for that domain turns them into the next state $s'$. On the right, the agent builds the transformation itself. The operator $\hat{O}$ is one rule that says where every state goes: the whole gray grid turns, stretches and shifts into the blue one, and the state the agent happens to occupy is carried along with the rest.
+Read Figure 1 from left to right and watch what the word "action" comes to mean. In standard RL the agent picks an item from a menu, "right", and the environment decides what that does to the state $s$. In GRL0's navigation example the agent sets two dials, a distance $\Delta r$ and an angle $\Delta\theta$, and a rule written for that domain turns them into the next state $s'$. On the right, the agent builds the transformation itself. The operator $\hat{O}$ is one rule that says where every state goes: the whole gray grid turns, stretches and shifts into the blue one, and the state the agent happens to occupy is carried along with the rest.
 
 Now think of each open circle as one cell before a gene is activated. Activating the gene is a single action, yet it acts on the entire population, and an operator lets each cell travel a different distance depending on where it started. Learning such an operator from real cells is what this chapter is about.
 
@@ -31,9 +31,9 @@ The first special case is **cell-perturbation response**. Activating one gene, o
 
 ![Top: a control cell, drawn with bars for how active each gene is, passes through an action operator labelled "activate gene G" and becomes a perturbed cell, where gene G is much more active and several other genes have moved up or down. Bottom: a person moves through four states as a meal, a medication and a walk act one after another.](./images/cell-perturbation-operator.svg)
 
-*One action on a cell, and many actions on a person. The bar heights are made up to show the idea.*
+***Figure 2.** One action on a cell, and many actions on a person. The bar heights are made up to show the idea.*
 
-Look at the top row first. The state $s$ of a cell is its list of gene activities, drawn here as bars. The action is to switch on one gene, marked $G$. Its own bar shoots up, but it does not move alone: other genes respond, some rising and some falling, and the cell settles into a new state $s'$. The operator $\hat{O}$ stands for that whole change, from one full set of bars to the other. The same action is given to a whole population of cells, which is why the cell has company in the drawing.
+Look at the top row of Figure 2 first. The state $s$ of a cell is its list of gene activities, drawn here as bars. The action is to switch on one gene, marked $G$. Its own bar shoots up, but it does not move alone: other genes respond, some rising and some falling, and the cell settles into a new state $s'$. The operator $\hat{O}$ stands for that whole change, from one full set of bars to the other. The same action is given to a whole population of cells, which is why Figure 2 shows several cells.
 
 The bottom row is where the story goes next. Each action starts from the state the previous one left behind, so it may matter whether the walk comes before the meal or after it. That is the question cells could not ask.
 
@@ -72,11 +72,11 @@ Before the results, it helps to see what was actually built. This section opens 
 
 ### 3.1 A relay with an operator in the middle
 
-A cell's state is a long list of gene activities, thousands of numbers that rise and fall together in complicated ways. An operator acting on that list directly would be enormous. So the work is passed along a relay, shown in the top half of the figure.
+A cell's state is a long list of gene activities, thousands of numbers that rise and fall together in complicated ways. An operator acting on that list directly would be enormous. So the work is passed along a relay, shown in the top half of Figure 3.
 
 ![Top: a control cell passes through an encoder and becomes 256 numbers, the operator moves those numbers, and a decoder turns them into a perturbed cell. Bottom: inside the operator, a policy reads which genes to activate and sets sixteen sliders that mix sixteen shared matrices into one generator, the exponential turns the generator into a matrix, and a second network supplies a shift.](./images/operator-model.svg)
 
-*The model from end to end, and a look inside the operator. Sliders and shades are made up to show the idea.*
+***Figure 3.** The model from end to end, and a look inside the operator. Sliders and shades are made up to show the idea.*
 
 First, an **encoder** $E$ condenses the cell's state $s$ into 256 numbers, $z = E(s)$, called its **latent state**. Then the **operator** moves $z$ to a new latent state $z'$. Last, a **decoder** turns $z'$ back into gene activities, and we have a predicted cell.
 
@@ -84,7 +84,7 @@ The operator is the piece this chapter cares about, but it can only be as good a
 
 ### 3.2 How an operator is built for each perturbation
 
-There are hundreds of perturbations, and learning a separate $256 \times 256$ matrix for each would leave nothing to say about a pair of genes the model has never seen. So the model learns a small shared vocabulary of moves and describes every perturbation as a mix of them. The bottom half of the figure shows how.
+There are hundreds of perturbations, and learning a separate $256 \times 256$ matrix for each would leave nothing to say about a pair of genes the model has never seen. So the model learns a small shared vocabulary of moves and describes every perturbation as a mix of them. The bottom half of Figure 3 shows how.
 
 Think of a mixing desk with sixteen sliders. Each slider controls one **basis matrix**, a $256 \times 256$ matrix that stands for one way of moving the latent state. The sixteen matrices $B_1, \ldots, B_{16}$ are learned during training and shared by every perturbation. What changes is the position of the sliders. A small network called the **policy** looks at which genes are being activated and sets them. This is GRL's central idea at work: the policy does not pick an action from a list, it builds one.
 
@@ -167,15 +167,15 @@ $$AB = \begin{pmatrix} 0 & -1 \\ 0 & 0 \end{pmatrix}, \qquad BA = \begin{pmatrix
 
 so $[A,B] = AB - BA = \begin{pmatrix} 0 & -2 \\ 0 & 0 \end{pmatrix}$, while $[B,A] = \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix}$. Same size, opposite sign. That is the oddness, in one calculation: **the magnitude of the bracket does not care which gene you call $A$, but its sign is nothing but a statement about which one you applied first.**
 
-It helps to see this happen to a shape. Take a square of states, mark one corner, and apply half a step of each move, $\exp(tA)$ and $\exp(tB)$ with $t = \tfrac{1}{2}$, in both orders:
+It helps to see this happen to a shape. Take a square of states, mark one corner, and apply half a step of each move, $\exp(tA)$ and $\exp(tB)$ with $t = \tfrac{1}{2}$, in both orders, as in Figure 4:
 
 ![The same two moves in two orders. Top: a square is sheared, then stretched. Bottom: the same square is stretched, then sheared. Right: laid over each other, the two results share a base and a height but lean by different amounts, and an arrow marks the gap between the two places where the marked corner ends.](./images/bracket-order-matters.svg)
 
-*The same two moves, in two orders. Every shape is computed from the matrices $A$ and $B$ above.*
+***Figure 4.** The same two moves, in two orders. Every shape is computed from the matrices $A$ and $B$ above.*
 
 The shear $A$ slides the top of the square sideways, and the scaling $B$ stretches it wide and presses it flat. Now follow the marked corner. Shear first, and the stretch that comes after pulls the lean wider. Stretch first, and the square is already flat when the shear arrives, so it leans less. Both routes end with the same width and the same height, yet the corner lands in two different places, $0.52$ of a side apart.
 
-The bracket sees that gap coming. For small steps the two results differ by $\exp(tA)\exp(tB) - \exp(tB)\exp(tA) \approx t^2 [A,B]$. Applied to the marked corner, $t^2 [A,B]$ is a move of $0.50$ to the left, which is nearly the arrow in the figure. Swap the roles of $A$ and $B$ and the arrow keeps its length and turns around. So the bracket carries two pieces of news: its size says how far apart the two orders land, and its sign says which order you took.
+The bracket sees that gap coming. For small steps the two results differ by $\exp(tA)\exp(tB) - \exp(tB)\exp(tA) \approx t^2 [A,B]$. Applied to the marked corner, $t^2 [A,B]$ is a move of $0.50$ to the left, which is nearly the arrow in Figure 4. Swap the roles of $A$ and $B$ and the arrow keeps its length and turns around. So the bracket carries two pieces of news: its size says how far apart the two orders land, and its sign says which order you took.
 
 The consequence is the whole point. If two interventions land *simultaneously*, there is no "first," so there is no fact of the matter for the sign to encode. The odd part cancels by construction, and only the swap-**even** part of the algebra survives into anything you could measure. Its leading term is a double commutator, whose size is governed by $\lVert [M_A, M_B] \rVert_F^2$, where $\lVert \cdot \rVert_F$ is the **Frobenius norm**, the square root of the sum of the squares of all a matrix's entries. It is just "how big is this matrix," collapsing the whole thing to one non-negative number and discarding the sign along with everything else. In the worked case above, $\lVert [A,B] \rVert_F = \lVert [B,A] \rVert_F = 2$: identical, as the symmetry demands.
 
