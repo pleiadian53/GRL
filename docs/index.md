@@ -89,303 +89,148 @@ On the left, the robot picks one of four directions. In the middle, it sets a di
 
 ---
 
-## 📖 Tutorial Papers
+## 🧭 Where to go next
 
-### Part I: Reinforcement Fields — Particle-Based Learning
-
-**Status:** 🔄 In progress (see the [Research Roadmap](ROADMAP.md) for current chapter status)
-
-Particle-based belief representation, energy landscapes, and functional learning over augmented state-action space.
-
-**[Start Learning →](GRL0/tutorials/00-overview.md)** | **[Research Roadmap →](ROADMAP.md)**
-
-| Section | Chapters | Topics |
-|---------|----------|--------|
-| **Foundations** | [0](GRL0/tutorials/00-overview.md), [1](GRL0/tutorials/01-core-concepts.md), [2](GRL0/tutorials/02-rkhs-foundations.md), [3](GRL0/tutorials/03-energy-and-fitness.md) | Augmented space, particles, RKHS, energy |
-| **Field & Memory** | [4](GRL0/tutorials/04-reinforcement-field.md), [4a](GRL0/tutorials/04a-riesz-representer.md), [5](GRL0/tutorials/05-particle-memory.md), [6](GRL0/tutorials/06-memory-update.md), [6a](GRL0/tutorials/06a-advanced-memory-dynamics.md) | Functional fields, Riesz theorem, belief states, MemoryUpdate, advanced memory |
-| **Algorithms** | [7](GRL0/tutorials/07-rf-sarsa.md), [7a](GRL0/tutorials/07a-continuous-policy-inference.md), [7b](GRL0/tutorials/07b-rf-q-learning-and-convergence.md), [7c](GRL0/tutorials/07c-experience-replay-and-particle-memory.md) | RF-SARSA, continuous policy inference, RF-Q-learning, experience replay |
-| **Interpretation** | 8-10 | Soft transitions, POMDP, synthesis (planned) |
+| If you want to... | Start here |
+|---|---|
+| ⚙️ See what an action operator is, with pictures and real data | [Action Operators, Part 1](action_operator/01-the-grl0-gap.md), or jump to the experiments in [Part 4](action_operator/04-the-minimum-viable-experiment.md) |
+| 🌐 Follow the original paper, explained step by step | [Reinforcement Fields, Chapter 0](GRL0/tutorials/00-overview.md) |
+| 📓 Play with interactive notebooks | [Field Series](notebooks/README.md) |
+| 📚 Brush up on policy gradients first | [Policy Gradient series](policy_gradient/01_PG.md) |
+| 🔬 Know where the research is going | [Research](research/README.md) |
 
 ---
 
-### Part II: Reinforcement Fields — Emergent Structure & Spectral Abstraction
+## ⚙️ Actions as operators
 
-**Status:** 📋 Planned (after Part I)
+This is where most of the new work is happening. The series explains what an action operator is, how an agent can build one, and what happened when operators met real data.
 
-Spectral discovery of hierarchical concepts through functional clustering in RKHS.
+That data comes from living cells. Turning up one gene changes a cell's whole state, so the action really is a transformation. The next step is to follow a person through time, where actions arrive one after another:
 
-| Section | Chapters | Topics |
-|---------|----------|--------|
-| **Functional Clustering** | 11 | Clustering in function space |
-| **Spectral Concepts** | 12 | Concepts as eigenmodes |
-| **Hierarchical Control** | 13 | Multi-level abstraction |
+![Top: a control cell passes through an action operator labelled "activate gene G" and becomes a perturbed cell. Bottom: a person moves through four states as a meal, a medication and a walk act one after another.](action_operator/images/cell-perturbation-operator.svg)
 
-**Based on:** Section V of the [original paper](https://arxiv.org/abs/2208.04822)
+| Page | What it tells you |
+|---|---|
+| [Part 1: The GRL0 Gap](action_operator/01-the-grl0-gap.md) | What the original paper started, and what it left to build |
+| [Part 2: Action Operator Formalization](action_operator/02-action-operator-formalization.md) | The definitions, the families of operators, and how operators combine |
+| [Part 3: From Fixed to Learned Kernels](action_operator/03-from-fixed-to-learned-kernels.md) | Letting data decide which states are similar |
+| [Part 4: The Minimum Viable Experiment](action_operator/04-the-minimum-viable-experiment.md) | Operators trained on real cells: the model, the results, and what comes next |
+| [Learning with Action Operators](learning_with_action_operator/00-overview.md) | How a policy that builds operators is trained |
 
-**Reading time:** ~10 hours total (both parts)
-
----
-
-### Quantum-Inspired Extensions
-
-**Status:** 🔬 Advanced topics (see the [Research Roadmap](ROADMAP.md))
-
-Mathematical connections to quantum mechanics and novel probability formulations for ML.
-
-**[Explore Advanced Topics →](GRL0/quantum_inspired/README.md)**
-
-| Theme | Chapters | Topics |
-|-------|----------|--------|
-| **Foundations** | [01](GRL0/quantum_inspired/01-rkhs-quantum-parallel.md), [01a](GRL0/quantum_inspired/01a-wavefunction-interpretation.md), [02](GRL0/quantum_inspired/02-rkhs-basis-and-amplitudes.md) | RKHS-QM parallel, state vs. wavefunction, amplitude interpretation |
-| **Complex RKHS** | [03](GRL0/quantum_inspired/03-complex-rkhs.md) | Complex-valued kernels, interference, phase semantics |
-| **Projections** | [04](GRL0/quantum_inspired/04-action-and-state-fields.md), [05](GRL0/quantum_inspired/05-concept-projections-and-measurements.md), [06](GRL0/quantum_inspired/06-agent-state-and-belief-evolution.md) | Action/state fields, concept subspaces, belief dynamics |
-| **Learning & Memory** | [07](GRL0/quantum_inspired/07-learning-the-field-beyond-gp.md), [08](GRL0/quantum_inspired/08-memory-dynamics-formation-consolidation-retrieval.md) | Beyond GP, memory dynamics, principled consolidation |
-| **Paths & Kernels** | [09](GRL0/quantum_inspired/09-path-integrals-and-action-principles.md), [10](GRL0/quantum_inspired/10-complex-kernels-tutorial.md) | Path integrals and action principles, complex-kernel patterns |
-
-**Novel Contributions:**
-
-- **Amplitude-based RL:** Complex-valued value functions with phase semantics
-- **MDL consolidation:** Information-theoretic memory management
-- **Concept-based MoE:** Hierarchical RL via subspace projections
+Parts 1 and 4 come with companion notes that go deeper: [1a](action_operator/01a-what-grl0-already-had.md), [1b](action_operator/01b-what-the-soft-state-became.md), [4a](action_operator/04a-does-the-bracket-predict-interaction.md) and [4b](action_operator/04b-where-the-score-comes-from.md).
 
 ---
 
-## 🔑 Key Innovations
+## 🌐 Reinforcement fields
 
-| Aspect | Classical RL | GRL |
-|--------|--------------|-----|
-| **Action** | Discrete index or vector | Parametric operator $\hat{O}(\theta)$ |
-| **Action Space** | Finite or bounded | Continuous manifold |
-| **Value Function** | $Q(s, a)$ | Reinforcement field $Q^+(s, \theta)$ over augmented space |
-| **Experience** | Replay buffer | Particle memory in RKHS |
-| **Policy** | Learned function | Inferred from energy landscape |
-| **Uncertainty** | External (dropout, ensembles) | Emergent from particle sparsity |
-
-### GRL as a Unifying Framework
-
-**Key Insight**: Traditional RL algorithms (Q-learning, DQN, PPO, SAC, **RLHF for LLMs**) are **special cases** of GRL!
-
-When you:
-
-- **Discretize actions** → GRL recovers Q-learning
-- **Use neural networks** → GRL recovers DQN
-- **Apply Boltzmann policies** → GRL recovers REINFORCE/Actor-Critic
-- **Fine-tune LLMs** → GRL generalizes RLHF
-
-**[See: Recovering Classical RL from GRL →](GRL0/recovering_classical_rl.md)**
-
-### Why GRL?
-
-- **Generalization**: Subsumes existing methods as special cases
-- **Continuous actions**: No discretization, full precision
-- **Smooth interpolation**: Nearby parameters → similar behavior  
-- **Compositional**: Operators can be composed (operator algebra)
-- **Uncertainty**: Sparse particles = high uncertainty (no ensembles needed)
-- **Interpretability**: Energy landscapes, particle inspection
-- **Modern applications**: Applies to RLHF, prompt optimization, neural architecture search
-
----
-
-## 🚀 Quick Start
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/pleiadian53/GRL.git
-cd GRL
-
-# Create environment with mamba/conda
-mamba env create -f environment.yml
-mamba activate grl
-
-# Install in development mode
-pip install -e .
-
-# Verify installation (auto-detects CPU/GPU/MPS)
-python scripts/verify_installation.py
-```
-
-See **[INSTALL.md](https://github.com/pleiadian53/GRL/blob/main/INSTALL.md)** for detailed setup, troubleshooting, and GPU notes.
-
-### First Steps
-
-1. **Read the tutorial**: Start with [Chapter 0: Overview](GRL0/tutorials/00-overview.md)
-2. **Explore concepts**: Work through [Chapter 1: Core Concepts](GRL0/tutorials/01-core-concepts.md)
-3. **Understand algorithms**: Work through [Chapter 7: RF-SARSA](GRL0/tutorials/07-rf-sarsa.md) and its supplements on [continuous policy inference](GRL0/tutorials/07a-continuous-policy-inference.md) and [RF-Q-learning](GRL0/tutorials/07b-rf-q-learning-and-convergence.md)
-4. **Implement**: Follow the [implementation guide](GRL0/implementation/README.md)
-
----
-
-## 📁 Project Structure
-
-```
-GRL/
-├── src/grl/                    # Core library
-│   ├── core/                   # Particle memory, kernels
-│   ├── algorithms/             # MemoryUpdate, RF-SARSA
-│   ├── envs/                   # Environments
-│   └── visualization/          # Plotting tools
-├── docs/                       # 📚 Public documentation
-│   └── GRL0/                   # Tutorial paper (Reinforcement Fields)
-│       ├── tutorials/          # Tutorial chapters
-│       ├── paper/              # Paper-ready sections
-│       └── implementation/     # Implementation specs
-├── notebooks/                  # Jupyter notebooks
-│   └── vector_field.ipynb     # Vector field demonstrations
-├── examples/                   # Runnable examples
-├── scripts/                    # Utility scripts
-├── tests/                      # Unit tests
-└── configs/                    # Configuration files
-```
-
----
-
-## 📄 Documentation
-
-### Tutorial Papers: Reinforcement Fields (Two Parts)
-
-**Part I: Particle-Based Learning**
-
-- **[Start Here](GRL0/tutorials/00-overview.md)**: Overview
-- **[Tutorials](GRL0/tutorials/README.md)**: Chapter-by-chapter learning
-- **[Implementation](GRL0/implementation/README.md)**: Technical specifications
-
-**Part II: Emergent Structure & Spectral Abstraction** (Planned)
-
-### Additional Resources
-
-- **[Installation Guide](https://github.com/pleiadian53/GRL/blob/main/INSTALL.md)**: Detailed setup instructions
-- **[Implementation Guide](GRL0/implementation/README.md)**: Technical specifications
-- **[Research Roadmap](ROADMAP.md)**: Future directions. **The single source of truth for status**
-- **[Interactive Notebooks](notebooks/README.md)**: Jupyter demos with visualizations
-
----
-
-## 🔬 Research Papers
-
-### Original Paper (arXiv 2022)
-
-**[Generalized Reinforcement Learning: Experience Particles, Action Operator, Reinforcement Field, Memory Association, and Decision Concepts](https://arxiv.org/abs/2208.04822)**
-
-*Po-Hsiang Chiu, Manfred Huber*  
-arXiv:2208.04822 (2022), 37 pages, 15 figures
-
-The foundational work introducing particle-based belief states, reinforcement fields, and concept-driven learning.
-
----
-
-### Tutorial Papers (This Repository)
-
-**Reinforcement Fields Framework**: Enhanced exposition with modern formalization
-
-**Part I: Particle-Based Learning**
-
-- Functional fields over augmented state-action space
-- Particle memory as belief state in RKHS
-- MemoryUpdate and RF-SARSA algorithms
-- Emergent soft state transitions, POMDP interpretation
-
-**Status:** 🔄 Tutorial in progress (see the [Research Roadmap](ROADMAP.md))
-
-**Part II: Emergent Structure & Spectral Abstraction**
-
-- Functional clustering (clustering functions, not points)
-- Spectral methods on kernel matrices
-- Concepts as coherent subspaces of the reinforcement field
-- Hierarchical policy organization
-
-**Status:** 📋 Planned (after Part I)
-
----
-
-### Planned Extensions
-
-| Paper | Title | Status | Progress |
-|-------|-------|--------|----------|
-| **Paper A** | **Generalized Reinforcement Learning — Actions as Operators** | 🟢 Draft Complete | **~70%** |
-| | *Operator algebra, generalized Bellman equation, energy regularization* | | Complete draft, 3/7 figures, proofs outlined |
-| **Paper B** | **Operator Policies — Learning State-Space Operators with Neural Operator Networks** *(tentative)* | ⏳ Planned | **~0%** |
-| | *Neural operators, scalable training, operator-actor-critic* | | After Paper A |
-| **Paper C** | **Applications of GRL to Physics, Robotics, and Differentiable Control** *(tentative)* | ⏳ Planned | **~0%** |
-| | *Physics-based control, compositional behaviors, transfer learning* | | After Paper B |
-
-**Timeline:**
-
-- **Paper A:** Target submission April 2026 (NeurIPS/ICML)
-- **Paper B:** Target submission June 2026 (ICML/NeurIPS)
-- **Paper C:** Target submission July 2026 (CoRL)
-
-**See:** [Research Roadmap](ROADMAP.md) for detailed timeline and additional research directions.
-
----
-
-## 📊 How GRL Works: Particle-Based Learning
+The original paper also asks how an agent should remember. Its answer is to keep each experience as a **particle**, a remembered moment that influences the choices near it. Together the particles form a **reinforcement field**, a landscape over states and actions that shows where good choices lie. The agent reads the landscape, acts, and adds what it learned:
 
 ```mermaid
 flowchart LR
-    A["🌍 <b>State</b><br/>s"] --> B["💾 <b>Query</b><br/>Memory Ω"]
-    B --> C["📊 <b>Compute</b><br/>Field Q⁺"]
-    C --> D["🎯 <b>Infer</b><br/>Action θ"]
-    D --> E["⚡ <b>Execute</b><br/>Operator"]
-    E --> F["👁️ <b>Observe</b><br/>s', r"]
-    F --> G["✨ <b>Create</b><br/>Particle"]
-    G --> H["🔄 <b>Update</b><br/>Memory"]
-    H -->|Loop| B
-    
+    A["🌍 <b>State</b><br/>where am I?"] --> B["📊 <b>Field</b><br/>what do my memories say?"]
+    B --> C["🎯 <b>Action</b><br/>go where it looks best"]
+    C --> D["👁️ <b>Outcome</b><br/>new state and reward"]
+    D --> E["✨ <b>Particle</b><br/>remember this"]
+    E -- "the field changes" --> B
+
     style A fill:#e3f2fd,stroke:#1976d2,stroke-width:3px,color:#000
-    style B fill:#fff9c4,stroke:#f57c00,stroke-width:3px,color:#000
-    style C fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px,color:#000
-    style D fill:#fff59d,stroke:#fbc02d,stroke-width:3px,color:#000
-    style E fill:#ffcc80,stroke:#f57c00,stroke-width:3px,color:#000
-    style F fill:#c8e6c9,stroke:#388e3c,stroke-width:3px,color:#000
-    style G fill:#f8bbd0,stroke:#c2185b,stroke-width:3px,color:#000
-    style H fill:#b2dfdb,stroke:#00796b,stroke-width:3px,color:#000
+    style B fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px,color:#000
+    style C fill:#ffcc80,stroke:#f57c00,stroke-width:3px,color:#000
+    style D fill:#c8e6c9,stroke:#388e3c,stroke-width:3px,color:#000
+    style E fill:#fff9c4,stroke:#f57c00,stroke-width:3px,color:#000
 ```
 
-### Code Example
+| Theme | Chapters |
+|---|---|
+| **Foundations** | [0: Overview](GRL0/tutorials/00-overview.md) · [1: Core Concepts](GRL0/tutorials/01-core-concepts.md) · [2: RKHS Foundations](GRL0/tutorials/02-rkhs-foundations.md) · [3: Energy and Fitness](GRL0/tutorials/03-energy-and-fitness.md) |
+| **Field and memory** | [4: Reinforcement Field](GRL0/tutorials/04-reinforcement-field.md) · [5: Particle Memory](GRL0/tutorials/05-particle-memory.md) · [6: MemoryUpdate](GRL0/tutorials/06-memory-update.md) |
+| **Learning** | [7: RF-SARSA](GRL0/tutorials/07-rf-sarsa.md), with notes on [continuous actions](GRL0/tutorials/07a-continuous-policy-inference.md), [Q-learning](GRL0/tutorials/07b-rf-q-learning-and-convergence.md) and [experience replay](GRL0/tutorials/07c-experience-replay-and-particle-memory.md) |
+
+Chapters on interpretation, and a second part on how concepts emerge from the field, are planned. The [full chapter list](GRL0/tutorials/README.md) has the supplements too.
+
+For the adventurous, the [quantum-inspired extensions](GRL0/quantum_inspired/README.md) explore what happens when the field behaves like a wave, with amplitudes that can add up or cancel out.
+
+---
+
+## 🔑 The two views side by side
+
+| | Standard RL | GRL |
+|---|---|---|
+| **An action is** | A label or a few numbers | An operator, a transformation of the state |
+| **The set of actions is** | A list, or a range of numbers | A continuous family of operators |
+| **Experience is kept as** | A replay buffer | Particles that shape a field |
+| **Good choices are found by** | A learned value function or policy | Reading the energy landscape of the field |
+| **Uncertainty comes from** | Extra machinery, such as ensembles | Places where particles are sparse |
+
+Choose the operators in the simplest way and the left column comes back. [Recovering Classical RL](GRL0/recovering_classical_rl.md) shows how, for Q-learning, DQN, policy gradients and the methods used to fine-tune language models.
+
+---
+
+## 🚀 Quick start
+
+```bash
+git clone https://github.com/pleiadian53/GRL.git
+cd GRL
+
+mamba env create -f environment.yml
+mamba activate grl
+pip install -e .
+
+python scripts/verify_installation.py   # auto-detects CPU/GPU/MPS
+```
+
+Then try your first operator. This one turns the plane by a quarter and moves everything one step to the right:
 
 ```python
-from grl.core import ParticleMemory
-from grl.core import RBFKernel
-from grl.algorithms import MemoryUpdate, RFSarsa
+import torch
+from grl.operators import AffineOperator
 
-# Create particle memory (the agent's belief state)
-memory = ParticleMemory()
+turn = AffineOperator(state_dim=2)     # s' = A s + b
+positions = torch.tensor([[1.0, 0.0], [0.0, 1.0], [2.0, 2.0]])
 
-# Define similarity kernel
-kernel = RBFKernel(lengthscale=1.0)
-
-# Learning loop
-for episode in range(num_episodes):
-    state = env.reset()
-    
-    for step in range(max_steps):
-        # Infer action from particle memory
-        action = infer_action(memory, state, kernel)
-        
-        # Execute and observe
-        next_state, reward, done = env.step(action)
-        
-        # Update particle memory (belief transition)
-        memory = memory_update(memory, state, action, reward, kernel)
-        
-        state = next_state
+with torch.no_grad():
+    turn.A.copy_(torch.tensor([[0.0, -1.0], [1.0, 0.0]]))
+    turn.b.copy_(torch.tensor([1.0, 0.0]))
+    print(turn(positions))             # every position moves
 ```
+
+```text
+tensor([[ 1.,  1.],
+        [ 0.,  0.],
+        [-1.,  2.]])
+```
+
+In GRL, a policy learns to choose the numbers in `A` and `b`. See [INSTALL.md](https://github.com/pleiadian53/GRL/blob/main/INSTALL.md) for detailed setup, and the [implementation guide](GRL0/implementation/README.md) for the design behind the library.
+
+---
+
+## 🔬 Research
+
+The theory is written here, and it learns from real data in the sibling project **[ssl-lab](https://github.com/pleiadian53/ssl-lab)**, one problem at a time.
+
+![On the left GRL holds the idea and the theory. On the right ssl-lab learns to use it on real problems: cells, where one action is applied, and next a person followed over time, where many actions arrive in order. Questions go from GRL to ssl-lab and answers come back.](research/images/theory-and-practice.svg)
+
+- [How the Formalism Evolves](research/01-how-the-formalism-evolves.md): three versions of one idea, from the 2022 paper to today.
+- [Learning Through Special Cases](research/02-learning-through-special-cases.md): what the cells have taught us, and why a person comes next.
+- [Research Roadmap](ROADMAP.md): what is written, what is planned, and the papers in preparation.
+
+### Ideas GRL builds on
+
+- **Kernel methods** give the particles their geometry: they say which experiences are alike.
+- **Energy-based models** share the picture of choosing by moving downhill on a landscape.
+- **The least-action principle** in physics inspires the preference for actions that change no more than they need to.
+- **Lie groups and Koopman theory** supply the tools for building operators and combining them.
+- **Belief states in POMDPs**, where an agent acts without seeing everything, are close relatives of the particle memory.
 
 ---
 
 ## 📝 Citation
 
-### Original arXiv Paper
-
-The foundational work is available on arXiv:
-
-**Chiu, P.-H., & Huber, M. (2022).** *Generalized Reinforcement Learning: Experience Particles, Action Operator, Reinforcement Field, Memory Association, and Decision Concepts.* arXiv:2208.04822.
+If GRL is useful in your work, please cite the [original paper](https://arxiv.org/abs/2208.04822):
 
 ```bibtex
 @article{chiu2022generalized,
-  title={Generalized Reinforcement Learning: Experience Particles, Action Operator, 
+  title={Generalized Reinforcement Learning: Experience Particles, Action Operator,
          Reinforcement Field, Memory Association, and Decision Concepts},
   author={Chiu, Po-Hsiang and Huber, Manfred},
   journal={arXiv preprint arXiv:2208.04822},
@@ -394,15 +239,8 @@ The foundational work is available on arXiv:
 }
 ```
 
-**[Read on arXiv →](https://arxiv.org/abs/2208.04822)**
+The tutorial series and the operator extensions are in preparation:
 
----
-
-### Tutorial Papers (This Repository)
-
-The tutorial series provides enhanced exposition and modern formalization:
-
-**Part I: Particle-Based Learning** (In progress)
 ```bibtex
 @article{chiu2026part1,
   title={Reinforcement Fields: Particle-Based Learning},
@@ -410,23 +248,14 @@ The tutorial series provides enhanced exposition and modern formalization:
   journal={In preparation},
   year={2026}
 }
-```
 
-**Part II: Emergent Structure & Spectral Abstraction** (Planned)
-```bibtex
 @article{chiu2026part2,
   title={Reinforcement Fields: Emergent Structure and Spectral Abstraction},
   author={Chiu, Po-Hsiang and Huber, Manfred},
   journal={In preparation},
   year={2026}
 }
-```
 
----
-
-### Operator Extensions (Future Work)
-
-```bibtex
 @article{chiu2026operators,
   title={Generalized Reinforcement Learning — Actions as Operators},
   author={Chiu, Po-Hsiang},
@@ -439,77 +268,4 @@ The tutorial series provides enhanced exposition and modern formalization:
 
 ## 📜 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 🌟 The GRL Framework
-
-**GRL** (Generalized Reinforcement Learning) is a family of methods that rethink how actions are represented and learned.
-
-**Original paper:** [arXiv:2208.04822](https://arxiv.org/abs/2208.04822) (Chiu & Huber, 2022)
-
-### Reinforcement Fields (This Repository)
-
-**Two-Part Tutorial Series:**
-
-**Part I: Particle-Based Learning**
-
-- Actions as continuous parameters in augmented state-action space
-- Particle memory as belief state, kernel-induced value functions
-- Learning through energy landscape navigation
-
-**Part II: Emergent Structure & Spectral Abstraction**
-
-- Concepts emerge from functional clustering in RKHS
-- Spectral methods discover hierarchical structure
-- Multi-level policy organization
-
-**Key Innovation**: Learning emerges from particle dynamics in function space, not explicit policy optimization.
-
----
-
-### Actions as Operators (Paper A — In Development)
-
-**Core Idea**: Actions as parametric operators that transform state space, with operator algebra providing compositional structure.
-
-**Key Innovation**: Operator manifolds replace fixed action spaces, enabling compositional behaviors and physical interpretability.
-
-**The series:** [Part 1](action_operator/01-the-grl0-gap.md) (the GRL0 gap) · [Part 2](action_operator/02-action-operator-formalization.md) (the formalism) · [Part 3](action_operator/03-from-fixed-to-learned-kernels.md) (learned kernels) · [Part 4](action_operator/04-the-minimum-viable-experiment.md) (the first experiment), with companion notes [4a](action_operator/04a-does-the-bracket-predict-interaction.md) and [4b](action_operator/04b-where-the-score-comes-from.md)
-
-The theory is written here, and it learns from real data in the sibling project **[ssl-lab](https://github.com/pleiadian53/ssl-lab)**. Operators have been trained to predict how cells respond when genes are activated, and the next step is to follow a person through time, where actions arrive one after another. The **[Research](research/README.md)** pages tell [how the formalism evolves](research/01-how-the-formalism-evolves.md) and [what the experiments have taught us](research/02-learning-through-special-cases.md).
-
----
-
-## 🙏 Acknowledgments
-
-### Mathematical Foundations
-
-**Core Framework:**
-
-- Formulated in **Reproducing Kernel Hilbert Spaces (RKHS)**, the functional framework for particle-based belief states
-- **Kernel methods** define the geometry and similarity structure of augmented state-action space
-- Inspired by the **least-action principle** in classical mechanics
-
-**Quantum-Inspired Probability:**
-
-- **Probability amplitudes** instead of direct probabilities, with RKHS inner products as amplitude overlaps
-- **Complex-valued RKHS** enabling interference effects and phase semantics for temporal/contextual dynamics
-- **Wave function analogy**: the reinforcement field as a superposition of particle basis states
-- This formulation is **novel to mainstream ML** and opens new directions for probabilistic reasoning
-
-See: [Quantum-Inspired Extensions](GRL0/quantum_inspired/README.md) for technical details.
-
-### Conceptual Connections
-- **Energy-based models** (EBMs): control as energy landscape navigation
-- **POMDPs** and **belief-based control**: particle ensembles as implicit belief states
-- **Score-based methods**: energy gradients guide policy inference
-
-### Implementation Tools
-- **Gaussian process regression** can model scalar energy fields (but is not essential to the framework)
-- **Neural operators** for learning parametric action transformations
-- **Diffusion models** share the gradient-field perspective
-
----
-
-**[📚 Start the Tutorial →](GRL0/tutorials/00-overview.md)**
+MIT. See [LICENSE](LICENSE.md).
