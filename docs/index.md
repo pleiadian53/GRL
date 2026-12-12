@@ -18,7 +18,14 @@ Here is the picture we are working toward:
 
 *A GRL agent planning with ideal action operators. The glowing lines picture the **reinforcement field**, a guide that covers the whole landscape and shows, from any state, which way leads toward the goal and around the places that are costly to cross. The agent follows it by acting. Each step along the white path is one action, an operator Ô that transforms the current state into the next, and the steps together form a plan. This scene is drawn from a formula, to show the aim. In GRL, the field grows out of the agent's own experience, as [this chapter](GRL0/tutorials/04-reinforcement-field.md) explains.*
 
-An operator can say more than a label can. It may stand for a single move, or for a change that unfolds over time. And because it says what state comes next, operators can be chained: each predicted state becomes the starting point for the next action. An agent can then try out a whole sequence of actions in its head before taking the first step, much as it would when planning with a world model. [Part 2](action_operator/02-action-operator-formalization.md) develops this idea.
+An operator can say more than a label can:
+
+- **What an action does over time.** An operator may stand for a single move, or for a change that unfolds gradually, the way a medicine takes effect over hours.
+- **Which actions are alike.** To most agents, "left" and "right" are only two different names. Operators can be compared by what they do to the state. Two actions that lead to nearly the same place are similar, so what the agent learns about one also tells it something about the other.
+- **What to do when an action is missing.** Suppose the robot can no longer turn left. Because it knows what turning left *did*, it can look for something else with the same effect, such as three right turns.
+- **What comes next.** Each predicted state can be the starting point for the next action. The agent can try out a whole sequence in its head before taking the first step, much as it would when planning with a world model.
+
+[Part 2](action_operator/02-action-operator-formalization.md) develops the mathematics of building and combining operators, and [Part 3](action_operator/03-from-fixed-to-learned-kernels.md) looks at how an agent can learn what counts as similar.
 
 The introduction below starts from standard reinforcement learning and works its way up to this idea.
 
