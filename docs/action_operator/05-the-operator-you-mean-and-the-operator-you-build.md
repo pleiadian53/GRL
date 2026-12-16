@@ -255,7 +255,7 @@ The energy term changes too. $E(\hat{O}_\theta)$ penalized how far the action in
 | Koopman as an analogy (Part 3 §7.4) | For a linear operator, consistency and Koopman invariance are the same condition (Proposition 5.1) |
 | Classical RL as a special case | A relabeling, with $\varphi$ the identity and a finite operator family. GRL's contribution lies where the family has structure |
 
-The robot's latent operator was a product of two matrices, $f_\theta = R(\Delta\beta) T(\Delta r)$. Each of them is the exponential of a simpler matrix, a generator, and that is no accident: each is what a steady motion produces after one unit of time. **Part 6** develops this, explains why $\exp(M)$ is the natural form for an operator that comes from motion, and states what the form gives for free and what it costs. **Part 7** asks where the generator comes from when it must be learned. **Part 8** turns to composition, where the robot's two moves fail to commute and the failure turns out to be useful. **Part 9** asks what an operator can be learned from.
+The robot's latent operator was a product of two matrices, $f_\theta = R(\Delta\beta) T(\Delta r)$. Each of them is the exponential of a simpler matrix, a generator, and that is no accident: each is what a steady motion produces after one unit of time. **[Part 6](./06-actions-as-flows.md)** develops this, explains why $\exp(M)$ is the natural form for an operator that comes from motion, and states what the form gives for free and what it costs. **Part 7** asks where the generator comes from when it must be learned. **Part 8** turns to composition, where the robot's two moves fail to commute and the failure turns out to be useful. **Part 9** asks what an operator can be learned from.
 
 ---
 
@@ -265,6 +265,7 @@ The robot's latent operator was a product of two matrices, $f_\theta = R(\Delta\
 - Part 3: [From Fixed to Learned Kernels](./03-from-fixed-to-learned-kernels.md). §7 introduced equivariance and the Koopman connection.
 - Part 4: [The Minimum Viable Experiment](./04-the-minimum-viable-experiment.md). The experiments that made this distinction necessary.
 - [Learning with Action Operators](../learning_with_action_operator/00-overview.md). How a reward trains the policy through the pipeline.
+- Numerical checks for every computable claim in this part: `scripts/checks/part05_two_operators.py` in the repository.
 
 **In ssl-lab** ([github.com/pleiadian53/ssl-lab](https://github.com/pleiadian53/ssl-lab)), where this distinction was developed on real data:
 
