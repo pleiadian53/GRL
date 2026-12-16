@@ -173,6 +173,7 @@ nav:
       - 'Part 4b: Where the Score Comes From': action_operator/04b-where-the-score-comes-from.md
       - 'Part 5: The Operator You Mean and the Operator You Build': action_operator/05-the-operator-you-mean-and-the-operator-you-build.md
       - 'Part 6: Actions as Flows': action_operator/06-actions-as-flows.md
+      - 'Part 7: Basis, Gauge and Least Action': action_operator/07-basis-gauge-and-least-action.md
       - 'Learning with Action Operators':
           - 'Overview': learning_with_action_operator/00-overview.md
           - '01: Actor-Critic and Components': learning_with_action_operator/01-actor-critic-and-components.md

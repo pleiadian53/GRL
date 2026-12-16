@@ -182,7 +182,7 @@ An agent is different, and the list of §4 says where. A skill that repeats one 
 | Invertibility and group structure as properties to hope for (Part 2 §4.3) | Consequences of the form, together with repetition, fractions and a readable spectrum |
 | Not discussed | The limits: one exponential reaches only part of $GL^{+}(D)$, generators are not unique, the logarithm is local, and the form must be used to be worth its cost |
 
-The generator was treated here as one matrix. A learned generator is usually built from parts: a small set of basis generators, mixed by coefficients that a policy chooses. **Part 7** asks what that basis decides, why its individual elements can be meaningless, how the least-action penalty should be placed so that it actually regularizes, and how large generators may grow before a plan's behavior can no longer be bounded.
+The generator was treated here as one matrix. A learned generator is usually built from parts: a small set of basis generators, mixed by coefficients that a policy chooses. **[Part 7](./07-basis-gauge-and-least-action.md)** asks what that basis decides, why its individual elements can be meaningless, how the least-action penalty should be placed so that it actually regularizes, and how large generators may grow before a plan's behavior can no longer be bounded.
 
 ---
 

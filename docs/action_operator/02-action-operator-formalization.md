@@ -211,9 +211,11 @@ Operators compose naturally: $(\hat{O}_2 \circ \hat{O}_1)(s) = \hat{O}_2(\hat{O}
 
 ### 4.2 Energy of Composed Operators
 
-Composition energy is subadditive:
+Composition energy is subadditive when departure from the identity is measured without squaring. Write $d(\hat{O}) = \lVert A - I \rVert$ for an affine operator in its enlarged-matrix form, with a submultiplicative norm such as the Frobenius norm. Then
 
-$$E(\hat{O}_2 \circ \hat{O}_1) \leq E(\hat{O}_2) + E(\hat{O}_1) + E(\hat{O}_2) \cdot E(\hat{O}_1)$$
+$$d(\hat{O}_2 \circ \hat{O}_1) \leq d(\hat{O}_2) + d(\hat{O}_1) + d(\hat{O}_2) \cdot d(\hat{O}_1)$$
+
+> **Correction (version 3).** An earlier version of this section stated the inequality for the squared energy $E$ of §3.1. For that energy it is false: two equal unit shifts have energy $1$ each, and their composite has energy $4$. [Part 7](./07-basis-gauge-and-least-action.md) §5 explains why (aligned actions cost more together than apart) and gives the corresponding budget for whole plans.
 
 This bounds the complexity of composed operators and connects to the least-action principle: the cheapest way to achieve a goal is a sequence of individually cheap operators.
 
