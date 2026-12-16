@@ -2031,6 +2031,90 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../05-the-operator-you-mean-and-the-operator-you-build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5: The Operator You Mean and the Operator You Build
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-actions-as-flows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 6: Actions as Flows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-basis-gauge-and-least-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 7: Basis, Gauge and Least Action
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -2050,10 +2134,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_9" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_12" >
         
           
-          <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4_12" id="__nav_4_12_label" tabindex="">
             
   
   
@@ -2071,8 +2155,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_9">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_12">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3423,8 +3507,11 @@
 <p>Operators compose naturally: <span class="arithmatex">\((\hat{O}_2 \circ \hat{O}_1)(s) = \hat{O}_2(\hat{O}_1(s))\)</span>. With the identity operator <span class="arithmatex">\(I(s) = s\)</span>, the triple <span class="arithmatex">\((\mathcal{O}, \circ, I)\)</span> forms a <strong>monoid</strong>, with closure, associativity, and identity.</p>
 <p><strong>Why it matters for RL:</strong> Sequential application of operators is just composition. A trajectory of <span class="arithmatex">\(K\)</span> timesteps is the composition <span class="arithmatex">\(\hat{O}_K \circ \cdots \circ \hat{O}_1\)</span>. This means a <strong>skill</strong> is a fixed composition of operators, and <strong>hierarchical RL</strong> is meta-policy over operator compositions.</p>
 <h3 id="42-energy-of-composed-operators">4.2 Energy of Composed Operators<a class="headerlink" href="#42-energy-of-composed-operators" title="Permanent link">&para;</a></h3>
-<p>Composition energy is subadditive:</p>
-<div class="arithmatex">\[E(\hat{O}_2 \circ \hat{O}_1) \leq E(\hat{O}_2) + E(\hat{O}_1) + E(\hat{O}_2) \cdot E(\hat{O}_1)\]</div>
+<p>Composition energy is subadditive when departure from the identity is measured without squaring. Write <span class="arithmatex">\(d(\hat{O}) = \lVert A - I \rVert\)</span> for an affine operator in its enlarged-matrix form, with a submultiplicative norm such as the Frobenius norm. Then</p>
+<div class="arithmatex">\[d(\hat{O}_2 \circ \hat{O}_1) \leq d(\hat{O}_2) + d(\hat{O}_1) + d(\hat{O}_2) \cdot d(\hat{O}_1)\]</div>
+<blockquote>
+<p><strong>Correction (version 3).</strong> An earlier version of this section stated the inequality for the squared energy <span class="arithmatex">\(E\)</span> of §3.1. For that energy it is false: two equal unit shifts have energy <span class="arithmatex">\(1\)</span> each, and their composite has energy <span class="arithmatex">\(4\)</span>. <a href="../07-basis-gauge-and-least-action/">Part 7</a> §5 explains why (aligned actions cost more together than apart) and gives the corresponding budget for whole plans.</p>
+</blockquote>
 <p>This bounds the complexity of composed operators and connects to the least-action principle: the cheapest way to achieve a goal is a sequence of individually cheap operators.</p>
 <h3 id="43-invertibility-and-group-structure">4.3 Invertibility and Group Structure<a class="headerlink" href="#43-invertibility-and-group-structure" title="Permanent link">&para;</a></h3>
 <p>For invertible operator families (affine with <span class="arithmatex">\(\det(A) \neq 0\)</span>, Hamiltonian always), we get a <strong>group</strong> structure, in which operators can be undone. This enables:</p>

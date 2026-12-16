@@ -1,0 +1,3610 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Physics-grounded reinforcement learning with particle-based belief representations">
+      
+      
+        <meta name="author" content="GRL Research Team">
+      
+      
+        <link rel="canonical" href="https://pleiadian53.github.io/GRL/action_operator/05-the-operator-you-mean-and-the-operator-you-build/">
+      
+      
+        <link rel="prev" href="../04b-where-the-score-comes-from/">
+      
+      
+        <link rel="next" href="../06-actions-as-flows/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Part 5: The Operator You Mean and the Operator You Build - Generalized Reinforcement Learning (GRL)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#part-5-the-operator-you-mean-and-the-operator-you-build" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Generalized Reinforcement Learning (GRL)" class="md-header__button md-logo" aria-label="Generalized Reinforcement Learning (GRL)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Generalized Reinforcement Learning (GRL)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Part 5: The Operator You Mean and the Operator You Build
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/pleiadian53/GRL" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    pleiadian53/GRL
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/quickstart/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Quickstart
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../GRL0/" class="md-tabs__link">
+          
+  
+  
+  GRL v0 (Tutorial Paper)
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../01-the-grl0-gap/" class="md-tabs__link">
+          
+  
+  
+  Action Operators
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../research/" class="md-tabs__link">
+          
+  
+  
+  Research
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../notebooks/" class="md-tabs__link">
+          
+  
+  
+  Notebooks
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../CONTRIBUTING/" class="md-tabs__link">
+          
+  
+  
+  About
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Generalized Reinforcement Learning (GRL)" class="md-nav__button md-logo" aria-label="Generalized Reinforcement Learning (GRL)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Generalized Reinforcement Learning (GRL)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/pleiadian53/GRL" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    pleiadian53/GRL
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GRL v0 (Tutorial Paper)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GRL v0 (Tutorial Paper)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part I: Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part I: Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/00-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 0: Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/01-core-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 1: Core Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/02-rkhs-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 2: RKHS Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/03-energy-and-fitness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 3: Energy and Fitness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/03a-least-action-principle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 3a: Least Action Principle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/04-reinforcement-field/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 4: Reinforcement Field
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/04a-riesz-representer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 4a: Riesz Representer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/05-particle-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 5: Particle Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/06-memory-update/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 6: MemoryUpdate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/06a-advanced-memory-dynamics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 6a: Advanced Memory Dynamics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/07-rf-sarsa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 7: RF-SARSA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/07a-continuous-policy-inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 7a: Continuous Policy Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quantum-Inspired Extensions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quantum-Inspired Extensions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/01-rkhs-quantum-parallel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01: RKHS-QM Parallel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/01a-wavefunction-interpretation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01a: Wavefunction Interpretation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/02-rkhs-basis-and-amplitudes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02: Basis and Amplitudes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/03-complex-rkhs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03: Complex RKHS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/04-action-and-state-fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04: Action and State Fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/05-concept-projections-and-measurements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05: Concept Projections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/06-agent-state-and-belief-evolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06: Agent State and Belief
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/07-learning-the-field-beyond-gp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07: Learning Beyond GP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/08-memory-dynamics-formation-consolidation-retrieval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08: Memory Dynamics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/09-path-integrals-and-action-principles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09: Path Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/implementation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implementation Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/recovering_classical_rl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recovering Classical RL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Action Operators
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Action Operators
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-the-grl0-gap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1: The GRL0 Gap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01a-what-grl0-already-had/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1a: The Action Operator in GRL0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-action-operator-formalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2: Action Operator Formalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-from-fixed-to-learned-kernels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3: From Fixed to Learned Kernels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-the-minimum-viable-experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4: The Minimum Viable Experiment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04a-does-the-bracket-predict-interaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4a: Does the Bracket Predict Interaction?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04b-where-the-score-comes-from/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4b: Where the Score Comes From
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5: The Operator You Mean and the Operator You Build
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5: The Operator You Mean and the Operator You Build
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-why-version-3-starts-with-a-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why Version 3 Starts With a Definition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-two-operators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Two Operators
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Two Operators">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-the-action-in-the-world" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 The action in the world
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-the-operator-the-agent-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 The operator the agent builds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-the-square-that-ties-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 The square that ties them
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-a-worked-example-grl0s-navigator-given-a-heading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 A worked example: GRL0's navigator, given a heading
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-where-the-structure-comes-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Where the Structure Comes From
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-when-the-operator-you-build-can-be-linear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. When the Operator You Build Can Be Linear
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. When the Operator You Build Can Be Linear">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-the-koopman-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 The Koopman operator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-consistency-and-koopman-invariance-are-one-condition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Consistency and Koopman invariance are one condition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-one-subspace-for-every-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 One subspace for every action
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-where-the-error-lives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Where the error lives
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-where-theta-enters-and-how-it-is-learned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Where \(\theta\) Enters, and How It Is Learned
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Where \(\theta\) Enters, and How It Is Learned">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-three-places-the-state-can-enter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Three places the state can enter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-three-signals-that-train-theta-and-the-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Three signals that train \(\theta\) and the operator
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-the-bellman-equation-over-the-operator-you-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The Bellman Equation Over the Operator You Build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-summary-and-whats-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Summary, and What's Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-actions-as-flows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 6: Actions as Flows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-basis-gauge-and-least-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 7: Basis, Gauge and Least Action
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_12" id="__nav_4_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning with Action Operators
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Learning with Action Operators
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning_with_action_operator/00-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning_with_action_operator/01-actor-critic-and-components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01: Actor-Critic and Components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning_with_action_operator/02-how-gradients-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02: How Gradients Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Research
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research/01-how-the-formalism-evolves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the Formalism Evolves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research/02-learning-through-special-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Through Special Cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ROADMAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notebooks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Notebooks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Field Series
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Field Series
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Series Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/ROADMAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/00_intro_vector_fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    00: Introduction to Vector Fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/01_classical_vector_fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01: Classical Vector Fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/01a_vector_fields_and_odes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01a: Vector Fields and ODEs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/02_functional_fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02: Functional Fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2_7" id="__nav_6_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reinforcement Fields
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reinforcement Fields
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/03_reinforcement_fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/03_reinforcement_fields/03_reinforcement_fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03: Reinforcement Fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/03_reinforcement_fields/03a_particle_coverage_effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03a: Particle Coverage Effects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/03_reinforcement_fields/particle_vs_gradient_fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory: Particle vs Gradient Fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    About
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LICENSE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-why-version-3-starts-with-a-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why Version 3 Starts With a Definition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-two-operators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Two Operators
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Two Operators">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-the-action-in-the-world" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 The action in the world
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-the-operator-the-agent-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 The operator the agent builds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-the-square-that-ties-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 The square that ties them
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-a-worked-example-grl0s-navigator-given-a-heading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 A worked example: GRL0's navigator, given a heading
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-where-the-structure-comes-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Where the Structure Comes From
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-when-the-operator-you-build-can-be-linear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. When the Operator You Build Can Be Linear
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. When the Operator You Build Can Be Linear">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-the-koopman-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 The Koopman operator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-consistency-and-koopman-invariance-are-one-condition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Consistency and Koopman invariance are one condition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-one-subspace-for-every-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 One subspace for every action
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-where-the-error-lives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Where the error lives
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-where-theta-enters-and-how-it-is-learned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Where \(\theta\) Enters, and How It Is Learned
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Where \(\theta\) Enters, and How It Is Learned">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-three-places-the-state-can-enter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Three places the state can enter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-three-signals-that-train-theta-and-the-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Three signals that train \(\theta\) and the operator
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-the-bellman-equation-over-the-operator-you-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The Bellman Equation Over the Operator You Build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-summary-and-whats-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Summary, and What's Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/pleiadian53/GRL/edit/main/docs/action_operator/05-the-operator-you-mean-and-the-operator-you-build.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="part-5-the-operator-you-mean-and-the-operator-you-build">Part 5: The Operator You Mean and the Operator You Build<a class="headerlink" href="#part-5-the-operator-you-mean-and-the-operator-you-build" title="Permanent link">&para;</a></h1>
+<p><strong>Series:</strong> Action Operators in Generalized Reinforcement Learning<br />
+<strong>Part:</strong> 5, the first part of version 3<br />
+<strong>Audience:</strong> Readers who want the formalism restated with what the experiments of Part 4 taught<br />
+<strong>Prerequisites:</strong> Part 2 (Definitions 1 to 3), Part 3 §7 (equivariance in feature space). Part 4 is helpful but not required.</p>
+<hr />
+<h2 id="1-why-version-3-starts-with-a-definition">1. Why Version 3 Starts With a Definition<a class="headerlink" href="#1-why-version-3-starts-with-a-definition" title="Permanent link">&para;</a></h2>
+<p>Part 4 put action operators in front of real data, and the experiments leaned on a distinction that Parts 1 to 3 never made explicit. A cell's response to a gene being switched on is a real transformation of the cell, and nobody can write it down. What the model learned was a different object, a matrix acting on a list of 256 numbers. The two were tied together by an encoder and a training loss, and most of what went right or wrong in Part 4 can be traced to how well that tie held.</p>
+<p>Part 2 has one symbol for both objects. Its transition rule is</p>
+<div class="arithmatex">\[s' = \hat{O}_\theta(s) + \xi,\]</div>
+<p>and the rule can be read in three ways:</p>
+<ol>
+<li><strong>The operator is a model.</strong> The agent learns <span class="arithmatex">\(\hat{O}_\theta\)</span> as an approximation to how the world responds, and <span class="arithmatex">\(\xi\)</span> is the model's error. This is model-based reinforcement learning.</li>
+<li><strong>The operator is a request.</strong> The agent specifies <span class="arithmatex">\(\hat{O}_\theta\)</span> and the environment interprets it, possibly differently. The operator is a way to represent actions, not a description of the dynamics.</li>
+<li><strong>The operator is the structure of the problem.</strong> The environments GRL addresses are those whose dynamics have this form for some family <span class="arithmatex">\(\{\hat{O}_\theta\}\)</span>. The family belongs to the problem specification, and the policy chooses <span class="arithmatex">\(\theta\)</span>.</li>
+</ol>
+<p>Parts 1 and 2 lean on the first reading in their wording ("the agent constructs the transition"), while their mathematics follows the third (the recovery of classical RL in Part 2 §3.1 reads the operator off the environment). This part separates the two objects that the three readings run together. Once they are separated, the readings stop competing: the third describes one object, the first describes the other, and the second turns out not to need an object of its own.</p>
+<hr />
+<h2 id="2-two-operators">2. Two Operators<a class="headerlink" href="#2-two-operators" title="Permanent link">&para;</a></h2>
+<h3 id="21-the-action-in-the-world">2.1 The action in the world<a class="headerlink" href="#21-the-action-in-the-world" title="Permanent link">&para;</a></h3>
+<p><strong>Definition 5.1 (Action in the world).</strong> For each parameter <span class="arithmatex">\(\theta \in \Theta\)</span>, the <strong>action in the world</strong> is the map <span class="arithmatex">\(\hat{O}_\theta : \mathcal{S} \to \mathcal{S}\)</span> that the environment applies when the agent acts with <span class="arithmatex">\(\theta\)</span>:</p>
+<div class="arithmatex">\[s' = \hat{O}_\theta(s) + \xi.\]</div>
+<p>This is Part 2's Definition 1, with its meaning fixed: <span class="arithmatex">\(\hat{O}_\theta\)</span> is what actually happens. The hat marks an operator, as in physics, not an estimate. Sometimes the family <span class="arithmatex">\(\{\hat{O}_\theta\}\)</span> is known exactly, as for a robot whose wheels obey known kinematics. Sometimes it is known only through the states it produces, as for a cell or a person.</p>
+<h3 id="22-the-operator-the-agent-builds">2.2 The operator the agent builds<a class="headerlink" href="#22-the-operator-the-agent-builds" title="Permanent link">&para;</a></h3>
+<p>An agent rarely works with <span class="arithmatex">\(\mathcal{S}\)</span> directly. It works with a representation</p>
+<div class="arithmatex">\[z = \varphi(s) \in \mathcal{Z} = \mathbb{R}^D,\]</div>
+<p>where <span class="arithmatex">\(\varphi\)</span> is the feature map of Part 3, now called the <strong>encoder</strong> because it may be learned, fixed by hand, or pretrained elsewhere.</p>
+<p><strong>Definition 5.2 (Latent operator).</strong> A <strong>latent operator</strong> for the action <span class="arithmatex">\(\theta\)</span> is a map <span class="arithmatex">\(f_\theta : \mathcal{Z} \to \mathcal{Z}\)</span> that the agent can compute, compose and inspect. The usual choice is affine, <span class="arithmatex">\(f_\theta(z) = A_\theta z + b_\theta\)</span>.</p>
+<p>The two operators have opposite virtues. <span class="arithmatex">\(\hat{O}_\theta\)</span> carries the meaning but is often nonlinear, high-dimensional and impossible to write down. <span class="arithmatex">\(f_\theta\)</span> is whatever the agent chooses it to be, so it can be chosen to be simple: linear, composable, close to the identity. The encoder is what lets an agent have both.</p>
+<h3 id="23-the-square-that-ties-them">2.3 The square that ties them<a class="headerlink" href="#23-the-square-that-ties-them" title="Permanent link">&para;</a></h3>
+<p>Nothing in Definition 5.2 connects <span class="arithmatex">\(f_\theta\)</span> to <span class="arithmatex">\(\hat{O}_\theta\)</span>. Calling <span class="arithmatex">\(f_\theta\)</span> "the latent operator for <span class="arithmatex">\(\theta\)</span>" does not make it one, and until something forces the connection, <span class="arithmatex">\(f_\theta\)</span> is a matrix with a suggestive name. What forces it is the requirement that the following square <strong>commutes</strong>:</p>
+<div class="arithmatex">\[
+\begin{array}{ccc}
+s &amp; \xrightarrow{\ \hat{O}_\theta\ } &amp; s' \\[4pt]
+{\scriptstyle \varphi}\big\downarrow &amp; &amp; \big\downarrow{\scriptstyle \varphi} \\[4pt]
+z &amp; \xrightarrow{\ f_\theta\ } &amp; z'
+\end{array}
+\qquad\Longleftrightarrow\qquad
+\varphi\big(\hat{O}_\theta(s)\big) = f_\theta\big(\varphi(s)\big).
+\]</div>
+<p>There are two routes from <span class="arithmatex">\(s\)</span> to the bottom-right corner. Acting first and then encoding gives <span class="arithmatex">\(\varphi(\hat{O}_\theta(s))\)</span>, which is what really happened, written in the agent's coordinates. Encoding first and then applying the agent's operator gives <span class="arithmatex">\(f_\theta(\varphi(s))\)</span>, which is the agent's prediction. When the two agree for every state, <span class="arithmatex">\(f_\theta\)</span> is the action, written in coordinates the agent can compute with. Part 3 §7.1 called this condition <strong>equivariance</strong> and treated it as a property one might train for. In version 3 it is what gives <span class="arithmatex">\(f_\theta\)</span> its meaning.</p>
+<p><strong>Definition 5.3 (Consistency residual).</strong> The <strong>consistency residual</strong> of the action <span class="arithmatex">\(\theta\)</span> at the state <span class="arithmatex">\(s\)</span> is</p>
+<div class="arithmatex">\[r_\theta(s) = \varphi\big(\hat{O}_\theta(s)\big) - f_\theta\big(\varphi(s)\big),\]</div>
+<p>and the latent operator is <strong>consistent</strong> when <span class="arithmatex">\(r_\theta \equiv 0\)</span>.</p>
+<p>Training drives the residual down with the loss of Part 3 §7.3,</p>
+<div class="arithmatex">\[\mathcal{L}_{\text{equiv}} = \mathbb{E}_{s, \theta} \big\lVert f_\theta(\varphi(s)) - \mathrm{sg}\big(\varphi(s')\big) \big\rVert^2,\]</div>
+<p>where <span class="arithmatex">\(s' = \hat{O}_\theta(s) + \xi\)</span> is the observed next state and <span class="arithmatex">\(\mathrm{sg}\)</span> (stop-gradient) holds the target still during the update. Two cautions come with this loss when <span class="arithmatex">\(\varphi\)</span> is also being trained.</p>
+<ul>
+<li><strong>The square can commute for a useless reason.</strong> A constant encoder, <span class="arithmatex">\(\varphi(s) = c\)</span> for every <span class="arithmatex">\(s\)</span>, makes the square commute with <span class="arithmatex">\(f_\theta = I\)</span> and says nothing at all. Anything that trains <span class="arithmatex">\(\varphi\)</span> against this loss needs an anchor that keeps <span class="arithmatex">\(z\)</span> informative: a reconstruction or reward-prediction head, or a penalty that keeps the latents spread out.</li>
+<li><strong>The square constrains the operator, given the encoder.</strong> If <span class="arithmatex">\(\varphi\)</span> discards what the action changes, then <span class="arithmatex">\(\varphi(s) \approx \varphi(s')\)</span>, the square commutes with <span class="arithmatex">\(f_\theta = I\)</span>, and "this action does nothing" is indistinguishable from a good fit.</li>
+</ul>
+<h3 id="24-a-worked-example-grl0s-navigator-given-a-heading">2.4 A worked example: GRL0's navigator, given a heading<a class="headerlink" href="#24-a-worked-example-grl0s-navigator-given-a-heading" title="Permanent link">&para;</a></h3>
+<p>The original paper's running example is an agent on a plane (<a href="../01a-what-grl0-already-had/">Part 1a</a> §1). Its state is a position <span class="arithmatex">\((u, v)\)</span>, and an action with parameters <span class="arithmatex">\((\Delta r, \Delta\theta)\)</span> moves it to <span class="arithmatex">\((u + \Delta r \cos\Delta\theta, v + \Delta r \sin\Delta\theta)\)</span>. That operator is a pure shift, <span class="arithmatex">\(s \mapsto s + b_\theta\)</span>. Shifts can be applied in any order with the same result, which is one reason GRL0's navigator never needed an algebra of actions.</p>
+<p>Now give the agent a heading <span class="arithmatex">\(\beta\)</span>, as a wheeled robot has. Its state is <span class="arithmatex">\(s = (x, y, \beta)\)</span>, and an action <span class="arithmatex">\(\theta = (\Delta r, \Delta\beta)\)</span> drives a distance <span class="arithmatex">\(\Delta r\)</span> along the current heading and then turns by <span class="arithmatex">\(\Delta\beta\)</span>:</p>
+<div class="arithmatex">\[\hat{O}_\theta(x, y, \beta) = (x + \Delta r \cos\beta, y + \Delta r \sin\beta, \beta + \Delta\beta).\]</div>
+<p>This is nonlinear in the state, because the heading enters through <span class="arithmatex">\(\cos\beta\)</span> and <span class="arithmatex">\(\sin\beta\)</span>. The same action moves the robot east when it faces east and north when it faces north.</p>
+<p>Choose the encoder</p>
+<div class="arithmatex">\[\varphi(x, y, \beta) = (x, y, \cos\beta, \sin\beta) = (z_1, z_2, z_3, z_4).\]</div>
+<p>In these coordinates both halves of the action are linear. Driving adds <span class="arithmatex">\(\Delta r\)</span> times <span class="arithmatex">\((z_3, z_4)\)</span> to <span class="arithmatex">\((z_1, z_2)\)</span>, and turning rotates <span class="arithmatex">\((z_3, z_4)\)</span> by <span class="arithmatex">\(\Delta\beta\)</span>:</p>
+<div class="arithmatex">\[
+f_\theta = R(\Delta\beta) T(\Delta r), \qquad
+T(\Delta r) = \begin{pmatrix} 1 &amp; 0 &amp; \Delta r &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; \Delta r \\ 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{pmatrix}, \qquad
+R(\Delta\beta) = \begin{pmatrix} 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; \cos\Delta\beta &amp; -\sin\Delta\beta \\ 0 &amp; 0 &amp; \sin\Delta\beta &amp; \cos\Delta\beta \end{pmatrix}.
+\]</div>
+<p>Check the square at any state: <span class="arithmatex">\(f_\theta(\varphi(s)) = (x + \Delta r \cos\beta, y + \Delta r \sin\beta, \cos(\beta + \Delta\beta), \sin(\beta + \Delta\beta)) = \varphi(\hat{O}_\theta(s))\)</span>. The residual is exactly zero.</p>
+<p>Two things in this example recur through the rest of version 3.</p>
+<ul>
+<li><strong>The effect depends on the state, but the operator does not.</strong> One matrix <span class="arithmatex">\(f_\theta\)</span> serves every state. The dependence of the effect on the heading has moved out of the operator and into the coordinates, where <span class="arithmatex">\(z_3\)</span> and <span class="arithmatex">\(z_4\)</span> carry it.</li>
+<li><strong>The action is built from two moves that do not commute.</strong> Turning and then driving lands somewhere different from driving and then turning. Part 6 writes <span class="arithmatex">\(T\)</span> and <span class="arithmatex">\(R\)</span> as exponentials of two generators, and Part 8 shows that their commutator is a sideways step that neither move makes on its own.</li>
+</ul>
+<hr />
+<h2 id="3-where-the-structure-comes-from">3. Where the Structure Comes From<a class="headerlink" href="#3-where-the-structure-comes-from" title="Permanent link">&para;</a></h2>
+<p>The robot and the cell sit at opposite ends of one dial.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>The action in the world, <span class="arithmatex">\(\hat{O}_\theta\)</span></th>
+<th>The encoder, <span class="arithmatex">\(\varphi\)</span></th>
+<th>The latent operator, <span class="arithmatex">\(f_\theta\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Given pole</strong> (the robot)</td>
+<td>Known: kinematics, rigid motions</td>
+<td>Chosen by hand, or the identity</td>
+<td>Derived, and exactly consistent</td>
+</tr>
+<tr>
+<td><strong>Learned pole</strong> (cells, people)</td>
+<td>Unknown, seen only through data</td>
+<td>Learned or pretrained</td>
+<td>Learned, consistent only approximately</td>
+</tr>
+</tbody>
+</table>
+<p>At the <strong>given pole</strong>, the operator family is part of the problem. This is the third reading of §1, and it remains GRL's primary statement: the environments GRL addresses are those whose dynamics have operator structure, and the policy chooses within that structure. Part 2's transition rule <span class="arithmatex">\(s' = \hat{O}_\theta(s) + \xi\)</span> is a claim about the environment class, and <span class="arithmatex">\(\xi\)</span> is whatever the family does not capture.</p>
+<p>At the <strong>learned pole</strong>, the operator is not given, so the agent learns <span class="arithmatex">\(f_\theta\)</span>, and possibly <span class="arithmatex">\(\varphi\)</span>, from observed transitions. This is the first reading of §1, and it is model-based reinforcement learning with operator-structured dynamics. It is an extension of the primary framing rather than a replacement for it, and Part 4's experiments sit entirely at this pole.</p>
+<p>The second reading needs no object of its own. If the environment responds to <span class="arithmatex">\(\theta\)</span> differently from what the agent intended, the response is still some map, and that map is <span class="arithmatex">\(\hat{O}_\theta\)</span>. The gap between intention and response is the residual <span class="arithmatex">\(r_\theta\)</span>.</p>
+<p>Familiar settings are corners of the same picture:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th><span class="arithmatex">\(\varphi\)</span></th>
+<th><span class="arithmatex">\(f_\theta\)</span></th>
+<th>Consistency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Part 2 as written (version 2)</td>
+<td>identity</td>
+<td><span class="arithmatex">\(\hat{O}_\theta\)</span> itself</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td>Classical RL, recovered</td>
+<td>identity</td>
+<td>one operator per discrete action</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td>Latent world models (Dreamer, MuZero, JEPA predictors)</td>
+<td>learned</td>
+<td>learned, action-conditioned</td>
+<td>trained toward in some (Dreamer, JEPA), not asked for in others (MuZero)</td>
+</tr>
+<tr>
+<td>Part 4, cell perturbation</td>
+<td>pretrained, then frozen</td>
+<td><span class="arithmatex">\(\exp(M_p) z + b_p\)</span>, learned</td>
+<td>trained on populations, since cells come unpaired</td>
+</tr>
+<tr>
+<td>Following a person over time</td>
+<td>learned</td>
+<td>one matrix and shift per kind of action</td>
+<td>trained by forecasting, since the same person is seen before and after</td>
+</tr>
+</tbody>
+</table>
+<p>The recovery of classical RL deserves a plain statement here. Wrapping each discrete action <span class="arithmatex">\(a_i\)</span> as an operator, <span class="arithmatex">\(\hat{O}_{a_i}(s) = \mathbb{E}[s' \mid s, a_i]\)</span>, places any classical MDP in this notation. That is a relabeling. It does not show that operators improve on classical RL for every problem. What GRL adds shows up where the operator family has structure to exploit: continuity in <span class="arithmatex">\(\theta\)</span>, composition, and the algebra that later parts develop.</p>
+<p><strong>What becomes of "the environment only adds noise."</strong> Part 2 §1 says that under the operator framework the environment's role is reduced to adding noise. At the given pole that is a modeling assumption about the environment class, and it can be checked. At the learned pole it is not true: the environment applies <span class="arithmatex">\(\hat{O}_\theta\)</span>, and the agent's <span class="arithmatex">\(f_\theta\)</span> is a model of it. The model's error is the residual <span class="arithmatex">\(r_\theta\)</span>, which is structured, depends on the state and the action, and is not Gaussian in general. Version 3 keeps the agent as the one who <em>builds</em> an operator, and specifies that what it builds is <span class="arithmatex">\(f_\theta\)</span>.</p>
+<hr />
+<h2 id="4-when-the-operator-you-build-can-be-linear">4. When the Operator You Build Can Be Linear<a class="headerlink" href="#4-when-the-operator-you-build-can-be-linear" title="Permanent link">&para;</a></h2>
+<p>The robot's latent operator came out linear because we found the right coordinates. Whether such coordinates exist in general is an old question with a precise answer.</p>
+<h3 id="41-the-koopman-operator">4.1 The Koopman operator<a class="headerlink" href="#41-the-koopman-operator" title="Permanent link">&para;</a></h3>
+<p>For each action <span class="arithmatex">\(\theta\)</span>, the <strong>Koopman operator</strong> <span class="arithmatex">\(\mathcal{K}_\theta\)</span> acts on functions of the state, called <strong>observables</strong>, <span class="arithmatex">\(g : \mathcal{S} \to \mathbb{R}\)</span>:</p>
+<div class="arithmatex">\[(\mathcal{K}_\theta g)(s) = g\big(\hat{O}_\theta(s)\big).\]</div>
+<p>In words, <span class="arithmatex">\(\mathcal{K}_\theta g\)</span> reports what <span class="arithmatex">\(g\)</span> will read after the action, as a function of the state before it. <span class="arithmatex">\(\mathcal{K}_\theta\)</span> is linear in <span class="arithmatex">\(g\)</span> however nonlinear <span class="arithmatex">\(\hat{O}_\theta\)</span> is, because <span class="arithmatex">\((\alpha g_1 + \beta g_2) \circ \hat{O}_\theta = \alpha (g_1 \circ \hat{O}_\theta) + \beta (g_2 \circ \hat{O}_\theta)\)</span>. The nonlinearity has not been approximated away. It has moved into the functions the operator acts on (<a href="https://doi.org/10.1073/pnas.17.5.315">Koopman, 1931</a>).</p>
+<p>The price is dimension: the space of all observables is infinite-dimensional. Everything practical depends on finding a finite set of observables whose span the dynamics never leave.</p>
+<h3 id="42-consistency-and-koopman-invariance-are-one-condition">4.2 Consistency and Koopman invariance are one condition<a class="headerlink" href="#42-consistency-and-koopman-invariance-are-one-condition" title="Permanent link">&para;</a></h3>
+<p>Each coordinate of the encoder is an observable, <span class="arithmatex">\(z_i = \varphi_i(s)\)</span>. Part 3 §7.4 noted that a feature map satisfying the equivariance condition with a linear <span class="arithmatex">\(f_\theta\)</span> spans a Koopman-invariant subspace. In version 3 the statement runs in both directions.</p>
+<p><strong>Proposition 5.1.</strong> Let <span class="arithmatex">\(f_\theta(z) = A_\theta z\)</span>. The square of §2.3 commutes for every state if and only if, for every coordinate <span class="arithmatex">\(i\)</span>,</p>
+<div class="arithmatex">\[\mathcal{K}_\theta \varphi_i = \sum_{j=1}^{D} (A_\theta)_{ij} \varphi_j,\]</div>
+<p>that is, if and only if the span of <span class="arithmatex">\(\varphi_1, \ldots, \varphi_D\)</span> is invariant under <span class="arithmatex">\(\mathcal{K}_\theta\)</span>, and <span class="arithmatex">\(A_\theta\)</span> is the matrix of <span class="arithmatex">\(\mathcal{K}_\theta\)</span> on that span.</p>
+<p><em>Proof.</em> The <span class="arithmatex">\(i\)</span>-th coordinate of <span class="arithmatex">\(\varphi(\hat{O}_\theta(s))\)</span> is <span class="arithmatex">\(\varphi_i(\hat{O}_\theta(s)) = (\mathcal{K}_\theta \varphi_i)(s)\)</span>. The <span class="arithmatex">\(i\)</span>-th coordinate of <span class="arithmatex">\(A_\theta \varphi(s)\)</span> is <span class="arithmatex">\(\sum_j (A_\theta)_{ij} \varphi_j(s)\)</span>. The square commutes for every <span class="arithmatex">\(s\)</span> exactly when these two functions of <span class="arithmatex">\(s\)</span> are equal for every <span class="arithmatex">\(i\)</span>. <span class="arithmatex">\(\square\)</span></p>
+<p>An affine <span class="arithmatex">\(f_\theta(z) = A_\theta z + b_\theta\)</span> fits the same statement once a constant observable <span class="arithmatex">\(\varphi_0 \equiv 1\)</span> is added to the encoder.</p>
+<p>So the two questions "does the agent's operator mean the action?" and "do the encoder's coordinates close under the dynamics?" are the same question whenever <span class="arithmatex">\(f_\theta\)</span> is linear. Training against <span class="arithmatex">\(\mathcal{L}_{\text{equiv}}\)</span> is training toward Koopman coordinates, and an encoder trained without it has no particular reason to supply them. This is the program of deep Koopman methods, which learn <span class="arithmatex">\(\varphi\)</span> jointly with linear dynamics (<a href="https://doi.org/10.1038/s41467-018-07210-0">Lusch, Kutz and Brunton, 2018</a>).</p>
+<p>The robot satisfies the proposition with <span class="arithmatex">\(D = 4\)</span>: <span class="arithmatex">\(\mathcal{K}_\theta\)</span> maps <span class="arithmatex">\(\cos\beta\)</span> to <span class="arithmatex">\(\cos(\beta + \Delta\beta) = \cos\Delta\beta \cos\beta - \sin\Delta\beta \sin\beta\)</span>, which is again in the span, and likewise for the other three coordinates. Most systems are less obliging. Under <span class="arithmatex">\(s \mapsto s^2\)</span>, tracking <span class="arithmatex">\(s\)</span> requires <span class="arithmatex">\(s^2\)</span>, which requires <span class="arithmatex">\(s^4\)</span>, and the span never closes. A finite invariant span is a property of the system and the chosen coordinates together, and it is worth knowing which systems have one before assuming it.</p>
+<h3 id="43-one-subspace-for-every-action">4.3 One subspace for every action<a class="headerlink" href="#43-one-subspace-for-every-action" title="Permanent link">&para;</a></h3>
+<p>Classical Koopman theory concerns a single dynamics. An agent has a family, one <span class="arithmatex">\(\hat{O}_\theta\)</span> for every <span class="arithmatex">\(\theta\)</span>, and a single encoder must serve all of them. Proposition 5.1 then asks for a span that is invariant under every <span class="arithmatex">\(\mathcal{K}_\theta\)</span> at once. That is a stronger demand than invariance under one, and the theory of controlled Koopman operators is less settled than the autonomous case. GRL uses it as a well-motivated extension and does not claim it as an inherited theorem.</p>
+<h3 id="44-where-the-error-lives">4.4 Where the error lives<a class="headerlink" href="#44-where-the-error-lives" title="Permanent link">&para;</a></h3>
+<p>Real encoders are not exactly invariant. Write the best linear fit and what it misses,</p>
+<div class="arithmatex">\[\mathcal{K}_\theta \varphi_i = \sum_j (A_\theta)_{ij} \varphi_j + \rho_{\theta, i},\]</div>
+<p>where <span class="arithmatex">\(\rho_{\theta, i}\)</span> is the part of <span class="arithmatex">\(\mathcal{K}_\theta \varphi_i\)</span> outside the span. The consistency residual is <span class="arithmatex">\(r_\theta = (\rho_{\theta, 1}, \ldots, \rho_{\theta, D})\)</span>, and two consequences follow.</p>
+<p><strong>The error belongs to the encoder.</strong> No choice of <span class="arithmatex">\(A_\theta\)</span> removes <span class="arithmatex">\(\rho_\theta\)</span>, because <span class="arithmatex">\(\rho_\theta\)</span> points in directions the span cannot represent. When the residual is large, a more expressive latent operator treats the symptom. The repair is coordinates that close.</p>
+<p><strong>The error compounds over a plan.</strong> Suppose the model rolls forward <span class="arithmatex">\(k\)</span> steps, <span class="arithmatex">\(\hat{z}_{t+1} = A \hat{z}_t\)</span>, from the true start <span class="arithmatex">\(\hat{z}_0 = \varphi(s_0)\)</span>, while the encoded true states satisfy <span class="arithmatex">\(z_{t+1} = A z_t + r_t\)</span>. The error <span class="arithmatex">\(e_t = z_t - \hat{z}_t\)</span> obeys <span class="arithmatex">\(e_{t+1} = A e_t + r_t\)</span> with <span class="arithmatex">\(e_0 = 0\)</span>, so</p>
+<div class="arithmatex">\[\lVert e_k \rVert \le \sum_{j=0}^{k-1} \lVert A \rVert^j \max_t \lVert r_t \rVert.\]</div>
+<p>A one-step error that looks negligible can grow geometrically when <span class="arithmatex">\(\lVert A \rVert &gt; 1\)</span>. Single-action settings such as Part 4 never pay this bill. A plan does, and Part 7 shows that the least-action penalty is what keeps <span class="arithmatex">\(\lVert A \rVert\)</span> in check.</p>
+<p><strong>What the cells measured.</strong> In Part 4's setting, ssl-lab tested whether the frozen encoder's coordinates were close to invariant, by fitting an affine map and a flexible nonlinear map to carry each population of control cells onto the matching perturbed population. The nonlinear map explained only about 1.5% more of the response, within the roughly twenty directions that a few hundred cells per perturbation can resolve (<a href="https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/co-adaptation/docs/00-the-premise-as-a-number.md">co-adaptation, chapter 0</a>; <a href="https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/docs/results/round-05-koopman-probe.md">round 5 of the results ledger</a>). The encoder had never been trained for this property, so it held by luck of the representation rather than by design. The measurement is population-level and one-step, and it says nothing about how the residual would accumulate over a sequence.</p>
+<hr />
+<h2 id="5-where-theta-enters-and-how-it-is-learned">5. Where <span class="arithmatex">\(\theta\)</span> Enters, and How It Is Learned<a class="headerlink" href="#5-where-theta-enters-and-how-it-is-learned" title="Permanent link">&para;</a></h2>
+<p>A natural question about Part 2's pipeline <span class="arithmatex">\(s \to \theta \to \Phi(\theta, s) \to \hat{O}_\theta \to s'\)</span> is where the state enters and how the parameters are found. The two-operator picture makes both answers sharper.</p>
+<h3 id="51-three-places-the-state-can-enter">5.1 Three places the state can enter<a class="headerlink" href="#51-three-places-the-state-can-enter" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>In the choice.</strong> The policy reads the state: <span class="arithmatex">\(\theta = \pi_\psi(z)\)</span>. Different states call for different actions.</li>
+<li><strong>In the operator.</strong> The generator builds an operator that depends on the state, <span class="arithmatex">\(\Phi(\theta, s)\)</span>. Part 2's field operators do this: the displacement <span class="arithmatex">\(F_\theta(s)\)</span> differs from state to state.</li>
+<li><strong>In the coordinates.</strong> The operator is the same for every state, <span class="arithmatex">\(f_\theta(z) = A_\theta z\)</span>, and the effect still varies from state to state because the coordinates carry that variation.</li>
+</ol>
+<p>The robot is the third case. Its single matrix <span class="arithmatex">\(f_\theta\)</span> moves the robot east or north depending on <span class="arithmatex">\(z_3\)</span> and <span class="arithmatex">\(z_4\)</span>. Good coordinates move state dependence out of the operator, which is what makes operators cheap to compose: a plan becomes a product of matrices, independent of the states it will pass through. The cell experiments of Part 4 also used the third case, with one operator per perturbation shared by every cell. That choice is a modeling claim, namely that an action's effect is the same operator wherever it is applied in latent coordinates. Where it fails, the first two cases are the fallbacks.</p>
+<h3 id="52-three-signals-that-train-theta-and-the-operator">5.2 Three signals that train <span class="arithmatex">\(\theta\)</span> and the operator<a class="headerlink" href="#52-three-signals-that-train-theta-and-the-operator" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>What is trained</th>
+<th>Needs</th>
+<th>Where it is developed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reward</strong></td>
+<td>The policy <span class="arithmatex">\(\pi_\psi\)</span> that chooses <span class="arithmatex">\(\theta\)</span></td>
+<td>An environment that returns rewards</td>
+<td>Part 2 §5; <a href="../../learning_with_action_operator/00-overview/">Learning with Action Operators</a></td>
+</tr>
+<tr>
+<td><strong>Prediction</strong></td>
+<td><span class="arithmatex">\(f_\theta\)</span>, and <span class="arithmatex">\(\varphi\)</span> if it is learned</td>
+<td>Observed transitions <span class="arithmatex">\((s, \theta, s')\)</span></td>
+<td>§2.3 above</td>
+</tr>
+<tr>
+<td><strong>Population matching</strong></td>
+<td><span class="arithmatex">\(f_\theta\)</span> when before and after are never seen for the same individual</td>
+<td>Two populations per action</td>
+<td>Part 4 §3.4; Part 9</td>
+</tr>
+</tbody>
+</table>
+<p>Prediction needs no reward. An agent can learn what its actions do before it has any goal, which is how the person-level experiments in ssl-lab learn their operators. Reward enters only when there is something to optimize, and then the policy is trained by the pathwise gradient through <span class="arithmatex">\(f_\theta\)</span>, as the Learning series describes.</p>
+<hr />
+<h2 id="6-the-bellman-equation-over-the-operator-you-build">6. The Bellman Equation Over the Operator You Build<a class="headerlink" href="#6-the-bellman-equation-over-the-operator-you-build" title="Permanent link">&para;</a></h2>
+<p>Part 2 §5 writes the generalized Bellman equation over the action in the world:</p>
+<div class="arithmatex">\[Q(s, \theta) = R(s, \hat{O}_\theta(s)) - \lambda E(\hat{O}_\theta) + \gamma \mathbb{E}_\xi \big[V(\hat{O}_\theta(s) + \xi)\big].\]</div>
+<p>At the given pole this can be evaluated as written. At the learned pole the agent cannot evaluate <span class="arithmatex">\(\hat{O}_\theta\)</span>, so it backs up through its own operator:</p>
+<div class="arithmatex">\[\hat{Q}(z, \theta) = \hat{R}(z, f_\theta(z)) - \lambda E(f_\theta) + \gamma \hat{V}\big(f_\theta(z)\big).\]</div>
+<p>How much does the substitution cost? For one step, in a deterministic environment, it is controlled by the residual.</p>
+<p><strong>Proposition 5.2.</strong> Let <span class="arithmatex">\(\hat{V}\)</span> be <span class="arithmatex">\(L\)</span>-Lipschitz on <span class="arithmatex">\(\mathcal{Z}\)</span>, and let <span class="arithmatex">\(z = \varphi(s)\)</span>. Then the future-value term computed through the latent operator differs from the one computed at the encoded true next state by at most</p>
+<div class="arithmatex">\[\gamma \big| \hat{V}(f_\theta(z)) - \hat{V}(\varphi(\hat{O}_\theta(s))) \big| \le \gamma L \lVert r_\theta(s) \rVert.\]</div>
+<p><em>Proof.</em> By the Lipschitz property, <span class="arithmatex">\(|\hat{V}(a) - \hat{V}(b)| \le L \lVert a - b \rVert\)</span>, and <span class="arithmatex">\(f_\theta(z) - \varphi(\hat{O}_\theta(s)) = -r_\theta(s)\)</span> by Definition 5.3. <span class="arithmatex">\(\square\)</span></p>
+<p>The proposition is simple, and its point is where it puts the burden. A planner that looks <span class="arithmatex">\(k\)</span> steps ahead through <span class="arithmatex">\(f_\theta\)</span> pays the compounded error of §4.4, so the quality of the square, not the cleverness of the planner, sets the horizon over which a learned operator can be trusted. The digital-phenotyping studies in ssl-lab show the practical form of this: a planner searching through a learned model finds exactly the actions the model has never seen, expects them to work, and is wrong (Part 9).</p>
+<p>The energy term changes too. <span class="arithmatex">\(E(\hat{O}_\theta)\)</span> penalized how far the action in the world departs from the identity. With a learned operator the penalty is placed on <span class="arithmatex">\(f_\theta\)</span>, so it depends on the coordinates. Part 4 found that a small change in a cell's genes was a large move in the encoder's coordinates. Part 7 takes up what that means for least action.</p>
+<hr />
+<h2 id="7-summary-and-whats-next">7. Summary, and What's Next<a class="headerlink" href="#7-summary-and-whats-next" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>In version 2</th>
+<th>In version 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An action is a map <span class="arithmatex">\(\hat{O}: \mathcal{S} \to \mathcal{S}\)</span> (Definition 1)</td>
+<td>Unchanged, and now called the action in the world</td>
+</tr>
+<tr>
+<td>"The agent constructs the transition"</td>
+<td>The agent builds a latent operator <span class="arithmatex">\(f_\theta\)</span> and chooses <span class="arithmatex">\(\theta\)</span>. At the given pole, the operator family is part of the problem</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(s' = \hat{O}(s) + \xi\)</span> with Gaussian <span class="arithmatex">\(\xi\)</span></td>
+<td>A statement about the environment class at the given pole. At the learned pole, the model's error is the consistency residual, which is structured</td>
+</tr>
+<tr>
+<td>Equivariance as a training option (Part 3 §7)</td>
+<td>The condition that gives the latent operator its meaning</td>
+</tr>
+<tr>
+<td>Koopman as an analogy (Part 3 §7.4)</td>
+<td>For a linear operator, consistency and Koopman invariance are the same condition (Proposition 5.1)</td>
+</tr>
+<tr>
+<td>Classical RL as a special case</td>
+<td>A relabeling, with <span class="arithmatex">\(\varphi\)</span> the identity and a finite operator family. GRL's contribution lies where the family has structure</td>
+</tr>
+</tbody>
+</table>
+<p>The robot's latent operator was a product of two matrices, <span class="arithmatex">\(f_\theta = R(\Delta\beta) T(\Delta r)\)</span>. Each of them is the exponential of a simpler matrix, a generator, and that is no accident: each is what a steady motion produces after one unit of time. <strong><a href="../06-actions-as-flows/">Part 6</a></strong> develops this, explains why <span class="arithmatex">\(\exp(M)\)</span> is the natural form for an operator that comes from motion, and states what the form gives for free and what it costs. <strong>Part 7</strong> asks where the generator comes from when it must be learned. <strong>Part 8</strong> turns to composition, where the robot's two moves fail to commute and the failure turns out to be useful. <strong>Part 9</strong> asks what an operator can be learned from.</p>
+<hr />
+<p><strong>Related documents:</strong></p>
+<ul>
+<li>Part 2: <a href="../02-action-operator-formalization/">Action Operator Formalization</a>. Definition 1 and the generalized Bellman equation, restated here.</li>
+<li>Part 3: <a href="../03-from-fixed-to-learned-kernels/">From Fixed to Learned Kernels</a>. §7 introduced equivariance and the Koopman connection.</li>
+<li>Part 4: <a href="../04-the-minimum-viable-experiment/">The Minimum Viable Experiment</a>. The experiments that made this distinction necessary.</li>
+<li><a href="../../learning_with_action_operator/00-overview/">Learning with Action Operators</a>. How a reward trains the policy through the pipeline.</li>
+<li>Numerical checks for every computable claim in this part: <code>scripts/checks/part05_two_operators.py</code> in the repository.</li>
+</ul>
+<p><strong>In ssl-lab</strong> (<a href="https://github.com/pleiadian53/ssl-lab">github.com/pleiadian53/ssl-lab</a>), where this distinction was developed on real data:</p>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/action-operator/docs/01-what-an-operator-is.md">What an operator is</a></td>
+<td>The two operators and the commuting square, worked through for cells</td>
+</tr>
+<tr>
+<td><a href="https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/action-operator/docs/02-why-linear-koopman.md">When can the operator be linear?</a></td>
+<td>The Koopman argument at length, with an exactly linearizable example</td>
+</tr>
+<tr>
+<td><a href="https://github.com/pleiadian53/ssl-lab/blob/main/docs/operator_world_models/01-state-and-latent-operators.md">State and latent operators</a></td>
+<td>The same picture for world models, and the given and learned poles</td>
+</tr>
+<tr>
+<td><a href="https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/co-adaptation/docs/00-the-premise-as-a-number.md">The premise as a number</a></td>
+<td>How the near-linearity of the cell encoder was measured</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 GRL Research Team
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/pleiadian53/GRL" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

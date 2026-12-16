@@ -1,0 +1,3525 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Physics-grounded reinforcement learning with particle-based belief representations">
+      
+      
+        <meta name="author" content="GRL Research Team">
+      
+      
+        <link rel="canonical" href="https://pleiadian53.github.io/GRL/action_operator/07-basis-gauge-and-least-action/">
+      
+      
+        <link rel="prev" href="../06-actions-as-flows/">
+      
+      
+        <link rel="next" href="../../learning_with_action_operator/00-overview/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Part 7: Basis, Gauge and Least Action - Generalized Reinforcement Learning (GRL)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#part-7-basis-gauge-and-least-action" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Generalized Reinforcement Learning (GRL)" class="md-header__button md-logo" aria-label="Generalized Reinforcement Learning (GRL)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Generalized Reinforcement Learning (GRL)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Part 7: Basis, Gauge and Least Action
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/pleiadian53/GRL" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    pleiadian53/GRL
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorials/quickstart/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Quickstart
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../GRL0/" class="md-tabs__link">
+          
+  
+  
+  GRL v0 (Tutorial Paper)
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../01-the-grl0-gap/" class="md-tabs__link">
+          
+  
+  
+  Action Operators
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../research/" class="md-tabs__link">
+          
+  
+  
+  Research
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../notebooks/" class="md-tabs__link">
+          
+  
+  
+  Notebooks
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../CONTRIBUTING/" class="md-tabs__link">
+          
+  
+  
+  About
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Generalized Reinforcement Learning (GRL)" class="md-nav__button md-logo" aria-label="Generalized Reinforcement Learning (GRL)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Generalized Reinforcement Learning (GRL)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/pleiadian53/GRL" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    pleiadian53/GRL
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GRL v0 (Tutorial Paper)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GRL v0 (Tutorial Paper)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part I: Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part I: Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/00-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 0: Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/01-core-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 1: Core Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/02-rkhs-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 2: RKHS Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/03-energy-and-fitness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 3: Energy and Fitness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/03a-least-action-principle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 3a: Least Action Principle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/04-reinforcement-field/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 4: Reinforcement Field
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/04a-riesz-representer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 4a: Riesz Representer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/05-particle-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 5: Particle Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/06-memory-update/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 6: MemoryUpdate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/06a-advanced-memory-dynamics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 6a: Advanced Memory Dynamics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/07-rf-sarsa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 7: RF-SARSA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/tutorials/07a-continuous-policy-inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 7a: Continuous Policy Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quantum-Inspired Extensions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quantum-Inspired Extensions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/01-rkhs-quantum-parallel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01: RKHS-QM Parallel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/01a-wavefunction-interpretation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01a: Wavefunction Interpretation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/02-rkhs-basis-and-amplitudes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02: Basis and Amplitudes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/03-complex-rkhs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03: Complex RKHS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/04-action-and-state-fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04: Action and State Fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/05-concept-projections-and-measurements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05: Concept Projections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/06-agent-state-and-belief-evolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06: Agent State and Belief
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/07-learning-the-field-beyond-gp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07: Learning Beyond GP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/08-memory-dynamics-formation-consolidation-retrieval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08: Memory Dynamics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/quantum_inspired/09-path-integrals-and-action-principles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09: Path Integrals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/implementation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implementation Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GRL0/recovering_classical_rl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recovering Classical RL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Action Operators
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Action Operators
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-the-grl0-gap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1: The GRL0 Gap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01a-what-grl0-already-had/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1a: The Action Operator in GRL0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01b-what-the-soft-state-became/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1b: What the Soft State Became
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-action-operator-formalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2: Action Operator Formalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-from-fixed-to-learned-kernels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3: From Fixed to Learned Kernels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-the-minimum-viable-experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4: The Minimum Viable Experiment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04a-does-the-bracket-predict-interaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4a: Does the Bracket Predict Interaction?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04b-where-the-score-comes-from/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4b: Where the Score Comes From
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-the-operator-you-mean-and-the-operator-you-build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5: The Operator You Mean and the Operator You Build
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-actions-as-flows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 6: Actions as Flows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 7: Basis, Gauge and Least Action
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 7: Basis, Gauge and Least Action
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-where-part-6-left-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Where Part 6 Left Off
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-what-a-basis-decides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. What a Basis Decides
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. What a Basis Decides">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-what-can-be-represented" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 What can be represented
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-which-interactions-can-be-represented" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Which interactions can be represented
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-whether-composition-stays-in-the-family" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Whether composition stays in the family
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-the-dial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 The dial
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-gauge-freedom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The Gauge Freedom
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-least-action-placed-correctly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Least Action, Placed Correctly
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Least Action, Placed Correctly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-a-penalty-that-regularizes-nothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 A penalty that regularizes nothing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-the-penalty-is-a-kinetic-energy-and-it-depends-on-the-coordinates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 The penalty is a kinetic energy, and it depends on the coordinates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-what-the-penalty-buys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 What the penalty buys
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-how-energy-composes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. How Energy Composes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. How Energy Composes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-a-correction-to-part-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 A correction to Part 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-the-statements-that-hold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 The statements that hold
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-the-coupling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 The coupling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-the-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The Policy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-summary-and-whats-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Summary, and What's Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_12" id="__nav_4_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning with Action Operators
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Learning with Action Operators
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning_with_action_operator/00-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning_with_action_operator/01-actor-critic-and-components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01: Actor-Critic and Components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning_with_action_operator/02-how-gradients-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02: How Gradients Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Research
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research/01-how-the-formalism-evolves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the Formalism Evolves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research/02-learning-through-special-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Through Special Cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ROADMAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notebooks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Notebooks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Field Series
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Field Series
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Series Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/ROADMAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/00_intro_vector_fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    00: Introduction to Vector Fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/01_classical_vector_fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01: Classical Vector Fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/01a_vector_fields_and_odes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01a: Vector Fields and ODEs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/02_functional_fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02: Functional Fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2_7" id="__nav_6_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reinforcement Fields
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reinforcement Fields
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/03_reinforcement_fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/03_reinforcement_fields/03_reinforcement_fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03: Reinforcement Fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/03_reinforcement_fields/03a_particle_coverage_effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03a: Particle Coverage Effects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/field_series/03_reinforcement_fields/particle_vs_gradient_fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory: Particle vs Gradient Fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    About
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LICENSE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-where-part-6-left-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Where Part 6 Left Off
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-what-a-basis-decides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. What a Basis Decides
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. What a Basis Decides">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-what-can-be-represented" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 What can be represented
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-which-interactions-can-be-represented" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Which interactions can be represented
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-whether-composition-stays-in-the-family" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Whether composition stays in the family
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-the-dial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 The dial
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-gauge-freedom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The Gauge Freedom
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-least-action-placed-correctly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Least Action, Placed Correctly
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Least Action, Placed Correctly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-a-penalty-that-regularizes-nothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 A penalty that regularizes nothing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-the-penalty-is-a-kinetic-energy-and-it-depends-on-the-coordinates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 The penalty is a kinetic energy, and it depends on the coordinates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-what-the-penalty-buys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 What the penalty buys
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-how-energy-composes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. How Energy Composes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. How Energy Composes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-a-correction-to-part-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 A correction to Part 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-the-statements-that-hold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 The statements that hold
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-the-coupling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 The coupling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-the-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The Policy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-summary-and-whats-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Summary, and What's Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/pleiadian53/GRL/edit/main/docs/action_operator/07-basis-gauge-and-least-action.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="part-7-basis-gauge-and-least-action">Part 7: Basis, Gauge and Least Action<a class="headerlink" href="#part-7-basis-gauge-and-least-action" title="Permanent link">&para;</a></h1>
+<p><strong>Series:</strong> Action Operators in Generalized Reinforcement Learning<br />
+<strong>Part:</strong> 7, version 3<br />
+<strong>Audience:</strong> Readers who want to know where a learned generator comes from, what can be read off it, and how the least-action penalty should be placed<br />
+<strong>Prerequisites:</strong> Part 6 (generators and the exponential). Part 2 §4.2 and §5 introduce the energy that this part revisits.</p>
+<hr />
+<h2 id="1-where-part-6-left-off">1. Where Part 6 Left Off<a class="headerlink" href="#1-where-part-6-left-off" title="Permanent link">&para;</a></h2>
+<p>Part 6 treated the generator <span class="arithmatex">\(M\)</span> as one matrix. For the navigator that is fine: <span class="arithmatex">\(M\)</span> is <span class="arithmatex">\(4 \times 4\)</span> and written down by hand. For a learned operator on a latent of <span class="arithmatex">\(D = 256\)</span> numbers, <span class="arithmatex">\(M\)</span> has <span class="arithmatex">\(65{,}536\)</span> entries, and a policy that had to output all of them for every action would learn slowly and generalize poorly. In practice the generator is assembled from parts:</p>
+<div class="arithmatex">\[c \xrightarrow{\ \pi\ } \alpha \longrightarrow M = \sum_{i=1}^{m} \alpha_i B_i \xrightarrow{\ \exp\ } A = \exp(M).\]</div>
+<p>An action description <span class="arithmatex">\(c\)</span> (a gene to activate, the grams of a meal, a speed and a turning rate) goes through a <strong>policy</strong> <span class="arithmatex">\(\pi\)</span> that outputs a short vector of <strong>coefficients</strong> <span class="arithmatex">\(\alpha \in \mathbb{R}^m\)</span>. The coefficients mix a set of <strong>basis generators</strong> <span class="arithmatex">\(B_1, \ldots, B_m\)</span> into the generator, and the exponential turns the generator into the operator.</p>
+<p>This makes precise the title of Part 1's first piece, "the action is the transformation; parameters are its coordinates." The basis is a coordinate system on the space of generators, and <span class="arithmatex">\(\alpha\)</span> holds the coordinates. The navigator already has this form: its basis is <span class="arithmatex">\(\{B_{\text{drive}}, B_{\text{turn}}\}\)</span> and its coefficients are the speed and turning rate, <span class="arithmatex">\(\alpha = (v, \omega)\)</span>.</p>
+<p>The three objects carry different weight:</p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>What it decides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The basis <span class="arithmatex">\(\{B_i\}\)</span></td>
+<td>Which transformations can be represented at all, which interactions between actions can be represented, and whether anything can be read off a single generator</td>
+</tr>
+<tr>
+<td>The policy <span class="arithmatex">\(\pi\)</span></td>
+<td>How an action description selects among the representable transformations</td>
+</tr>
+<tr>
+<td>The energy <span class="arithmatex">\(E\)</span></td>
+<td>How far an operator may depart from doing nothing, and therefore how far a plan can be trusted</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-what-a-basis-decides">2. What a Basis Decides<a class="headerlink" href="#2-what-a-basis-decides" title="Permanent link">&para;</a></h2>
+<h3 id="21-what-can-be-represented">2.1 What can be represented<a class="headerlink" href="#21-what-can-be-represented" title="Permanent link">&para;</a></h3>
+<p>The generator lies in the span of the basis, so the operator lies in whatever part of the group that span can reach. Part 6 §5 showed that restricting the generator restricts the operator to a subgroup. The basis is how that restriction is applied in practice: a basis of skew-symmetric matrices makes every action a rotation, however the data push. Structure enters as a fact about the architecture, not as a penalty the optimizer can trade away.</p>
+<h3 id="22-which-interactions-can-be-represented">2.2 Which interactions can be represented<a class="headerlink" href="#22-which-interactions-can-be-represented" title="Permanent link">&para;</a></h3>
+<p>Part 8 shows that how two actions interact is governed by the <strong>commutator</strong> of their generators, <span class="arithmatex">\([X, Y] = XY - YX\)</span>. The basis confines every commutator the model can produce.</p>
+<p><strong>Proposition 7.1 (Bracket confinement).</strong> If <span class="arithmatex">\(M_A = \sum_i \alpha_i B_i\)</span> and <span class="arithmatex">\(M_B = \sum_j \beta_j B_j\)</span>, then</p>
+<div class="arithmatex">\[[M_A, M_B] = \sum_{i,j} \alpha_i \beta_j [B_i, B_j],\]</div>
+<p>so every commutator lies in the span of the pairwise commutators of the basis.</p>
+<p><em>Proof.</em> The commutator is bilinear. <span class="arithmatex">\(\square\)</span></p>
+<p>A small basis is therefore a strong prior on interactions, and no basis at all, a dense generator per action, is no prior: the commutator can point in any of <span class="arithmatex">\(D^2\)</span> directions, including ones the training never constrained. That is what happened in round 4 of the cell experiments, the round whose bracket did not track genetic interaction (<a href="../04a-does-the-bracket-predict-interaction/">Part 4a</a>).</p>
+<h3 id="23-whether-composition-stays-in-the-family">2.3 Whether composition stays in the family<a class="headerlink" href="#23-whether-composition-stays-in-the-family" title="Permanent link">&para;</a></h3>
+<p>If every pairwise commutator of the basis is again a combination of basis elements, the span is closed under the bracket. It is then a <strong>Lie subalgebra</strong>, and composing actions never leaves the family the basis describes: near the identity, the generator of a composite is again in the span (this follows from the series of Part 8 §2, which contains only nested commutators).</p>
+<p>The navigator's basis is not closed. <span class="arithmatex">\([B_{\text{drive}}, B_{\text{turn}}]\)</span> is a third generator, a step sideways, which neither basis element contains. Adding it closes the algebra into the three-dimensional algebra of planar rigid motions. So a navigator that can only drive and turn can still reach, through sequences, a direction no single action provides. Whether a non-closed basis is a defect or a resource depends on the question. For predicting what one action does it is a gap. For planning, Part 8 shows it is what makes parallel parking possible.</p>
+<h3 id="24-the-dial">2.4 The dial<a class="headerlink" href="#24-the-dial" title="Permanent link">&para;</a></h3>
+<p>Four kinds of basis span a dial from free to fixed:</p>
+<table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Construction</th>
+<th>Gives</th>
+<th>Assumes</th>
+<th>Example in this series</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td><span class="arithmatex">\(m\)</span> learnable dense matrices</td>
+<td>Any invertible flow in the span</td>
+<td>Nothing beyond invertibility</td>
+<td>Cell experiments, round 3 (<span class="arithmatex">\(m = 16\)</span>)</td>
+</tr>
+<tr>
+<td>Named</td>
+<td>One learnable generator per kind of action</td>
+<td>Generators attached to actions one can name</td>
+<td>That the actions which matter can be named and logged</td>
+<td>A person's day: <span class="arithmatex">\(\exp(M_0 + g M_{\text{meal}} + w M_{\text{walk}})\)</span>, with <span class="arithmatex">\(g\)</span> the grams and <span class="arithmatex">\(w\)</span> the walking logged in each five minutes (<a href="https://github.com/pleiadian53/ssl-lab/blob/main/examples/digital_phenotyping/results/01-shifts-and-matrices.md">ssl-lab</a>)</td>
+</tr>
+<tr>
+<td>Structured</td>
+<td>Learnable, within a constrained class (skew, <span class="arithmatex">\(JS\)</span> with <span class="arithmatex">\(S\)</span> symmetric)</td>
+<td>Rotations, energy-conserving flows</td>
+<td>That the constraint holds</td>
+<td>Part 6 §5</td>
+</tr>
+<tr>
+<td>Fixed</td>
+<td>Generators given by the domain</td>
+<td>Exactly the domain's motions</td>
+<td>That the domain's motions are known</td>
+<td>The navigator; rigid motions <span class="arithmatex">\(\mathfrak{se}(3)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The given and learned poles of Part 5 sit at the two ends. A realistic system often wants a hybrid: named generators for the actions it can log, and a small free residual for whatever it cannot. That hybrid has not yet been tested in either project.</p>
+<hr />
+<h2 id="3-the-gauge-freedom">3. The Gauge Freedom<a class="headerlink" href="#3-the-gauge-freedom" title="Permanent link">&para;</a></h2>
+<p>A free basis has a property that decides whether anything can be read off it.</p>
+<p><strong>Proposition 7.2 (Gauge freedom).</strong> For any invertible <span class="arithmatex">\(m \times m\)</span> matrix <span class="arithmatex">\(S\)</span>, the substitution</p>
+<div class="arithmatex">\[B_i \mapsto \sum_j S_{ji} B_j, \qquad \alpha \mapsto S^{-1} \alpha\]</div>
+<p>leaves every generator <span class="arithmatex">\(M = \sum_i \alpha_i B_i\)</span> unchanged, and with it every operator and every value of the loss.</p>
+<p><em>Proof.</em> <span class="arithmatex">\(\sum_i (S^{-1}\alpha)_i \sum_j S_{ji} B_j = \sum_j \big(\sum_i S_{ji} (S^{-1}\alpha)_i\big) B_j = \sum_j \alpha_j B_j\)</span>. <span class="arithmatex">\(\square\)</span></p>
+<p>A learned free basis is therefore determined only up to a change of basis, and its elements carry no meaning individually. Training returns one arbitrary representative of a whole family of equivalent parameterizations. The eigenvalues of <span class="arithmatex">\(B_3\)</span> can be computed, and they are arbitrary.</p>
+<p>What <em>is</em> determined is whatever the substitution leaves alone: the span of the basis, every generator <span class="arithmatex">\(M\)</span>, and every commutator of generators. Those are the quantities that can be read and reported.</p>
+<p><strong>How the gauge is broken.</strong> A named basis helps only when something pins the coefficients. If the coefficients are fixed by the data in physical units, as when <span class="arithmatex">\(\alpha\)</span> is the logged grams of a meal (a <strong>direct</strong> policy, <span class="arithmatex">\(\alpha = c\)</span>), the substitution would change <span class="arithmatex">\(\alpha\)</span> and is no longer free, so each generator is identified: <span class="arithmatex">\(M_{\text{meal}}\)</span> is what one gram of food does. If instead a network outputs the coefficients, it can absorb <span class="arithmatex">\(S^{-1}\)</span>, and the freedom returns. A named basis with one learned scalar per element keeps a smaller freedom, a separate rescaling of each element. Part 9 returns to this as one of four sources of non-identifiability.</p>
+<hr />
+<h2 id="4-least-action-placed-correctly">4. Least Action, Placed Correctly<a class="headerlink" href="#4-least-action-placed-correctly" title="Permanent link">&para;</a></h2>
+<h3 id="41-a-penalty-that-regularizes-nothing">4.1 A penalty that regularizes nothing<a class="headerlink" href="#41-a-penalty-that-regularizes-nothing" title="Permanent link">&para;</a></h3>
+<p>The least-action principle says that among operators that do the job, prefer the one that moves the state least. It is tempting to apply it to the coefficients, <span class="arithmatex">\(\lVert \alpha \rVert^2\)</span>, since <span class="arithmatex">\(\alpha\)</span> is what the policy outputs.</p>
+<p><strong>Proposition 7.3 (The rescaling trap).</strong> With a learnable basis, <span class="arithmatex">\((c B_i, \alpha / c)\)</span> gives the same generators as <span class="arithmatex">\((B_i, \alpha)\)</span> for every <span class="arithmatex">\(c &gt; 0\)</span>, while <span class="arithmatex">\(\lVert \alpha / c \rVert = \lVert \alpha \rVert / c\)</span>.</p>
+<p>A penalty on <span class="arithmatex">\(\lVert \alpha \rVert\)</span> alone can therefore be driven to zero by inflating the basis, at no cost to the fit. It penalizes a choice of units. Three placements work:</p>
+<ul>
+<li><strong>Penalize the generator</strong>, <span class="arithmatex">\(E(M) = \lVert M \rVert_F^2\)</span>. It is unchanged by any gauge substitution, because <span class="arithmatex">\(M\)</span> is.</li>
+<li><strong>Fix the basis scale, then penalize the coefficients.</strong> With a basis that is orthonormal under the Frobenius inner product, <span class="arithmatex">\(\lVert M \rVert_F = \lVert \alpha \rVert\)</span>, and the two penalties coincide.</li>
+<li><strong>With a direct policy, penalize the basis elements.</strong> The coefficients are physical quantities and cannot be rescaled, so the size of each generator is the thing to keep small. The person-level models in ssl-lab do this, penalizing the squared size of <span class="arithmatex">\(M_{\text{meal}}\)</span> and <span class="arithmatex">\(M_{\text{walk}}\)</span>.</li>
+</ul>
+<p>The navigator's basis is orthogonal, with <span class="arithmatex">\(\lVert B_{\text{drive}} \rVert_F^2 = \lVert B_{\text{turn}} \rVert_F^2 = 2\)</span>, so its energy is <span class="arithmatex">\(\lVert v B_{\text{drive}} + \omega B_{\text{turn}} \rVert_F^2 = 2(v^2 + \omega^2)\)</span>: the squared driving speed plus the squared turning rate, the cost one would write down for a vehicle without thinking about matrices.</p>
+<h3 id="42-the-penalty-is-a-kinetic-energy-and-it-depends-on-the-coordinates">4.2 The penalty is a kinetic energy, and it depends on the coordinates<a class="headerlink" href="#42-the-penalty-is-a-kinetic-energy-and-it-depends-on-the-coordinates" title="Permanent link">&para;</a></h3>
+<p>For a linear flow <span class="arithmatex">\(\dot{z} = Mz\)</span>, the speed at the state <span class="arithmatex">\(z\)</span> is <span class="arithmatex">\(\lVert Mz \rVert\)</span>. Averaged over states drawn with covariance <span class="arithmatex">\(\Sigma\)</span>,</p>
+<div class="arithmatex">\[\mathbb{E} \lVert Mz \rVert^2 = \mathrm{tr}(M \Sigma M^\top),\]</div>
+<p>which equals <span class="arithmatex">\(\lVert M \rVert_F^2\)</span> when the latents are standardized (<span class="arithmatex">\(\Sigma = I\)</span>). So the Frobenius penalty is the mean squared speed of the motion over the data: least action in its literal sense, a kinetic energy.</p>
+<p>This also says what the penalty depends on. "Small" is a statement about a space. The cell experiments found that a perturbation that changes a handful of genes among thousands, a small change in expression, was a large motion in the encoder's coordinates: the operator that fit the data best had a median generator norm of <span class="arithmatex">\(12.4\)</span> (<a href="../04a-does-the-bracket-predict-interaction/">Part 4a</a> §3). The near-identity prior was true where it was first imagined and false where it was applied. Two remedies follow, neither yet tested: measure the energy in the space where smallness is believed (for instance through the decoder, in expression space), or train the encoder so that actions become small motions in its coordinates.</p>
+<h3 id="43-what-the-penalty-buys">4.3 What the penalty buys<a class="headerlink" href="#43-what-the-penalty-buys" title="Permanent link">&para;</a></h3>
+<p>The person-level experiments in ssl-lab give the clearest evidence of what least action does in a learned operator. In a simulated body where a meal and a walk do not interact, a model trained on two weeks of data with the penalty invented an interaction of <span class="arithmatex">\(1.4\)</span> mg/dL; the same model without it invented <span class="arithmatex">\(4.8\)</span> mg/dL, about 40% of the true interaction (<span class="arithmatex">\(12.3\)</span> mg/dL) in the world where one exists, and forecast worse (<a href="https://github.com/pleiadian53/ssl-lab/blob/main/examples/digital_phenotyping/results/01-shifts-and-matrices.md">shifts and matrices</a>). With little data, large generators fit noise, and the noise shows up as interactions between actions that are not there. Least action is a prior against inventing structure.</p>
+<p>It also has a cost. In the cell experiments, holding the generators near the identity (<span class="arithmatex">\(\lVert M \rVert \approx 1\)</span>) cost <span class="arithmatex">\(0.13\)</span> of effect-size correlation compared with letting them grow (<span class="arithmatex">\(0.50\)</span> against <span class="arithmatex">\(0.63\)</span>). Fidelity wanted large generators; the regime where commutators can be trusted wanted small ones (Part 8 §3).</p>
+<hr />
+<h2 id="5-how-energy-composes">5. How Energy Composes<a class="headerlink" href="#5-how-energy-composes" title="Permanent link">&para;</a></h2>
+<h3 id="51-a-correction-to-part-2">5.1 A correction to Part 2<a class="headerlink" href="#51-a-correction-to-part-2" title="Permanent link">&para;</a></h3>
+<p>Part 2 §4.2 states that composition energy is subadditive,</p>
+<div class="arithmatex">\[E(\hat{O}_2 \circ \hat{O}_1) \le E(\hat{O}_2) + E(\hat{O}_1) + E(\hat{O}_2) E(\hat{O}_1),\]</div>
+<p>with the energy of Part 2 §3.1, <span class="arithmatex">\(E = \lVert A - I \rVert_F^2 + \lVert b \rVert^2\)</span>. For that squared energy the inequality is false. Take two equal unit shifts, <span class="arithmatex">\(z \mapsto z + b\)</span> with <span class="arithmatex">\(\lVert b \rVert = 1\)</span>. Each has energy <span class="arithmatex">\(1\)</span>, and their composite, a shift by <span class="arithmatex">\(2b\)</span>, has energy <span class="arithmatex">\(4 &gt; 1 + 1 + 1\)</span>. Random affine operators violate it too.</p>
+<p>The reason is instructive. For shifts the composite energy is exactly</p>
+<div class="arithmatex">\[\lVert b_1 + b_2 \rVert^2 = \lVert b_1 \rVert^2 + \lVert b_2 \rVert^2 + 2 \langle b_1, b_2 \rangle.\]</div>
+<p>The last term is an <strong>alignment</strong> term. Two actions that push the same way cost more together than apart, and two that push in opposite ways partly cancel, down to zero for an action followed by its reverse. For general affine operators the same term, <span class="arithmatex">\(2\langle A_1 - I, A_2 - I \rangle_F\)</span> plus the shift part, leads the expansion near the identity. A squared energy cannot be subadditive in general, because aligned actions are exactly the ones whose costs compound.</p>
+<h3 id="52-the-statements-that-hold">5.2 The statements that hold<a class="headerlink" href="#52-the-statements-that-hold" title="Permanent link">&para;</a></h3>
+<p>Measure departure from the identity without squaring, using a norm that is submultiplicative (<span class="arithmatex">\(\lVert XY \rVert \le \lVert X \rVert \lVert Y \rVert\)</span>, true of the Frobenius and spectral norms). Write an affine operator as the enlarged matrix of Part 6 §3.4, and let <span class="arithmatex">\(d(A) = \lVert A - I \rVert\)</span>.</p>
+<p><strong>Proposition 7.4.</strong> <span class="arithmatex">\(d(A_2 A_1) \le d(A_1) + d(A_2) + d(A_1) d(A_2)\)</span>. Equivalently, <span class="arithmatex">\(\ell(A) = \log(1 + d(A))\)</span> is subadditive: <span class="arithmatex">\(\ell(A_2 A_1) \le \ell(A_1) + \ell(A_2)\)</span>.</p>
+<p><em>Proof.</em> <span class="arithmatex">\(A_2 A_1 - I = (A_2 - I)(A_1 - I) + (A_2 - I) + (A_1 - I)\)</span>. Take norms and use submultiplicativity. The second form follows from <span class="arithmatex">\(1 + d(A_2A_1) \le (1 + d(A_1))(1 + d(A_2))\)</span>. <span class="arithmatex">\(\square\)</span></p>
+<p>This is the inequality Part 2 intended. Its natural currency, <span class="arithmatex">\(\ell\)</span>, is additive along a plan. For operators that are exponentials, the generator's norm bounds it directly.</p>
+<p><strong>Proposition 7.5 (Plans have a budget).</strong> For any generators <span class="arithmatex">\(M_1, \ldots, M_T\)</span>,</p>
+<div class="arithmatex">\[\big\lVert e^{M_T} \cdots e^{M_1} - I \big\rVert \le \exp\Big(\sum_{k} \lVert M_k \rVert\Big) - 1, \qquad \big\lVert e^{M_T} \cdots e^{M_1} \big\rVert \le \exp\Big(\sum_{k} \lVert M_k \rVert\Big).\]</div>
+<p><em>Proof.</em> From the series, <span class="arithmatex">\(\lVert e^{M} - I \rVert \le e^{\lVert M \rVert} - 1\)</span>, so <span class="arithmatex">\(\ell(e^M) \le \lVert M \rVert\)</span>. Proposition 7.4 adds these along the plan. The second bound follows from submultiplicativity and <span class="arithmatex">\(\lVert e^M \rVert \le e^{\lVert M \rVert}\)</span>. <span class="arithmatex">\(\square\)</span></p>
+<p>So the sum of the generators' norms is a budget: it bounds how far a whole plan can carry the state, before the plan is run. It also controls the error growth of Part 5 §4.4, where a one-step residual is amplified by powers of <span class="arithmatex">\(\lVert A \rVert \le e^{\lVert M \rVert}\)</span>.</p>
+<h3 id="53-the-coupling">5.3 The coupling<a class="headerlink" href="#53-the-coupling" title="Permanent link">&para;</a></h3>
+<p>The budget is informative only when it is small. A median generator norm of <span class="arithmatex">\(12\)</span>, the regime the cell operators fit best in, gives a factor of <span class="arithmatex">\(e^{12} \approx 1.6 \times 10^5\)</span> per action: true, and useless. The least-action penalty, the fidelity of each step, and the horizon over which a plan can be trusted are one dial seen three ways. Weaken the penalty for fidelity and the guarantees on plans go vacuous; strengthen it and each step may no longer fit. A planning agent has to choose its place on that dial, and a single-action experiment never has to.</p>
+<hr />
+<h2 id="6-the-policy">6. The Policy<a class="headerlink" href="#6-the-policy" title="Permanent link">&para;</a></h2>
+<p>Three choices live in the policy, each with consequences.</p>
+<p><strong>Direct or learned.</strong> A direct policy sets <span class="arithmatex">\(\alpha = c\)</span>: the logged action is the coefficient vector, as for the navigator and the person-level models. It needs a named basis, and it identifies the generators (§3). A learned policy outputs <span class="arithmatex">\(\alpha = \pi_\psi(c)\)</span> through a network whose last layer starts at zero, so every action begins as the identity and must earn each departure from it. It works with any basis.</p>
+<p><strong>On the action alone, or on the state too.</strong> This is Part 5 §5.1 again. <span class="arithmatex">\(\alpha(c)\)</span> gives one operator per action, shared by every state, with one exponential per action; it claims that the action's effect is the same operator everywhere in latent coordinates. <span class="arithmatex">\(\alpha(z, c)\)</span> lets the operator vary with the state, at the cost of an exponential per state and of the clean algebra of plans.</p>
+<p><strong>Deterministic or random.</strong> This choice decides what kinds of change an operator can represent at all.</p>
+<p><strong>Proposition 7.6.</strong> Let <span class="arithmatex">\(A\)</span> be invertible and <span class="arithmatex">\(b\)</span> any vector. The map <span class="arithmatex">\(z \mapsto Az + b\)</span> sends a density with <span class="arithmatex">\(k\)</span> modes to a density with <span class="arithmatex">\(k\)</span> modes, and a population whose support is connected to one whose support is connected. A nonlinear invertible map also keeps the support connected, but it can create modes. A random choice among affine maps can split a population in two.</p>
+<p><em>Proof sketch.</em> The pushed-forward density is <span class="arithmatex">\(p(A^{-1}(y - b)) / |\det A|\)</span>, so its critical points are the images of the original ones. A continuous map sends connected sets to connected sets. For the nonlinear case, <span class="arithmatex">\(x \mapsto x + 0.95 \sin x\)</span> is strictly increasing, and it maps a wide single-peaked Gaussian to a density with several peaks, because it compresses some regions and stretches others. For the split, send each individual through <span class="arithmatex">\(z \mapsto 0.3z - 3\)</span> or <span class="arithmatex">\(z \mapsto 0.3z + 3\)</span> with equal probability. <span class="arithmatex">\(\square\)</span></p>
+<p>A deterministic operator of the form <span class="arithmatex">\(\exp(M) z + b\)</span> cannot represent a population in which some individuals respond and others do not. Part 4 found signs of exactly that in 63% to 75% of perturbations, depending on the encoder. A distribution over <span class="arithmatex">\(\alpha\)</span>, giving a mixture of operators, is the cheapest repair, and it connects to the distributional view of the state in <a href="../01b-what-the-soft-state-became/">Part 1b</a>. (An earlier statement in ssl-lab, that any invertible operator preserves the number of modes, holds for affine operators. For nonlinear ones the precise statement is about the support.)</p>
+<hr />
+<h2 id="7-summary-and-whats-next">7. Summary, and What's Next<a class="headerlink" href="#7-summary-and-whats-next" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>In version 2</th>
+<th>In version 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The policy outputs operator parameters <span class="arithmatex">\(\theta\)</span> (Part 2, Definition 3)</td>
+<td>It outputs coefficients in a basis of generators. The basis is the main design decision: it fixes what can be represented, confines every interaction (Proposition 7.1), and decides whether composition stays in the family</td>
+</tr>
+<tr>
+<td>Not discussed</td>
+<td>A free basis is defined only up to a change of basis (Proposition 7.2). Generators, their span and their commutators can be read; individual free basis elements cannot</td>
+</tr>
+<tr>
+<td>Energy <span class="arithmatex">\(E(\hat{O})\)</span> as a least-action penalty (Part 2 §5)</td>
+<td>The penalty belongs on the generator, or on a basis whose scale is pinned (Proposition 7.3). For a linear flow it is a kinetic energy, and it depends on the coordinates</td>
+</tr>
+<tr>
+<td>Squared energy subadditive under composition (Part 2 §4.2)</td>
+<td>False. The correct statements are Proposition 7.4 and the plan budget of Proposition 7.5</td>
+</tr>
+<tr>
+<td>Not discussed</td>
+<td>A deterministic affine operator cannot split a population (Proposition 7.6); a mixture can</td>
+</tr>
+</tbody>
+</table>
+<p>Two threads now point to the same place. Proposition 7.1 says the basis confines how actions can interact, and §5.3 says small generators are needed for a plan to be trusted. <strong>Part 8</strong> takes up composition directly: what the commutator measures, how far its reading can be trusted, what a simultaneous experiment can see of it and what only a sequence can, and why a shift can never interact with another shift.</p>
+<hr />
+<p><strong>Related documents:</strong></p>
+<ul>
+<li>Part 2: <a href="../02-action-operator-formalization/">Action Operator Formalization</a>. §4.2 is corrected here; §5 introduces the energy.</li>
+<li>Part 6: <a href="../06-actions-as-flows/">Actions as Flows</a>. Generators and the exponential.</li>
+<li>Part 4a: <a href="../04a-does-the-bracket-predict-interaction/">Does the Bracket Predict How Genes Interact?</a> The round in which no basis meant no prior on interactions.</li>
+<li>Numerical checks for every computable claim in this part: <code>scripts/checks/part07_basis_gauge_least_action.py</code> in the repository.</li>
+</ul>
+<p><strong>In ssl-lab</strong> (<a href="https://github.com/pleiadian53/ssl-lab">github.com/pleiadian53/ssl-lab</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/pleiadian53/ssl-lab/blob/main/examples/perturbation_response/action-operator/docs/04-basis-policy-least-action.md">Basis, policy and least action</a></td>
+<td>The same anatomy worked through for cell perturbation, with the settings each round used</td>
+</tr>
+<tr>
+<td><a href="https://github.com/pleiadian53/ssl-lab/blob/main/docs/operator_world_models/04-generator-bases-and-the-operator-in-code.md">Generator bases and the operator in code</a></td>
+<td>The four bases as code, with their guarantees checked numerically</td>
+</tr>
+<tr>
+<td><a href="https://github.com/pleiadian53/ssl-lab/blob/main/examples/digital_phenotyping/results/01-shifts-and-matrices.md">Shifts and matrices</a></td>
+<td>A named basis on a simulated person, and what the penalty prevents</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 GRL Research Team
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/pleiadian53/GRL" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
