@@ -298,6 +298,10 @@ Put together, these findings point somewhere specific. An action operator can be
 
 ---
 
+**Next:** [Part 5: The Operator You Mean and the Operator You Build](./05-the-operator-you-mean-and-the-operator-you-build.md). Version 3 begins by restating the formalism with what these experiments taught.
+
+---
+
 **Related documents:**
 
 - [Research](../research/README.md): how the theory here and the experiments in ssl-lab feed each other.
